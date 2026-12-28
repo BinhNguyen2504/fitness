@@ -23,3 +23,4 @@ Cách áp dụng:
 | Ngày | Cổng | Phiên bản | Kết luận của agent review | Bản review | Bộ tệp |
 |---|---|---|---|---|---|
 | 2026-12-28 | G2 | v1.1 | DUYỆT, kèm ba điểm phải chốt ở G5 | [G2-v1.1](reviews/G2-v1.1.md) | Commit [`7ff91f3`](https://github.com/BinhNguyen2504/fitness/blob/7ff91f3/docs/02-ux.md) |
+| 2026-12-28 | G3 | v1.1 | DUYỆT, kèm điểm phải làm ở G4 và G5 | [G3-v1.1](reviews/G3-v1.1.md) | Commit [`fb83ed2`](https://github.com/BinhNguyen2504/fitness/blob/fb83ed2/docs/03-ui.md) |

@@ -5,7 +5,7 @@ Mục đích: xem mô hình trong [bản lưu MoveAtlas](../moveatlas-snapshot/R
 ## Kết quả, ngày 2026-12-28
 
 - Mô hình giảm từ 10,4 MB còn 0,77 MB: bỏ tam giác nằm khuất bên trong, giản lược, nén meshopt. Còn 73.662 tam giác, 972 cấu trúc, tô được từng cơ.
-- Ba động tác tự soạn: Weighted Pull-ups có đai và tạ đơn, Archer Pull-ups, Passive Hang. Tay nắm đúng xà, sai số dưới 8 mm.
+- Sáu động tác tự soạn: Weighted Pull-ups có đai và tạ đơn, Archer Pull-ups, Passive Hang, L-Sit Dips, Pike Push-ups, Tricep extension vòng treo. Tay nắm đúng xà, sai số dưới 8 mm.
 - Cơ chính tô đặc, cơ hỗ trợ tô sọc, vùng cần cẩn thận khoanh nét đứt, nên phân biệt được cả khi không thấy màu.
 - **Chưa đo trên iPhone.** Động tác và vùng cần cẩn thận chưa được người có chuyên môn xem.
 

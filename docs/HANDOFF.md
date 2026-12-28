@@ -6,15 +6,17 @@ Cập nhật: 2026-12-28
 
 - **Đã duyệt:** G1, [D01 v1.2](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), ngày 2026-12-28.
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
-- **Cổng hiện tại:** G3, đang làm hai phương án trực quan trong `design/g3-options/`.
+- **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
+- **Cổng hiện tại:** G4, [D04 v1.0](04-prototype.md) đang chờ agent review. Phần thử trên iPhone thật chờ chủ dự án.
 - **Cách duyệt:** chủ dự án ủy quyền cho agent review độc lập từ 2026-12-28, xem [APPROVALS](APPROVALS.md). Agent làm không tự duyệt.
 
 ## Việc vừa làm
 
 - Ghi nhận duyệt G1.
 - Dựng thử [3D Weighted Pull-ups](../spikes/3d-weighted-pull-up/README.md) bằng mã. Bản xem riêng của chủ dự án: https://claude.ai/artifact/ThuiVHjWbX6k1h9ffJuwBk
-- Dựng thử [3D với mô hình cơ thể giải phẫu](../spikes/3d-body/README.md): 0,77 MB, ba động tác tự soạn. Đề xuất dùng thay hình người dựng bằng mã.
+- Dựng thử [3D với mô hình cơ thể giải phẫu](../spikes/3d-body/README.md): 0,77 MB, sáu động tác tự soạn. Bản thử dùng mô hình này thay hình người dựng bằng mã.
 - Viết D02 và wireframe. Bản xem riêng: https://claude.ai/artifact/HThqrBv7SC9FtVbkpgMhbY
+- Làm mockup G3 v1.1 và [bản thử bấm được](../prototype/README.md). Bản mở trên iPhone: https://claude.ai/artifact/GB93kzLFtEANssMgFsdXoR
 - Khảo sát MoveAtlas, lập [D-DATA-01 v0.3](data/exercise-sources.md). Upper 1 có 1 bài khớp, 5 gần giống, 4 chưa tìm thấy.
 - Lưu toàn bộ 329 bài của MoveAtlas thành JSON. **Từ nay tra cứu bằng [bản lưu](../spikes/moveatlas-snapshot/README.md), không tải lại trang**. `find.py` tự hỏi trang gốc khi không tìm thấy bài. Đây là yêu cầu của chủ dự án: ưu tiên kéo về nhiều nhất có thể.
 - Dữ liệu tải về không nằm trong Git vì repository công khai và phần lời, chuyển động chưa rõ giấy phép. Chủ dự án giữ tệp `moveatlas-snapshot-2026-12-28-v2.zip` (thay cho bản không có đuôi v2). Phiên mới: giải nén tệp đó hoặc chạy ba lệnh trong README của bản lưu.
@@ -24,20 +26,21 @@ Cập nhật: 2026-12-28
 ## Chờ chủ dự án, không chặn việc hiện tại
 
 1. Xem lại các bước đã duyệt thay, đổi được bất cứ lúc nào. Cách ghi kg với bài hai tạ (UX-09), cần trước G5.
-2. Xem bản thử 3D trên iPhone: hình có đủ dùng không, và ba số ở mục “Đo trên máy này”. Không chặn.
+2. Thử bản bấm được trên iPhone theo [danh sách ngắn](04-prototype.md#4-việc-cần-thử-trên-iphone-thật). Nhìn hình giải phẫu lộ cơ, xương cả buổi có dễ chịu không, cần trả lời trước khi dựng 3D bốn bài còn lại.
 3. M-07: mẫu iPhone và phiên bản iOS, cần trước G4.
 4. Tư thế xoay vai và đẩy vai, dụng cụ cho Skin The Cat, cần trước khi dựng ba bài này.
 5. M-12: chủ dự án duyệt G1 mà không chọn đổi thứ tự, nên giữ thứ tự gốc của Upper 1.
 
 ## Việc tiếp theo
 
-1. G3: viết `docs/03-ui.md`, để agent review chọn một phương án, rồi làm mockup đủ màn hình.
-2. G4: prototype trong `prototype/`. Phần chạy trên iPhone thật vẫn phải chờ chủ dự án.
-3. G5 phải chốt A1, A2, A3 trong [review G2 v1.1](reviews/G2-v1.1.md).
+1. G4: agent review D04 v1.0.
+2. G5: đặc tả từng màn hình. Chốt A1, A2, A3 trong [review G2 v1.1](reviews/G2-v1.1.md) và các điểm ở [review G3 v1.1](reviews/G3-v1.1.md).
+3. G6: kiến trúc và kế hoạch, thử mất mạng và cài PWA trong `spikes/`.
 4. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
 
 ## Cách mở và kiểm tra
 
+- Bản thử bấm được: `node build.mjs` trong `prototype/`, mở `dist/index.html`. Kiểm thử: `node tools/test.mjs`.
 - Wireframe và bản thử 3D: mở trực tiếp `index.html` trong thư mục tương ứng, không cần cài đặt.
 - Dựng lại bản thử 3D: `npm install` rồi `npm run build` trong `spikes/3d-weighted-pull-up/`.
 
