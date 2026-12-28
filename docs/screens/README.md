@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.1 |
+| Phiên bản | v1.2 |
 | Trạng thái | **Nháp**, trình sau khi G4 được duyệt |
 | Căn cứ | [D01 v1.2](../01-product.md), [D02 v1.1](../02-ux.md), [D03 v1.1](../03-ui.md), [D04](../04-prototype.md) |
 | Truy vết | [05-traceability.md](../05-traceability.md) |
@@ -79,6 +79,8 @@ Theo thứ tự ưu tiên, cho hiệp thứ n của một bài:
 2. Lần gần nhất ở plan khác, cùng cách lấy.
 3. Chưa từng tập: cận dưới của mục tiêu, tạ và dây đặt trong plan.
 
+Một bài có nhiều mục trong một buổi (thêm lại, hoặc thay rồi thêm lại) thì các hiệp đã ghi của mọi mục nối thành **một dãy**, theo thứ tự mục trong buổi rồi thứ tự hiệp trong mục. Số thứ tự hiệp đếm trên dãy đó, cả ở lần trước và ở buổi đang tập. Khác mã bài thì không nối. Nhãn “Hiệp 1/3” trên S03 vẫn đếm riêng từng mục.
+
 Buổi đang tập không được tính là lần trước. Sửa số điền sẵn chỉ áp dụng cho hiệp đó.
 
 ### QC-06 Phần trăm và số bài
@@ -87,7 +89,7 @@ Buổi đang tập không được tính là lần trước. Sửa số điền 
 - Thay về đúng bài gốc thì lấy lại toàn bộ thông số gốc và **không tính là thay đổi**. Nếu bài gốc đang đóng dở thì mở tiếp chính bài đó, gồm các hiệp đã ghi.
 
 ### QC-07 Tiến bộ
-So từng hiệp với hiệp **cùng số thứ tự** ở lần trước (lần trước chọn theo QC-05, mục 1 và 2). Lần này nhiều hiệp hơn thì các hiệp dư không so với lần trước, chỉ xét ở kết quả tốt nhất:
+So từng hiệp với hiệp **cùng số thứ tự** ở lần trước (lần trước chọn và đánh số hiệp theo QC-05). Bài có nhiều mục thì báo một dòng, mỗi hiệp dùng cận dưới của mục chứa nó. Lần này nhiều hiệp hơn thì các hiệp dư không so với lần trước, chỉ xét ở kết quả tốt nhất:
 
 | Khác biệt | Tính là tiến bộ khi | Cách ghi |
 |---|---|---|
@@ -156,3 +158,4 @@ Nút quay lại về đúng màn hình trước, giữ vị trí cuộn, từ kh
 |---|---|---|
 | v1.0 | 2026-12-28 | Bản đầu, 86 ca nghiệm thu |
 | v1.1 | 2026-12-28 | Sửa theo [review v1.0](../reviews/G5-v1.0.md): dây 10 và 30 kg, sao lưu đủ ảnh và chọn khi nạp, quy tắc trộn H01, dữ liệu còn thiếu, máy nằm ngang, S10 và S11 khớp mockup |
+| v1.2 | 2026-12-28 | Theo [review G4 v1.2](../reviews/G4-v1.2.md): QC-05, QC-07 nêu cách đếm khi một bài có nhiều mục trong buổi. S04, S08, S09, S10 thêm ca nghiệm thu |

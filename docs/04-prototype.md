@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.2 |
-| Trạng thái | **Nháp**, cần sửa G4-01 và G4-02 theo [review Codex](reviews/G4-v1.2.md) |
+| Phiên bản | v1.3 |
+| Trạng thái | **Chờ duyệt**, đã sửa G4-01 và G4-02 của [review Codex v1.2](reviews/G4-v1.2.md) |
 | Căn cứ | [D01 v1.2](01-product.md), [D02 v1.1](02-ux.md), [D03 v1.1](03-ui.md) |
 | Mã nguồn | [prototype/](../prototype/), độc lập với sản phẩm |
 | Bản mở được | [Tập, bản thử](https://claude.ai/artifact/GB93kzLFtEANssMgFsdXoR), chỉ tài khoản chủ dự án mở được |
@@ -31,7 +31,7 @@ Muốn tự dựng lại từ mã: chạy `npm ci` trong `spikes/3d-body`, rồi
 
 ## 3. Bảng tác vụ thử
 
-Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28. **Chưa có kết quả trên iPhone thật.** Lệnh chạy lại: `node tools/test.mjs` trong `prototype`, 42 kịch bản. Cột Phản hồi ghi ý kiến của agent review, phần còn lại chờ chủ dự án.
+Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28. **Chưa có kết quả trên iPhone thật.** Lệnh chạy lại: `node tools/test.mjs` trong `prototype`, 46 kịch bản. Kịch bản 3D chạy sau cùng, một mình. Cột Phản hồi ghi ý kiến của các lần review, phần còn lại chưa có phản hồi.
 
 | Mã | Tác vụ | Mong đợi | Quan sát | Phản hồi |
 |---|---|---|---|---|
@@ -61,9 +61,13 @@ Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28.
 | T24 | Sửa plan trong lúc đang tập, cuối buổi chọn Lưu vào plan | Hỏi H01, không mất phần vừa sửa, bài đã bỏ không sống lại (QT-16) | Đạt sau khi sửa lỗi ở v1.2 | Review nêu hai lần |
 | T25 | Xoay ngang máy ở mọi trạng thái của S03, 844×390, 667×375, 932×430 | Nút chính luôn trong màn hình | Đạt | Review nêu |
 | T26 | Hai buổi cùng chờ hỏi lưu plan, đóng ứng dụng khi H01 đang mở | Đủ thẻ, không mất thay đổi | Đạt | Review nêu |
+| T27 | Một lần tập có nhiều mức: 8 kg, 3 kg, không tạ, và dây 30 kg, 10 kg, không dây. Xem S04, S10 sau khi tải lại | Mỗi hiệp ghi mức của nó, đúng thứ tự. Cùng mức thì ghi gọn một lần | Đạt sau khi sửa lỗi ở v1.3 | Codex, G4-01 |
+| T28 | Thêm lại Weighted Pull-ups trong cùng buổi, hiệp nhiều rep nhất và nặng nhất đều ở mục sau, có tập cả Archer Pull-ups | S04 đủ hiệp, mỗi hiệp tính một lần, đúng hai kết quả tốt nhất, không lẫn Archer | Đạt sau khi sửa lỗi ở v1.3 | Codex, G4-02 |
+| T29 | Tập lại sau buổi có hai mục cùng bài | Số điền sẵn và tiến bộ đếm hiệp nối tiếp qua các mục. Bài đã tập ở một mục thì không tính là bỏ | Đạt sau khi sửa lỗi ở v1.3 | Codex nêu cách đếm |
 
 ### Lỗi tìm thấy khi thử và đã sửa
 
+- Hai lỗi ở [review Codex v1.2](reviews/G4-v1.2.md): S04 ghi chung một mức tạ cho các hiệp khác mức, và bỏ sót lần thứ hai của cùng một bài trong buổi. Cùng nguyên nhân còn ở S10, số điền sẵn, phần tiến bộ của S08 và mục Hay bỏ, đã sửa luôn.
 - Kết thúc buổi chưa ghi hiệp nào làm ứng dụng ngừng phản hồi.
 - Vừa gõ tên buổi xong thì lần chạm Hủy hoặc Lưu đầu tiên bị mất.
 - Sửa “Nghỉ từ” rồi nhấn Tab, ô “Nghỉ đến” còn số cũ và ghi đè lại.
@@ -105,3 +109,4 @@ Danh sách đầy đủ so với đặc tả ở [bảng truy vết mục 5](05-
 | v1.0 | 2026-12-28 | Bản đầu, 23 tác vụ thử tự động |
 | v1.1 | 2026-12-28 | Sửa theo [review v1.0](reviews/G4-v1.0.md), thêm cột phản hồi và T24. B01 hiện bài đã bị thay để sửa được hiệp cũ |
 | v1.2 | 2026-12-28 | Sửa theo [review v1.1](reviews/G4-v1.1.md): trộn H01, máy nằm ngang, thẻ hỏi. S11 có ô mật khẩu. Thêm T25, T26 |
+| v1.3 | 2026-12-28 | Sửa theo [review Codex v1.2](reviews/G4-v1.2.md): mức tạ và dây của từng hiệp, bài có nhiều mục trong một buổi. Thêm T27 đến T29 |

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.1 |
+| Phiên bản | v1.2 |
 | Trạng thái | **Nháp**, trình sau khi G4 được duyệt, cùng [đặc tả màn hình](screens/README.md) |
 | Kiểm tra | `python3 docs/tools/check_trace.py`: mọi mã YC, QT, NT, LS có mặt, mọi mã nghiệm thu, luồng và bản thiết kế dẫn tới đều tồn tại, mọi liên kết mở được |
 
@@ -39,7 +39,7 @@ Bản thiết kế là tên tệp trong [design/g3/v1.1](../design/g3/v1.1/). Ri
 | YC-14 | L2 | S04, S03 | S04-huong-dan, D-S04 | S04-1, S04-2, S04-5 |
 | YC-15 | L2 | S04, S03 | S04-huong-dan | S04-3 |
 | YC-16 | L2 | S04, S03 | S04-huong-dan | S04-3 |
-| YC-17 | L2 | S05, S04 | S05-thu-vien | S04-4 |
+| YC-17 | L2 | S05, S04 | S05-thu-vien | S04-4, S04-9 |
 | YC-18 | L1 | S03, S04 | S03-loi-3d, S03-chua-co-3d | S03-12 |
 | YC-19 | L5 | S09, S10, S08 | S09-lich-su, S10-buoi-da-tap | S09-1, S08-1 |
 | YC-20 | L5 | S08, S04 | S08-ket-thuc, S04-ket-qua | S08-2, S08-3, S08-4 |
@@ -69,11 +69,11 @@ Bản thiết kế là tên tệp trong [design/g3/v1.1](../design/g3/v1.1/). Ri
 | QT-05 | S06, S10 | S10-3 |
 | QT-06 | S08, S03. Ngoại lệ 0 hiệp theo [CR-01](changes/CR-01-buoi-0-hiep.md) | S08-1, S03-15 |
 | QT-07 | S06 | S06-7 |
-| QT-08 | QC-05 | S03-2, S10-1 |
+| QT-08 | QC-05 | S03-2, S08-14, S10-1 |
 | QT-10 | S03 | S03-8 |
 | QT-11 | S02, S06 | S02-2 |
 | QT-12 | S03 | S03-11, S03-13 |
-| QT-13 | QC-07 | S08-2, S08-3, S08-4 |
+| QT-13 | QC-07 | S08-2, S08-3, S08-4, S08-14 |
 | QT-15 | S08 | S08-6, S03-20 |
 | QT-16 | S06 (H01), S08 | S06-6, S06-9, S06-10, S06-11, S08-9 |
 | QT-17 | S07 | S07-2 |
@@ -92,7 +92,7 @@ Bản thiết kế là tên tệp trong [design/g3/v1.1](../design/g3/v1.1/). Ri
 | NT-08 | S08-1 | NT-17 | S07-1, S05-5 | NT-26 | S08-2 |
 | NT-09 | S03-5 | NT-18 | S07-2 | NT-27 | S03-11 |
 
-Lịch sử suy ra: LS-01 ở S01 (S01-1). LS-02, LS-03 ở S09 (S09-1, S09-3). LS-04 ở S03, S04 (S03-2, S04-4). LS-05 ở S04 (S10-1). LS-06, LS-07, LS-08 để sau, theo D01.
+Lịch sử suy ra: LS-01 ở S01 (S01-1). LS-02, LS-03 ở S09 (S09-1, S09-3, S09-6). LS-04 ở S03, S04, S10 (S03-2, S04-4, S04-8, S10-5). LS-05 ở S04 (S04-9, S10-1). LS-06, LS-07, LS-08 để sau, theo D01.
 
 Các ca nghiệm thu không có trong ba bảng trên kiểm tra trạng thái và chi tiết của riêng màn hình. Lệnh kiểm tra liệt kê chúng.
 

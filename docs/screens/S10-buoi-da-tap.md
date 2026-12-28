@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Nháp |
+| Phiên bản, trạng thái | v1.2, Nháp |
 | Mục đích | Xem lại từng hiệp, sửa số ghi nhầm, xóa buổi ghi nhầm |
 | Yêu cầu | YC-11, YC-19, LS-03, LS-04 |
 | Mockup | [Buổi đã tập](../../design/g3/v1.1/S10-buoi-da-tap.webp), [H05](../../design/g3/v1.1/H05-xoa-da-tap.webp) |
@@ -18,7 +18,7 @@ Lịch sử và Xóa buổi ở đầu trang. Tên buổi, “23/12, 63 phút, 2
 ## Thành phần
 | Thành phần | Quy tắc |
 |---|---|
-| Ô hiệp | Chỉ có số: “7”, đổi bên “5/4” trái trước. Mức tạ hoặc dây ghi một lần cạnh số hiệp, ví dụ “4/4, 8 kg”. Các hiệp khác mức thì mỗi ô ghi mức của nó |
+| Ô hiệp | Chỉ có số: “7”, đổi bên “5/4” trái trước. Mức tạ hoặc dây ghi một lần cạnh số hiệp, ví dụ “4/4, 8 kg”. Các hiệp khác mức thì mỗi ô ghi mức của nó, kể cả “không tạ”, “không dây”. Bài có nhiều mục thì giữ từng mục như lúc tập |
 | Bài bỏ qua | “Bỏ qua” |
 | Bài thiếu hiệp | “2/4 hiệp” |
 | Bài đã thay | “1/3 hiệp, sau đó thay bằng Ring Dips” |
@@ -47,3 +47,4 @@ QC-11. Mỗi ô đọc “Sửa hiệp 2, đang là 7 rep, 8 kg”.
 | S10-2 | Buổi ghi nhầm | Xóa buổi, Giữ lại, rồi Xóa | Lần đầu còn nguyên, lần sau mất khỏi lịch và “lần trước” |
 | S10-3 | Plan đã bỏ một bài | Mở buổi cũ | Bài đó vẫn còn (QT-05) |
 | S10-4 | Buổi chỉ có một hiệp | Xóa hiệp đó | Hỏi H05 |
+| S10-5 | L-Sit Dips: 5 rep dây 30 kg, 6 rep dây 10 kg, 4 rep không dây | Mở buổi | Mỗi ô ghi đúng mức, cạnh số hiệp không ghi mức chung |

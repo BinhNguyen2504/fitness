@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Nháp |
+| Phiên bản, trạng thái | v1.2, Nháp |
 | Mục đích | Biết đã làm được bao nhiêu, tiến bộ chỗ nào, và quyết định giữ thay đổi cho lần sau |
 | Yêu cầu | YC-05, YC-19, YC-20, YC-29, QT-13 đến QT-16 |
 | Mockup | [Không đổi bài](../../design/g3/v1.1/S08-ket-thuc.webp), [có thay đổi](../../design/g3/v1.1/S08-co-thay-doi.webp) |
@@ -63,5 +63,6 @@ QC-11. Tiêu điểm vào tên buổi khi mở, đọc “Upper 1, 100 phần tr
 | S08-11 | Thêm Ring Ab Rollout khi tập | Kết thúc, Lưu vào plan, có mạng | Lần sau Upper 1 có bài đó trên cả iPhone và máy tính |
 | S08-12 | Thay L-Sit Dips khi tập | Để nguyên Chỉ hôm nay, Xong | Lịch sử có Ring Dips, plan vẫn là L-Sit Dips, S01 không hỏi lại |
 | S08-13 | Đang tập Upper 1 đã đổi bài, plan bị xóa ở máy khác | Kết thúc | Không hỏi lưu plan, buổi vẫn vào lịch sử |
+| S08-14 | Lần trước WPU có hai mục: 7 rep 8 kg, 11 rep 3 kg | Hôm nay cũng hai mục: 7 rep 8 kg, 12 rep 3 kg | Mục sau điền sẵn 11 rep, 3 kg. Một dòng “Hiệp 2 hơn 1 rep” |
 | S08-10 | Quay lại tập tiếp, hoàn tác hiệp duy nhất | Kết thúc lại | Lịch sử không còn buổi đó |
 | S08-8 | Quay lại tập tiếp, ghi thêm một hiệp | Kết thúc lại | Một buổi trong lịch sử |

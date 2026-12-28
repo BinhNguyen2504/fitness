@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Nháp |
+| Phiên bản, trạng thái | v1.2, Nháp |
 | Mục đích | Thấy mình đã tập đều chưa, bài nào hay bỏ, và mở lại một buổi |
 | Yêu cầu | YC-19, LS-02, LS-03 |
 | Mockup | [iPhone](../../design/g3/v1.1/S09-lich-su.webp), [máy tính](../../design/g3/v1.1/D-S09.webp) |
@@ -22,7 +22,7 @@ Tháng đang xem với nút tháng trước, tháng sau. Lịch bắt đầu t�
 | Tuần này | Số buổi từ thứ Hai tới hôm nay. Luôn là tuần hiện tại |
 | Tháng này | Số buổi của tháng đang xem |
 | Dòng buổi | “Thứ Tư, 23/12”, tên buổi, phần trăm, số phút |
-| Hay bỏ | Xét 10 buổi gần nhất. Tối đa 3 bài có số lần không ghi hiệp nào từ 2 trở lên: “Passive Hang, bỏ 3 trong 6 buổi”. Mẫu số là số buổi có bài đó |
+| Hay bỏ | Xét 10 buổi gần nhất. Tối đa 3 bài có số lần không ghi hiệp nào từ 2 trở lên: “Passive Hang, bỏ 3 trong 6 buổi”. Mẫu số là số buổi có bài đó. Bài có nhiều mục trong buổi thì chỉ tính là bỏ khi không mục nào có hiệp |
 
 “Bỏ” là bài có trong danh sách buổi, không ghi hiệp nào và không được thay bằng bài khác.
 
@@ -52,3 +52,4 @@ QC-11. Ngày có buổi đọc “23 tháng 12, Upper 1, 100 phần trăm”. Ng
 | S09-3 | Bài bị thay bằng bài khác | Xem Hay bỏ | Bài bị thay không tính là bỏ |
 | S09-4 | Hai buổi trong một ngày | Chạm ngày đó | Thấy cả hai để chọn |
 | S09-5 | Bắt đầu 23:50, kết thúc 0:40 | Xem lịch | Ở ngày bắt đầu |
+| S09-6 | WPU có hai mục trong buổi, chỉ tập một mục | Xem Hay bỏ | Buổi đó không tính là bỏ WPU |
