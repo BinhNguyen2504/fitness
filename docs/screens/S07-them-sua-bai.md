@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Chờ duyệt |
+| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
 | Mục đích | Thêm bài thư viện chưa có, và sửa hướng dẫn theo cách hiểu của mình |
 | Yêu cầu | YC-32, YC-33, QT-17 |
 | Mockup | [Thêm bài](../../design/g3/v1.1/S07-them-bai.webp), [sửa bài có sẵn](../../design/g3/v1.1/S07-sua-bai.webp) |

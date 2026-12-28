@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Chờ duyệt |
+| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
 | Mục đích | Biết đã làm được bao nhiêu, tiến bộ chỗ nào, và quyết định giữ thay đổi cho lần sau |
 | Yêu cầu | YC-05, YC-19, YC-20, YC-29, QT-13 đến QT-16 |
 | Mockup | [Không đổi bài](../../design/g3/v1.1/S08-ket-thuc.webp), [có thay đổi](../../design/g3/v1.1/S08-co-thay-doi.webp) |

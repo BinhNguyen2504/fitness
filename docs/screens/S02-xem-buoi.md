@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Chờ duyệt |
+| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
 | Mục đích | Thấy cả buổi trước khi tập, xem trước từng bài, bắt đầu |
 | Yêu cầu | YC-02, YC-04, YC-23 |
 | Mockup | [iPhone](../../design/g3/v1.1/S02-xem-buoi.webp), [máy tính](../../design/g3/v1.1/D-S02.webp), [H04](../../design/g3/v1.1/H04-dang-do.webp) |

@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Chờ duyệt |
+| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
 | Mục đích | Chỉ chủ dự án xem được dữ liệu của mình, đăng nhập một lần trên mỗi máy |
 | Yêu cầu | YC-31, YC-34 |
 | Mockup | [Đăng nhập](../../design/g5/v1.1/S11-dang-nhap.webp). Thay mockup G3, vì G3 vẽ trước khi chọn cách đăng nhập |

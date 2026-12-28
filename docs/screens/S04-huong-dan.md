@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Chờ duyệt |
+| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
 | Mục đích | Biết tập bài này thế nào, lỗi nào cần tránh, vùng nào cần giữ, và đã làm được bao nhiêu |
 | Yêu cầu | YC-04, YC-10, YC-14 đến YC-18, LS-04, LS-05 |
 | Mockup | [Khi đang tập](../../design/g3/v1.1/S04-huong-dan.webp), [cả trang](../../design/g3/v1.1/S04-huong-dan-duoi.webp), [Kết quả](../../design/g3/v1.1/S04-ket-qua.webp), [máy tính](../../design/g3/v1.1/D-S04.webp) |

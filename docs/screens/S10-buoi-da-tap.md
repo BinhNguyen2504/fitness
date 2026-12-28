@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Chờ duyệt |
+| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
 | Mục đích | Xem lại từng hiệp, sửa số ghi nhầm, xóa buổi ghi nhầm |
 | Yêu cầu | YC-11, YC-19, LS-03, LS-04 |
 | Mockup | [Buổi đã tập](../../design/g3/v1.1/S10-buoi-da-tap.webp), [H05](../../design/g3/v1.1/H05-xoa-da-tap.webp) |

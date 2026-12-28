@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.4, áp dụng cho trang này, 12 tệp màn hình và bảng truy vết |
-| Trạng thái | **Chờ duyệt** |
+| Trạng thái | **Đã duyệt thay** bởi Codex, [vòng 2](../reviews/G5-v1.4-r2-12849b99e304.md) |
 | Căn cứ | [D01 v1.2](../01-product.md), [D02 v1.1](../02-ux.md), [D03 v1.1](../03-ui.md), [D04 v1.3](../04-prototype.md), [CR-01](../changes/CR-01-buoi-0-hiep.md) |
 | Truy vết | [05-traceability.md](../05-traceability.md) |
 

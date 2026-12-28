@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.0 |
-| Trạng thái | **Nháp**, trình sau khi G5 được duyệt |
-| Ngày | 2026-12-28 |
-| Căn cứ | [D01 v1.2](01-product.md), [D05](screens/README.md), thử nghiệm [3D](../spikes/3d-body/README.md) và [đồng bộ](../spikes/offline-sync/README.md) |
+| Phiên bản | v1.1 |
+| Trạng thái | **Chờ duyệt**, bản đầu trình Codex. Phần chờ chủ dự án ở [mục 13](#13-điều-kiện-đóng-g6) |
+| Ngày | 2026-12-29 |
+| Căn cứ | [D01 v1.2](01-product.md), [D05 v1.4](screens/README.md), thử nghiệm [3D](../spikes/3d-body/README.md) và [đồng bộ](../spikes/offline-sync/README.md) |
 | Đi cùng | [Kế hoạch triển khai](06-delivery-plan.md) |
 
 ## 1. Tóm tắt
@@ -43,7 +43,7 @@ flowchart LR
 
 | Phương án | Ưu | Nhược |
 |---|---|---|
-| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử 14/14 tình huống. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
+| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử [24 tình huống](../spikes/offline-sync/README.md) và 11 ca quy tắc trộn. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
 | B. Chỉ dùng Supabase trực tiếp | Ít mã nhất | Mất mạng là không ghi được, trái YC-31 |
 | C. Dịch vụ đồng bộ bên thứ ba | Có sẵn nhiều tính năng | Thêm một nơi giữ dữ liệu và thêm giới hạn miễn phí |
 
@@ -51,7 +51,7 @@ flowchart LR
 
 | Phương án | Ưu | Nhược |
 |---|---|---|
-| **A. Một bảng tài liệu (chọn)** | Một đường đồng bộ và một bộ quy tắc quyền cho mọi loại dữ liệu. Buổi tập là bản chép nguyên vẹn nên QT-05, QT-11 tự đúng | Truy vấn thống kê trên máy chủ khó hơn. Bản đầu tính mọi thống kê trên máy |
+| **A. Một bảng tài liệu (chọn)** | Một đường đồng bộ và một bộ quy tắc quyền cho mọi loại dữ liệu. Buổi tập chép sẵn tên và cách tính của bài nên QT-05, QT-11 và D05 mục 2 tự đúng | Truy vấn thống kê trên máy chủ khó hơn. Bản đầu tính mọi thống kê trên máy |
 | B. Bảng riêng cho plan, bài, hiệp | Truy vấn dễ | Một buổi tập thành khoảng 40 dòng, dễ gửi nửa chừng. Phải viết đồng bộ cho từng bảng |
 
 Muốn đổi sang B sau này thì viết một lệnh tách dữ liệu, vì mỗi tài liệu đã có cấu trúc cố định và số hiệu cấu trúc.
@@ -79,40 +79,73 @@ Chọn A nên S11 giữ nguyên như đặc tả, đóng O-04.
 | `id` | Mã tạo sẵn trên máy |
 | `data` | Nội dung theo cấu trúc ở [D05 mục 2](screens/README.md#2-dữ-liệu-dùng-chung), có số `v` cho biết cấu trúc |
 | `version` | Tăng một mỗi lần ghi. Dùng để phát hiện hai nơi cùng sửa |
-| `op` | Mã của lần ghi. Gửi lại cùng mã thì không ghi thêm |
+| `op`, `ops` | Mã của lần ghi, và 20 mã gần nhất kèm phiên bản mỗi lần tạo ra. Gửi lại cùng mã thì không ghi thêm, kể cả khi máy khác đã ghi tiếp sau đó |
 | `deleted` | Đánh dấu xóa, để máy khác biết mà xóa theo |
 | `seq` | Số tăng dần, máy khác kéo về từ số đã có |
 
-Khóa chính là `owner, kind, id`. Lệnh SQL đã chạy thử ở [schema.sql](../spikes/offline-sync/schema.sql). Ảnh bài tự thêm ở kho tệp riêng của Supabase, thư mục theo tài khoản, không công khai.
+Khóa chính là `owner, kind, id`. Lệnh SQL đã chạy thử ở [schema.sql](../spikes/offline-sync/schema.sql), gồm hai phần thêm ở v1.1:
 
-**Kích thước:** một buổi 25 hiệp khoảng vài KB. Hàng nghìn buổi vẫn cách xa mức 500 MB.
+- **Cách tính cố định theo mã bài** được chặn ngay ở bảng. Ứng dụng khóa ô ở S07, còn bảng từ chối mọi lần ghi làm đổi cách tính của mã đã có, kể cả ghi thẳng không qua ứng dụng.
+- **Mã của lần dựng cơ sở dữ liệu** (`epoch`). Mã đổi nghĩa là nơi lưu đã dựng lại, số `seq` máy đang nhớ không còn dùng được. Xem [mục 8](#8-sao-lưu-và-khôi-phục).
+
+**Nội dung `data` của từng loại:**
+
+| Loại | Cấu trúc | Lý do |
+|---|---|---|
+| `session` | Khung buổi và danh sách mục. Mỗi mục có mã, vị trí, mã bài, **tên và cách tính chép lúc vào buổi**, số hiệp gốc và hôm nay, cờ, các hiệp. Mỗi hiệp có mã, vị trí, rep hoặc giây, bên trái, tạ, dây, giờ ghi, giờ sửa cuối, số lần xóa và khôi phục. Buổi có `fin`, số lần đã kết thúc | Hiệp là đơn vị trộn. Trạng thái còn hay đã xóa tách khỏi số đã ghi |
+| `exercise` | Cách tính, và mỗi ô chữ kèm giờ sửa của ô đó | Trộn theo từng ô |
+| `override` | Như trên. Khôi phục bản gốc là đặt mọi ô về trống, không xóa tài liệu | Khôi phục cũng là một lần sửa có giờ |
+| `settings` | Tạ và dây đang có, mỗi ô kèm giờ sửa | Đếm ngược, âm báo, giữ sáng là của từng máy, không gửi |
+| `plan` | Tên, máy sửa cuối, danh sách mục có mã | So theo giá trị từng trường |
+
+**Ảnh** của bài tự thêm ở kho tệp riêng của Supabase, đường dẫn `mã tài khoản/mã ảnh`, không công khai. Mặc định kho [từ chối mọi thao tác](https://supabase.com/docs/guides/storage/security/access-control) cho tới khi có quy tắc, nên cần hai quy tắc: thêm và đọc, chỉ trong thư mục của mình. Một mã ảnh không bao giờ đổi nội dung, sửa ảnh là mã mới, nên ảnh không có xung đột. Ảnh được gửi **trước** tài liệu bài dẫn tới nó. Phần này chưa thử, vì cần Supabase thật.
+
+**Kích thước:** một buổi 25 hiệp đo được 6,8 KB trong Postgres, 150 buổi khoảng 1 MB. Mỗi tài liệu tối đa 200 KB.
 
 ### 3.3 Trên máy
-IndexedDB giữ mọi tài liệu, bản nháp S06, buổi đang tập, vị trí kéo về, ảnh. Mỗi tài liệu có dữ liệu, phiên bản gốc, dấu chờ gửi, mã lần ghi và bản gốc chung để trộn. Màn hình chỉ báo đã ghi khi giao dịch đã xong.
+IndexedDB giữ mọi tài liệu, ảnh, vị trí kéo về, mã tài khoản của chủ dữ liệu. Mỗi tài liệu có dữ liệu, phiên bản gốc, dấu chờ gửi, mã lần ghi và bản gốc chung để trộn. Màn hình chỉ báo đã ghi khi giao dịch đã xong.
 
-Buổi đang tập chỉ ở trên máy, không gửi. Kết thúc thì thành tài liệu `session`.
+**Không bao giờ gửi:** buổi đang tập, bản nháp S06, câu hỏi lưu plan. Bản plan lúc bắt đầu tập đi cùng buổi đang tập rồi cùng câu hỏi, trả lời xong thì bỏ, nên không nằm trong `session`. Kết thúc thì buổi thành tài liệu `session`.
+
+**Hết chỗ lưu (QC-10):** giao dịch hỏng thì phần chưa ghi ở lại bộ nhớ tạm. Mỗi lần ghi sau và nút Thử lại ghi toàn bộ phần còn thiếu trong một giao dịch.
 
 ## 4. Đồng bộ
 
 1. **Khi nào:** mở ứng dụng, quay lại ứng dụng, có mạng lại, sau khi lưu, và chạm Gửi ngay. Lỗi thì thử lại thưa dần, tối đa mỗi 5 phút.
-2. **Gửi** từng tài liệu có dấu chờ, kèm phiên bản gốc và mã lần ghi.
-3. Máy chủ ghi khi phiên bản khớp. Trùng mã lần ghi thì trả kết quả cũ. Không khớp thì trả bản đang có, không ghi đè.
-4. **Kéo** các tài liệu có `seq` lớn hơn số đã có. Không đè lên tài liệu đang có dấu chờ.
+2. **Kiểm tra trước:** phiên đăng nhập đúng chủ dữ liệu trên máy, nơi lưu không bị làm trống.
+3. **Gửi** từng tài liệu có dấu chờ, kèm phiên bản gốc và mã lần ghi.
+4. Máy chủ ghi khi phiên bản khớp. Trùng mã lần ghi thì trả kết quả cũ và phiên bản lần đó đã tạo. Không khớp thì trả bản đang có, không ghi đè.
+5. **Kéo** các tài liệu có `seq` lớn hơn số đã có. Không đè lên tài liệu đang có dấu chờ. Máy chủ khóa theo tài khoản khi ghi, nên số `seq` nhỏ luôn được ghi xong trước số lớn và lần kéo không sót.
+
+Khi máy chủ trả bản khác, máy trộn rồi gửi lại. Chỉ plan mới có thể phải hỏi:
 
 | Loại | Khi hai nơi cùng sửa |
 |---|---|
-| Plan | Hỏi H01. Giữ cả hai thì trộn theo bảng ở [S06](screens/S06-soan-buoi.md), so theo giá trị từng trường |
-| Buổi đã tập | Tự trộn theo mã hiệp, lần sửa sau cùng được giữ. Hiệp bị xóa giữ dấu đã xóa để không sống lại |
-| Hướng dẫn, bài tự thêm | Tự trộn theo từng trường, lần sửa sau cùng được giữ |
-| Cài đặt | Lần sửa sau cùng được giữ |
+| Plan | Hai bên giống nhau theo giá trị thì nhận luôn. Khác thì hỏi H01. Giữ cả hai thì trộn theo bảng ở [S06](screens/S06-soan-buoi.md) |
+| Hiệp đã tập, số đã ghi | Giờ sửa sau cùng thắng. **Trùng giờ thì so nội dung** theo một thứ tự cố định, để mọi máy ra cùng kết quả |
+| Hiệp đã tập, còn hay đã xóa | Số lần xóa và khôi phục lớn hơn thắng, không dùng giờ |
+| Khung của buổi | Lần kết thúc sau cùng. Chỉ máy đã tập buổi mới mở lại được, nên bình thường không có hai nơi cùng sửa. Nạp sao lưu ở hai máy có thể tạo hai khung cùng số lần, khi đó so nội dung như trên. Bài chưa có hiệp chỉ hiện khi lần kết thúc đó còn có nó |
+| Hướng dẫn, bài tự thêm, tạ, dây | Theo từng ô, giờ sửa sau cùng thắng, trùng giờ như trên |
 | Một bên xóa, một bên sửa | Plan: hỏi H01. Buổi đã tập: xóa thắng, vì H05 đã hỏi. Khác: bản sửa thắng |
+
+**Ca kết hợp Codex nêu ở [review G5](reviews/G5-v1.4-r2-12849b99e304.md):** A xóa rồi khôi phục hiệp 8 rep, B sửa thành 10 với giờ muộn hơn. Kết quả là còn hiệp, 10 rep, vì hai phần được xét riêng. Đã có ca thử trên hai máy.
+
+**Đồng hồ máy bị lệch:** giờ sửa mới = giờ của máy, hoặc giờ của bản đang thấy cộng một, lấy số lớn hơn. Nhờ vậy sửa một số **đã thấy** thì luôn thắng, kể cả khi máy chạy chậm. Còn lại một giới hạn: hai máy cùng sửa một số khi chưa thấy nhau và đồng hồ lệch thì có thể giữ bản thật ra sửa trước. Hậu quả là một ô sai, thấy được và sửa lại được ở S10.
+
+### 4.1 Đăng nhập và đăng nhập lại
+
+- Mã tài khoản ghi trên máy ở lần đăng nhập đầu và chỉ mất khi đăng xuất.
+- Phiên hết hạn: máy chủ từ chối, hàng chờ dừng, mọi thứ trên máy giữ nguyên.
+- Đăng nhập lại ở S11: xác thực bằng một phiên tạm chưa dùng để đồng bộ, so mã tài khoản, đúng chủ mới thay phiên cũ. Khác chủ thì bỏ phiên tạm, không gửi, không kéo.
+- Đăng xuất và bỏ phiên tạm phải dùng phạm vi `local`. Mặc định của thư viện JavaScript là [`global`](https://supabase.com/docs/guides/auth/signout.md), tức là đăng xuất luôn máy kia. Xóa phiên và kho trên máy phải làm được cả khi không gọi được máy chủ, vì mất project thì vẫn cần đăng xuất.
 
 ## 5. Cài đặt và cập nhật
 
 - **Lần đầu:** tải trước mã, mô hình, chuyển động, ảnh tĩnh, phông chữ. Bản thử nặng 2,65 MB gồm cả ảnh.
 - **Bản mới:** tải sẵn ở nền, chỉ thay khi đang ở S01 và không có buổi dở. S12 hiện phiên bản.
-- **Đổi cấu trúc dữ liệu:** nâng số `v`, có hàm chuyển từ bản cũ và kiểm thử. Gặp dữ liệu mới hơn ứng dụng thì không ghi, báo “Cần cập nhật ứng dụng”.
-- **Bộ nhớ Safari:** WebKit cho biết ứng dụng đã thêm vào màn hình chính [không bị quy tắc xóa sau 7 ngày](https://webkit.org/tracking-prevention/). Chủ dự án nên cài ứng dụng thay vì dùng trong Safari. Ứng dụng xin [chế độ lưu bền](https://webkit.org/blog/14445/webkit-features-in-safari-17-0/).
+- **Đổi cấu trúc dữ liệu:** nâng số `v`, có hàm chuyển từ bản cũ và kiểm thử. Gặp dữ liệu mới hơn ứng dụng thì không ghi đè, báo “Cần cập nhật ứng dụng” (QC-17).
+- **Quay lui khi bản mới lỗi:** triển khai lại bản trước trên Vercel. Để bản trước vẫn đọc được dữ liệu, đổi cấu trúc theo hai bản: bản thứ nhất đọc được cả hai cấu trúc nhưng còn ghi cấu trúc cũ, bản sau mới ghi cấu trúc mới.
+- **Bộ nhớ Safari:** WebKit cho biết ứng dụng đã thêm vào màn hình chính [không bị quy tắc xóa sau 7 ngày không dùng](https://webkit.org/tracking-prevention/). Dùng trong tab Safari thì **có** bị: nghỉ tập hơn một tuần có thể mất buổi chưa gửi. Vì vậy phải cài ứng dụng trước khi tập thật. Ứng dụng xin [chế độ lưu bền](https://webkit.org/blog/14445/webkit-features-in-safari-17-0/).
 - **Safari và ứng dụng đã cài có bộ nhớ riêng.** Phải đăng nhập lại một lần sau khi cài.
 
 ## 6. Âm báo, màn hình sáng, chuyển ứng dụng
@@ -121,7 +154,7 @@ Buổi đang tập chỉ ở trên máy, không gửi. Kết thúc thì thành t
 |---|---|---|
 | Đồng hồ | Tính từ giờ bắt đầu đã lưu | Đúng sau khi khóa máy, đã thử giả lập |
 | Báo khi đang khóa máy hoặc ở ứng dụng khác | Không hứa ở bản đầu | Trang web bị dừng ở nền. Thông báo đẩy cần máy chủ hẹn giờ, để sau nếu chủ dự án cần |
-| Màn hình sáng | Screen Wake Lock | Chạy trong ứng dụng đã cài [từ iOS 18.4](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/). Có một báo cáo lỗi lại ở iOS 26.1, chưa xác nhận. Dự phòng: chủ dự án tăng thời gian tự khóa |
+| Màn hình sáng | Screen Wake Lock | Chạy trong ứng dụng đã cài [từ iOS 18.4](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/). Báo cáo lỗi lại ở iOS 26.1 đã được [chính người báo rút lại](https://bugs.webkit.org/show_bug.cgi?id=254545). Vẫn phải thử máy thật. Dự phòng: chủ dự án tăng thời gian tự khóa |
 | Âm báo không ngắt nhạc | Phiên âm thanh loại [`ambient`](https://www.w3.org/TR/audio-session/) | Một số lập trình viên báo chỉ trộn đúng khi ứng dụng đã cài, và theo công tắc im lặng. Phải thử máy thật. Đổi màu luôn chạy kể cả khi không có âm |
 
 Buổi tập diễn ra khi ứng dụng đang mở trên kệ, nên giới hạn báo ở nền không chặn luồng chính.
@@ -129,12 +162,12 @@ Buổi tập diễn ra khi ứng dụng đang mở trên kệ, nên giới hạn
 ## 7. Bảo mật và riêng tư
 
 - Repository công khai chỉ có mã, thư viện bài và dữ liệu ví dụ. Không có plan thật, lịch sử thật, email.
-- Khóa công khai của Supabase nằm trong ứng dụng là bình thường. Quyền do cơ sở dữ liệu kiểm tra trên từng dòng. Đã thử: người chưa đăng nhập và tài khoản khác không đọc, không ghi được.
+- Khóa công khai của Supabase nằm trong ứng dụng là bình thường. Quyền do cơ sở dữ liệu kiểm tra trên từng dòng. Đã thử trên Postgres: người chưa đăng nhập và tài khoản khác không đọc, không ghi được.
 - **Khóa quản trị không bao giờ** nằm trong repository, trong Vercel hay trong ứng dụng.
-- Tắt đăng ký mới trong Supabase. Không cấp quyền xóa hẳn cho ứng dụng.
+- Tắt [“Allow new users to sign up”](https://supabase.com/docs/guides/auth/general-configuration) trong Supabase, khi đó chỉ tài khoản đã có mới đăng nhập được. Không cấp quyền xóa hẳn cho ứng dụng.
 - Chính sách nội dung chỉ cho phép gọi tới chính trang và địa chỉ Supabase. Không có công cụ theo dõi. Hướng dẫn tự soạn hiện dưới dạng chữ, không chạy mã.
 - Ảnh tải lên bị bỏ vị trí chụp trên máy trước khi gửi.
-- Đăng xuất xóa kho trên máy, sau khi mọi thứ đã gửi, hoặc đã tải bản sao lưu chứa đủ phần chưa gửi và ảnh.
+- Đăng xuất xóa kho trên máy, sau khi mọi thứ đã gửi, hoặc đã tải bản sao lưu chứa đủ phần chưa gửi và ảnh. Bản nháp và câu hỏi lưu plan cũng chặn như mục chờ gửi (S12).
 
 ## 8. Sao lưu và khôi phục
 
@@ -142,45 +175,53 @@ Buổi tập diễn ra khi ứng dụng đang mở trên kệ, nên giới hạn
 |---|---|
 | Mất hoặc đổi iPhone | Đăng nhập trên máy mới, kéo về đủ. Đã thử với máy trống |
 | Supabase tạm dừng vì ít dùng | Vẫn tập được. Mở lại trong trang quản trị, hàng chờ tự gửi |
-| Project Supabase mất hẳn | Tạo project mới, chạy lại SQL, máy gửi lại toàn bộ. S12 cần nút “Gửi lại tất cả”, chỉ hiện khi máy chủ trống mà máy có dữ liệu |
+| Dữ liệu trong project bị làm trống, tài khoản còn nguyên | Máy nhận ra nơi lưu trống, **dừng gửi lẻ** và S12 hiện Gửi lại tất cả. Máy thứ hai tự so lại toàn bộ và trộn. Đã thử với hai máy |
+| Project Supabase mất hẳn, phải tạo project mới | Tài khoản mới có mã khác nên S11 sẽ từ chối, đúng quy tắc khác chủ. Cách làm: tải bản sao lưu ở S12, đăng xuất, trỏ ứng dụng sang project mới, đăng nhập, nạp tệp. Đã thử phần sao lưu rồi nạp vào tài khoản khác |
 | Xóa nhầm buổi hoặc plan | Dòng đánh dấu xóa vẫn còn trong cơ sở dữ liệu, phục hồi bằng tay. Không có trong giao diện bản đầu |
-| Mọi thứ hỏng | Nạp tệp sao lưu tải từ S12. Tệp gồm cả ảnh. Quá 30 ngày chưa tải thì S12 ghi “Nên tải bản mới” |
+| Mọi thứ hỏng | Nạp tệp sao lưu tải từ S12. Tệp gồm cả ảnh, phần chưa gửi, bản nháp và câu hỏi lưu plan. Đọc và kiểm tra hết trước, rồi ghi trong một giao dịch. Quá 30 ngày chưa tải thì S12 ghi “Nên tải bản mới” |
+
+“Lấy bản trong tệp” là một lần sửa mới: giờ sửa mới, và hiệp nào đổi giữa còn và đã xóa thì tăng số lần. Nếu không, bản cũ ở máy kia sẽ đảo kết quả lại.
 
 Gói miễn phí của Supabase [không có sao lưu tự động](https://supabase.com/pricing), nên hai lớp ở trên là bắt buộc.
 
 ## 9. Chi phí và giới hạn
 
-Tra ngày 2026-12-28 **qua kết quả tìm kiếm**. Môi trường làm việc chặn `supabase.com` và `vercel.com` nên chưa đọc được trang gốc. Cần đọc lại trước khi tạo tài khoản.
+Đọc trang gốc ngày 2026-12-29 qua công cụ đọc web, bản lưu của trang từ ngày 27 đến 28/12. Trang giá có thể đổi, nên xem lại ngay trước khi tạo tài khoản.
 
 | Dịch vụ | Giới hạn miễn phí | Dùng dự kiến |
 |---|---|---|
-| [Supabase](https://supabase.com/pricing) | 500 MB dữ liệu, 1 GB tệp, 5 GB truyền ra mỗi tháng, 2 project, tạm dừng sau một tuần không hoạt động | Vài MB mỗi năm, chưa kể ảnh tự thêm |
-| Khôi phục project tạm dừng | [90 ngày](https://supabase.com/changelog?types=policy), theo thông báo năm 2024 | Xem mục 8 |
+| [Supabase](https://supabase.com/pricing) | 500 MB dữ liệu, 1 GB tệp, 5 GB truyền ra mỗi tháng, 2 project đang chạy, tạm dừng sau một tuần không hoạt động | Khoảng 1 MB cho 150 buổi, chưa kể ảnh tự thêm |
+| Khôi phục project tạm dừng | [Trong 1 năm](https://supabase.com/docs/guides/platform/free-project-pausing.md), dữ liệu và cấu hình như cũ. Bản nháp trước ghi 90 ngày theo thông báo năm 2024, nay đã khác | Xem mục 8 |
 | [Vercel Hobby](https://vercel.com/docs/plans/hobby) | 100 GB truyền mỗi tháng, 100 lần triển khai mỗi ngày, [mục đích cá nhân](https://vercel.com/docs/limits/fair-use-guidelines) | Vài MB mỗi thiết bị mỗi bản mới |
 | 3D, phông chữ, thư viện | Miễn phí | Mô hình CC BY-SA 4.0, phông Archivo OFL |
 
-Vượt giới hạn thì dịch vụ dừng, không tự tính tiền khi chưa thêm thẻ.
+Với Vercel Hobby, vượt giới hạn thì phần lớn trường hợp [phải chờ 30 ngày](https://vercel.com/docs/plans/hobby) mới dùng lại được. Không thêm thẻ thanh toán ở cả hai dịch vụ, nên không có khoản tự tính. Trong lúc bị dừng, ứng dụng đã cài vẫn tập được vì mã và dữ liệu nằm trên máy.
 
 ## 10. Kiểm thử
 
 | Lớp | Phạm vi |
 |---|---|
-| Quy tắc | QT-01 đến QT-17, QC-02, QC-05 đến QC-08, trộn dữ liệu |
-| Cơ sở dữ liệu | Quyền, phiên bản, gửi lặp, trên Postgres thật |
-| Toàn ứng dụng | 101 ca nghiệm thu ở D05, trên Chromium và WebKit của Playwright nếu môi trường cài được |
+| Quy tắc | QT-01 đến QT-17, QC-02, QC-05 đến QC-08, trộn dữ liệu. Phần trộn thử thêm bằng bộ ngẫu nhiên, mọi thứ tự phải cho cùng kết quả |
+| Cơ sở dữ liệu | Quyền, phiên bản, gửi lặp, chặn đổi cách tính, thứ tự `seq`, trên Postgres thật |
+| Toàn ứng dụng | 144 ca nghiệm thu ở D05, chia theo phần ở [kế hoạch mục 3](06-delivery-plan.md#3-ca-nghiệm-thu-theo-phần). Chromium là chính. WebKit của Playwright nếu môi trường cài được, chỉ để bắt lỗi sớm, không thay iPhone |
 | Hình ảnh | So với mockup D03 ở 390×844, 375×667, 1440×900, chữ lớn |
 | Máy thật | Danh sách ngắn mỗi phần, chủ dự án thực hiện |
+
+Mỗi lớp bảo vệ dữ liệu phải có ca hỏng khi bỏ lớp đó đi. Ở mã thử đã làm vậy với bảy lớp, xem [README](../spikes/offline-sync/README.md#phá-thử).
 
 ## 11. Khả thi của yêu cầu bắt buộc
 
 | Yêu cầu | Bằng chứng | Còn thiếu |
 |---|---|---|
 | 3D trong ứng dụng, YC-14 đến YC-16 | Sáu động tác chạy với mô hình 0,77 MB, mở đóng 10 lần | Độ mượt và nhiệt trên iPhone. Bốn động tác chưa dựng |
-| Mất mạng, YC-31 | 14/14 tình huống | Safari trên iPhone |
-| Đồng bộ, YC-25 | Như trên, Postgres thật | Supabase thật |
-| Quyền riêng, YC-34 | Quy tắc quyền đã thử | Đăng nhập Supabase thật |
+| Mất mạng, YC-31 | Tắt máy chủ, tắt đột ngột, mất trả lời, dịch vụ dừng, phiên hết hạn đều giữ đủ hiệp | Safari trên iPhone. Hết chỗ lưu mới giả lập |
+| Đồng bộ, YC-25 | Hai máy sửa cùng plan, buổi, bài. Postgres thật, Chromium | Supabase thật, ảnh |
+| Quyền riêng, YC-34 | Quy tắc quyền, so chủ khi đăng nhập lại | Đăng nhập Supabase thật, mới giả lập |
+| Bài tự thêm, YC-32 | Cách tính không đổi được ở cả máy và bảng | |
 | Đọc được trên kệ, YC-13 | Chỉ có mockup | Thử P2 trên máy thật |
-| Đồng hồ, YC-07, YC-08 | Giả lập khóa máy, mở lại | Âm báo cùng nhạc trên iPhone |
+| Đồng hồ, YC-07, YC-08 | Giả lập khóa máy, mở lại | P3 và âm báo cùng nhạc trên iPhone |
+
+Các yêu cầu còn lại chạy được trong [bản thử](04-prototype.md) trên Chromium, trừ những chỗ bản thử chưa có ở [D05 mục 5](05-traceability.md#5-chỗ-tài-liệu-khác-bản-thử). Những chỗ đó là giao diện và ghi trên máy, không cần công nghệ mới.
 
 Nếu 3D không mượt trên iPhone: giảm độ phân giải khung và số hình mỗi giây trước, rồi giảm số đỉnh của mô hình. Ảnh tĩnh chỉ là dự phòng. Bỏ 3D tương tác phải hỏi lại chủ dự án.
 
@@ -188,7 +229,33 @@ Nếu 3D không mượt trên iPhone: giảm độ phân giải khung và số h
 
 | Mã | Rủi ro | Xử lý |
 |---|---|---|
-| R3, R4, R5 | Âm báo, ngắt nhạc, màn hình tắt trên iPhone | Thử ở phần 1 của kế hoạch, trước khi làm phần sau |
+| R3 | Đồng hồ khi khóa máy hoặc sang ứng dụng khác | **Thử trước khi đóng G6**, bằng P3 |
+| R4, R5 | Âm báo làm ngắt nhạc, màn hình tự tắt | D01 yêu cầu thử trước G6. Chỉ dời được nếu chủ dự án chọn A ở [CR-02](changes/CR-02-thu-iphone-that.md). Bản nháp v1.0 ghi thử ở phần 1 là vượt quyền, đã sửa |
 | R6 | Supabase tạm dừng | Mục 8 |
+| R7 | Mất mạng, hai thiết bị | Đã thử trên Chromium và Postgres. Thử lại trên iPhone ở phần 5 |
 | R10 | Nội dung kỹ thuật chưa thẩm định | Giữ dòng báo trong S04 tới khi có người thẩm định |
-| R12 | Tài liệu dịch vụ đọc qua tìm kiếm | Đọc lại trang gốc trước khi tạo tài khoản |
+| R13 | Tự viết phần đồng bộ | Chép nguyên bộ quy tắc trộn đã thử và kiểm thử của nó, không viết lại từ đầu |
+
+## 13. Điều kiện đóng G6
+
+Phần thiết kế không còn quyết định kỹ thuật nào mở. Còn hai việc **chỉ chủ dự án làm được**, không có bằng chứng thay thế trong repository:
+
+| Việc | Vì sao bắt buộc | Cần gì | Nếu kết quả không tốt |
+|---|---|---|---|
+| **P1 và P3** trên iPhone thật, kèm mẫu máy và phiên bản iOS (M-07) | D01 ghi R3 thử trước G6. 3D là phần chính của S03 | Mở [bản thử](04-prototype.md#4-việc-cần-thử-trên-iphone-thật), hai thao tác | P1: giảm độ phân giải khung và số hình mỗi giây, rồi giảm số đỉnh, thử lại. P3: đồng hồ đã tính từ giờ bắt đầu, nên sai là lỗi phải sửa trước khi viết mã |
+| **CR-02**, chọn A hoặc B | D01 ghi R4, R5 thử trước G6. Dời là đổi điều đã duyệt ở G1 | Trả lời một chữ | A: viết phần 1 rồi thử ở cuối phần. B: cho phép một địa chỉ web thử ngay |
+
+Trong lúc chờ, không tạo mã trong `app/`. O-01 và O-02 chỉ chặn phần 6 của kế hoạch, không chặn G6.
+
+## 14. Thay đổi ở v1.1
+
+| Vấn đề ở bản nháp v1.0 | Xử lý | Bằng chứng |
+|---|---|---|
+| Viết trước D05 v1.4: chưa có cách tính cố định, bản chép trong buổi, số lần xóa và khôi phục, đăng nhập lại | Mục 3.2, 4, 4.1 | Mã thử, tên ca dẫn mã S07, S10, S11 |
+| Mất project thì “máy gửi lại toàn bộ”: trái quy tắc khác chủ ở S11, làm theo sẽ bị kẹt | Mục 8, tách hai tình huống | Ca nơi lưu trống, ca sao lưu |
+| Nơi lưu trống mà máy gửi một mục lẻ thì nơi lưu hết trống, nút Gửi lại tất cả biến mất, phần còn lại không bao giờ được gửi | Dừng gửi tới khi người dùng chọn | Ca nơi lưu trống |
+| Mất trả lời rồi máy kia sửa tiếp thì H01 hỏi nhầm về thay đổi đã gửi xong | Nhớ 20 mã lần ghi | Ca mất trả lời |
+| Trùng giờ sửa và đồng hồ lệch chưa có quy tắc | Mục 4 | Ca trộn, bộ ngẫu nhiên |
+| Rủi ro R3 đến R5 ghi thử ở phần 1, khác D01 | Mục 12, 13 | |
+| Hạn mức mới đọc qua kết quả tìm kiếm, có hai thông tin đã cũ | Mục 6, 9 | Đọc trang gốc |
+| Số ca nghiệm thu 101 | 144, chia đủ theo phần | `check_trace.py` |

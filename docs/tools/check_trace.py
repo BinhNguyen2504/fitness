@@ -18,6 +18,8 @@ if len(re.findall(r'^\| YC-\d\d \| L\d+ \|', tr, re.M)) != len(set(re.findall(r'
 qc = set(re.findall(r'^### (QC-\d\d)', rd('screens/README.md'), re.M))
 for f in glob.glob('screens/*.md') + ['05-traceability.md']:
     err += [f'{f}: {c} không tồn tại' for c in sorted(set(re.findall(r'QC-\d\d', rd(f))) - qc)]
+phase = [f'{m[1]}-{n}' for r in re.finditer(r'^\| \d \| \d+ \| (S\d\d: .*?) \|', rd('06-delivery-plan.md'), re.M) for m in re.finditer(r'(S\d\d): ([\d, ]+)', r[1]) for n in re.findall(r'\d+', m[2])]
+err += [f'{c}: xuất hiện {phase.count(c)} lần trong các phần triển khai' for c in sorted(set(defs) | set(phase)) if phase.count(c) != 1 or c not in defs]
 for f in glob.glob('**/*.md', recursive=True):
     for t in re.findall(r'\]\(([^)\s#]+)', rd(f)):
         if not t.startswith('http') and not os.path.exists(os.path.join(os.path.dirname(f), t)): err.append(f'{f}: liên kết hỏng {t}')

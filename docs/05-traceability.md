@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.4 |
-| Trạng thái | **Chờ duyệt**, cùng [đặc tả màn hình](screens/README.md) |
+| Trạng thái | **Đã duyệt thay** bởi Codex, [vòng 2](reviews/G5-v1.4-r2-12849b99e304.md), cùng [đặc tả màn hình](screens/README.md) |
 | Kiểm tra | `python3 docs/tools/check_trace.py`: mọi mã YC, QT, NT, LS có mặt, mọi mã nghiệm thu, luồng và bản thiết kế dẫn tới đều tồn tại, mọi liên kết mở được |
 
 ## 1. Yêu cầu

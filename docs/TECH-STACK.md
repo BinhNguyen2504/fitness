@@ -1,6 +1,6 @@
 # Tech stack của Fitness
 
-**Trạng thái ngày 28/12/2026.** Đây là bản tóm tắt để đối chiếu. Căn cứ là [D01 đã duyệt](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), [nền tảng trong quy trình](../MASTER-PROMPT.md), [D06A v1.0](06-architecture.md) và [kế hoạch D06B](06-delivery-plan.md). Kiểm tra [nhật ký duyệt](APPROVALS.md) trước khi dùng lựa chọn của G6 để triển khai.
+**Trạng thái ngày 29/12/2026.** Đây là bản tóm tắt để đối chiếu. Căn cứ là [D01 đã duyệt](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), [nền tảng trong quy trình](../MASTER-PROMPT.md), [D06A v1.1](06-architecture.md) và [kế hoạch D06B](06-delivery-plan.md). Kiểm tra [nhật ký duyệt](APPROVALS.md) trước khi dùng lựa chọn của G6 để triển khai.
 
 | Thành phần | Phương án | Mức xác nhận |
 |---|---|---|
@@ -15,5 +15,5 @@
 ## Điều cần làm rõ khi xét G6
 
 - G4 dùng JavaScript, CSS, esbuild và localStorage với dữ liệu mẫu. Các lựa chọn này phục vụ bản thử. G7 mới triển khai mã sản phẩm trong app/ sau khi đủ duyệt.
-- Chứng minh đồng hồ và 3D trên iPhone thật theo P3 và P1. Giải quyết [CR-02](changes/CR-02-thu-iphone-that.md) về thời điểm thử âm báo cùng nhạc và giữ sáng màn hình. Đối chiếu lại mục 12 của D06A với D01 trước khi duyệt vì hiện chúng ghi thời điểm kiểm chứng khác nhau.
+- Chứng minh đồng hồ và 3D trên iPhone thật theo P3 và P1. Giải quyết [CR-02](changes/CR-02-thu-iphone-that.md) về thời điểm thử âm báo cùng nhạc và giữ sáng màn hình. D06A v1.1 đã theo đúng thời điểm của D01, điều kiện còn thiếu ở [mục 13](06-architecture.md#13-điều-kiện-đóng-g6).
 - Phân biệt thử nghiệm đồng bộ trên Postgres cục bộ với dịch vụ thật. Kiểm tra cách bảo vệ ảnh, khôi phục và hạn mức gói miễn phí tại thời điểm kết nối. Không mở tài khoản, phát hành hoặc phát sinh phí chỉ dựa vào bản tóm tắt này.

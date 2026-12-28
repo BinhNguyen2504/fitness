@@ -1,1 +1,1 @@
-{ "name": "spike-offline-sync", "private": true, "type": "module", "scripts": { "test": "node test.mjs" }, "dependencies": { "pg": "^8.13.0" } }
+{ "name": "spike-offline-sync", "private": true, "type": "module", "scripts": { "test": "node merge.test.mjs && node test.mjs" }, "dependencies": { "pg": "^8.13.0" } }

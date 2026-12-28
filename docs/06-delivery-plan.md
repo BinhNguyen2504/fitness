@@ -2,41 +2,61 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.0 |
-| Trạng thái | **Nháp**, trình sau khi G5 được duyệt |
-| Ngày | 2026-12-28 |
-| Căn cứ | [Kiến trúc](06-architecture.md), [truy vết](05-traceability.md) |
+| Phiên bản | v1.1 |
+| Trạng thái | **Chờ duyệt**, cùng [kiến trúc](06-architecture.md) |
+| Ngày | 2026-12-29 |
+| Căn cứ | [Kiến trúc](06-architecture.md), [D05 v1.4](screens/README.md), [truy vết](05-traceability.md) |
 
 ## 1. Nguyên tắc
 
 - Mỗi phần dùng được từ đầu đến cuối, có kiểm thử và ghi kết quả ở `docs/qa/`.
 - Sang phần sau khi phần trước được duyệt.
 - Mã sản phẩm nằm ở `app/`, viết mới. Không đổi tên `prototype/` thành sản phẩm. Được chép lại quy tắc và chuyển động 3D đã thử, kèm kiểm thử.
-- Dữ liệu trong repository chỉ là ví dụ.
+- Dữ liệu trong repository chỉ là ví dụ. Bản chạy thử của phần 1 và 2 nạp sẵn Upper 1 có nhãn dữ liệu mẫu, vì tới phần 3 mới soạn được buổi. Bản thật không có sẵn buổi nào.
 
 ## 2. Các phần
 
-| Phần | Làm được gì khi xong | Màn hình | Yêu cầu | Cần chủ dự án |
-|---|---|---|---|---|
-| **1. Tập trọn một buổi** | Mở Upper 1, tập, nghỉ, bài tính giây, đổi bên, hoàn tác, kết thúc. Dữ liệu trên máy, mở lại không mất, chạy khi mất mạng | S01, S02, S03, S08 phần cơ bản | YC-02, YC-05 đến YC-13, YC-18, YC-26, YC-27, YC-30, phần chạy trên máy của YC-31 | Thử máy thật |
-| **2. Hướng dẫn và 3D** | Xem 3D sáu bài, hướng dẫn đủ, thư viện, kết quả từng bài | S04, S05 | YC-04, YC-09, YC-14 đến YC-17 | Nhìn mô hình có dễ chịu không |
-| **3. Soạn buổi và đổi bài** | Soạn trên máy tính và iPhone, đổi bài khi tập, lưu vào plan, thêm và sửa bài | S06, S07, B01b, B03, S08 đủ | YC-01, YC-03, YC-21 đến YC-24, YC-28, YC-29, YC-32, YC-33 | |
-| **4. Lịch sử và tiến bộ** | Lịch, hay bỏ, xem lại, sửa, xóa, tiến bộ | S09, S10, S08 | YC-19, YC-20, LS-01 đến LS-05 | |
-| **5. Đồng bộ và sao lưu** | Đăng nhập, hai thiết bị, xung đột, sao lưu, nạp lại | S11, S12, H01 | YC-25, YC-31, YC-34 | **Tạo project Supabase, tài khoản, tắt đăng ký** |
-| **6. Đủ 3D Upper 1** | Skin The Cat, xoay vai, dang vai, đẩy vai có 3D | S03, S04 | YC-14 đến YC-16 | **Trả lời O-01, O-02** |
-| **7. Lên Vercel** | Cài được lên iPhone từ địa chỉ riêng | | RB-03, G8 | **Cho phép công khai, nối Vercel** |
+| Phần | Làm được gì khi xong | Màn hình | Cần chủ dự án |
+|---|---|---|---|
+| **1. Tập trọn một buổi** (G7-1) | Mở Upper 1, tập, nghỉ, bài tính giây, đổi bên, hoàn tác, kết thúc. Dữ liệu trên máy, mở lại không mất, chạy khi mất mạng, bản mới không thay giữa buổi | S01, S02, S03 với ảnh tĩnh, S08 chưa có tiến bộ, nhóm Khi tập của S12 | Thử máy thật. Chọn A ở CR-02 thì thêm một địa chỉ web để thử R4, R5 |
+| **2. Hướng dẫn và 3D** (G7-2) | Xem 3D sáu bài ở S03 và S04, hướng dẫn đủ, thư viện, kết quả từng bài | S03, S04, S05 | Nhìn mô hình có dễ chịu không |
+| **3. Soạn buổi và đổi bài** (G7-3) | Soạn trên máy tính và iPhone, đổi bài khi tập, lưu vào plan, H01 trên cùng một máy, thêm và sửa bài | S06, S07, B01b, B03, S08, mức tạ và dây ở S12 | |
+| **4. Lịch sử và tiến bộ** (G7-4) | Lịch, hay bỏ, xem lại, sửa, xóa, tiến bộ | S09, S10, S08 | |
+| **5. Đồng bộ và sao lưu** (G7-5) | Đăng nhập, đăng nhập lại, hai thiết bị, xung đột, sao lưu, nạp lại | S11, S12, H01 giữa hai máy | **Tạo project Supabase, tài khoản, tắt đăng ký** |
+| **6. Đủ 3D Upper 1** (G7-6) | Skin The Cat, xoay vai, dang vai, đẩy vai có 3D | S03, S04 | **Trả lời O-01, O-02** |
+| **7. Lên Vercel** (G7-7) | Cài được lên iPhone từ địa chỉ riêng | | **Cho phép công khai, nối Vercel** |
 
-Phần 1 đến 4 không cần tài khoản nào, trừ địa chỉ web để thử máy ở cuối phần 1 nếu chọn A ở CR-02. Phần 5 viết và thử trước với Postgres trên máy, chỉ bước nối thật mới chờ. Phần 6 có thể chen vào bất cứ lúc nào khi có câu trả lời.
+Phần 1 đến 4 không cần tài khoản nào, trừ địa chỉ web để thử máy ở cuối phần 1 nếu chọn A ở CR-02. Phần 5 viết và thử trước với Postgres trên máy, chỉ bước nối thật mới chờ. Phần 6 có thể làm bất cứ lúc nào sau phần 2 khi có câu trả lời, nhưng Codex vẫn duyệt theo thứ tự ở [quy trình](COLLABORATION.md). Tới lượt mà chưa có câu trả lời thì phần 7 cũng phải chờ, vì D01 yêu cầu bản đầu có đủ 3D của Upper 1.
 
-## 3. Cách nghiệm thu mỗi phần
+Cấu trúc dữ liệu ở [D06A mục 3](06-architecture.md#3-dữ-liệu) dùng đủ **ngay từ phần 1**: mã hiệp, giờ sửa, số lần xóa, bản chép cách tính. Thêm sau thì phải chuyển đổi buổi đã tập thật.
 
-1. Ghi danh sách mã yêu cầu và màn hình trước khi viết.
+## 3. Ca nghiệm thu theo phần
+
+Mỗi ca của D05 nằm ở phần đầu tiên có đủ mọi thứ ca đó cần. `check_trace.py` kiểm tra đủ và không trùng.
+
+| Phần | Số ca | Ca nghiệm thu | Yêu cầu có đủ ca khi xong phần |
+|---|---|---|---|
+| 1 | 36 | S01: 1, 2, 3, 5; S02: 1, 3, 4, 5; S03: 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 18, 19, 21, 26, 27, 31, 32, 33, 35; S08: 1, 7, 8, 10, 16; S12: 1, 10 | YC-02, YC-06, YC-07, YC-08, YC-12, YC-26, YC-27, YC-30 |
+| 2 | 17 | S03: 12, 14, 23; S04: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; S05: 1, 2, 3, 4 | YC-04, YC-10, YC-13, YC-14, YC-15, YC-16, YC-17, YC-18 |
+| 3 | 39 | S01: 4, 7, 8, 9; S03: 10, 16, 20, 22, 25, 28, 29, 30, 34; S05: 5; S06: 1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14; S07: 1, 2, 3, 4, 5, 6, 9; S08: 5, 6, 9, 12, 18; S12: 2 | YC-09, YC-28 |
+| 4 | 18 | S03: 17; S08: 2, 3, 4, 14, 15; S09: 1, 3, 4, 5, 6, 7; S10: 1, 2, 3, 4, 5, 6 | YC-05, YC-19, YC-20 |
+| 5 | 34 | S01: 6; S02: 2; S03: 24; S06: 2, 6; S07: 7, 8, 10, 11; S08: 11, 13, 17, 19; S09: 2; S10: 7, 8, 9; S11: 1, 2, 3, 4, 5, 6, 7, 8, 9; S12: 3, 4, 5, 6, 7, 8, 9, 11 | YC-01, YC-03, YC-11, YC-21, YC-22, YC-23, YC-24, YC-25, YC-29, YC-31, YC-32, YC-33, YC-34 |
+| 6 | 0 mới | Chạy lại S03-12, S03-23, S04-1 đến S04-7, S05-3 với bốn bài mới | YC-14 đến YC-16 cho đủ 10 bài |
+| 7 | 0 mới | Chạy lại S03-24, S11-1, S11-2, S11-5, S12-10 trên địa chỉ thật và iPhone | YC-13 với NT-23 |
+
+- Ca dùng hai máy nằm ở phần 5. Nửa chạy được trên một máy của S02-2, S06-6, S07-8, S08-17 thì thử trước ở phần 3.
+- Mỗi phần chạy lại toàn bộ ca của các phần trước.
+- YC-13 chỉ thật sự đạt khi chủ dự án đọc được trên kệ (P2).
+
+## 4. Cách nghiệm thu mỗi phần
+
+1. Ghi danh sách mã yêu cầu, màn hình và ca nghiệm thu của phần trước khi viết.
 2. Kiểm thử quy tắc, toàn ứng dụng, ảnh so với mockup.
 3. Ghi `docs/qa/phan-N.md`: đã chạy gì, kết quả, sai lệch, chưa thử gì.
 4. Codex review độc lập và duyệt từng phần theo [phạm vi ủy quyền](APPROVALS.md). Kết quả máy thật luôn để riêng, chờ chủ dự án.
 5. Không sửa đặc tả cho khớp với lỗi. Muốn đổi thì viết `docs/changes/`.
 
-## 4. Tiêu chí 3D, chốt trước khi đo
+## 5. Tiêu chí 3D, chốt trước khi đo
 
 | Đo trên iPhone thật | Đạt khi |
 |---|---|
@@ -46,7 +66,7 @@ Phần 1 đến 4 không cần tài khoản nào, trừ địa chỉ web để t
 | Mở và đóng S04 mười lần | Không lỗi, không tự tải lại trang |
 | Một buổi thật | Không nóng khó chịu, chủ dự án tự đánh giá |
 
-## 5. Việc của chủ dự án
+## 6. Việc của chủ dự án
 
 Làm được bất cứ lúc nào, càng sớm càng tốt vì có thể đổi hướng 3D:
 
@@ -55,10 +75,12 @@ Làm được bất cứ lúc nào, càng sớm càng tốt vì có thể đổi
 
 Trước phần 5: tạo project Supabase miễn phí, tạo một tài khoản đăng nhập, tắt đăng ký mới. Hướng dẫn từng bước sẽ có khi tới phần đó. Trước phần 7: cho phép đưa ứng dụng lên địa chỉ công khai.
 
-## 6. Quyết định chặn triển khai
+## 7. Quyết định chặn triển khai
 
 | Mã | Cần gì từ chủ dự án | Chặn gì |
 |---|---|---|
 | R3, 3D | Kết quả P1 và P3 trên iPhone thật | Đóng G6, tức là toàn bộ phần 1 trở đi |
 | [CR-02](changes/CR-02-thu-iphone-that.md) | Chọn A hoặc B cho âm báo và giữ màn hình sáng | Đóng G6. Chọn A thì cuối phần 1 cần thêm một địa chỉ web để thử |
 | O-01, O-02 | Hình giải phẫu, tư thế và dụng cụ | Phần 6 |
+
+Bảng này khớp [D06A mục 13](06-architecture.md#13-điều-kiện-đóng-g6), ở đó có cách xử lý khi kết quả không tốt.
