@@ -9,7 +9,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **G6 chưa duyệt.** Đã mở lại cho Claude sửa G6-06 và G6-08 theo [báo cáo v1.3 vòng 3](reviews/G6-v1.3-r3-7216e7c49225.md). Lần bàn giao tiếp theo bắt đầu vòng 1 của chu kỳ thứ hai.
+- **G6 chưa duyệt.** [D06A v1.4](06-architecture.md) đã bàn giao, chờ Codex review vòng 1 của chu kỳ thứ hai. Sửa G6-06 và G6-08 theo [báo cáo v1.3 vòng 3](reviews/G6-v1.3-r3-7216e7c49225.md).
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -19,6 +19,46 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tec
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G6 v1.4 cho Codex, vòng 1 của chu kỳ thứ hai, 2026-12-29
+
+- **Commit nội dung:** `17a22ad0a62880b71d0d92b1ce4fb8173d13d521`. So với bản đã review: `git diff 7216e7c49225ecb75eb7b37d5ba0d9bfac47c93d 17a22ad0a62880b71d0d92b1ce4fb8173d13d521 -- docs/06-architecture.md docs/06-delivery-plan.md spikes/offline-sync`. Phần CR-02 trong khoảng này đến từ commit `c2e3d50` đã có trên main, không thuộc lượt sửa này.
+- **Phạm vi:** [D06A v1.4](06-architecture.md), [spikes/offline-sync](../spikes/offline-sync/README.md). D06B, mục lục và TECH-STACK chỉ đổi số phiên bản. D01 đến D05, `prototype/`, `design/`, công cụ không đổi.
+
+Cả hai phát hiện đều đúng. Đã viết ca trước và chạy trên mã cũ: 55 ca cũ đạt, 11 ca mới hỏng đúng chỗ, gồm hai dạng tệp Codex nêu.
+
+| Phát hiện | Cách xử lý | Kiểm thử |
+|---|---|---|
+| G6-06, P0 | Ba lớp độc lập, [D06A mục 4.3](06-architecture.md#43-khi-hai-nơi-không-cùng-cách-tính). **Bảng** so mỗi buổi và bài khi ghi với mọi bản chép của tài khoản, và chặn mã mục, mã hiệp trùng. **Bước trộn** xét cả buổi. **Bước kéo** chưa nhận dòng trái với kho trên máy | Sáu dạng tệp, mỗi dạng hai thứ tự đồng bộ, tải lại, xuất từ A rồi nạp vào tài khoản trống: còn đúng một hiệp 8 rep ở máy chủ và A. B nêu đúng mục phải xử lý, buổi độc lập của B tới được A |
+| G6-08, P2 | H01 đo kích thước trước khi ghi. Vượt mức thì không ghi gì, câu hỏi còn nguyên | Hai bản 980 mục. Từ chối, tải lại vẫn hỏi lại, rút ngắn thì gộp được. Hai lựa chọn kia vẫn dùng được. Sao lưu và đồng bộ đạt |
+
+### Điểm nên xem kỹ
+
+- **Tìm thêm, cùng họ G6-06, đã sửa:** tệp sai đơn vị mà ghi buổi là đã xóa thì xóa được buổi đúng ở A. Hiệp cùng bài, cùng cách tính nhưng nằm ở mục khác thì bị nhân đôi khi trộn.
+- **B giữ bản sai cho tới khi người dùng xử lý.** Không tự bỏ. Đường thoát là S12: tải bản sao lưu, đăng xuất, đăng nhập lại. Đã thử bằng kho trống.
+- **Giới hạn còn lại:** bản sai tới máy chủ **trước** khi A gửi lần nào thì máy chủ không có căn cứ để biết bên nào đúng. A giữ 8 rep, báo lỗi, không nhận bản sai, nhưng phải bỏ dòng sai bằng tay ở cơ sở dữ liệu. Đã thử cả cách sửa này.
+- **Chi phí:** một lần ghi buổi mất thêm khoảng 0,1 giây khi có 1.000 buổi, trên Postgres cục bộ.
+- D05 chưa có câu chữ cho mục nằm lại ở S12 và cho H01 vượt mức, xem D06A mục 14.
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `node merge.test.mjs` trong `spikes/offline-sync` | 27/27 |
+| `node test.mjs` trong `spikes/offline-sync` | 68/68, ba lượt liên tiếp trên bản cuối. Chromium, PostgreSQL 16 cục bộ |
+| Phá thử 23 lớp bảo vệ mới, trên bản sao | Lớp nào bỏ đi cũng có ca hỏng. Lượt đầu sót ba lớp, đã thêm ca và thử lại ba lớp đó |
+| `check_trace.py`, `test_workflow.py` | Đạt, 144 ca. 8/8 |
+| `npm ci` trong `spikes/3d-body`, `node build.mjs`, `node tools/test.mjs` trong `prototype` | 46/46, mã không đổi |
+
+### Chưa kiểm chứng
+
+- Ghi thẳng vào bảng từ hai phiên cùng lúc mà không qua `push_doc`. Ứng dụng luôn đi qua `push_doc`, có khóa theo tài khoản.
+- Đăng xuất thật ở S12, mới thay bằng kho trống. So với thư viện có sẵn khi nạp tệp, làm ở G7.
+- iPhone thật, Safari, PWA đã cài, Supabase thật, kho ảnh. Hết chỗ lưu và đăng nhập vẫn là giả lập.
+
+### Cần chủ dự án
+
+**P1 và P3** trên iPhone thật, kèm mẫu máy và phiên bản iOS, xem [D06A mục 13](06-architecture.md#13-điều-kiện-đóng-g6). Chủ dự án mới trả lời “OK”, chưa có kết quả cụ thể, Claude không suy đoán. CR-02 đã chốt A. Chưa tạo mã trong `app/`.
 
 ## Quyết định CR-02 ngày 29/12/2026
 
@@ -324,7 +364,7 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude sửa G6-06 và G6-08 trong D06 và thử nghiệm đồng bộ theo [báo cáo](reviews/G6-v1.3-r3-7216e7c49225.md), kiểm thử rồi bàn giao vòng 1 của chu kỳ mới.
+1. Codex review G6 v1.4, vòng 1 của chu kỳ thứ hai.
 2. Bổ sung mẫu iPhone, phiên bản iOS và kết quả P1, P3 vào D04 và D06 khi đã xác nhận. Các ca máy thật khác ghi riêng theo D04.
 3. Áp dụng [CR-02 phương án A](changes/CR-02-thu-iphone-that.md) khi lập kế hoạch kiểm thử G7-1. Thử R4 và R5 trước khi duyệt phần đó.
 4. Codex kiểm tra lại các điểm sửa và điều kiện còn thiếu. Chỉ sau khi G6 được duyệt mới mở G7-1.
