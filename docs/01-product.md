@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | D01 |
-| Phiên bản | v1.0 |
+| Phiên bản | v1.1 |
 | Trạng thái | **Chờ duyệt** |
 | Cập nhật | 2026-12-28 |
 | Liên quan | [Mục lục](README.md), [Nhật ký duyệt](APPROVALS.md), [Bàn giao](HANDOFF.md) |
@@ -198,7 +198,7 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 
 | Mã | Câu hỏi | Trạng thái |
 |---|---|---|
-| M-01 | Tricep extension trong Upper 1 dùng dụng cụ và tư thế nào? Skin The Cat khởi động 1 hiệp hay 4 hiệp? | Còn mở, không chặn G1. Tricep extension cần rõ trước khi khảo sát 3D cho bài này. Skin The Cat tạm giữ 4 hiệp theo ghi chú. Bổ sung số liệu mẫu ở phụ lục A không cần duyệt lại G1 |
+| M-01 | Tricep extension trong Upper 1 dùng dụng cụ và tư thế nào? | Còn mở, không chặn G1. Cần rõ trước khi khảo sát 3D cho bài này. Bổ sung số liệu mẫu ở phụ lục A không cần duyệt lại G1 |
 | M-02 | Khi xong một hiệp thì ghi những gì? | **Đã trả lời:** B, điền sẵn theo lần trước, chỉ sửa khi khác |
 | M-03 | Soạn buổi và tập trên thiết bị nào? | **Đã trả lời:** B, ưu tiên soạn trên máy tính, iPhone cũng soạn được, tập trên iPhone |
 | M-04 | Với chủ dự án, thế nào là tiến bộ? | Đã có đề xuất QT-13, chờ xác nhận khi duyệt G1 |
@@ -209,6 +209,7 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | M-09 | Giới hạn chi phí | **Đã trả lời:** A, bắt đầu với 0 đồng. Xem RB-01 đến RB-04 |
 | M-10 | Bản đầu cần có 3D cho những bài nào? | **Đã trả lời:** đủ các bài của Upper 1 trước |
 | M-11 | Có cần tự thêm bài mới và tự sửa hướng dẫn, ghi chú của bài không? | **Đã trả lời:** C, tự thêm bài và sửa được hướng dẫn của bài có sẵn |
+| M-12 | Bài skill đặt ở đầu hay cuối buổi? | Chủ dự án nhờ cân nhắc. Đã có đề xuất ở phụ lục A, chờ chủ dự án chọn. Không ảnh hưởng tính năng vì thứ tự do người dùng tự đặt |
 
 ### Đề xuất ảnh hưởng nhiều đến cách dùng, cần để ý khi duyệt
 
@@ -264,7 +265,7 @@ Chép từ ghi chú chủ dự án gửi ngày 2026-12-28. Đây là **dữ li�
 
 | Nhóm | Bài | Hiệp | Mục tiêu | Nghỉ | Ghi chú |
 |---|---|---|---|---|---|
-| Warm up | Skin The Cat | 4 | 3–5 rep | 90–120 giây | Theo ghi chú cũ. Cần xác nhận có giảm còn 1 hiệp không |
+| Warm up | Skin The Cat | 3 | 3–5 rep | 90–120 giây | Số hiệp do chủ dự án chốt. Rep và nghỉ theo ghi chú |
 | Warm up | Dumbbell: xoay vai, tạ nhẹ | 1 | — | — | Cần chọn đúng biến thể khi khảo sát nguồn |
 | Warm up | Dumbbell: dang vai, tạ nhẹ | 1 | — | — | Có thể cùng bài với Lateral raise ở Upper 2, chỉ khác thông số |
 | Warm up | Dumbbell: đẩy vai, tạ nhẹ | 1 | — | — | |
@@ -274,6 +275,8 @@ Chép từ ghi chú chủ dự án gửi ngày 2026-12-28. Đây là **dữ li�
 | Pull up | Archer Pull-ups | — | — | — | Bài đổi bên |
 | Core | L-Sit Dips, xà kép | — | — | — | |
 | Core | Treo người thụ động (Passive Hang) | — | — | — | Bài tính giây |
+
+**Đề xuất thứ tự [ĐX], chờ chọn:** khởi động nhẹ, rồi bài skill khi còn sức, rồi bài sức mạnh, cuối cùng là core. Với Upper 1, chỉ cần đưa ba bài Dumbbell lên trước Skin The Cat. Với Upper 3, cân nhắc đưa Tuck Planche Hold lên trước Pseudo push up và Weighted Dips. Bảng trên và các bảng dưới vẫn giữ thứ tự gốc của chủ dự án.
 
 ### Upper 2
 
@@ -318,3 +321,4 @@ Chỉ số, nhóm cơ mục tiêu, chuẩn bị, chuyển động và nhịp th�
 | v0.3 | 2026-12-28 | Thêm câu trả lời lượt 3: chọn Upper 1, 3D đủ 8 bài của Upper 1, đổi bài trong lúc tập. Thêm YC-28 đến YC-31, QT-12 đến QT-16, NT-13 đến NT-16. Đề xuất cách giải quyết M-04, M-05, M-08 |
 | v0.4 | 2026-12-28 | Thêm câu trả lời lượt 4: “Dumbbell” gồm ba bài, tự thêm bài và sửa hướng dẫn. Thêm YC-32, YC-33, QT-17, NT-17, NT-18. Phạm vi 3D thành 10 bài. Làm rõ M-09 |
 | v1.0 | 2026-12-28 | Bản trình duyệt đầu tiên. Thêm ràng buộc RB-01 đến RB-07, YC-34, NT-19 đến NT-27, R11 và bảng đề xuất cần để ý. Sửa R6, R8. Đóng M-09 |
+| v1.1 | 2026-12-28 | Skin The Cat 3 hiệp. Thêm M-12 và đề xuất thứ tự bài skill. Không đổi yêu cầu, quy tắc hay phạm vi |

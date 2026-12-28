@@ -4,18 +4,19 @@ Cập nhật: 2026-12-28
 
 ## Trạng thái
 
-- **Cổng hiện tại:** G1, đã trình duyệt [D01 v1.0](01-product.md).
+- **Cổng hiện tại:** G1, đã trình duyệt [D01 v1.1](01-product.md).
 - **Đã duyệt:** chưa có cổng nào.
-- **Điểm dừng:** chờ chủ dự án gửi `Duyệt G1 v1.0` hoặc góp ý. Không làm G2 trước khi có lời duyệt.
+- **Điểm dừng:** chờ chủ dự án gửi `Duyệt G1 v1.1` hoặc góp ý. Không làm G2 trước khi có lời duyệt.
 
 ## Việc vừa làm
 
-- Nhận câu trả lời lượt 5: bắt đầu với 0 đồng, Supabase cho phần cần cơ sở dữ liệu, còn lại ưu tiên source code, chạy trên Vercel gói miễn phí, 3D ưu tiên miễn phí hoặc do AI tự tạo.
-- Nâng D01 lên v1.0 và chuyển sang Chờ duyệt. Tài liệu nằm trên nhánh `claude/vibrant-rubin-ojjnxw`, pull request số 1.
+- Trình D01 v1.0. Chủ dự án chưa duyệt mà bổ sung: Skin The Cat 3 hiệp, và nhờ cân nhắc bài skill nên đặt đầu hay cuối buổi.
+- Nâng D01 lên v1.1, trình lại. Tài liệu nằm trên nhánh `claude/vibrant-rubin-ojjnxw`, pull request số 1.
 
 ## Còn mở, không chặn G1
 
-- **M-01:** Tricep extension trong Upper 1 dùng dụng cụ và tư thế nào? Skin The Cat khởi động 1 hiệp hay 4 hiệp?
+- **M-01:** Tricep extension trong Upper 1 tập với tạ đơn, dây hay vòng treo? Chủ dự án nhắc lại câu hỏi nhưng chưa rõ chọn loại nào.
+- **M-12:** có đổi thứ tự Upper 1 theo đề xuất ở phụ lục A không?
 - **M-07:** mẫu iPhone và phiên bản iOS, cần trước G4.
 
 ## Việc tiếp theo
