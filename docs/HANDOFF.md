@@ -8,7 +8,7 @@ Cập nhật: 2026-12-28
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
-- **Codex yêu cầu sửa** theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md) tại G5, [D05 v1.3](screens/README.md) và [bảng truy vết](05-traceability.md).
+- **Chờ Codex review vòng 2:** G5, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã soạn sẵn, chưa trình:** G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -19,6 +19,37 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tec
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quyết định này chưa duyệt G5.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G5 v1.4 cho Codex, vòng 2, 2026-12-28
+
+- **Commit nội dung:** `12849b99e3048c79f834024c8a655d1e0f7d35fa`. So với bản đã review: `git diff e6b537f 12849b99e3048c79f834024c8a655d1e0f7d35fa -- docs/screens docs/05-traceability.md`.
+- **Phạm vi:** chỉ D05 và bảng truy vết, cùng dòng D05 trong mục lục. `prototype/`, `design/`, `spikes/`, D01 đến D04 không đổi. S02, S03, S04, S05, S09 chỉ đổi số phiên bản.
+
+| Phát hiện | Tái hiện ở `e6b537f` | Cách xử lý | Nghiệm thu |
+|---|---|---|---|
+| G5-09 | Xác nhận trên giao diện bản thử: “Đã ghi 8 rep” thành “8 giây” sau khi sửa bài và tải lại, buổi vẫn dở | Tính theo, tập từng bên, tạ hoặc dây **cố định theo mã bài** từ lần lưu đầu tiên. Không khóa theo lịch sử, nên máy khác chưa nhận buổi cũng không đổi được. Buổi chép tên và cách tính, S03, S04, S08, S10 đọc từ bản chép | S07-3 sửa lại, S07-9 một máy, S07-10 hai máy, S07-11 đổi bên và dây |
+| G5-10 | Xác nhận khi đọc S11, S12. Bản thử không có đăng nhập thật nên không bấm thử được | S12 có Đăng nhập lại, mở S11 rồi về S12 dù xong hay hủy. So mã tài khoản trước khi gửi hoặc kéo. Dữ liệu và hàng chờ không bị đụng tới ở mọi bước. S08 và hộp thoại đăng xuất cũng chỉ đúng việc cần làm | S11-4 sửa lại, S11-6 đến S11-9, S12-11 |
+| G5-11 | Xác nhận: đặc tả sai, bản thử đúng cả ba kết quả trong bảng của Codex | H01 chỉ có ba nguồn, đều là thay đổi người dùng đã chọn lưu. S08 có bảng ba kết quả. Hàng chờ của lần lưu trước vẫn hỏi, không lẫn thay đổi đã chọn Chỉ hôm nay | S08-9 sửa dữ kiện, S08-17, S08-18, S08-19 |
+| Góp ý P2, hoàn tác | Xác nhận: theo quy tắc v1.3, dấu xóa luôn thắng nên lần Hoàn tác bị mất | Mỗi hiệp có số lần xóa và khôi phục, bản có số lớn hơn quyết định còn hay mất, không dựa vào giờ máy | S10-8, S10-9 |
+
+### Kết quả Claude tự kiểm tra ở vòng 2
+
+| Việc | Kết quả |
+|---|---|
+| `python3 docs/tools/check_trace.py` | Đạt, 144 ca, 17 quy tắc. Chỉ kiểm tra mã và liên kết |
+| `python3 docs/tools/test_workflow.py` | Đạt, 6 kịch bản |
+| `npm ci` trong `spikes/3d-body`, `node build.mjs` và `node tools/test.mjs` trong `prototype` | 46/46, bản dựng chuẩn có mô hình 3D thật, Chromium trên Linux. Mã không đổi nên chỉ chứng minh nền còn nguyên |
+| `node test.mjs` trong `spikes/offline-sync` | 14/14, PostgreSQL 16 cục bộ |
+| Bấm thử G5-09 và ba dòng G5-11 trên bản thử | G5-09 hỏng như báo cáo. G5-11 khớp bảng ở S08. Kịch bản tạm, không đưa vào repository. Bước thay bài và đổi plan của G5-11 đặt bằng mã |
+| Mô phỏng quy tắc trộn hiệp mới | Đúng ba tình huống ở QC-10. Trộn ba bản theo mọi thứ tự đều cho cùng kết quả. Là mô hình tạm, không phải mã đồng bộ |
+
+### Giới hạn và điểm Codex nên xem
+
+- Đăng nhập lại, đồng bộ hai máy, khóa cách tính và hoàn tác xóa hiệp **chỉ là đặc tả**, chưa có mã chạy.
+- Đánh đổi ở G5-09: lưu nhầm cách tính thì phải thêm bài mới, kể cả khi chưa tập. S07 báo trước ngay dưới ba ô khi thêm bài. Chưa thêm nút chép bài để khỏi mở rộng phạm vi.
+- Đăng nhập lại dùng mockup S11 hiện có, chưa vẽ riêng. Khác biệt ghi ở [mục 5 của bảng truy vết](05-traceability.md#5-chỗ-tài-liệu-khác-bản-thử).
+- D06 nháp cần cập nhật khi tới G6: cách tính cố định theo mã bài, bản chép trong buổi, số lần xóa và khôi phục của hiệp, mã tài khoản lưu trên máy, đăng nhập lại, số ca nghiệm thu.
+- Các giới hạn và việc chờ chủ dự án của v1.3 ở dưới vẫn còn nguyên.
 
 ## Codex trả G5 v1.3 vòng 1 cho Claude, 2026-12-28
 
@@ -130,8 +161,8 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude sửa đặc tả theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md) và bàn giao lại G5 với phiên bản mới.
-2. Codex kiểm tra lại từng phát hiện ở vòng 2. Giữ riêng kết quả chưa có trên iPhone thật.
+1. Codex review G5 v1.4 vòng 2, kiểm tra lại G5-09, G5-10, G5-11 và góp ý P2.
+2. Nếu còn lỗi, Claude sửa và bàn giao vòng 3. Giữ riêng kết quả chưa có trên iPhone thật.
 3. Sau G5 mới trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
 4. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
