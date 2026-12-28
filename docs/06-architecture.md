@@ -167,7 +167,7 @@ Vượt giới hạn thì dịch vụ dừng, không tự tính tiền khi chưa
 |---|---|
 | Quy tắc | QT-01 đến QT-17, QC-02, QC-05 đến QC-08, trộn dữ liệu |
 | Cơ sở dữ liệu | Quyền, phiên bản, gửi lặp, trên Postgres thật |
-| Toàn ứng dụng | 76 ca nghiệm thu ở D05, trên Chromium và WebKit của Playwright nếu môi trường cài được |
+| Toàn ứng dụng | 86 ca nghiệm thu ở D05, trên Chromium và WebKit của Playwright nếu môi trường cài được |
 | Hình ảnh | So với mockup D03 ở 390×844, 375×667, 1440×900, chữ lớn |
 | Máy thật | Danh sách ngắn mỗi phần, chủ dự án thực hiện |
 

@@ -35,7 +35,7 @@ Quay lại tập tiếp ở góc trên. Tên buổi. Phần trăm và số phút
 | Kết thúc buổi (trước khi vào) | Hiện S08 | Lưu lịch sử trên máy, xếp hàng gửi | Quay lại tập tiếp |
 | Quay lại tập tiếp | S03 | Buổi rời khỏi lịch sử và thành buổi dở. Giờ bắt đầu giữ nguyên | Kết thúc lại, không tạo bản trùng |
 | Xong | S01 | Có Lưu vào plan thì áp thay đổi, tăng phiên bản plan | QC-01. Sửa plan ở S06 |
-| Xong, khi plan đã đổi ở máy khác | H01 của [S06](S06-soan-buoi.md) | Theo lựa chọn | |
+| Xong, khi plan đã đổi từ lúc bắt đầu tập, ở máy khác **hoặc ngay trên máy này** | H01 của [S06](S06-soan-buoi.md) | Theo lựa chọn | |
 
 ## Trạng thái
 | Trạng thái | Hiện |
@@ -58,4 +58,6 @@ QC-11. Tiêu điểm vào tên buổi khi mở, đọc “Upper 1, 100 phần tr
 | S08-5 | Thay L-Sit Dips khi xong 1/3 | Lưu vào plan | Plan có Ring Dips 3 hiệp, thứ tự giữ nguyên |
 | S08-6 | Chỉ khác số rep, có bài bỏ qua | Kết thúc | Không hỏi lưu plan |
 | S08-7 | Vừa chạm Kết thúc buổi | Chạm lần nữa vào cùng chỗ trong 1 giây | S08 vẫn mở |
+| S08-9 | Đang tập, vào sửa plan thêm Ring Ab Rollout | Kết thúc, Lưu vào plan | Hiện H01. Giữ cả hai thì plan có cả hai thay đổi |
+| S08-10 | Quay lại tập tiếp, hoàn tác hiệp duy nhất | Kết thúc lại | Lịch sử không còn buổi đó |
 | S08-8 | Quay lại tập tiếp, ghi thêm một hiệp | Kết thúc lại | Một buổi trong lịch sử |

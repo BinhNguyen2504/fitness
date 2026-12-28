@@ -70,3 +70,4 @@ img.th,.noimg{width:52px;height:52px;border-radius:12px;background:var(--nen2);o
 /* chữ hệ thống cỡ lớn: bớt phần phụ để giữ hình */
 .xl .prog span{display:none}.xl .tap .nm{font-size:1.2rem}.xl .tap .nmr .q{font-size:.8rem}.xl .pan{gap:4px}.xl .bigr{min-height:0}.xl .big,.xl .rest b{font-size:min(3.4rem,18vw)}.xl .big.bd{font-size:min(2.6rem,14vw)}.xl .rest{line-height:1}.xl .cue{font-size:.94rem;line-height:1.25}.xl .just{font-size:.8rem;min-height:44px}.xl .just .txt{font-size:.9rem}.xl .line>b:first-child{font-size:1.05rem}.xl .line .q{font-size:.76rem;padding-left:4px}.xl .tap .pill{font-size:.85rem}
 .nw{white-space:nowrap}.nb::placeholder{color:var(--thep);font-weight:400;font-size:.82rem}
+.full{position:fixed;z-index:60;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));padding:12px 14px;border-radius:14px;background:var(--phan,#f1f2f4);color:#000;font-weight:600}.old{padding:8px 0 10px}.old .tiles{margin-top:6px}

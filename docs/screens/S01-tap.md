@@ -43,6 +43,8 @@ iPhone một cột, thẻ dưới cùng cố định. Máy tính nhiều cột t
 | Nhân bản | Máy tính | Bản sao đứng cuối, tên thêm “bản sao” | Tạo plan mới | Xóa |
 | Xóa | Máy tính, hoặc cuối S06 trên iPhone | Mở H02 | Chọn Xóa: bỏ plan, lịch sử giữ nguyên | Không hoàn tác |
 
+Xóa buổi thì thẻ hỏi plan của buổi đó cũng mất.
+
 **H02:** “Xóa Upper 2?”, “Buổi này không còn trong danh sách. Lịch sử đã tập vẫn giữ.” Giữ lại, Xóa.
 
 **H03** hiện khi mở ứng dụng mà buổi dở bắt đầu quá 12 giờ: “Buổi này bắt đầu đã lâu”, “Upper 1 đã xong 15/25 hiệp.” Tập tiếp, hoặc “Kết thúc, lưu ở 60%”. Chưa ghi hiệp nào thì nút là “Bỏ buổi”. Kết thúc kiểu này lấy giờ của hiệp cuối làm giờ kết thúc.

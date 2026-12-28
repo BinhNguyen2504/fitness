@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.0 |
-| Trạng thái | **Nháp**, trình cùng [đặc tả màn hình](screens/README.md) |
+| Trạng thái | **Chờ duyệt**, trình cùng [đặc tả màn hình](screens/README.md) |
 | Kiểm tra | `python3 docs/tools/check_trace.py`: mọi mã YC, QT, NT, LS có mặt, mọi mã nghiệm thu dẫn tới đều tồn tại, mọi liên kết mở được |
 
 ## 1. Yêu cầu
@@ -20,7 +20,7 @@
 | YC-08 | S03 | S03-8, S03-9 |
 | YC-09 | S03 | S03-14, S07-2 |
 | YC-10 | S03, S04 | S04-1 |
-| YC-11 | S03, S10 | S03-5, S10-1 |
+| YC-11 | S03, S10 | S03-5, S03-16, S03-18, S03-21, S10-1 |
 | YC-12 | S01, S03 | S01-2, S01-3, S03-9 |
 | YC-13 | S03 | S03-14, và thử trên máy thật P2 ở [D04](04-prototype.md) |
 | YC-14 | S04, S03 | S04-1, S04-2, S04-5 |
@@ -37,7 +37,7 @@
 | YC-25 | S06, S12 | S06-2, S06-6, S09-2 |
 | YC-26 | S03 | S03-2 |
 | YC-27 | S03, S12 | S03-8, S12-1 |
-| YC-28 | S03 | S03-10 |
+| YC-28 | S03 | S03-10, S03-16, S03-20, S03-22 |
 | YC-29 | S08, S01 | S08-5, S08-6, S01-4 |
 | YC-30 | S03 | S03-11, S03-13 |
 | YC-31 | S01, S03, S12 | S01-5, S01-6, S09-2 |
@@ -61,8 +61,8 @@
 | QT-11 | S02, S06 | S02-2 |
 | QT-12 | S03 | S03-11, S03-13 |
 | QT-13 | QC-07 | S08-2, S08-3, S08-4 |
-| QT-15 | S08 | S08-6 |
-| QT-16 | S06 (H01) | S06-6 |
+| QT-15 | S08 | S08-6, S03-20 |
+| QT-16 | S06 (H01), S08 | S06-6, S08-9 |
 | QT-17 | S07 | S07-2 |
 
 ## 3. Nghiệm thu của D01
@@ -92,6 +92,7 @@ Các ca nghiệm thu không có trong ba bảng trên kiểm tra trạng thái v
 | A3 | G2 v1.1 | Buổi lưu ngay, câu hỏi plan hiện ở S01 | S01-4 |
 | QT-13, nhánh hai | G3 v1.1 | Xét kết quả tốt nhất ở cùng mức tạ khi không hơn lần trước | QC-07, S08-4 |
 | Dòng Vừa xong | G3 v1.1 | Thay hàng ô hiệp ở S03d | S03 |
+| Hoàn tác khi bài đã bị thay, bài giây có dây hoặc đổi bên, chạm đúp Bắt đầu, thay về bài gốc, sửa plan khi đang tập | G4 v1.0 | Xem các ca nghiệm thu | S03-16 đến S03-22, S08-9, S08-10 |
 | Buổi chưa tải đủ | G3 v1.1 | Báo ở S01 và S12 | S01-6 |
 
 ## 5. Chỗ tài liệu khác bản thử
@@ -103,8 +104,8 @@ Sản phẩm làm theo tài liệu.
 | S01 | Báo buổi chưa tải đủ | Chưa có |
 | S03 (B03) | Báo bài đã có trong buổi | Chưa kiểm tra riêng |
 | S04 | Mũi tên xoay mô hình | Chưa có |
-| S06 | Giữ bản nháp, xem trước khác biệt thật ở H01 | Mất nháp khi đóng, H01 chỉ có giao diện |
-| S07 | Khóa cách tính sau khi đã tập, xóa bài, nhiều ảnh, bỏ vị trí ảnh | Chưa đủ |
+| S06 | Giữ bản nháp, xem trước khác biệt thật ở H01 | Mất nháp khi đóng, H01 giữa hai máy chỉ có giao diện |
+| S07 | Khóa cách tính sau khi đã tập, xóa bài, nhiều ảnh | Chưa có |
 | S09 | Ngày có hai buổi, chờ gửi | Chưa có |
 | S10 | Xóa một hiệp | Chưa có |
 | S11 | Đăng nhập thật, các lỗi | Chỉ giao diện |

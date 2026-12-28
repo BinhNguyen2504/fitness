@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.0 |
+| Phiên bản | v1.1 |
 | Trạng thái | **Chờ duyệt** |
 | Căn cứ | [D01 v1.2](01-product.md), [D02 v1.1](02-ux.md), [D03 v1.1](03-ui.md) |
 | Mã nguồn | [prototype/](../prototype/), độc lập với sản phẩm |
@@ -31,39 +31,41 @@ Muốn tự dựng lại từ mã: chạy `npm ci` trong `spikes/3d-body`, rồi
 
 ## 3. Bảng tác vụ thử
 
-Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28. **Chưa có kết quả trên iPhone thật.** Lệnh chạy lại: `node tools/test.mjs` trong `prototype`.
+Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28. **Chưa có kết quả trên iPhone thật.** Lệnh chạy lại: `node tools/test.mjs` trong `prototype`, 37 kịch bản. Cột Phản hồi ghi ý kiến của agent review, phần còn lại chờ chủ dự án.
 
-| Mã | Tác vụ | Mong đợi | Quan sát |
-|---|---|---|---|
-| T01 | Tập trọn Upper 1, không sửa số | 25 hiệp, 100%, đúng 55 chạm như D02 | Đạt, 55 chạm |
-| T02 | Ngoại lệ D02 mục 7: WPU 2/4, thay L-Sit Dips bằng Ring Dips, quay lại, xem hướng dẫn khi nghỉ, kết thúc, Chỉ hôm nay | Giữ đúng hiệp, đồng hồ, plan không đổi | Đạt |
-| T03 | Thay bài đang dở rồi lưu vào plan | Tổng 25 hiệp không đổi, plan nhận 3 hiệp gốc (A2) | Đạt |
-| T04 | Hoàn tác | Trả lại hiệp, số và đồng hồ nghỉ trước đó | Đạt |
-| T05 | Chạm đúp ở Xong hiệp và Bắt đầu nghỉ | Không ghi thừa, không nhảy bước | Đạt với khóa 1 giây |
-| T06 | Chạm đúp ở Kết thúc buổi | Không đóng luôn trang kết thúc (A1) | Đạt |
-| T07 | Đóng rồi mở lại giữa buổi | Đúng bài, đúng hiệp, đồng hồ vẫn đúng. Hiệp giây đang chạy thì chưa ghi | Đạt |
-| T08 | Buổi dở quá 12 giờ | Hỏi lại H03 | Đạt |
-| T09 | Kết thúc khi chưa ghi hiệp nào | Không lưu | Đạt sau khi sửa lỗi |
-| T10 | Bắt đầu buổi khác khi còn buổi dở | Hỏi H04, rồi hỏi lưu plan ở S01 (A3) | Đạt |
-| T11 | Sửa số điền sẵn, sửa hiệp đã ghi, gõ số trực tiếp | Lưu đúng, dấu phẩy và dấu chấm đều nhận | Đạt |
-| T12 | Bài tính giây: hủy, giữ, đủ mục tiêu, dừng, sửa | Hủy không ghi, đảo màu ở mốc, ghi khi dừng | Đạt |
-| T13 | Đồng hồ nghỉ ở mốc 1:30 và 2:00 | Đổi màu, đổi nhãn | Đạt |
-| T14 | Bỏ qua, đổi số hiệp, thêm bài, đổi thứ tự | Tổng cập nhật đúng QT-14 | Đạt |
-| T15 | Soạn buổi mới trên điện thoại, hủy khi chưa lưu | Hỏi lại, lưu đúng | Đạt sau khi sửa lỗi |
-| T16 | Soạn trên máy tính, gõ số, chọn dây, kéo đổi thứ tự | Lưu đúng | Đạt |
-| T17 | Sửa hướng dẫn, khôi phục bản gốc, thêm bài của tôi | Đúng | Đạt |
-| T18 | Sửa và xóa buổi đã tập | Hỏi trước khi xóa | Đạt |
-| T19 | Kết thúc nhầm rồi tập tiếp | Không lưu trùng buổi | Đạt |
-| T20 | Tiến bộ | Nói rõ hơn bao nhiêu rep, kg, giây hoặc dây (NT-26, QT-13), gồm cả hơn kết quả tốt nhất ở cùng mức tạ | Đạt |
-| T21 | Mở và đóng hướng dẫn 3D 10 lần, đổi bài 3D | Chỉ còn một khung 3D, không lỗi | Đạt, chưa đo bộ nhớ và nhiệt |
-| T22 | Kéo trong khung 3D và ngoài khung | Trong khung chỉ xoay, ngoài khung chỉ cuộn | Đạt, cảm ứng giả lập |
-| T23 | Mở trong khung bị hạn chế, có và không có bộ nhớ trình duyệt | 3D vẫn chạy | Đạt |
+| Mã | Tác vụ | Mong đợi | Quan sát | Phản hồi |
+|---|---|---|---|---|
+| T01 | Tập trọn Upper 1, không sửa số | 25 hiệp, 100%, đúng 55 chạm như D02 | Đạt, 55 chạm | Chờ chủ dự án |
+| T02 | Ngoại lệ D02 mục 7: WPU 2/4, thay L-Sit Dips bằng Ring Dips, quay lại, xem hướng dẫn khi nghỉ, kết thúc, Chỉ hôm nay | Giữ đúng hiệp, đồng hồ, plan không đổi | Đạt | Chờ chủ dự án |
+| T03 | Thay bài đang dở rồi lưu vào plan | Tổng 25 hiệp không đổi, plan nhận 3 hiệp gốc (A2) | Đạt | Chờ chủ dự án |
+| T04 | Hoàn tác | Trả lại hiệp, số và đồng hồ nghỉ trước đó | Đạt | Review: hỏng khi bài đã bị thay. Đã sửa |
+| T05 | Chạm đúp ở Xong hiệp và Bắt đầu nghỉ | Không ghi thừa, không nhảy bước | Đạt với khóa 1 giây | Review: chạm đúp Bắt đầu tự hủy. Đã sửa |
+| T06 | Chạm đúp ở Kết thúc buổi | Không đóng luôn trang kết thúc (A1) | Đạt | Chờ chủ dự án |
+| T07 | Đóng rồi mở lại giữa buổi | Đúng bài, đúng hiệp, đồng hồ vẫn đúng. Hiệp giây đang chạy thì chưa ghi | Đạt | Review: ảnh lớn làm ngừng lưu mà không báo. Đã sửa |
+| T08 | Buổi dở quá 12 giờ | Hỏi lại H03 | Đạt | Chờ chủ dự án |
+| T09 | Kết thúc khi chưa ghi hiệp nào | Không lưu | Đạt sau khi sửa lỗi | Review: còn sót sau khi quay lại tập rồi hoàn tác. Đã sửa |
+| T10 | Bắt đầu buổi khác khi còn buổi dở | Hỏi H04, rồi hỏi lưu plan ở S01 (A3) | Đạt | Review: xóa plan để lại thẻ trống. Đã sửa |
+| T11 | Sửa số điền sẵn, sửa hiệp đã ghi, gõ số trực tiếp | Lưu đúng, dấu phẩy và dấu chấm đều nhận | Đạt | Chờ chủ dự án |
+| T12 | Bài tính giây: hủy, giữ, đủ mục tiêu, dừng, sửa | Hủy không ghi, đảo màu ở mốc, ghi khi dừng | Đạt | Review: mất mức dây, hiện thiếu một bên. Đã sửa |
+| T13 | Đồng hồ nghỉ ở mốc 1:30 và 2:00 | Đổi màu, đổi nhãn | Đạt | Chờ chủ dự án |
+| T14 | Bỏ qua, đổi số hiệp, thêm bài, đổi thứ tự | Tổng cập nhật đúng QT-14 | Đạt | Review: thay lại bài gốc vẫn bị coi là đổi, bỏ qua bài cuối không có nút kết thúc. Đã sửa |
+| T15 | Soạn buổi mới trên điện thoại, hủy khi chưa lưu | Hỏi lại, lưu đúng | Đạt sau khi sửa lỗi | Chờ chủ dự án |
+| T16 | Soạn trên máy tính, gõ số, chọn dây, kéo đổi thứ tự | Lưu đúng | Đạt | Chờ chủ dự án |
+| T17 | Sửa hướng dẫn, khôi phục bản gốc, thêm bài của tôi | Đúng | Đạt | Chờ chủ dự án |
+| T18 | Sửa và xóa buổi đã tập | Hỏi trước khi xóa | Đạt | Chờ chủ dự án |
+| T19 | Kết thúc nhầm rồi tập tiếp | Không lưu trùng buổi | Đạt | Chờ chủ dự án |
+| T20 | Tiến bộ | Nói rõ hơn bao nhiêu rep, kg, giây hoặc dây (NT-26, QT-13), gồm cả hơn kết quả tốt nhất ở cùng mức tạ | Đạt | Review: báo nhầm dây nhẹ hơn. Đã sửa cùng T12 |
+| T21 | Mở và đóng hướng dẫn 3D 10 lần, đổi bài 3D | Chỉ còn một khung 3D, không lỗi | Đạt, chưa đo bộ nhớ và nhiệt | Chờ chủ dự án |
+| T22 | Kéo trong khung 3D và ngoài khung | Trong khung chỉ xoay, ngoài khung chỉ cuộn | Đạt, cảm ứng giả lập | Chờ chủ dự án |
+| T23 | Mở trong khung bị hạn chế, có và không có bộ nhớ trình duyệt | 3D vẫn chạy | Đạt | Chờ chủ dự án |
+| T24 | Sửa plan trong lúc đang tập, cuối buổi chọn Lưu vào plan | Hỏi H01, không mất phần vừa sửa (QT-16) | Đạt sau khi sửa lỗi | Review nêu |
 
 ### Lỗi tìm thấy khi thử và đã sửa
 
 - Kết thúc buổi chưa ghi hiệp nào làm ứng dụng ngừng phản hồi.
 - Vừa gõ tên buổi xong thì lần chạm Hủy hoặc Lưu đầu tiên bị mất.
 - Sửa “Nghỉ từ” rồi nhấn Tab, ô “Nghỉ đến” còn số cũ và ghi đè lại.
+- Sáu lỗi và bảy góp ý ở [review G4 v1.0](reviews/G4-v1.0.md), mỗi lỗi có kịch bản kiểm thử riêng.
 
 ## 4. Việc cần thử trên iPhone thật
 
@@ -96,3 +98,4 @@ Cần kèm mẫu iPhone và phiên bản iOS.
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | v1.0 | 2026-12-28 | Bản đầu, 23 tác vụ thử tự động |
+| v1.1 | 2026-12-28 | Sửa theo [review v1.0](reviews/G4-v1.0.md), thêm cột phản hồi và T24. B01 hiện bài đã bị thay để sửa được hiệp cũ |

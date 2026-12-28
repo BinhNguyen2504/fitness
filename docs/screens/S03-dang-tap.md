@@ -54,6 +54,9 @@ stateDiagram-v2
 | S03e trước khi giữ | Bắt đầu | Hiệp 1/2 | “Giữ 30 giây”, lần trước |
 | Đếm ngược | Hủy, nút viền | 5 đến 1, “Vào tư thế” | Tên bài, hiệp |
 | Đang giữ | Dừng | Số giây đã giữ | Mục tiêu, lần trước. Đủ mục tiêu: nền trắng, “Đã đủ mục tiêu 30 giây” |
+| Bài tính giây có tạ hoặc dây, trước khi giữ | Bắt đầu | Hiệp 1/4 | “Dây 10 kg”, “Giữ 5–10 giây”, lần trước, Sửa. B02 lúc này chỉ có mức tạ hoặc dây |
+| Đổi bên, đã giữ xong bên trái | Bắt đầu bên phải | Hiệp 1/2 | “Trái đã giữ 25”, và nút Bỏ bên trái cạnh hàng ô |
+| Bài đang bỏ qua, không còn bài nào khác | Kết thúc buổi | Hiệp 1/2 | “Hôm nay bỏ qua bài này.” |
 | Mở bài đã đủ hiệp | Sang bài còn thiếu kế tiếp, hoặc Kết thúc buổi | Hiệp 4/4 | “Bài này đã đủ hiệp.” |
 
 **Bài kế tiếp** là bài chưa đủ hiệp, không bị bỏ qua, gần nhất phía sau. Hết phía sau thì quay lại từ đầu. Bài mới chỉ hiện sau khi bấm Bắt đầu nghỉ hoặc Không nghỉ.
@@ -74,15 +77,16 @@ stateDiagram-v2
 | Xong hiệp | S03a, c, d, bài rep | Âm ngắn, sang S03b, ô hiệp có số | Thêm hiệp với số điền sẵn. Đồng hồ nghỉ dừng | Hoàn tác tới khi ghi hiệp kế. QC-01 |
 | Bắt đầu nghỉ | S03b | Đồng hồ chạy từ 0:00 | Lưu giờ bắt đầu nghỉ | QC-01 |
 | Không nghỉ | S03b | Sang hiệp hoặc bài kế, không có đồng hồ | | QC-01 |
-| Hoàn tác | Ngay sau khi ghi, ở S03b, c, d | Về lúc trước khi ghi | Bỏ hiệp vừa ghi, trả lại bài, số điền sẵn và đồng hồ nghỉ trước đó | Một bước |
+| Hoàn tác | Từ khi ghi tới khi ghi hiệp kế, ở S03b, c, d, kể cả sau Không nghỉ sang bài khác | Về lúc trước khi ghi | Bỏ hiệp vừa ghi, trả lại bài, số điền sẵn và đồng hồ nghỉ trước đó. **Bài đó đã bị thay:** hiệp được trả cho bài thay, màn hình về bài thay, tổng không đổi | Một bước |
+| Bỏ bên trái | Đổi bên, tính giây, đã xong bên trái | Về Bắt đầu bên trái | Bỏ số tạm của bên trái, không đụng hiệp đã ghi | |
 | Sửa ở dòng Đã ghi, Vừa xong, hoặc chạm ô đã ghi | Có hiệp đã ghi | B02 | Bấm Xong mới đổi | Mở lại B02 |
 | Bắt đầu, bài giây | S03e | Đếm ngược theo S12, mỗi giây cuối một âm ngắn. Đặt 0 thì tính ngay | Đồng hồ nghỉ dừng khi bắt đầu tính giây | Hủy: không ghi, đồng hồ nghỉ còn nguyên |
-| Dừng | Đang giữ | S03b với số giây làm tròn xuống, ít nhất 1 | Thêm hiệp | Sửa nếu dừng trễ |
+| Dừng | Đang giữ | S03b với số giây làm tròn xuống, ít nhất 1 | Thêm hiệp, kèm mức tạ hoặc dây đang điền sẵn | Sửa nếu dừng trễ |
 | Dừng, bài đổi bên | Giữ xong bên trái | Nút thành Bắt đầu bên phải | Giữ tạm bên trái, chưa thành hiệp | Hoàn tác bỏ bên trái |
 | Hướng dẫn | Trừ lúc đếm ngược và đang giữ | S04 | Không đổi | |
 
 ## B01 — Danh sách bài
-Tên buổi, Đổi bài, “15/25 hiệp, 6/10 bài, 60%”, danh sách bài, Kết thúc buổi. Mỗi dòng: hình nhỏ, tên, vạch, “2/4” hoặc “Bỏ qua”. Bài đang mở có viền trắng, bài đủ hiệp mờ đi. Mục đã đóng (QC-06) không hiện.
+Tên buổi, Đổi bài, “15/25 hiệp, 6/10 bài, 60%”, danh sách bài, Kết thúc buổi. Mỗi dòng: hình nhỏ, tên, vạch, “2/4” hoặc “Bỏ qua”. Bài đang mở có viền trắng, bài đủ hiệp mờ đi. Mục đã đóng (QC-06) hiện thành dòng “L-Sit Dips, đã thay” với các ô hiệp để sửa, không chạm vào tập được và không đếm trong số bài.
 
 | Hành động | Kết quả |
 |---|---|
@@ -96,7 +100,7 @@ Tên buổi, Đổi bài, “15/25 hiệp, 6/10 bài, 60%”, danh sách bài, K
 | Hành động | Điều kiện | Dữ liệu |
 |---|---|---|
 | Thay bài | Bài chưa đủ hiệp | Mở B03. Chưa có hiệp: thay tại chỗ, cùng số hiệp. Đã có hiệp: QC-06 (A2) |
-| Bỏ qua, Không bỏ qua | Bài chưa đủ hiệp | Đặt cờ. Đang mở bài đó thì sang bài kế tiếp |
+| Bỏ qua, Không bỏ qua | Bài chưa đủ hiệp | Đặt cờ. Đang mở bài đó thì sang bài kế tiếp, hết bài thì mời Kết thúc buổi |
 | Số hiệp hôm nay | | Từ số hiệp đã ghi đến 20 |
 | Kéo, Lên, Xuống | | Đổi thứ tự. Bài đang mở không đổi |
 | Thêm bài | | B03, thêm cuối danh sách, nhóm “Thêm hôm nay”, 3 hiệp, nghỉ 90 giây |
@@ -141,4 +145,11 @@ QC-11. Đọc khi đổi trạng thái: “Xong hiệp 2 trên 4. Đã ghi 7 rep
 | S03-12 | 3D lỗi | Mở WPU | Ảnh tĩnh, Thử lại, Xong hiệp dùng được |
 | S03-13 | Bài tự thêm, tính giây, đổi bên | Giữ trái 20, phải 18 | Một hiệp “20/18” |
 | S03-14 | Cỡ chữ gốc 23 px, máy 390×844 | Đi qua S03a đến S03d | Không tràn, khung 3D từ 300 px |
+| S03-16 | L-Sit Dips xong 1/3, đang nghỉ, đã thay bằng Ring Dips | Hoàn tác | Ring Dips 0/3, L-Sit Dips mất khỏi danh sách, tổng vẫn 25 |
+| S03-17 | Tuck Front Lever, lần trước dây 10 kg | Giữ 8 giây rồi Dừng | Ghi 8 giây, dây 10 kg. S08 không báo dây nhẹ hơn |
+| S03-18 | Bài giây đổi bên, hiệp 1 đã ghi 25/31, vừa giữ trái 40 | Bỏ bên trái | Hiệp 1 còn nguyên, về Bắt đầu bên trái |
+| S03-19 | Passive Hang | Chạm Bắt đầu hai lần cách 150 ms | Đếm ngược vẫn chạy |
+| S03-20 | WPU 4 hiệp, 8 kg | Thay bằng Pull up normal rồi thay lại | Về 4 hiệp, 6–8 rep, 8 kg. S08 không hỏi lưu plan |
+| S03-21 | Xoay vai, 1 hiệp, vừa xong, chạm Không nghỉ | Hoàn tác | Về Xoay vai, hiệp chưa ghi |
+| S03-22 | Chỉ còn Passive Hang | Bỏ qua | Có nút Kết thúc buổi |
 | S03-15 | Chưa ghi hiệp nào | Kết thúc buổi | Về S01, không có trong lịch sử |

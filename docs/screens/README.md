@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.0 |
-| Trạng thái | **Nháp, chờ duyệt G4 rồi mới trình** |
+| Trạng thái | **Chờ duyệt** |
 | Căn cứ | [D01 v1.2](../01-product.md), [D02 v1.1](../02-ux.md), [D03 v1.1](../03-ui.md), [D04](../04-prototype.md) |
 | Truy vết | [05-traceability.md](../05-traceability.md) |
 
@@ -42,8 +42,10 @@ Tên trường chỉ để nói chuyện cho thống nhất. Bảng và kiểu l
 
 ## 3. Quy tắc chung
 
+**Con số tạm, chờ thử trên iPhone thật:** khóa chạm 1 giây (QC-01), đếm ngược 5 giây, cỡ chữ và đồng hồ ở S03, cách chạm vào 3D (QC-09), cỡ khung 3D. Đổi các số này sau khi thử không cần duyệt lại hành vi.
+
 ### QC-01 Khóa chạm lặp
-Trong **1 giây** sau khi đổi trạng thái, đổi màn hình hoặc đóng bảng trượt, các hành động sau bị bỏ qua im lặng: Bắt đầu tập, Xong hiệp, Bắt đầu nghỉ, Không nghỉ, Bắt đầu (bài giây), Dừng, Kết thúc buổi, Xong ở B02, Xong ở S08, chọn bài ở B01. Các hành động khác không bị khóa. Khóa áp dụng cả khi sang S08 (A1).
+Trong **1 giây** sau khi đổi trạng thái, đổi màn hình hoặc đóng bảng trượt, các hành động sau bị bỏ qua im lặng: Bắt đầu tập, Hủy đếm ngược, Xong hiệp, Bắt đầu nghỉ, Không nghỉ, Bắt đầu (bài giây), Dừng, Kết thúc buổi, Xong ở B02, Xong ở S08, chọn bài ở B01. Các hành động khác không bị khóa. Khóa áp dụng cả khi sang S08 (A1).
 
 ### QC-02 Giới hạn số
 
@@ -67,7 +69,7 @@ Trong **1 giây** sau khi đổi trạng thái, đổi màn hình hoặc đóng 
 - Ngày của buổi là ngày bắt đầu theo giờ của máy, kể cả khi tập qua nửa đêm.
 
 ### QC-04 Nhãn tạ và dây
-Bài hai tạ: “3 kg mỗi tay”. Bài đeo tạ: “8 kg”, trong ô nhập ghi “kg đeo”. Bài có dây: “dây 10 kg”, số là lực đỡ của dây. Không dùng cả tạ và dây trong một hiệp: chọn cái này thì cái kia về 0.
+Bài hai tạ: “3 kg mỗi tay”. Bài đeo tạ: “8 kg”, trong ô nhập ghi “kg đeo”. Bài có dây: “dây 10 kg”, số là lực đỡ của dây. Bài đổi bên ghi “Trái 5, phải 4”, tính giây thì thêm “giây”. Đơn vị theo cách tính của bài ở mọi nơi, gồm cả B02. Không dùng cả tạ và dây trong một hiệp: chọn cái này thì cái kia về 0.
 
 ### QC-05 Số điền sẵn
 Theo thứ tự ưu tiên, cho hiệp thứ n của một bài:
@@ -80,6 +82,7 @@ Buổi đang tập không được tính là lần trước. Sửa số điền 
 ### QC-06 Phần trăm và số bài
 - Phần trăm = hiệp đã ghi ÷ tổng hiệp của buổi, làm tròn. Bài bỏ qua vẫn nằm trong tổng, bài thêm làm tăng tổng.
 - Bài thay khi đang dở (A2): mục cũ **đóng** với số hiệp đã ghi, mục mới nhận số hiệp còn lại, tổng không đổi. Mục đã đóng vẫn vào lịch sử nhưng không đếm trong “x/10 bài”.
+- Thay về đúng bài gốc thì lấy lại toàn bộ thông số gốc và **không tính là thay đổi**. Nếu bài gốc đang đóng dở thì mở tiếp chính bài đó, gồm các hiệp đã ghi.
 
 ### QC-07 Tiến bộ
 So từng hiệp với hiệp cùng số thứ tự ở lần trước (theo QC-05, mục 1 và 2):
@@ -115,7 +118,8 @@ Chỉ một khung 3D tồn tại cùng lúc. Cơ chính đỏ cam đặc, cơ h�
 - Mọi thay đổi khi tập ghi xuống máy **trước khi** màn hình đổi, không chờ mạng.
 - Buổi đang tập chỉ nằm trên máy đang tập. Kết thúc thì vào lịch sử trên máy ngay và xếp hàng gửi lên.
 - Hàng gửi tự chạy khi có mạng và khi mở ứng dụng. Gửi lại nhiều lần không tạo bản trùng, vì mỗi buổi có mã riêng tạo sẵn trên máy.
-- Không ghi được xuống máy (hết chỗ): “Máy không còn chỗ lưu. Giải phóng bộ nhớ rồi thử lại.” Dữ liệu trên màn hình giữ nguyên, không báo là đã lưu.
+- Không ghi được xuống máy (hết chỗ): thanh báo **không tự tắt** “Máy không còn chỗ lưu. Giải phóng bộ nhớ rồi thử lại.” cho tới khi ghi lại được. Dữ liệu trên màn hình giữ nguyên, không báo là đã lưu.
+- Một buổi rời khỏi lịch sử khi được mở lại để tập tiếp. Kết thúc lại với 0 hiệp thì buổi đó mất hẳn (CR-01).
 
 ### QC-11 Dùng được cho mọi người
 - Vùng chạm từ 44 px, nút chính 80 px (66 px khi máy thấp hơn 700 px).

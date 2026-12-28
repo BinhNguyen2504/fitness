@@ -59,4 +59,5 @@ QC-11. Mọi ô có nhãn hiện sẵn, không chỉ chữ gợi ý. Lỗi hiệ
 | S07-2 | Pike Push-ups bản gốc | Sửa một lưu ý, vào tập | S03 hiện câu đã sửa. Khôi phục thì về câu cũ |
 | S07-3 | Bài tự thêm đã tập một lần | Mở sửa | Tính theo bị khóa, có lý do |
 | S07-4 | Bài tự thêm đang có trong Upper 1 | Xóa | Không xóa, nêu tên buổi |
+| S07-6 | Ảnh 4,5 MB | Thêm vào bài, tập 2 hiệp, mở lại | Bài, ảnh và 2 hiệp còn đủ |
 | S07-5 | Ảnh chụp có vị trí | Thêm ảnh | Ảnh đã lưu không còn thông tin vị trí |

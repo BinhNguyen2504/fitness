@@ -44,7 +44,7 @@
 
 **Bản nháp** giữ trên máy sau mỗi thay đổi, tới khi Lưu hoặc Bỏ thay đổi. Mở lại đúng buổi đó: “Có bản đang soạn dở” với Soạn tiếp và Bỏ bản dở. Nháp không sang máy khác.
 
-**H01 — sửa ở hai nơi** hiện khi lưu hoặc gửi lên mà plan đã có phiên bản mới hơn từ máy khác. Nêu tên buổi, thay đổi ở mỗi bên.
+**H01 — sửa ở hai nơi** hiện khi lưu hoặc gửi lên mà plan đã có phiên bản mới hơn, từ máy khác hoặc do vừa sửa ngay trên máy này trong lúc tập. Nêu tên buổi, thay đổi ở mỗi bên.
 1. **Giữ cả hai thay đổi** (an toàn): lấy bản mới hơn, áp thêm thay đổi của máy này. Cùng một thông số bị đổi ở cả hai bên thì lấy của máy này. Bài bị xóa ở một bên và sửa ở bên kia thì giữ lại.
 2. Chỉ giữ bản kia. 3. Chỉ giữ bản này.
 
