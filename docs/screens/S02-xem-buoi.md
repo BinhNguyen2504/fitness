@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.0, Nháp |
+| Phiên bản, trạng thái | v1.1, Chờ duyệt |
 | Mục đích | Thấy cả buổi trước khi tập, xem trước từng bài, bắt đầu |
 | Yêu cầu | YC-02, YC-04, YC-23 |
 | Mockup | [iPhone](../../design/g3/v1.1/S02-xem-buoi.webp), [máy tính](../../design/g3/v1.1/D-S02.webp), [H04](../../design/g3/v1.1/H04-dang-do.webp) |
@@ -32,7 +32,7 @@
 
 **H04:** “Bạn đang tập dở Upper 1”, “Đã xong 15/25 hiệp.”
 1. Tiếp tục Upper 1 (an toàn) → S03 của buổi cũ.
-2. “Lưu Upper 1 ở 60%, bắt đầu Upper 2”. Buổi cũ vào lịch sử, có thay đổi thì câu hỏi lưu plan hiện ở S01 (A3). Buổi cũ chưa ghi hiệp nào thì nút là “Bỏ Upper 1, bắt đầu Upper 2”.
+2. “Lưu Upper 1 ở 60%, bắt đầu Upper 2”. Buổi cũ vào lịch sử với giờ kết thúc là giờ của hiệp cuối, như H03, có thay đổi thì câu hỏi lưu plan hiện ở S01 (A3). Buổi cũ chưa ghi hiệp nào thì nút là “Bỏ Upper 1, bắt đầu Upper 2”.
 3. Hủy.
 
 ## Trạng thái

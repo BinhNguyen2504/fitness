@@ -10,7 +10,7 @@ npm install && PLAYWRIGHT=$(npm root -g)/playwright node test.mjs
 
 Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi xóa, không đụng cơ sở dữ liệu có sẵn.
 
-## Kết quả ngày 2026-12-28: 13/13 đạt, Chromium
+## Kết quả ngày 2026-12-28: 14/14 đạt, Chromium
 
 | Tình huống | Kết quả |
 |---|---|

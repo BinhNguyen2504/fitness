@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.0 |
-| Trạng thái | **Nháp, chờ G4 và G5** |
+| Trạng thái | **Chờ review** |
 | Ngày | 2026-12-28 |
 | Căn cứ | [D01 v1.2](01-product.md), [D05](screens/README.md), thử nghiệm [3D](../spikes/3d-body/README.md) và [đồng bộ](../spikes/offline-sync/README.md) |
 | Đi cùng | [Kế hoạch triển khai](06-delivery-plan.md) |
@@ -43,7 +43,7 @@ flowchart LR
 
 | Phương án | Ưu | Nhược |
 |---|---|---|
-| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử 13/13 tình huống. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
+| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử 14/14 tình huống. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
 | B. Chỉ dùng Supabase trực tiếp | Ít mã nhất | Mất mạng là không ghi được, trái YC-31 |
 | C. Dịch vụ đồng bộ bên thứ ba | Có sẵn nhiều tính năng | Thêm một nơi giữ dữ liệu và thêm giới hạn miễn phí |
 
@@ -101,8 +101,8 @@ Buổi đang tập chỉ ở trên máy, không gửi. Kết thúc thì thành t
 
 | Loại | Khi hai nơi cùng sửa |
 |---|---|
-| Plan | Hỏi H01. Giữ cả hai thì trộn theo từng bài và từng thông số |
-| Buổi đã tập | Tự trộn theo từng hiệp, lần sửa sau cùng được giữ |
+| Plan | Hỏi H01. Giữ cả hai thì trộn theo bảng ở [S06](screens/S06-soan-buoi.md), so theo giá trị từng trường |
+| Buổi đã tập | Tự trộn theo mã hiệp, lần sửa sau cùng được giữ. Hiệp bị xóa giữ dấu đã xóa để không sống lại |
 | Hướng dẫn, bài tự thêm | Tự trộn theo từng trường, lần sửa sau cùng được giữ |
 | Cài đặt | Lần sửa sau cùng được giữ |
 | Một bên xóa, một bên sửa | Plan: hỏi H01. Buổi đã tập: xóa thắng, vì H05 đã hỏi. Khác: bản sửa thắng |
@@ -134,7 +134,7 @@ Buổi tập diễn ra khi ứng dụng đang mở trên kệ, nên giới hạn
 - Tắt đăng ký mới trong Supabase. Không cấp quyền xóa hẳn cho ứng dụng.
 - Chính sách nội dung chỉ cho phép gọi tới chính trang và địa chỉ Supabase. Không có công cụ theo dõi. Hướng dẫn tự soạn hiện dưới dạng chữ, không chạy mã.
 - Ảnh tải lên bị bỏ vị trí chụp trên máy trước khi gửi.
-- Đăng xuất xóa kho trên máy, sau khi đã chắc mọi thứ được gửi hoặc sao lưu.
+- Đăng xuất xóa kho trên máy, sau khi mọi thứ đã gửi, hoặc đã tải bản sao lưu chứa đủ phần chưa gửi và ảnh.
 
 ## 8. Sao lưu và khôi phục
 
@@ -144,7 +144,7 @@ Buổi tập diễn ra khi ứng dụng đang mở trên kệ, nên giới hạn
 | Supabase tạm dừng vì ít dùng | Vẫn tập được. Mở lại trong trang quản trị, hàng chờ tự gửi |
 | Project Supabase mất hẳn | Tạo project mới, chạy lại SQL, máy gửi lại toàn bộ. S12 cần nút “Gửi lại tất cả”, chỉ hiện khi máy chủ trống mà máy có dữ liệu |
 | Xóa nhầm buổi hoặc plan | Dòng đánh dấu xóa vẫn còn trong cơ sở dữ liệu, phục hồi bằng tay. Không có trong giao diện bản đầu |
-| Mọi thứ hỏng | Nạp tệp sao lưu tải từ S12. Nhắc tải khi đã 30 ngày chưa tải |
+| Mọi thứ hỏng | Nạp tệp sao lưu tải từ S12. Tệp gồm cả ảnh. Quá 30 ngày chưa tải thì S12 ghi “Nên tải bản mới” |
 
 Gói miễn phí của Supabase [không có sao lưu tự động](https://supabase.com/pricing), nên hai lớp ở trên là bắt buộc.
 
@@ -167,7 +167,7 @@ Vượt giới hạn thì dịch vụ dừng, không tự tính tiền khi chưa
 |---|---|
 | Quy tắc | QT-01 đến QT-17, QC-02, QC-05 đến QC-08, trộn dữ liệu |
 | Cơ sở dữ liệu | Quyền, phiên bản, gửi lặp, trên Postgres thật |
-| Toàn ứng dụng | 86 ca nghiệm thu ở D05, trên Chromium và WebKit của Playwright nếu môi trường cài được |
+| Toàn ứng dụng | 101 ca nghiệm thu ở D05, trên Chromium và WebKit của Playwright nếu môi trường cài được |
 | Hình ảnh | So với mockup D03 ở 390×844, 375×667, 1440×900, chữ lớn |
 | Máy thật | Danh sách ngắn mỗi phần, chủ dự án thực hiện |
 
@@ -176,7 +176,7 @@ Vượt giới hạn thì dịch vụ dừng, không tự tính tiền khi chưa
 | Yêu cầu | Bằng chứng | Còn thiếu |
 |---|---|---|
 | 3D trong ứng dụng, YC-14 đến YC-16 | Sáu động tác chạy với mô hình 0,77 MB, mở đóng 10 lần | Độ mượt và nhiệt trên iPhone. Bốn động tác chưa dựng |
-| Mất mạng, YC-31 | 13/13 tình huống | Safari trên iPhone |
+| Mất mạng, YC-31 | 14/14 tình huống | Safari trên iPhone |
 | Đồng bộ, YC-25 | Như trên, Postgres thật | Supabase thật |
 | Quyền riêng, YC-34 | Quy tắc quyền đã thử | Đăng nhập Supabase thật |
 | Đọc được trên kệ, YC-13 | Chỉ có mockup | Thử P2 trên máy thật |

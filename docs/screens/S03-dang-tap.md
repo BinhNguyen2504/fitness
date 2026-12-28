@@ -3,10 +3,10 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.0, Nháp |
+| Phiên bản, trạng thái | v1.1, Chờ duyệt |
 | Mục đích | Nhìn hình là biết tập gì, ghi hiệp bằng một chạm, biết đang ở hiệp mấy và đã nghỉ bao lâu |
 | Yêu cầu | YC-05 đến YC-13, YC-26 đến YC-31, LS-04 |
-| Mockup | [S03a](../../design/g3/v1.1/S03a-dang-tap.webp), [S03b](../../design/g3/v1.1/S03b-vua-xong.webp), [S03c](../../design/g3/v1.1/S03c-dang-nghi.webp), [tới mốc](../../design/g3/v1.1/S03c-toi-moc.webp), [S03d](../../design/g3/v1.1/S03d-sang-bai-moi.webp), [trước bài giây](../../design/g3/v1.1/S03d-truoc-bai-giay.webp), [trước khi giữ](../../design/g3/v1.1/S03e1-truoc-khi-giu.webp), [đếm ngược](../../design/g3/v1.1/S03e2-dem-nguoc.webp), [đang giữ](../../design/g3/v1.1/S03e3-dang-giu.webp), [đủ mục tiêu](../../design/g3/v1.1/S03e3-du-muc-tieu.webp), [đổi bên](../../design/g3/v1.1/S03-doi-ben.webp), [lỗi 3D](../../design/g3/v1.1/S03-loi-3d.webp), [chữ lớn](../../design/g3/v1.1/S03d-chu-lon.webp), [B01](../../design/g3/v1.1/B01-danh-sach.webp), [B01b](../../design/g3/v1.1/B01b-mo-bai.webp), [B02](../../design/g3/v1.1/B02-sua-so.webp), [B02 có dây](../../design/g3/v1.1/B02-day.webp), [B03](../../design/g3/v1.1/B03-thay-bai.webp) |
+| Mockup | [S03a](../../design/g3/v1.1/S03a-dang-tap.webp), [S03b](../../design/g3/v1.1/S03b-vua-xong.webp), [S03c](../../design/g3/v1.1/S03c-dang-nghi.webp), [tới mốc](../../design/g3/v1.1/S03c-toi-moc.webp), [S03d](../../design/g3/v1.1/S03d-sang-bai-moi.webp), [trước bài giây](../../design/g3/v1.1/S03d-truoc-bai-giay.webp), [trước khi giữ](../../design/g3/v1.1/S03e1-truoc-khi-giu.webp), [đếm ngược](../../design/g3/v1.1/S03e2-dem-nguoc.webp), [đang giữ](../../design/g3/v1.1/S03e3-dang-giu.webp), [đủ mục tiêu](../../design/g3/v1.1/S03e3-du-muc-tieu.webp), [đổi bên](../../design/g3/v1.1/S03-doi-ben.webp), [lỗi 3D](../../design/g3/v1.1/S03-loi-3d.webp), [chữ lớn](../../design/g3/v1.1/S03d-chu-lon.webp), [nằm ngang](../../design/g5/v1.1/S03-nam-ngang.webp), [B01](../../design/g3/v1.1/B01-danh-sach.webp), [B01b](../../design/g3/v1.1/B01b-mo-bai.webp), [B02](../../design/g3/v1.1/B02-sua-so.webp), [B02 có dây](../../design/g3/v1.1/B02-day.webp), [B03](../../design/g3/v1.1/B03-thay-bai.webp) |
 | Trong bản thử | Upper 1, Bắt đầu tập |
 
 ## Điều hướng
@@ -24,6 +24,8 @@ Không cuộn. Từ trên xuống:
 6. Hàng ô hiệp, hoặc dòng Vừa xong ở S03d.
 7. Dòng số điền sẵn.
 8. Nút chính, luôn cùng một chỗ.
+
+**iPhone nằm ngang:** đầu trang và vạch tiến độ chạy hết bề ngang. Bên trái là 3D, bên phải là các mục 3 đến 8, nút chính ở đáy cột phải, cao 56 px. Không có mục nào nằm ngoài màn hình ở 667×375.
 
 Đếm ngược và đang giữ: chỉ còn vạch tiến độ, một số rất lớn và nút chính. Không có bản máy tính.
 
@@ -106,7 +108,7 @@ Tên buổi, Đổi bài, “15/25 hiệp, 6/10 bài, 60%”, danh sách bài, K
 | Thêm bài | | B03, thêm cuối danh sách, nhóm “Thêm hôm nay”, 3 hiệp, nghỉ 90 giây |
 | Xong | | Về thẳng S03 |
 
-Bài mới lấy mục tiêu, tạ, dây theo lần gần nhất tập bài đó, chưa có thì theo mặc định của bài. Giờ nghỉ lấy của bài cũ.
+Bài mới lấy mục tiêu, tạ, dây theo lần gần nhất tập bài đó. Chưa có thì mục tiêu lấy mặc định của bài ([README mục 2](README.md#2-dữ-liệu-dùng-chung)), tạ lấy mức nhỏ nhất ở S12, không dây. Giờ nghỉ lấy của bài cũ.
 
 ## B02 — Sửa kết quả
 Tiêu đề “Hiệp 2, chưa ghi” hoặc “Sửa hiệp 1, Archer Pull-ups”. Dòng “Lần trước”. Số rep hoặc giây với − và +, chạm số để gõ. Bài đổi bên có hai hàng Trái, Phải. Bài có tạ: Không tạ, các mức ở S12, Khác, với chú thích “Tổng số tạ đeo.” hoặc “Số kg mỗi tay.”. Bài có dây: Không dây, các mức ở S12, “Dây trợ lực, số kg là lực đỡ của dây.” Xong lưu, Hủy bỏ. Nút Xong nằm cao hơn vị trí nút chính của S03 để không chạm nhầm.
@@ -152,4 +154,8 @@ QC-11. Đọc khi đổi trạng thái: “Xong hiệp 2 trên 4. Đã ghi 7 rep
 | S03-20 | WPU 4 hiệp, 8 kg | Thay bằng Pull up normal rồi thay lại | Về 4 hiệp, 6–8 rep, 8 kg. S08 không hỏi lưu plan |
 | S03-21 | Xoay vai, 1 hiệp, vừa xong, chạm Không nghỉ | Hoàn tác | Về Xoay vai, hiệp chưa ghi |
 | S03-22 | Chỉ còn Passive Hang | Bỏ qua | Có nút Kết thúc buổi |
+| S03-23 | WPU, máy 390×844, cỡ chữ thường | Mở S03a | Khung 3D là phần cao nhất màn hình, từ 300 px, có đúng hai lưu ý và nút Hướng dẫn |
+| S03-24 | Đã mở ứng dụng khi có mạng, S01 không báo thiếu | Tắt mạng, tập hết 25 hiệp, rồi có mạng lại | 3D vẫn hiện, đủ 25 hiệp trong lịch sử, máy tính thấy buổi đó |
+| S03-25 | Upper 1, 25 hiệp | Bỏ qua Passive Hang (2 hiệp), thêm một bài 3 hiệp, tập hết phần còn lại | Tổng 28, xong 26, 93% |
+| S03-26 | Đang nghỉ 0:47, đã chỉnh số điền sẵn | Xoay ngang rồi xoay dọc | Nút chính luôn chạm được, đồng hồ và số giữ nguyên |
 | S03-15 | Chưa ghi hiệp nào | Kết thúc buổi | Về S01, không có trong lịch sử |

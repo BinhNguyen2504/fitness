@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.0 |
-| Trạng thái | **Nháp, chờ G4 và G5** |
+| Trạng thái | **Chờ review** |
 | Ngày | 2026-12-28 |
 | Căn cứ | [Kiến trúc](06-architecture.md), [truy vết](05-traceability.md) |
 
@@ -26,7 +26,7 @@
 | **6. Đủ 3D Upper 1** | Skin The Cat, xoay vai, dang vai, đẩy vai có 3D | S03, S04 | YC-14 đến YC-16 | **Trả lời O-01, O-02** |
 | **7. Lên Vercel** | Cài được lên iPhone từ địa chỉ riêng | | RB-03, G8 | **Cho phép công khai, nối Vercel** |
 
-Phần 1 đến 4 không cần tài khoản nào. Phần 5 viết và thử trước với Postgres trên máy, chỉ bước nối thật mới chờ. Phần 6 có thể chen vào bất cứ lúc nào khi có câu trả lời.
+Phần 1 đến 4 không cần tài khoản nào, trừ địa chỉ web để thử máy ở cuối phần 1 nếu chọn A ở CR-02. Phần 5 viết và thử trước với Postgres trên máy, chỉ bước nối thật mới chờ. Phần 6 có thể chen vào bất cứ lúc nào khi có câu trả lời.
 
 ## 3. Cách nghiệm thu mỗi phần
 
@@ -57,4 +57,8 @@ Trước phần 5: tạo project Supabase miễn phí, tạo một tài khoản 
 
 ## 6. Quyết định chặn triển khai
 
-Không có quyết định nào chặn phần 1 đến 4.
+| Mã | Cần gì từ chủ dự án | Chặn gì |
+|---|---|---|
+| R3, 3D | Kết quả P1 và P3 trên iPhone thật | Đóng G6, tức là toàn bộ phần 1 trở đi |
+| [CR-02](changes/CR-02-thu-iphone-that.md) | Chọn A hoặc B cho âm báo và giữ màn hình sáng | Đóng G6. Chọn A thì cuối phần 1 cần thêm một địa chỉ web để thử |
+| O-01, O-02 | Hình giải phẫu, tư thế và dụng cụ | Phần 6 |

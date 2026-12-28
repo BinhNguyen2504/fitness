@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.0, Nháp |
+| Phiên bản, trạng thái | v1.1, Chờ duyệt |
 | Mục đích | Biết ngay hôm nay tập gì, chọn buổi trong một chạm |
 | Yêu cầu | YC-01, YC-02, YC-12, YC-25, YC-31, LS-01 |
 | Mockup | [Chọn buổi](../../design/g3/v1.1/S01-chon-buoi.webp), [buổi dở](../../design/g3/v1.1/S01-buoi-do.webp), [nhiều buổi](../../design/g3/v1.1/S01-nhieu-buoi.webp), [trống](../../design/g3/v1.1/S01-trong.webp), [máy tính](../../design/g3/v1.1/D-S01.webp), [H02](../../design/g3/v1.1/H02-xoa-buoi.webp), [H03](../../design/g3/v1.1/H03-buoi-cu.webp) |
@@ -17,7 +17,7 @@
 ## Bố cục
 1. Tiêu đề “Hôm nay tập gì?” và Cài đặt (máy tính: Tạo buổi mới).
 2. Thẻ “Đang tập dở”, nếu có.
-3. Thẻ hỏi lưu plan còn chờ, nếu có.
+3. Thẻ hỏi lưu plan còn chờ. Nhiều buổi cùng chờ thì mỗi buổi một thẻ, buổi cũ đứng trên.
 4. Danh sách buổi theo thứ tự tạo. Mỗi dòng: hình cơ thể tô nhóm cơ của buổi, tên, số bài và số hiệp, lần gần nhất.
 5. Tạo buổi mới.
 
@@ -31,6 +31,7 @@ iPhone một cột, thẻ dưới cùng cố định. Máy tính nhiều cột t
 | Lần gần nhất | “Lần gần nhất 23/12”, “hôm nay”, “Chưa tập lần nào” | Tính theo buổi đã kết thúc |
 | Chưa sẵn sàng khi mất mạng | “Chưa tải xong để tập khi mất mạng” | Khi thiếu mã ứng dụng, mô hình hoặc ảnh của buổi trong bộ nhớ máy. Tự tải khi có mạng, xong thì dòng này mất |
 | Thẻ dở | “Đang tập dở Upper 1”, “15/25 hiệp, 60%”, vạch tiến độ, Tập tiếp | Có buổi dở |
+| Thẻ bản nháp | “Có buổi mới đang soạn dở”, Soạn tiếp, Bỏ bản dở | Có nháp của buổi **chưa từng lưu**. Mỗi máy giữ tối đa một nháp loại này, chạm Tạo buổi mới khi đang có thì cũng hỏi hai lựa chọn đó |
 | Thẻ hỏi plan | “Upper 1 hôm nay có thay đổi”, danh sách thay đổi, Chỉ hôm nay, Lưu vào plan | Buổi có thay đổi kết thúc mà chưa trả lời (A3) |
 
 ## Tương tác
@@ -43,11 +44,11 @@ iPhone một cột, thẻ dưới cùng cố định. Máy tính nhiều cột t
 | Nhân bản | Máy tính | Bản sao đứng cuối, tên thêm “bản sao” | Tạo plan mới | Xóa |
 | Xóa | Máy tính, hoặc cuối S06 trên iPhone | Mở H02 | Chọn Xóa: bỏ plan, lịch sử giữ nguyên | Không hoàn tác |
 
-Xóa buổi thì thẻ hỏi plan của buổi đó cũng mất.
+Xóa buổi thì thẻ hỏi plan của buổi đó cũng mất, kể cả khi buổi bị xóa từ máy khác.
 
 **H02:** “Xóa Upper 2?”, “Buổi này không còn trong danh sách. Lịch sử đã tập vẫn giữ.” Giữ lại, Xóa.
 
-**H03** hiện khi mở ứng dụng mà buổi dở bắt đầu quá 12 giờ: “Buổi này bắt đầu đã lâu”, “Upper 1 đã xong 15/25 hiệp.” Tập tiếp, hoặc “Kết thúc, lưu ở 60%”. Chưa ghi hiệp nào thì nút là “Bỏ buổi”. Kết thúc kiểu này lấy giờ của hiệp cuối làm giờ kết thúc.
+**H03** hiện khi mở ứng dụng mà buổi dở bắt đầu quá 12 giờ: “Buổi này bắt đầu đã lâu”, “Upper 1 đã xong 15/25 hiệp.” Tập tiếp, hoặc “Kết thúc, lưu ở 60%”. Chưa ghi hiệp nào thì nút là “Bỏ buổi”. Kết thúc kiểu này lấy giờ của hiệp cuối làm giờ kết thúc. Chọn Tập tiếp thì không hỏi lại buổi đó trong 12 giờ kế tiếp.
 
 ## Trạng thái
 | Trạng thái | Hiện |
@@ -68,5 +69,6 @@ QC-11. Cả dòng buổi là một nút, đọc “Upper 1, 10 bài, 25 hiệp, 
 | S01-2 | Đang dở Upper 1, 15/25 hiệp | Ra ngoài rồi chạm Tập tiếp | Về đúng bài, hiệp, đồng hồ |
 | S01-3 | Buổi dở bắt đầu 13 giờ trước, hiệp cuối ghi sau 40 phút | Mở ứng dụng, chọn Kết thúc | Lịch sử ghi 40 phút, không phải 13 giờ |
 | S01-4 | Đổi bài ở Upper 1, bắt đầu Upper 2 qua H04 | Ra ngoài về S01 | Có thẻ hỏi plan của Upper 1. Lưu thì plan đổi, không lưu thì giữ nguyên |
+| S01-7 | Hai buổi đã đổi bài, chưa trả lời | Về S01, Lưu vào plan ở thẻ đầu | Plan đầu đổi, thẻ thứ hai còn nguyên |
 | S01-5 | Đã mở ứng dụng khi có mạng | Tắt mạng, mở lại | Danh sách như cũ, không có lỗi |
 | S01-6 | Plan có ảnh của bài tự thêm chưa tải về | Mở S01 khi mất mạng | Buổi đó ghi “Chưa tải xong để tập khi mất mạng” |

@@ -1,34 +1,31 @@
-# CR-02 — Thời điểm thử R3, R4, R5, R7 trên iPhone thật
+# CR-02 — Thời điểm thử âm báo và giữ màn hình sáng trên iPhone thật
 
 | | |
 |---|---|
-| Trạng thái | **Chờ duyệt** |
-| Thay đổi | Cột Kiểm chứng của R3, R4, R5, R7 trong [D01 v1.2](../01-product.md) mục 8 |
+| Phiên bản | v1.1 |
+| Trạng thái | **Chờ chủ dự án**. Agent review kết luận [ngoài phạm vi ủy quyền](../reviews/CR-02.md) |
+| Thay đổi | Cột Kiểm chứng của R4, R5 trong [D01 v1.2](../01-product.md) mục 8 |
 | Ngày | 2026-12-28 |
 
-- **Hiện tại:** R3 (đồng hồ khi khóa máy), R4 (âm báo ngắt nhạc), R5 (màn hình tự tắt) “thử trên iPhone thật, trước G6”. R7 (mất mạng, sửa hai nơi) “thử trước G6”.
-- **Đề xuất:** R7 coi là đã thử trước G6 bằng [thử nghiệm đồng bộ](../../spikes/offline-sync/README.md) trên Chromium và Postgres. Phần Safari của R7 cùng R3, R4, R5 thử trên iPhone thật ở **cuối phần 1 của G7**, trước khi làm phần 2.
+## Hiện tại
 
-## Vì sao
+D01 yêu cầu thử R3 (đồng hồ khi khóa máy), R4 (âm báo cùng nhạc), R5 (màn hình tự tắt) trên iPhone thật **trước G6**.
 
-- R4, R5 phụ thuộc ứng dụng **đã cài lên màn hình chính**. Trang xem thử riêng tư hiện tại không cài được và chặn giữ màn hình sáng. Muốn cài phải có một địa chỉ web, tức là chủ dự án cho phép đưa lên mạng.
-- Chủ dự án đang chưa có thời gian thử.
-- Phần 1 của G7 là bản đầu tiên có đủ đồng hồ, âm báo và giữ màn hình sáng thật.
+| Việc | Thử được ngay không | Xử lý |
+|---|---|---|
+| R3, và 3D có mượt không | Được, bằng P1 và P3 ở [D04](../04-prototype.md#4-việc-cần-thử-trên-iphone-thật) | **Giữ nguyên trước G6** |
+| R4, R5 | Không. Cần ứng dụng cài lên màn hình chính, tức là cần một địa chỉ web | Chủ dự án chọn A hoặc B |
+| R7 | Đã thử trên Chromium và Postgres, [14/14](../../spikes/offline-sync/README.md). Safari chưa chứng minh | Không thuộc CR này |
 
-## Rủi ro nếu chấp nhận
+## Hai lựa chọn cho R4, R5
 
-- Viết mã sản phẩm phần 1 khi chưa biết ba việc này chạy ra sao trên iPhone. Nếu hỏng thì phải sửa phần đồng hồ và âm báo. Kiến trúc lưu, đồng bộ, 3D không phụ thuộc vào kết quả này.
-- Thiết kế đã có đường lui cho cả ba: đồng hồ tính từ giờ bắt đầu, mốc báo bằng đổi màu, chủ dự án có thể tăng thời gian tự khóa.
-- 3D chưa đo trên iPhone. Nếu không mượt thì ảnh hưởng lớn hơn ba việc trên.
+- **A.** Cho bắt đầu viết phần 1, thử hai việc này ở cuối phần 1. Lúc đó cần cho phép một địa chỉ web để thử.
+- **B.** Cho phép một địa chỉ web thử ngay bây giờ. Thử xong mới viết mã.
 
-## Rủi ro nếu không chấp nhận
+AI nghiêng về A nếu R3 và 3D cho kết quả tốt. Hai việc này đã có đường lui: mốc nghỉ báo bằng đổi màu, và có thể tăng thời gian tự khóa của iPhone.
 
-Dừng ở G6 tới khi chủ dự án cho phép một địa chỉ web và thử máy.
+**Rủi ro của A:** nếu hỏng thì phải sửa phần âm báo và giữ sáng màn hình đã viết. Lưu, đồng bộ và 3D không phụ thuộc vào hai việc này.
 
-## Không đổi
+## Nếu chưa chọn
 
-Kết quả trên iPhone thật vẫn chỉ chủ dự án xác nhận được. Không phần nào ghi là đạt trên iPhone khi chưa thử. G8 vẫn cần chủ dự án.
-
-## Nguồn
-
-Mốc “trước G6” do AI đề xuất trong D01, không phải lời chủ dự án, nhưng nằm trong bản chủ dự án đã duyệt.
+G6 chưa đóng, chưa tạo mã sản phẩm.

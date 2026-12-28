@@ -12,8 +12,8 @@ const api = async (path, body) => { const r = await fetch('/api/' + path, { meth
 
 // Trộn hai bên của một plan so với bản chung. Cùng thông số bị đổi ở cả hai thì lấy của máy này.
 export function mergePlan(old, mine, theirs) {
-  const by = (p) => new Map((p?.items || []).map((i) => [i.id, i])), O = by(old), M = by(mine), T = by(theirs), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-  const one = (o, m, t) => { const r = { ...t }; for (const k of new Set([...Object.keys(m), ...Object.keys(t)])) if (!same(m[k], o?.[k])) r[k] = m[k]; return r; };
+  const by = (p) => new Map((p?.items || []).map((i) => [i.id, i])), O = by(old), M = by(mine), T = by(theirs), canon = (v) => (v && typeof v === 'object' ? (Array.isArray(v) ? v.map(canon) : Object.fromEntries(Object.keys(v).sort().filter((k) => v[k] !== undefined).map((k) => [k, canon(v[k])]))) : v), same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b)); // không phụ thuộc thứ tự khóa
+  const one = (o, m, t) => { if (o && m.ex !== o.ex) return m; if (o && t.ex !== o.ex) return t; const r = { ...t }; for (const k of new Set([...Object.keys(m), ...Object.keys(t)])) if (!same(m[k], o?.[k])) r[k] = m[k]; return r; };
   const keep = (id) => { const o = O.get(id), m = M.get(id), t = T.get(id); if (m && t) return one(o, m, t); if (m) return o && same(o, m) ? null : m; return o && same(o, t) ? null : t; };
   const ids = (p) => (p?.items || []).map((i) => i.id), moved = !same(ids(mine).filter((i) => O.has(i)), ids(old).filter((i) => M.has(i)));
   const [a, b] = moved ? [mine, theirs] : [theirs, mine], order = ids(a);

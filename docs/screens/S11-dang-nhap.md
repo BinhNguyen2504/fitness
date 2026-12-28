@@ -3,17 +3,17 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.0, Nháp |
+| Phiên bản, trạng thái | v1.1, Chờ duyệt |
 | Mục đích | Chỉ chủ dự án xem được dữ liệu của mình, đăng nhập một lần trên mỗi máy |
 | Yêu cầu | YC-34 |
-| Mockup | [Đăng nhập](../../design/g3/v1.1/S11-dang-nhap.webp) |
+| Mockup | [Đăng nhập](../../design/g5/v1.1/S11-dang-nhap.webp). Thay mockup G3, vì G3 vẽ trước khi chọn cách đăng nhập |
 | Trong bản thử | Cài đặt, Đăng xuất. Chỉ có giao diện |
 
 ## Điều hướng
 Hiện khi máy chưa từng đăng nhập hoặc đã đăng xuất. Thành công → S01. Không có đường sang màn hình khác, không có đăng ký.
 
 ## Bố cục
-Tên ứng dụng, email, mật khẩu, nút Đăng nhập, một câu “Ứng dụng này chỉ có một tài khoản.” Một cột, tối đa 420 px trên máy tính.
+Tên ứng dụng, “Đăng nhập một lần trên máy này để thấy plan và lịch sử của bạn.”, email, mật khẩu, nút Đăng nhập, một câu “Ứng dụng này chỉ có một tài khoản.” Một cột, tối đa 420 px trên máy tính.
 
 ## Thành phần và tương tác
 | Thành phần | Quy tắc |
@@ -24,7 +24,7 @@ Tên ứng dụng, email, mật khẩu, nút Đăng nhập, một câu “Ứng 
 
 Phiên đăng nhập tự gia hạn. **Hết hạn lúc mất mạng hoặc đang tập không đẩy ra S11:** ứng dụng vẫn dùng dữ liệu trên máy, S12 ghi “Cần đăng nhập lại để đồng bộ”.
 
-Cách xác nhận (email và mật khẩu, hay liên kết gửi qua email) do D06 chốt. Đổi cách thì cập nhật tệp này.
+Dùng email và mật khẩu, lý do ở [D06](../06-architecture.md). Nếu G6 đổi cách thì cập nhật tệp này và mockup.
 
 ## Trạng thái
 | Trạng thái | Hiện |

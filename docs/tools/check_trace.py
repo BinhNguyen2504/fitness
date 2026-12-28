@@ -10,6 +10,11 @@ defs = [c for f in glob.glob('screens/S*.md') for c in re.findall(r'^\| (S\d\d-\
 err += [f'trùng {c}' for c in sorted(set(defs)) if defs.count(c) > 1]
 used = set(re.findall(r'\bS\d\d-\d+\b', tr))
 err += [f'{c} không tồn tại' for c in sorted(used - set(defs))]
+mock = {os.path.basename(f)[:-5] for f in glob.glob('../design/g3/v1.1/*.webp') + glob.glob('../design/g5/v1.1/*.webp')}
+for m in re.finditer(r'^\| (YC-\d\d) \| (.*?) \| .*? \| (.*?) \| (.*?) \|$', tr, re.M):
+    err += [f'{m[1]}: không có bản thiết kế {x}' for x in m[3].split(', ') if x not in mock]
+    if not re.search(rf'^\|.*\b{m[2]} \| \[', tr, re.M): err.append(f'{m[1]}: không có luồng {m[2]}')
+if len(re.findall(r'^\| YC-\d\d \| L\d+ \|', tr, re.M)) != len(set(re.findall(r'\bYC-\d\d\b', d01))): err.append('có YC thiếu cột luồng')
 qc = set(re.findall(r'^### (QC-\d\d)', rd('screens/README.md'), re.M))
 for f in glob.glob('screens/*.md') + ['05-traceability.md']:
     err += [f'{f}: {c} không tồn tại' for c in sorted(set(re.findall(r'QC-\d\d', rd(f))) - qc)]

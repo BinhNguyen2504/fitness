@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.0, Nháp |
+| Phiên bản, trạng thái | v1.1, Chờ duyệt |
 | Mục đích | Thấy mình đã tập đều chưa, bài nào hay bỏ, và mở lại một buổi |
 | Yêu cầu | YC-19, LS-02, LS-03 |
 | Mockup | [iPhone](../../design/g3/v1.1/S09-lich-su.webp), [máy tính](../../design/g3/v1.1/D-S09.webp) |

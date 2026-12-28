@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.0, Nháp |
+| Phiên bản, trạng thái | v1.1, Chờ duyệt |
 | Mục đích | Biết tập bài này thế nào, lỗi nào cần tránh, vùng nào cần giữ, và đã làm được bao nhiêu |
 | Yêu cầu | YC-04, YC-10, YC-14 đến YC-18, LS-04, LS-05 |
 | Mockup | [Khi đang tập](../../design/g3/v1.1/S04-huong-dan.webp), [cả trang](../../design/g3/v1.1/S04-huong-dan-duoi.webp), [Kết quả](../../design/g3/v1.1/S04-ket-qua.webp), [máy tính](../../design/g3/v1.1/D-S04.webp) |
@@ -36,7 +36,7 @@ Phần trống thì ẩn cả tiêu đề. Bản đã sửa ở S07 thay bản g
 
 | Thẻ Kết quả | Quy tắc |
 |---|---|
-| Nhiều rep nhất, hoặc Giữ lâu nhất | Hiệp có số lớn nhất. Bằng nhau thì lấy hiệp nặng hơn, rồi gần hơn |
+| Nhiều rep nhất, hoặc Giữ lâu nhất | Hiệp có số lớn nhất. Bài đổi bên so bằng tổng hai bên, hiện “Trái 5, phải 4”. Bằng nhau thì lấy hiệp nặng hơn, rồi gần hơn |
 | Nặng nhất | Chỉ với bài có tạ. Hiệp nặng nhất, bằng nhau thì nhiều rep hơn |
 | Các lần tập | Mới nhất trước: “23/12, 8 kg” và số từng hiệp. Có mức khác nhau trong một lần thì ghi mức cạnh từng hiệp |
 
@@ -63,5 +63,6 @@ QC-11. Khung 3D đọc “Mô hình Weighted Pull-ups. Cơ chính: xô, cơ cán
 | S04-2 | Trang dài hơn màn hình | Kéo trong khung, rồi kéo ngoài khung | Lần đầu chỉ xoay, lần sau chỉ cuộn |
 | S04-3 | Xem ở thang xám | Nhìn mô hình | Phân biệt được cơ chính, cơ hỗ trợ có sọc và vòng cẩn thận |
 | S04-4 | Đã tập WPU và Archer | Mở Kết quả từng bài | Lịch sử không trộn vào nhau |
+| S04-7 | Không có buổi nào đang tập | Mở Weighted Pull-ups từ Thư viện | Có 3D, Lỗi cần tránh, Vùng cẩn thận, Nhóm cơ, Chuẩn bị, Chuyển động, Cảm nhận |
 | S04-5 | Mở và đóng 10 lần | Đếm khung 3D | Luôn chỉ một, không lỗi |
 | S04-6 | Bật Giảm chuyển động | Mở bài có 3D | Đứng yên, có nút Phát |

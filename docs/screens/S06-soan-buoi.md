@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.0, Nháp |
+| Phiên bản, trạng thái | v1.1, Chờ duyệt |
 | Mục đích | Lập và sửa danh sách bài với thông số, nhanh nhất trên máy tính |
 | Yêu cầu | YC-01, YC-03, YC-21 đến YC-25 |
 | Mockup | [Máy tính](../../design/g3/v1.1/D-S06.webp), [cửa sổ hẹp](../../design/g3/v1.1/D-S06-hep.webp), [iPhone](../../design/g3/v1.1/S06-soan-iphone.webp), [buổi mới](../../design/g3/v1.1/S06-buoi-moi.webp), [H01](../../design/g3/v1.1/H01-hai-noi-sua.webp) |
@@ -28,7 +28,7 @@
 | Trạng thái | “Buổi mới”, “Sửa buổi” | “Chưa lưu” ngay khi có thay đổi |
 | Tên nhóm | Nhóm của bài phía trên, bài đầu là “Bài tập” | Sửa ngay trên dòng nhóm, đổi cho mọi bài liền nhau trong nhóm. Tối đa 30 ký tự |
 | Số hiệp | 3 | QC-02 |
-| Mục tiêu | Mặc định của bài | Rep hoặc giây theo bài, từ và đến |
+| Mục tiêu | Mặc định của bài ([README mục 2](README.md#2-dữ-liệu-dùng-chung)) | Rep hoặc giây theo bài, từ và đến |
 | Tạ hoặc dây | Tạ: mức nhỏ nhất ở S12. Dây: Không dây | Theo loại bài, QC-04. Bài không dùng thì để trống |
 | Nghỉ | 90 giây | Từ và đến. Trống là không đặt, ô ghi “Không” |
 
@@ -42,11 +42,27 @@
 | Lưu | Kiểm tra: có tên, có ít nhất một bài | Ghi xuống máy, tăng phiên bản, xếp hàng gửi | Sửa lại |
 | Phím Tab, Enter | Sang ô kế, ghi số | Bản nháp | |
 
-**Bản nháp** giữ trên máy sau mỗi thay đổi, tới khi Lưu hoặc Bỏ thay đổi. Mở lại đúng buổi đó: “Có bản đang soạn dở” với Soạn tiếp và Bỏ bản dở. Nháp không sang máy khác.
+**Bản nháp** giữ trên máy sau mỗi thay đổi, tới khi Lưu hoặc Bỏ thay đổi. Mở lại đúng buổi đó: “Có bản đang soạn dở” với Soạn tiếp và Bỏ bản dở. Nháp của buổi chưa từng lưu mở lại từ thẻ ở [S01](S01-tap.md). Nháp không sang máy khác.
 
 **H01 — sửa ở hai nơi** hiện khi lưu hoặc gửi lên mà plan đã có phiên bản mới hơn, từ máy khác hoặc do vừa sửa ngay trên máy này trong lúc tập. Nêu tên buổi, thay đổi ở mỗi bên.
-1. **Giữ cả hai thay đổi** (an toàn): lấy bản mới hơn, áp thêm thay đổi của máy này. Cùng một thông số bị đổi ở cả hai bên thì lấy của máy này. Bài bị xóa ở một bên và sửa ở bên kia thì giữ lại.
+1. **Giữ cả hai thay đổi** (an toàn): lấy bản mới hơn, áp thêm thay đổi của máy này. Chi tiết ở bảng dưới.
 2. Chỉ giữ bản kia. 3. Chỉ giữ bản này.
+
+| Hai bên đã làm | Kết quả của Giữ cả hai |
+|---|---|
+| Đổi hai thông số khác nhau của một bài | Có cả hai |
+| Đổi cùng một thông số | Lấy của máy này |
+| Một bên bỏ bài, bên kia không đụng tới | **Bài bị bỏ** |
+| Một bên bỏ bài, bên kia sửa | Giữ bài đã sửa |
+| Một bên thay bài | Lấy trọn thông số của bài mới, không trộn mục tiêu hay tạ của bài cũ. Hai bên cùng thay thì lấy máy này |
+| Một bên đổi thứ tự | Theo bên đã đổi. Cả hai cùng đổi thì theo máy này |
+| Mỗi bên thêm một bài | Có cả hai, đứng sau đúng bài phía trước nó |
+
+So sánh theo giá trị từng trường, không theo thứ tự lưu.
+
+**Chưa trả lời mà đóng ứng dụng:** không mất gì. Thay đổi từ buổi tập trở lại thành thẻ hỏi ở S01, thay đổi từ S06 còn trong bản nháp hoặc hàng gửi và H01 hiện lại khi về S01.
+
+**Plan đã bị xóa** trong lúc tập, hoặc xóa từ máy khác: S08 và S01 không hỏi lưu plan, lịch sử vẫn giữ. Đang soạn ở S06 mà plan bị xóa ở máy khác thì H01 còn hai lựa chọn: “Giữ buổi này với phần tôi sửa” và “Xóa buổi”.
 
 Không hiện khi đang ở S03, chờ tới S01 hoặc S06 (D02).
 
@@ -71,5 +87,9 @@ QC-11. Mỗi ô có nhãn đầy đủ, ví dụ “Nghỉ từ, Weighted Pull-u
 | S06-4 | Đã sửa một số | Hủy | Hỏi lại, Sửa tiếp thì còn nguyên |
 | S06-5 | Đang soạn, đóng trình duyệt | Mở lại buổi đó | Có bản dở để soạn tiếp |
 | S06-6 | Máy tính thêm Ring Ab Rollout, iPhone thay L-Sit Dips | Lưu từ iPhone, Giữ cả hai | Plan có cả hai thay đổi |
+| S06-9 | Đang tập đã thay L-Sit Dips, plan vừa bỏ Passive Hang | Lưu vào plan, Giữ cả hai | Plan không còn Passive Hang, có Ring Dips 3 hiệp |
+| S06-10 | H01 đang mở | Đóng ứng dụng, mở lại | Còn thẻ hỏi, chọn lại được, không mất thay đổi |
+| S06-11 | Plan đổi L-Sit Dips thành 5–20, hôm nay thay bằng Ring Dips | Giữ cả hai | Ring Dips với mục tiêu của Ring Dips |
+| S06-12 | Đang soạn buổi mới, đóng trình duyệt | Mở lại | S01 có thẻ bản nháp, Soạn tiếp còn đủ |
 | S06-7 | Passive Hang có ở ba buổi | Đổi giây ở Upper 1 | Hai buổi kia không đổi |
 | S06-8 | Đang soạn trên máy tính | Thu cửa sổ xuống 390 px | Dữ liệu đang nhập còn nguyên |

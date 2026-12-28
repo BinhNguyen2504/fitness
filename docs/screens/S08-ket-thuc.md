@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.0, Nháp |
+| Phiên bản, trạng thái | v1.1, Chờ duyệt |
 | Mục đích | Biết đã làm được bao nhiêu, tiến bộ chỗ nào, và quyết định giữ thay đổi cho lần sau |
 | Yêu cầu | YC-05, YC-19, YC-20, YC-29, QT-13 đến QT-16 |
 | Mockup | [Không đổi bài](../../design/g3/v1.1/S08-ket-thuc.webp), [có thay đổi](../../design/g3/v1.1/S08-co-thay-doi.webp) |
@@ -21,7 +21,7 @@ Quay lại tập tiếp ở góc trên. Tên buổi. Phần trăm và số phút
 | Thành phần | Quy tắc |
 |---|---|
 | Phần trăm, “25/25 hiệp” | QC-06 |
-| Phút | Từ lúc bắt đầu tới lúc bấm Kết thúc, làm tròn, ít nhất 1 |
+| Phút | Từ lúc bắt đầu tới lúc bấm Kết thúc, làm tròn, ít nhất 1. Kết thúc qua H03 hoặc H04 thì tính tới hiệp cuối |
 | Tiến bộ | QC-07, mỗi bài một dòng, chỉ bài có tiến bộ, theo thứ tự tập |
 | Hôm nay bạn đã đổi | Chỉ hiện khi có thay đổi theo QT-15. Mỗi thay đổi một dòng: “Thay L-Sit Dips bằng Ring Dips, lưu 3 hiệp”, “Thêm Ring Ab Rollout, 3 hiệp”, “Weighted Pull-ups từ 4 thành 5 hiệp”, “Đổi thứ tự bài” |
 | Chỉ hôm nay, Lưu vào plan | Chọn sẵn Chỉ hôm nay |
@@ -40,8 +40,9 @@ Quay lại tập tiếp ở góc trên. Tên buổi. Phần trăm và số phút
 ## Trạng thái
 | Trạng thái | Hiện |
 |---|---|
-| Lần đầu tập buổi này | “Lần đầu tập buổi này, chưa có gì để so.” |
+| Chưa bài nào từng tập, kể cả ở buổi khác | “Lần đầu tập các bài này, chưa có gì để so.” |
 | Không có tiến bộ | “Lần này chưa có bài nào hơn lần trước.” Không nêu bài giảm |
+| Plan đã bị xóa | Không hỏi lưu plan |
 | Mất mạng | “Đã lưu trên máy, sẽ gửi khi có mạng.” |
 | Không ghi được | QC-10, có Thử lại, không ghi “Đã lưu” |
 
@@ -59,5 +60,8 @@ QC-11. Tiêu điểm vào tên buổi khi mở, đọc “Upper 1, 100 phần tr
 | S08-6 | Chỉ khác số rep, có bài bỏ qua | Kết thúc | Không hỏi lưu plan |
 | S08-7 | Vừa chạm Kết thúc buổi | Chạm lần nữa vào cùng chỗ trong 1 giây | S08 vẫn mở |
 | S08-9 | Đang tập, vào sửa plan thêm Ring Ab Rollout | Kết thúc, Lưu vào plan | Hiện H01. Giữ cả hai thì plan có cả hai thay đổi |
+| S08-11 | Thêm Ring Ab Rollout khi tập | Kết thúc, Lưu vào plan, có mạng | Lần sau Upper 1 có bài đó trên cả iPhone và máy tính |
+| S08-12 | Thay L-Sit Dips khi tập | Để nguyên Chỉ hôm nay, Xong | Lịch sử có Ring Dips, plan vẫn là L-Sit Dips, S01 không hỏi lại |
+| S08-13 | Đang tập Upper 1 đã đổi bài, plan bị xóa ở máy khác | Kết thúc | Không hỏi lưu plan, buổi vẫn vào lịch sử |
 | S08-10 | Quay lại tập tiếp, hoàn tác hiệp duy nhất | Kết thúc lại | Lịch sử không còn buổi đó |
 | S08-8 | Quay lại tập tiếp, ghi thêm một hiệp | Kết thúc lại | Một buổi trong lịch sử |

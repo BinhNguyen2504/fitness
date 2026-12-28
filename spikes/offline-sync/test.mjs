@@ -35,6 +35,9 @@ test('Trộn: xóa một bên và sửa bên kia thì giữ lại, xóa một b�
   const r = await d.e((o) => { const c = (f) => { const x = structuredClone(o); f(x); return x; }, ids = (p) => p.items.map((i) => i.id + (i.sets || '')).join();
     return [ids(T.mergePlan(o, c((x) => x.items.splice(1, 1)), c((x) => { x.items[1].sets = 9; }))), ids(T.mergePlan(o, c((x) => x.items.splice(1, 1)), o)), ids(T.mergePlan(o, c((x) => x.items.reverse()), c((x) => x.items.push({ id: 'z', sets: 1 }))))]; }, plan);
   assert.deepEqual(r, ['a4,b9,c2', 'a4,c2', 'c2,z1,b3,a4']); });
+test('Trộn: không phụ thuộc thứ tự trường, thay bài lấy trọn thông số bài mới', async () => {
+  const r = await d.e(() => { const o = { items: [{ id: 'a', ex: 'x', sets: 3 }, { id: 'b', ex: 'y', sets: 2, lo: 8 }] }, flip = { items: o.items.map((i) => Object.fromEntries(Object.entries(i).reverse())) }; return [T.mergePlan(o, flip, { items: [o.items[0]] }).items.length, T.mergePlan(o, { items: [o.items[0], { id: 'b', ex: 'z', sets: 2, lo: 10 }] }, { items: [o.items[0], { ...o.items[1], lo: 5 }] }).items[1]]; });
+  assert.deepEqual(r, [1, { id: 'b', ex: 'z', sets: 2, lo: 10 }]); });
 test('Xóa lan sang máy kia, máy chưa đồng bộ không làm sống lại', async () => { await m.e(async () => { const x = await T.get('session', 's2'); await T.put('session', 's2', x.data, true); }); await m.sync(); await d.sync(); assert.equal((await d.e(() => T.get('session', 's2'))).deleted, true); });
 test('Sửa tiếp trong lúc đang gửi không bị mất', async () => { await d.e(async (x) => { await T.put('settings', 'me', { kg: [3] }); const s = T.sync(); await T.put('settings', 'me', { kg: [3, 8] }); await s; await T.sync(); }); assert.deepEqual((await rows(`select data from docs where kind='settings'`))[0].data, { kg: [3, 8] }); });
 test('Người khác và người chưa đăng nhập không đọc, không ghi được', async () => {

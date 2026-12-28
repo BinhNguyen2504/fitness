@@ -2,54 +2,67 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.0 |
+| Phiên bản | v1.1 |
 | Trạng thái | **Chờ duyệt**, trình cùng [đặc tả màn hình](screens/README.md) |
-| Kiểm tra | `python3 docs/tools/check_trace.py`: mọi mã YC, QT, NT, LS có mặt, mọi mã nghiệm thu dẫn tới đều tồn tại, mọi liên kết mở được |
+| Kiểm tra | `python3 docs/tools/check_trace.py`: mọi mã YC, QT, NT, LS có mặt, mọi mã nghiệm thu, luồng và bản thiết kế dẫn tới đều tồn tại, mọi liên kết mở được |
 
 ## 1. Yêu cầu
 
-| Yêu cầu | Màn hình | Nghiệm thu |
-|---|---|---|
-| YC-01 | S01, S06 | S06-2, S06-3 |
-| YC-02 | S01, S02 | S01-1, S02-1 |
-| YC-03 | S06 | S06-1, S06-2 |
-| YC-04 | S04, S05 | S05-1, S04-4 |
-| YC-05 | S03, S08 | S03-3, S08-1 |
-| YC-06 | S03 | S03-3 |
-| YC-07 | S03 | S03-2, S03-7 |
-| YC-08 | S03 | S03-8, S03-9 |
-| YC-09 | S03 | S03-14, S07-2 |
-| YC-10 | S03, S04 | S04-1 |
-| YC-11 | S03, S10 | S03-5, S03-16, S03-18, S03-21, S10-1 |
-| YC-12 | S01, S03 | S01-2, S01-3, S03-9 |
-| YC-13 | S03 | S03-14, và thử trên máy thật P2 ở [D04](04-prototype.md) |
-| YC-14 | S04, S03 | S04-1, S04-2, S04-5 |
-| YC-15 | S04, S03 | S04-3 |
-| YC-16 | S04, S03 | S04-3 |
-| YC-17 | S05, S04 | S04-4 |
-| YC-18 | S03, S04 | S03-12 |
-| YC-19 | S09, S10, S08 | S09-1, S08-1 |
-| YC-20 | S08, S04 | S08-2, S08-3, S08-4 |
-| YC-21 | S06 | S06-1, S06-2 |
-| YC-22 | S06 | S06-1, S06-2 |
-| YC-23 | S02, S06 | S02-1, S06-2 |
-| YC-24 | S06 | S06-1, S06-2, S06-8 |
-| YC-25 | S06, S12 | S06-2, S06-6, S09-2 |
-| YC-26 | S03 | S03-2 |
-| YC-27 | S03, S12 | S03-8, S12-1 |
-| YC-28 | S03 | S03-10, S03-16, S03-20, S03-22 |
-| YC-29 | S08, S01 | S08-5, S08-6, S01-4 |
-| YC-30 | S03 | S03-11, S03-13 |
-| YC-31 | S01, S03, S12 | S01-5, S01-6, S09-2 |
-| YC-32 | S07, S05 | S07-1, S05-5 |
-| YC-33 | S07 | S07-2 |
-| YC-34 | S11, S12 | S11-1, S11-2, S11-5 |
+Luồng là mục của D02:
+
+| Mã | Luồng | Mã | Luồng |
+|---|---|---|---|
+| L1 | [Chọn buổi, tập, nghỉ, kết thúc](02-ux.md#5-luồng-chính-với-upper-1) | L7 | [Bài tính giây](02-ux.md#bài-tính-giây) |
+| L2 | [Xem hướng dẫn rồi quay lại](02-ux.md#xem-hướng-dẫn-rồi-quay-lại-đúng-chỗ) | L8 | [Sửa thao tác nhầm](02-ux.md#sửa-thao-tác-nhầm) |
+| L3 | [Làm bài khác rồi quay lại](02-ux.md#làm-bài-khác-rồi-quay-lại) | L9 | [Gián đoạn](02-ux.md#gián-đoạn) |
+| L4 | [Đổi bài khi đang tập](02-ux.md#đổi-bài-khi-đang-tập) | L10 | [Soạn buổi trên máy tính](02-ux.md#soạn-buổi-trên-máy-tính) |
+| L5 | [Bắt đầu, kết thúc và buổi nhầm](02-ux.md#bắt-đầu-kết-thúc-và-buổi-nhầm) | L11 | [Đồng bộ](02-ux.md#đồng-bộ) |
+| L6 | [Thời gian nghỉ](02-ux.md#thời-gian-nghỉ) | L12 | [Lần đầu dùng](02-ux.md#lần-đầu-dùng) |
+
+Bản thiết kế là tên tệp trong [design/g3/v1.1](../design/g3/v1.1/). Riêng `S11-dang-nhap` và `S03-nam-ngang` ở [design/g5/v1.1](../design/g5/v1.1/).
+
+| Yêu cầu | Luồng | Màn hình | Bản thiết kế | Nghiệm thu |
+|---|---|---|---|---|
+| YC-01 | L10 | S01, S06 | S01-nhieu-buoi, D-S06 | S06-2, S06-3 |
+| YC-02 | L1 | S01, S02 | S01-chon-buoi, S02-xem-buoi | S01-1, S02-1 |
+| YC-03 | L10 | S06 | D-S06, S06-soan-iphone | S06-1, S06-2 |
+| YC-04 | L2 | S04, S05 | D-S05, S04-huong-dan-duoi | S04-7, S05-1 |
+| YC-05 | L1 | S03, S08 | S03a-dang-tap, S08-ket-thuc | S03-3, S08-1 |
+| YC-06 | L3 | S03 | B01-danh-sach | S03-3 |
+| YC-07 | L6 | S03 | S03c-dang-nghi, S03c-toi-moc | S03-2, S03-7 |
+| YC-08 | L7 | S03 | S03e1-truoc-khi-giu, S03e3-dang-giu | S03-8, S03-9 |
+| YC-09 | L1 | S03 | S03a-dang-tap, S03d-sang-bai-moi | S03-23, S03-14, S07-2 |
+| YC-10 | L2 | S03, S04 | S04-huong-dan | S04-1 |
+| YC-11 | L8 | S03, S10 | S03b-vua-xong, S10-buoi-da-tap | S03-5, S03-16, S03-18, S03-21, S10-1 |
+| YC-12 | L9 | S01, S03 | S01-buoi-do, H03-buoi-cu | S01-2, S01-3, S03-9 |
+| YC-13 | L1 | S03 | S03c-dang-nghi, S03d-chu-lon, S03-nam-ngang | S03-14, S03-26, và thử trên máy thật P2 ở [D04](04-prototype.md) |
+| YC-14 | L2 | S04, S03 | S04-huong-dan, D-S04 | S04-1, S04-2, S04-5 |
+| YC-15 | L2 | S04, S03 | S04-huong-dan | S04-3 |
+| YC-16 | L2 | S04, S03 | S04-huong-dan | S04-3 |
+| YC-17 | L2 | S05, S04 | S05-thu-vien | S04-4 |
+| YC-18 | L1 | S03, S04 | S03-loi-3d, S03-chua-co-3d | S03-12 |
+| YC-19 | L5 | S09, S10, S08 | S09-lich-su, S10-buoi-da-tap | S09-1, S08-1 |
+| YC-20 | L5 | S08, S04 | S08-ket-thuc, S04-ket-qua | S08-2, S08-3, S08-4 |
+| YC-21 | L10 | S06 | D-S06 | S06-1, S06-2 |
+| YC-22 | L10 | S06 | D-S06 | S06-1, S06-2 |
+| YC-23 | L1 | S02, S06 | S02-xem-buoi | S02-1, S06-2 |
+| YC-24 | L10 | S06 | D-S06, S06-soan-iphone | S06-1, S06-2, S06-8 |
+| YC-25 | L11 | S06, S12 | S12-cai-dat, H01-hai-noi-sua | S06-2, S06-6, S06-9, S09-2 |
+| YC-26 | L1 | S03 | S03a-dang-tap, B02-sua-so | S03-2 |
+| YC-27 | L7 | S03, S12 | S03e2-dem-nguoc, S12-cai-dat | S03-8, S12-1 |
+| YC-28 | L4 | S03 | B01b-mo-bai, B03-thay-bai | S03-10, S03-16, S03-20, S03-22, S03-25 |
+| YC-29 | L4 | S08, S01 | S08-co-thay-doi | S08-5, S08-6, S08-11, S08-12, S01-4, S01-7 |
+| YC-30 | L1 | S03 | S03-doi-ben, B02-doi-ben | S03-11, S03-13 |
+| YC-31 | L11 | S01, S03, S12 | S01-chon-buoi, S12-cai-dat | S03-24, S01-5, S01-6, S09-2 |
+| YC-32 | L12 | S07, S05 | S07-them-bai | S07-1, S05-5 |
+| YC-33 | L2 | S07 | S07-sua-bai | S07-2 |
+| YC-34 | L12 | S11, S12 | S11-dang-nhap | S11-1, S11-2, S11-5 |
 
 ## 2. Quy tắc
 
 | Quy tắc | Nơi đặc tả | Nghiệm thu |
 |---|---|---|
-| QT-01, QT-14 | QC-06, S03, S08 | S03-10, S08-1 |
+| QT-01, QT-14 | QC-06, S03, S08 | S03-10, S03-25, S08-1 |
 | QT-02 | QC-06, S03 (B01) | S03-3 |
 | QT-03 | S03 | S03-3 |
 | QT-04, QT-09 | QC-08 | S03-6 |
@@ -62,7 +75,7 @@
 | QT-12 | S03 | S03-11, S03-13 |
 | QT-13 | QC-07 | S08-2, S08-3, S08-4 |
 | QT-15 | S08 | S08-6, S03-20 |
-| QT-16 | S06 (H01), S08 | S06-6, S08-9 |
+| QT-16 | S06 (H01), S08 | S06-6, S06-9, S06-10, S06-11, S08-9 |
 | QT-17 | S07 | S07-2 |
 
 ## 3. Nghiệm thu của D01
@@ -71,11 +84,11 @@
 |---|---|---|---|---|---|
 | NT-01 | S01-1, S02-1 | NT-10 | S06-2 | NT-19 | S11-1, S11-2 |
 | NT-02 | S03-3 | NT-11 | S03-2 | NT-20 | S06-2 |
-| NT-03 | S03-2 | NT-12 | S03-8 | NT-21 | S04-4, S05-1 |
-| NT-04 | S03-8 | NT-13 | S01-4, S08-5 | NT-22 | S03-14 |
-| NT-05 | S04-1 | NT-14 | S08-5, S06-2 | NT-23 | Máy thật, P2 |
+| NT-03 | S03-2 | NT-12 | S03-8 | NT-21 | S04-7 |
+| NT-04 | S03-8 | NT-13 | S08-12, S01-4 | NT-22 | S03-23 |
+| NT-05 | S04-1 | NT-14 | S08-11 | NT-23 | Máy thật, P2 |
 | NT-06 | S03-12 | NT-15 | S08-6 | NT-24 | S04-3 |
-| NT-07 | S01-2, S03-9 | NT-16 | S09-2 | NT-25 | S04-4 |
+| NT-07 | S01-2, S03-9 | NT-16 | S03-24, S09-2 | NT-25 | S04-4 |
 | NT-08 | S08-1 | NT-17 | S07-1, S05-5 | NT-26 | S08-2 |
 | NT-09 | S03-5 | NT-18 | S07-2 | NT-27 | S03-11 |
 
@@ -93,6 +106,7 @@ Các ca nghiệm thu không có trong ba bảng trên kiểm tra trạng thái v
 | QT-13, nhánh hai | G3 v1.1 | Xét kết quả tốt nhất ở cùng mức tạ khi không hơn lần trước | QC-07, S08-4 |
 | Dòng Vừa xong | G3 v1.1 | Thay hàng ô hiệp ở S03d | S03 |
 | Hoàn tác khi bài đã bị thay, bài giây có dây hoặc đổi bên, chạm đúp Bắt đầu, thay về bài gốc, sửa plan khi đang tập | G4 v1.0 | Xem các ca nghiệm thu | S03-16 đến S03-22, S08-9, S08-10 |
+| Trộn H01, thẻ hỏi, máy nằm ngang, sao lưu | G4 v1.1, G5 v1.0 | Xem [review G5 v1.0](reviews/G5-v1.0.md) | S06, S01, S03, S12 |
 | Buổi chưa tải đủ | G3 v1.1 | Báo ở S01 và S12 | S01-6 |
 
 ## 5. Chỗ tài liệu khác bản thử
@@ -101,15 +115,24 @@ Sản phẩm làm theo tài liệu.
 
 | Màn hình | Tài liệu | Bản thử |
 |---|---|---|
-| S01 | Báo buổi chưa tải đủ | Chưa có |
-| S03 (B03) | Báo bài đã có trong buổi | Chưa kiểm tra riêng |
+| Mọi màn hình | Đồng bộ, đăng nhập thật, chờ gửi, báo ở máy khác | Chỉ một máy, không có mạng |
+| S01 | Báo buổi chưa tải đủ, thẻ bản nháp của buổi mới, trạng thái đang tải lần đầu | Chưa có |
+| S01, H03 | Tập tiếp thì không hỏi lại trong 12 giờ | Hỏi lại mỗi lần mở |
+| S03 | Đồng hồ nghỉ dừng khi bắt đầu tính giây | Vẫn chạy ngầm |
+| S03 | Hàng ô cuộn ngang khi trên 8 hiệp | Ô co lại |
+| S03 (B01b) | Bài mới lấy mục tiêu của lần gần nhất | Lấy mặc định của bài |
+| B03 | Báo “Đã có trong buổi”, nhóm “Cùng nhóm lưng” rồi “Bài khác” | Không báo |
 | S04 | Mũi tên xoay mô hình | Chưa có |
-| S06 | Giữ bản nháp, xem trước khác biệt thật ở H01 | Mất nháp khi đóng, H01 giữa hai máy chỉ có giao diện |
-| S07 | Khóa cách tính sau khi đã tập, xóa bài, nhiều ảnh | Chưa có |
-| S09 | Ngày có hai buổi, chờ gửi | Chưa có |
+| S05 | Lọc Không dụng cụ, đọc số bài sau khi lọc | Chưa kiểm tra |
+| S06 | Giữ bản nháp | Mất khi đóng ứng dụng |
+| S07 | Chọn nhóm, ô Lỗi cần tránh, giới hạn và đếm ký tự, hỏi trước khi khôi phục, khóa cách tính sau khi đã tập, xóa bài, nhiều ảnh | Chưa có, một ảnh |
+| S08 | Đóng ở đây rồi mở lại thì vào S01 | Vẫn ở S08 |
+| S09 | Đổi tháng, ngày có hai buổi, chờ gửi, Hay bỏ theo 10 buổi gần nhất | Chỉ tháng 12, Hay bỏ theo tháng |
 | S10 | Xóa một hiệp | Chưa có |
-| S11 | Đăng nhập thật, các lỗi | Chỉ giao diện |
-| S12 | Nạp sao lưu, chặn đăng xuất khi còn mục chờ gửi | Chưa có |
+| S11 | Đăng nhập thật, nút Hiện, các lỗi | Chỉ giao diện |
+| S12 | Nghe thử, Gửi ngay, Tập khi mất mạng, Giới thiệu, nạp sao lưu, chặn đăng xuất khi còn mục chờ gửi, sao lưu có ảnh và cài đặt | Chưa có |
+
+Khác **mockup** đã duyệt: S11 có thêm ô mật khẩu (mockup mới ở design/g5). S03 có thêm bố cục nằm ngang. Các khác biệt của B01, S06, S08 đã ghi ở [D04 mục 5](04-prototype.md).
 
 ## 6. Còn mở
 
@@ -119,4 +142,5 @@ Sản phẩm làm theo tài liệu.
 | O-01 | Hình giải phẫu có dễ chịu khi nhìn hằng ngày không | Dựng 3D bốn bài còn lại |
 | O-02 | Tư thế xoay vai, đẩy vai. Dụng cụ cho Skin The Cat | 3D ba bài đó |
 | O-03 | Người thẩm định nội dung kỹ thuật và vùng cẩn thận | Bỏ dòng “chưa được thẩm định” |
-| O-04 | Cách đăng nhập | D06 đề xuất |
+| O-04 | Cách đăng nhập: đặc tả theo email và mật khẩu | D06 chốt |
+| O-05 | Đổi tạ trong plan thì lần tới điền theo plan hay theo lần trước. Hiện theo lần trước (QT-08) | Không chặn, chờ chủ dự án |

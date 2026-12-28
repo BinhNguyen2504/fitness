@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.0 |
+| Phiên bản | v1.1 |
 | Trạng thái | **Chờ duyệt** |
 | Căn cứ | [D01 v1.2](../01-product.md), [D02 v1.1](../02-ux.md), [D03 v1.1](../03-ui.md), [D04](../04-prototype.md) |
 | Truy vết | [05-traceability.md](../05-traceability.md) |
@@ -32,13 +32,15 @@ Tên trường chỉ để nói chuyện cho thống nhất. Bảng và kiểu l
 
 | Đối tượng | Trường |
 |---|---|
-| **Bài** | mã cố định, tên, tính theo (`rep` hoặc `giây`), tập từng bên (có, không), tạ (`không`, `mỗi tay`, `đeo`), nhận dây (có, không), nhóm, dụng cụ, 3D nếu có, hai lưu ý, lỗi và cách sửa, vùng cẩn thận và lý do, cơ chính, cơ hỗ trợ, chuẩn bị, chuyển động, cảm nhận, ảnh |
+| **Bài** | mã cố định, tên, tính theo (`rep` hoặc `giây`), **mục tiêu mặc định từ và đến**, tập từng bên (có, không), tạ (`không`, `mỗi tay`, `đeo`), nhận dây (có, không), nhóm, dụng cụ, 3D nếu có, hai lưu ý, lỗi và cách sửa, vùng cẩn thận và lý do, cơ chính, cơ hỗ trợ, chuẩn bị, chuyển động, cảm nhận, ảnh |
 | **Bản sửa hướng dẫn** | mã bài, các trường chữ đã sửa. Bản gốc luôn còn nguyên |
 | **Plan** | mã, tên, số phiên bản, danh sách mục có thứ tự |
 | **Mục trong plan** | mã mục, mã bài, tên nhóm, số hiệp, mục tiêu từ và đến, tạ, dây, nghỉ từ và đến |
-| **Buổi tập** | mã, mã plan, tên plan lúc tập, giờ bắt đầu, giờ kết thúc, danh sách mục đã chép từ plan, mỗi mục có các hiệp đã ghi, cờ bỏ qua, cờ đã đóng, mục gốc nếu là bài thay |
-| **Hiệp** | rep hoặc giây (bên phải nếu bài đổi bên), giá trị bên trái, tạ, dây, giờ ghi |
+| **Buổi tập** | mã, mã plan, tên plan lúc tập, giờ bắt đầu, giờ kết thúc, danh sách mục đã chép từ plan, bản plan lúc bắt đầu (dùng cho H01), giờ của hiệp cuối. Mỗi mục có: mã mục trong plan, **số hiệp gốc**, số hiệp hôm nay, các hiệp đã ghi, cờ bỏ qua, cờ đã đóng, mục gốc nếu là bài thay |
+| **Hiệp** | mã, rep hoặc giây (bên phải nếu bài đổi bên), giá trị bên trái, tạ, dây, giờ ghi, giờ sửa cuối, dấu đã xóa |
 | **Cài đặt** | đếm ngược, âm báo, giữ màn hình sáng, mức tạ có sẵn, mức dây có sẵn |
+
+**Mục tiêu mặc định:** bài có sẵn ghi trong dữ liệu bài. Bài tự thêm luôn là 8–12 rep hoặc 20–30 giây, S07 không hỏi, đổi được ở S06.
 
 ## 3. Quy tắc chung
 
@@ -85,7 +87,7 @@ Buổi đang tập không được tính là lần trước. Sửa số điền 
 - Thay về đúng bài gốc thì lấy lại toàn bộ thông số gốc và **không tính là thay đổi**. Nếu bài gốc đang đóng dở thì mở tiếp chính bài đó, gồm các hiệp đã ghi.
 
 ### QC-07 Tiến bộ
-So từng hiệp với hiệp cùng số thứ tự ở lần trước (theo QC-05, mục 1 và 2):
+So từng hiệp với hiệp **cùng số thứ tự** ở lần trước (lần trước chọn theo QC-05, mục 1 và 2). Lần này nhiều hiệp hơn thì các hiệp dư không so với lần trước, chỉ xét ở kết quả tốt nhất:
 
 | Khác biệt | Tính là tiến bộ khi | Cách ghi |
 |---|---|---|
@@ -119,7 +121,7 @@ Chỉ một khung 3D tồn tại cùng lúc. Cơ chính đỏ cam đặc, cơ h�
 - Buổi đang tập chỉ nằm trên máy đang tập. Kết thúc thì vào lịch sử trên máy ngay và xếp hàng gửi lên.
 - Hàng gửi tự chạy khi có mạng và khi mở ứng dụng. Gửi lại nhiều lần không tạo bản trùng, vì mỗi buổi có mã riêng tạo sẵn trên máy.
 - Không ghi được xuống máy (hết chỗ): thanh báo **không tự tắt** “Máy không còn chỗ lưu. Giải phóng bộ nhớ rồi thử lại.” cho tới khi ghi lại được. Dữ liệu trên màn hình giữ nguyên, không báo là đã lưu.
-- Một buổi rời khỏi lịch sử khi được mở lại để tập tiếp. Kết thúc lại với 0 hiệp thì buổi đó mất hẳn (CR-01).
+- Một buổi rời khỏi lịch sử **trên máy đang tập** khi được mở lại để tập tiếp. Nếu bản cũ đã gửi thì máy khác vẫn thấy bản cũ, tới khi buổi được kết thúc lại và gửi đè lên cùng mã. Kết thúc lại với 0 hiệp thì buổi đó mất hẳn (CR-01).
 
 ### QC-11 Dùng được cho mọi người
 - Vùng chạm từ 44 px, nút chính 80 px (66 px khi máy thấp hơn 700 px).
@@ -142,7 +144,15 @@ Hiện 4 giây phía trên nút chính, đọc được bằng trình đọc mà
 
 ### QC-15 Bố cục
 - Dưới 960 px: bố cục iPhone, ba thẻ dưới cùng ở S01, S05, S09. Từ 960 px: thanh trái có thêm Cài đặt. S03, S08 không có trên máy tính.
+- **iPhone nằm ngang** (cao từ 500 px trở xuống): S03 chia hai cột, xem [S03](S03-dang-tap.md). Màn hình khác giữ một cột và cuộn, bảng trượt cao tối đa 96% và cuộn được. Xoay máy không đổi dữ liệu, trạng thái hay đồng hồ.
 - Đổi bố cục khi đang mở màn hình không làm mất dữ liệu đang nhập.
 
 ### QC-16 Quay lại
 Nút quay lại về đúng màn hình trước, giữ vị trí cuộn, từ khóa tìm và bộ lọc. Nút lùi của trình duyệt làm giống nút trên màn hình. Ở S03, lùi tương đương Ra ngoài.
+
+## Lịch sử
+
+| Phiên bản | Ngày | Thay đổi |
+|---|---|---|
+| v1.0 | 2026-12-28 | Bản đầu, 86 ca nghiệm thu |
+| v1.1 | 2026-12-28 | Sửa theo [review v1.0](../reviews/G5-v1.0.md): dây 10 và 30 kg, sao lưu đủ ảnh và chọn khi nạp, quy tắc trộn H01, dữ liệu còn thiếu, máy nằm ngang, S10 và S11 khớp mockup |

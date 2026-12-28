@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.1 |
+| Phiên bản | v1.2 |
 | Trạng thái | **Chờ duyệt** |
 | Căn cứ | [D01 v1.2](01-product.md), [D02 v1.1](02-ux.md), [D03 v1.1](03-ui.md) |
 | Mã nguồn | [prototype/](../prototype/), độc lập với sản phẩm |
@@ -31,7 +31,7 @@ Muốn tự dựng lại từ mã: chạy `npm ci` trong `spikes/3d-body`, rồi
 
 ## 3. Bảng tác vụ thử
 
-Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28. **Chưa có kết quả trên iPhone thật.** Lệnh chạy lại: `node tools/test.mjs` trong `prototype`, 37 kịch bản. Cột Phản hồi ghi ý kiến của agent review, phần còn lại chờ chủ dự án.
+Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28. **Chưa có kết quả trên iPhone thật.** Lệnh chạy lại: `node tools/test.mjs` trong `prototype`, 42 kịch bản. Cột Phản hồi ghi ý kiến của agent review, phần còn lại chờ chủ dự án.
 
 | Mã | Tác vụ | Mong đợi | Quan sát | Phản hồi |
 |---|---|---|---|---|
@@ -58,7 +58,9 @@ Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28.
 | T21 | Mở và đóng hướng dẫn 3D 10 lần, đổi bài 3D | Chỉ còn một khung 3D, không lỗi | Đạt, chưa đo bộ nhớ và nhiệt | Chờ chủ dự án |
 | T22 | Kéo trong khung 3D và ngoài khung | Trong khung chỉ xoay, ngoài khung chỉ cuộn | Đạt, cảm ứng giả lập | Chờ chủ dự án |
 | T23 | Mở trong khung bị hạn chế, có và không có bộ nhớ trình duyệt | 3D vẫn chạy | Đạt | Chờ chủ dự án |
-| T24 | Sửa plan trong lúc đang tập, cuối buổi chọn Lưu vào plan | Hỏi H01, không mất phần vừa sửa (QT-16) | Đạt sau khi sửa lỗi | Review nêu |
+| T24 | Sửa plan trong lúc đang tập, cuối buổi chọn Lưu vào plan | Hỏi H01, không mất phần vừa sửa, bài đã bỏ không sống lại (QT-16) | Đạt sau khi sửa lỗi ở v1.2 | Review nêu hai lần |
+| T25 | Xoay ngang máy ở mọi trạng thái của S03, 844×390, 667×375, 932×430 | Nút chính luôn trong màn hình | Đạt | Review nêu |
+| T26 | Hai buổi cùng chờ hỏi lưu plan, đóng ứng dụng khi H01 đang mở | Đủ thẻ, không mất thay đổi | Đạt | Review nêu |
 
 ### Lỗi tìm thấy khi thử và đã sửa
 
@@ -66,6 +68,7 @@ Môi trường quan sát: Chromium giả lập khung 390×844, ngày 2026-12-28.
 - Vừa gõ tên buổi xong thì lần chạm Hủy hoặc Lưu đầu tiên bị mất.
 - Sửa “Nghỉ từ” rồi nhấn Tab, ô “Nghỉ đến” còn số cũ và ghi đè lại.
 - Sáu lỗi và bảy góp ý ở [review G4 v1.0](reviews/G4-v1.0.md), mỗi lỗi có kịch bản kiểm thử riêng.
+- Một lỗi và bốn góp ý ở [review G4 v1.1](reviews/G4-v1.1.md): “Giữ cả hai” làm bài vừa bỏ sống lại, máy nằm ngang, thẻ hỏi plan.
 
 ## 4. Việc cần thử trên iPhone thật
 
@@ -93,9 +96,12 @@ Cần kèm mẫu iPhone và phiên bản iOS.
 | So với mockup G3 v1.1: B01 thêm dòng “15/25 hiệp, 6/10 bài, 60%”, ô giờ nghỉ để trống ghi “Không”, đơn vị tạ hiện cả ở cửa sổ hẹp, S08 báo thêm “Tốt nhất với 8 kg: 7 rep” theo nhánh hai của QT-13 | Theo [review G3 v1.1](reviews/G3-v1.1.md). Giữ theo prototype |
 | Chạm Upper 1 trên máy tính mở trang xem riêng | Đã ghi ở D03 mục 5 |
 
+Danh sách đầy đủ so với đặc tả ở [bảng truy vết mục 5](05-traceability.md#5-chỗ-tài-liệu-khác-bản-thử).
+
 ## Lịch sử
 
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | v1.0 | 2026-12-28 | Bản đầu, 23 tác vụ thử tự động |
 | v1.1 | 2026-12-28 | Sửa theo [review v1.0](reviews/G4-v1.0.md), thêm cột phản hồi và T24. B01 hiện bài đã bị thay để sửa được hiệp cũ |
+| v1.2 | 2026-12-28 | Sửa theo [review v1.1](reviews/G4-v1.1.md): trộn H01, máy nằm ngang, thẻ hỏi. S11 có ô mật khẩu. Thêm T25, T26 |
