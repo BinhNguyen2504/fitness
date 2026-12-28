@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.3, Chờ duyệt |
+| Phiên bản, trạng thái | v1.4, Chờ duyệt |
 | Mục đích | Lập và sửa danh sách bài với thông số, nhanh nhất trên máy tính |
 | Yêu cầu | YC-01, YC-03, YC-21 đến YC-25 |
 | Mockup | [Máy tính](../../design/g3/v1.1/D-S06.webp), [cửa sổ hẹp](../../design/g3/v1.1/D-S06-hep.webp), [iPhone](../../design/g3/v1.1/S06-soan-iphone.webp), [buổi mới](../../design/g3/v1.1/S06-buoi-moi.webp), [H01](../../design/g3/v1.1/H01-hai-noi-sua.webp) |
@@ -44,7 +44,14 @@
 
 **Bản nháp** giữ trên máy sau mỗi thay đổi, tới khi Lưu hoặc Bỏ thay đổi. Mở lại đúng buổi đó: “Có bản đang soạn dở” với Soạn tiếp và Bỏ bản dở. Nháp của buổi chưa từng lưu mở lại từ thẻ ở [S01](S01-tap.md). Nháp không sang máy khác.
 
-**H01 — sửa ở hai nơi** hiện khi lưu hoặc gửi lên mà plan đã có phiên bản mới hơn, từ máy khác hoặc do vừa sửa ngay trên máy này trong lúc tập. Nêu tên buổi, thay đổi ở mỗi bên, viết như danh sách ở S08.
+**H01 — sửa ở hai nơi** hiện khi có thay đổi **người dùng đã chọn lưu vào plan** mà plan đã có phiên bản mới hơn, từ máy khác hoặc do vừa sửa ngay trên máy này trong lúc tập. Chỉ có ba nguồn:
+1. Lưu ở S06.
+2. Lưu vào plan ở S08, hoặc ở thẻ hỏi của S01.
+3. Một lần lưu trước đó còn trong hàng gửi, lúc gửi lên mới gặp phiên bản mới hơn.
+
+Kết thúc buổi mà không có thay đổi hoặc chọn Chỉ hôm nay thì không tạo H01. Nguồn 3 đang chờ thì vẫn hỏi, và chỉ nêu thay đổi của lần lưu đó, không nêu thay đổi của buổi đã chọn Chỉ hôm nay.
+
+Hộp thoại nêu tên buổi, thay đổi ở mỗi bên, viết như danh sách ở S08.
 
 | Nơi sửa kia | Tiêu đề và nội dung | Lựa chọn 2 | Lựa chọn 3 |
 |---|---|---|---|

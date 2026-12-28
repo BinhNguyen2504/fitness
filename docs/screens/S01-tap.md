@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.3, Chờ duyệt |
+| Phiên bản, trạng thái | v1.4, Chờ duyệt |
 | Mục đích | Biết ngay hôm nay tập gì, chọn buổi trong một chạm |
 | Yêu cầu | YC-01, YC-02, YC-12, YC-25, YC-31, LS-01 |
 | Mockup | [Chọn buổi](../../design/g3/v1.1/S01-chon-buoi.webp), [buổi dở](../../design/g3/v1.1/S01-buoi-do.webp), [nhiều buổi](../../design/g3/v1.1/S01-nhieu-buoi.webp), [trống](../../design/g3/v1.1/S01-trong.webp), [máy tính](../../design/g3/v1.1/D-S01.webp), [H02](../../design/g3/v1.1/H02-xoa-buoi.webp), [H03](../../design/g3/v1.1/H03-buoi-cu.webp) |
@@ -40,7 +40,7 @@ iPhone một cột, thẻ dưới cùng cố định. Máy tính nhiều cột t
 |---|---|---|---|---|
 | Chạm buổi | Luôn được | Mở S02 | Không đổi | |
 | Tập tiếp | Có buổi dở | Mở S03 đúng bài, đúng hiệp, đồng hồ còn chạy | Không đổi | |
-| Chỉ hôm nay | Thẻ hỏi plan | Thẻ mất | Xóa câu hỏi | Không hoàn tác, sửa plan ở S06 |
+| Chỉ hôm nay | Thẻ hỏi plan | Thẻ mất, không mở H01 kể cả khi plan đã đổi ở nơi khác | Xóa câu hỏi, plan không đụng tới | Không hoàn tác, sửa plan ở S06 |
 | Lưu vào plan | Thẻ hỏi plan | Thẻ mất, “Đã lưu thay đổi vào Upper 1.” | Plan nhận thay đổi, tăng phiên bản. Plan đã đổi ở nơi khác thì mở H01 | Như trên |
 | Nhân bản | Máy tính | Bản sao đứng cuối, tên thêm “bản sao” | Tạo plan mới | Xóa |
 | Xóa | Máy tính, hoặc cuối S06 trên iPhone | Mở H02 | Chọn Xóa: bỏ plan, lịch sử giữ nguyên | Không hoàn tác |

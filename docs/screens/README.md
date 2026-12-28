@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.3, áp dụng cho trang này, 12 tệp màn hình và bảng truy vết |
+| Phiên bản | v1.4, áp dụng cho trang này, 12 tệp màn hình và bảng truy vết |
 | Trạng thái | **Chờ duyệt** |
 | Căn cứ | [D01 v1.2](../01-product.md), [D02 v1.1](../02-ux.md), [D03 v1.1](../03-ui.md), [D04 v1.3](../04-prototype.md), [CR-01](../changes/CR-01-buoi-0-hiep.md) |
 | Truy vết | [05-traceability.md](../05-traceability.md) |
@@ -36,12 +36,18 @@ Tên trường chỉ để nói chuyện cho thống nhất. Bảng và kiểu l
 | **Bản sửa hướng dẫn** | mã bài, các trường chữ đã sửa. Bản gốc luôn còn nguyên |
 | **Plan** | mã, tên, số phiên bản, máy sửa lần cuối (iPhone hoặc máy tính, dùng cho H01), danh sách mục có thứ tự |
 | **Mục trong plan** | mã mục, mã bài, tên nhóm, số hiệp, mục tiêu từ và đến, tạ, dây, nghỉ từ và đến |
-| **Buổi tập** | mã, mã plan, tên plan lúc tập, giờ bắt đầu, **ngày theo giờ máy lúc bắt đầu**, giờ kết thúc, danh sách mục đã chép từ plan, bản plan lúc bắt đầu (dùng cho H01), giờ của hiệp cuối. Mỗi mục có: mã mục trong plan, **số hiệp gốc**, số hiệp hôm nay, các hiệp đã ghi, cờ bỏ qua, cờ đã đóng, mục gốc nếu là bài thay |
-| **Hiệp** | mã, rep hoặc giây (bên phải nếu bài đổi bên), giá trị bên trái, tạ, dây, giờ ghi, giờ sửa cuối, dấu đã xóa |
+| **Buổi tập** | mã, mã plan, tên plan lúc tập, giờ bắt đầu, **ngày theo giờ máy lúc bắt đầu**, giờ kết thúc, danh sách mục đã chép từ plan, bản plan lúc bắt đầu (dùng cho H01), giờ của hiệp cuối. Mỗi mục có: mã mục trong plan, **tên và cách tính của bài** chép lúc bài vào buổi, **số hiệp gốc**, số hiệp hôm nay, các hiệp đã ghi, cờ bỏ qua, cờ đã đóng, mục gốc nếu là bài thay |
+| **Hiệp** | mã, rep hoặc giây (bên phải nếu bài đổi bên), giá trị bên trái, tạ, dây, giờ ghi, giờ sửa cuối, **số lần xóa và khôi phục** (0 là chưa xóa, lẻ là đang xóa, chẵn là đang có) |
 | **Cài đặt** | đếm ngược, âm báo, giữ màn hình sáng, mức tạ có sẵn, mức dây có sẵn |
-| **Chỉ có trên một máy** | buổi đang tập, bản nháp của S06, câu hỏi lưu plan còn chờ (thẻ ở S01) |
+| **Chỉ có trên một máy** | buổi đang tập, bản nháp của S06, câu hỏi lưu plan còn chờ (thẻ ở S01), mã tài khoản và email đã đăng nhập trên máy này |
 
 **Mục tiêu mặc định:** bài có sẵn ghi trong dữ liệu bài. Bài tự thêm luôn là 8–12 rep hoặc 20–30 giây, S07 không hỏi, đổi được ở S06.
+
+**Cách tính của bài** gồm ba trường: tính theo, tập từng bên, tạ hoặc dây. Ba trường này **cố định theo mã bài** từ lần lưu đầu tiên, với cả bài có sẵn và bài tự thêm. Cần cách tính khác thì là bài mới, mã mới, lịch sử riêng. Nhờ vậy:
+- Một mã bài có cùng cách tính ở mọi máy, kể cả máy đang mất mạng. Đồng bộ và nạp sao lưu không đổi được nghĩa của số đã ghi.
+- S03, S04, S08, S10 đọc đơn vị, trái phải và loại tải từ bản chép trong buổi, không suy từ bài đang có trong thư viện.
+- QC-05 và QC-07 chỉ so trong cùng mã bài, nên không bao giờ lấy số rep làm số giây.
+- Tên hiện theo bài trong thư viện. Bài đã bị xóa thì dùng tên đã chép.
 
 ## 3. Quy tắc chung
 
@@ -144,6 +150,7 @@ Chỉ một khung 3D tồn tại cùng lúc. Cơ chính đỏ cam đặc, cơ h�
 - Mọi thay đổi khi tập ghi xuống máy **trước khi** màn hình đổi, không chờ mạng.
 - Buổi đang tập chỉ nằm trên máy đang tập. Kết thúc thì vào lịch sử trên máy ngay và xếp hàng gửi lên.
 - Hàng gửi tự chạy khi có mạng và khi mở ứng dụng. Gửi lại nhiều lần không tạo bản trùng, vì mỗi buổi có mã riêng tạo sẵn trên máy.
+- **Phiên đăng nhập hết hạn:** hàng gửi dừng và giữ nguyên, mọi việc trên máy vẫn như thường. Đăng nhập lại từ [S12](S12-cai-dat.md) thì hàng tự gửi tiếp. Không cần đăng xuất, không cần nạp tệp.
 - Không ghi được xuống máy (hết chỗ): thanh báo **không tự tắt** “Máy không còn chỗ lưu. Giải phóng bộ nhớ rồi thử lại.” với nút Thử lại, và “Đóng ứng dụng lúc này sẽ mất phần chưa lưu.” Vẫn tập tiếp được: màn hình sang bước kế, phần chưa lưu giữ trong bộ nhớ tạm. Mỗi thao tác sau và nút Thử lại đều ghi lại toàn bộ phần còn thiếu. Ghi được thì thanh báo mất. Khi còn thanh này, không chỗ nào ghi “Đã lưu”.
 - Một buổi rời khỏi lịch sử **trên máy đang tập** khi được mở lại để tập tiếp. Nếu bản cũ đã gửi thì máy khác vẫn thấy bản cũ, tới khi buổi được kết thúc lại và gửi đè lên cùng mã. Kết thúc lại với 0 hiệp thì buổi đó mất hẳn (CR-01).
 
@@ -152,10 +159,18 @@ Khi hai máy cùng sửa một thứ mà chưa kịp gửi:
 | Thứ được sửa | Kết quả |
 |---|---|
 | Plan | Hỏi H01, không tự ghi đè. Quy tắc ở [S06](S06-soan-buoi.md) |
-| Buổi đã tập | Trộn theo từng hiệp, giữ lần sửa có giờ sửa sau cùng. Hiệp đã xóa không sống lại |
-| Hướng dẫn đã sửa, bài tự thêm | Trộn theo từng ô, giữ lần sửa sau cùng |
+| Buổi đã tập | Trộn theo mã hiệp. Số rep, giây, tạ, dây: giữ lần sửa có giờ sửa sau cùng. Còn hay đã xóa: xem dưới bảng |
+| Hướng dẫn đã sửa, bài tự thêm | Trộn theo từng ô, giữ lần sửa sau cùng. Cách tính không nằm trong phần trộn vì không đổi được |
 | Tạ, dây đang có | Giữ lần sửa sau cùng |
 | Một máy xóa, máy kia sửa | Plan: H01. Buổi đã tập: xóa. Bài tự thêm: giữ bản sửa |
+
+**Hiệp còn hay đã xóa** theo bản có *số lần xóa và khôi phục* lớn hơn, không theo giờ. Xóa hiệp ở S10 rồi chạm Hoàn tác thì mỗi lần tăng số này thêm 1, trên đúng mã hiệp cũ. Vị trí trong mục không đổi. Bỏ một hiệp đã từng gửi, bằng Hoàn tác ở S03 sau khi Quay lại tập tiếp, cũng tính là xóa. Chọn “Lấy bản trong tệp” ở S12 là lần sửa mới, nên hiệp nào đổi giữa còn và đã xóa cũng tăng số này.
+
+| Tình huống với một hiệp | Số ở máy A | Số ở máy B | Kết quả |
+|---|---|---|---|
+| A xóa, B gửi trễ bản cũ, kể cả bản có giờ sửa mới hơn | 1 | 0 | Vẫn xóa |
+| A xóa, B đã nhận, A Hoàn tác | 2 | 1 | Có lại, đúng chỗ, đúng số |
+| Gửi lại lần khôi phục vì mất trả lời | 2 | 2 | Không đổi, không thêm hiệp |
 
 ### QC-11 Dùng được cho mọi người
 - Vùng chạm từ 44 px, nút chính 80 px (66 px khi máy thấp hơn 700 px).
@@ -219,3 +234,4 @@ Các ca nghiệm thu ghi “Upper 1”, “12 buổi mẫu”, “thư viện m�
 | v1.1 | 2026-12-28 | Sửa theo [review v1.0](../reviews/G5-v1.0.md): dây 10 và 30 kg, sao lưu đủ ảnh và chọn khi nạp, quy tắc trộn H01, dữ liệu còn thiếu, máy nằm ngang, S10 và S11 khớp mockup |
 | v1.2 | 2026-12-28 | Theo [review G4 v1.2](../reviews/G4-v1.2.md): QC-05, QC-07 nêu cách đếm khi một bài có nhiều mục trong buổi. S04, S08, S09, S10 thêm ca nghiệm thu |
 | v1.3 | 2026-12-28 | Rà lại sau khi G4 v1.3 được duyệt, bản đầu trình Codex. Danh sách thay đổi ở [mục 7 của bảng truy vết](../05-traceability.md#7-thay-đổi-ở-v13) |
+| v1.4 | 2026-12-28 | Sửa theo [review vòng 1](../reviews/G5-v1.3-r1-e6b537ff9190.md): cách tính cố định theo mã bài, đăng nhập lại khi còn mục chờ gửi, điều kiện mở H01, hoàn tác sau khi máy kia đã nhận xóa. Chi tiết ở [mục 8](../05-traceability.md#8-thay-đổi-ở-v14) |
