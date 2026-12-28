@@ -1,0 +1,61 @@
+# S08 — Kết thúc buổi
+
+## Nhận diện
+| | |
+|---|---|
+| Phiên bản, trạng thái | v1.0, Nháp |
+| Mục đích | Biết đã làm được bao nhiêu, tiến bộ chỗ nào, và quyết định giữ thay đổi cho lần sau |
+| Yêu cầu | YC-05, YC-19, YC-20, YC-29, QT-13 đến QT-16 |
+| Mockup | [Không đổi bài](../../design/g3/v1.1/S08-ket-thuc.webp), [có thay đổi](../../design/g3/v1.1/S08-co-thay-doi.webp) |
+| Trong bản thử | S03, Danh sách, Kết thúc buổi |
+
+## Điều hướng
+- **Vào:** Kết thúc buổi ở S03 hoặc B01, khi đã có ít nhất một hiệp.
+- **Đi:** Xong → S01. Quay lại tập tiếp → S03, cùng buổi, cùng chỗ.
+- Đóng ứng dụng ở đây: buổi đã lưu. Mở lại vào S01, có thẻ hỏi plan nếu chưa trả lời (A3).
+
+## Bố cục
+Quay lại tập tiếp ở góc trên. Tên buổi. Phần trăm và số phút cỡ lớn. “Đã lưu vào lịch sử.” Tiến bộ so với lần trước. Hôm nay bạn đã đổi. Nút Xong cố định ở đáy, phần giữa cuộn.
+
+## Thành phần
+| Thành phần | Quy tắc |
+|---|---|
+| Phần trăm, “25/25 hiệp” | QC-06 |
+| Phút | Từ lúc bắt đầu tới lúc bấm Kết thúc, làm tròn, ít nhất 1 |
+| Tiến bộ | QC-07, mỗi bài một dòng, chỉ bài có tiến bộ, theo thứ tự tập |
+| Hôm nay bạn đã đổi | Chỉ hiện khi có thay đổi theo QT-15. Mỗi thay đổi một dòng: “Thay L-Sit Dips bằng Ring Dips, lưu 3 hiệp”, “Thêm Ring Ab Rollout, 3 hiệp”, “Weighted Pull-ups từ 4 thành 5 hiệp”, “Đổi thứ tự bài” |
+| Chỉ hôm nay, Lưu vào plan | Chọn sẵn Chỉ hôm nay |
+| Nút cuối | “Xong”, “Xong, chỉ hôm nay” hoặc “Xong, lưu vào plan” |
+
+**Số hiệp lưu vào plan (A2):** bài thay nhận số hiệp gốc của bài cũ, trừ khi chủ dự án tự đổi số hiệp hôm nay. Bài bỏ qua không phải thay đổi.
+
+## Tương tác
+| Hành động | Phản hồi | Dữ liệu | Hoàn tác, lặp |
+|---|---|---|---|
+| Kết thúc buổi (trước khi vào) | Hiện S08 | Lưu lịch sử trên máy, xếp hàng gửi | Quay lại tập tiếp |
+| Quay lại tập tiếp | S03 | Buổi rời khỏi lịch sử và thành buổi dở. Giờ bắt đầu giữ nguyên | Kết thúc lại, không tạo bản trùng |
+| Xong | S01 | Có Lưu vào plan thì áp thay đổi, tăng phiên bản plan | QC-01. Sửa plan ở S06 |
+| Xong, khi plan đã đổi ở máy khác | H01 của [S06](S06-soan-buoi.md) | Theo lựa chọn | |
+
+## Trạng thái
+| Trạng thái | Hiện |
+|---|---|
+| Lần đầu tập buổi này | “Lần đầu tập buổi này, chưa có gì để so.” |
+| Không có tiến bộ | “Lần này chưa có bài nào hơn lần trước.” Không nêu bài giảm |
+| Mất mạng | “Đã lưu trên máy, sẽ gửi khi có mạng.” |
+| Không ghi được | QC-10, có Thử lại, không ghi “Đã lưu” |
+
+## Khả năng sử dụng
+QC-11. Tiêu điểm vào tên buổi khi mở, đọc “Upper 1, 100 phần trăm, 47 phút”. Chữ lớn: dòng tiến bộ xuống hàng dưới tên bài.
+
+## Nghiệm thu
+| Mã | Cho trước | Khi | Thì |
+|---|---|---|---|
+| S08-1 | Xong 7/14 hiệp | Kết thúc | 50%, lịch sử ghi 50% |
+| S08-2 | Lần trước WPU hiệp 1 là 8 rep, 8 kg | Lần này 9 rep, 8 kg | “Hiệp 1 hơn 1 rep” |
+| S08-3 | WPU mục tiêu 6–8 | Ghi 11 kg, 5 rep | Không báo nặng hơn |
+| S08-4 | Lần trước 11 kg, từng làm 6 rep với 8 kg | Lần này 7 rep với 8 kg | “Tốt nhất với 8 kg: 7 rep” |
+| S08-5 | Thay L-Sit Dips khi xong 1/3 | Lưu vào plan | Plan có Ring Dips 3 hiệp, thứ tự giữ nguyên |
+| S08-6 | Chỉ khác số rep, có bài bỏ qua | Kết thúc | Không hỏi lưu plan |
+| S08-7 | Vừa chạm Kết thúc buổi | Chạm lần nữa vào cùng chỗ trong 1 giây | S08 vẫn mở |
+| S08-8 | Quay lại tập tiếp, ghi thêm một hiệp | Kết thúc lại | Một buổi trong lịch sử |

@@ -1,0 +1,144 @@
+# S03 — Đang tập
+
+## Nhận diện
+| | |
+|---|---|
+| Phiên bản, trạng thái | v1.0, Nháp |
+| Mục đích | Nhìn hình là biết tập gì, ghi hiệp bằng một chạm, biết đang ở hiệp mấy và đã nghỉ bao lâu |
+| Yêu cầu | YC-05 đến YC-13, YC-26 đến YC-31, LS-04 |
+| Mockup | [S03a](../../design/g3/v1.1/S03a-dang-tap.webp), [S03b](../../design/g3/v1.1/S03b-vua-xong.webp), [S03c](../../design/g3/v1.1/S03c-dang-nghi.webp), [tới mốc](../../design/g3/v1.1/S03c-toi-moc.webp), [S03d](../../design/g3/v1.1/S03d-sang-bai-moi.webp), [trước bài giây](../../design/g3/v1.1/S03d-truoc-bai-giay.webp), [trước khi giữ](../../design/g3/v1.1/S03e1-truoc-khi-giu.webp), [đếm ngược](../../design/g3/v1.1/S03e2-dem-nguoc.webp), [đang giữ](../../design/g3/v1.1/S03e3-dang-giu.webp), [đủ mục tiêu](../../design/g3/v1.1/S03e3-du-muc-tieu.webp), [đổi bên](../../design/g3/v1.1/S03-doi-ben.webp), [lỗi 3D](../../design/g3/v1.1/S03-loi-3d.webp), [chữ lớn](../../design/g3/v1.1/S03d-chu-lon.webp), [B01](../../design/g3/v1.1/B01-danh-sach.webp), [B01b](../../design/g3/v1.1/B01b-mo-bai.webp), [B02](../../design/g3/v1.1/B02-sua-so.webp), [B02 có dây](../../design/g3/v1.1/B02-day.webp), [B03](../../design/g3/v1.1/B03-thay-bai.webp) |
+| Trong bản thử | Upper 1, Bắt đầu tập |
+
+## Điều hướng
+- **Vào:** Bắt đầu tập ở S02, Tập tiếp ở S01, mở ứng dụng khi có buổi dở, Quay lại tập tiếp ở S08.
+- **Đi:** Hướng dẫn → S04, quay lại đúng chỗ. Danh sách → B01. Kết thúc buổi → S08. Ra ngoài → S01, buổi vẫn dở, đồng hồ nghỉ vẫn tính.
+- **Khôi phục khi mở lại:** bài, hiệp, số đang chỉnh, đồng hồ nghỉ. Hiệp giây đang đếm thì không ghi, về trước khi giữ.
+
+## Bố cục
+Không cuộn. Từ trên xuống:
+1. Ra ngoài, “60%” và “15/25 hiệp, 6/10 bài”, Danh sách. Vạch tiến độ.
+2. Khung 3D, chiếm toàn bộ chỗ còn lại, ít nhất 120 px.
+3. Tên bài và nút Hướng dẫn.
+4. Số hiệp cỡ lớn bên trái, đồng hồ nghỉ cùng cỡ bên phải.
+5. Hai lưu ý, hoặc dòng Đã ghi ở S03b.
+6. Hàng ô hiệp, hoặc dòng Vừa xong ở S03d.
+7. Dòng số điền sẵn.
+8. Nút chính, luôn cùng một chỗ.
+
+Đếm ngược và đang giữ: chỉ còn vạch tiến độ, một số rất lớn và nút chính. Không có bản máy tính.
+
+## Trạng thái và nút chính
+
+```mermaid
+stateDiagram-v2
+  [*] --> Tập
+  Tập --> VừaXong: Xong hiệp
+  VừaXong --> Nghỉ: Bắt đầu nghỉ
+  VừaXong --> Tập: Không nghỉ
+  Nghỉ --> VừaXong: Xong hiệp kế
+  Tập --> ĐếmNgược: Bắt đầu, bài giây
+  Nghỉ --> ĐếmNgược: Bắt đầu, bài giây
+  ĐếmNgược --> Tập: Hủy
+  ĐếmNgược --> ĐangGiữ: hết giờ
+  ĐangGiữ --> VừaXong: Dừng
+  VừaXong --> S08: hiệp cuối của buổi
+```
+
+| Trạng thái | Nút chính | Số lớn | Dòng dưới |
+|---|---|---|---|
+| S03a tập | Xong hiệp 2 | Hiệp 2/4 | Số điền sẵn, mục tiêu, lần trước, Sửa |
+| S03b vừa xong | Bắt đầu nghỉ | Xong hiệp 2/4 | Nút phụ “Không nghỉ, sang hiệp 3” hoặc “Không nghỉ, sang Archer Pull-ups” |
+| S03b, hết mọi hiệp | Kết thúc buổi | Xong hiệp 2/2 | “Đã xong tất cả các hiệp của hôm nay.” |
+| S03c nghỉ | Xong hiệp 3 | Hiệp 3/4 và đồng hồ | Như S03a |
+| S03d nghỉ, bài mới | Xong hiệp 1 | “Tiếp theo” và tên bài mới, Hiệp 1/3, đồng hồ | Như S03a |
+| S03e trước khi giữ | Bắt đầu | Hiệp 1/2 | “Giữ 30 giây”, lần trước |
+| Đếm ngược | Hủy, nút viền | 5 đến 1, “Vào tư thế” | Tên bài, hiệp |
+| Đang giữ | Dừng | Số giây đã giữ | Mục tiêu, lần trước. Đủ mục tiêu: nền trắng, “Đã đủ mục tiêu 30 giây” |
+| Mở bài đã đủ hiệp | Sang bài còn thiếu kế tiếp, hoặc Kết thúc buổi | Hiệp 4/4 | “Bài này đã đủ hiệp.” |
+
+**Bài kế tiếp** là bài chưa đủ hiệp, không bị bỏ qua, gần nhất phía sau. Hết phía sau thì quay lại từ đầu. Bài mới chỉ hiện sau khi bấm Bắt đầu nghỉ hoặc Không nghỉ.
+
+## Thành phần
+| Thành phần | Quy tắc |
+|---|---|
+| Hai lưu ý | Mỗi câu tối đa 32 ký tự, lấy bản đã sửa nếu có. Ẩn ở S03b |
+| Ô hiệp | Đã ghi: số rep hoặc giây, đổi bên ghi “5/4” trái trước. Hiện tại: viền trắng. Chưa làm: viền xám. Trên 8 hiệp thì cuộn ngang, ô hiện tại luôn trong tầm nhìn |
+| Hàng ô ở S03d | Thay bằng dòng “Vừa xong 4/4, Weighted Pull-ups” với Sửa, Hoàn tác, vì bài mới chưa có hiệp nào |
+| Dòng Đã ghi | “Đã ghi 7 rep, 8 kg”, Sửa, Hoàn tác |
+| Số điền sẵn | QC-05. Dòng này là một nút, mở B02 |
+| Đồng hồ nghỉ | QC-08, chỉ hiện sau khi bấm Bắt đầu nghỉ. Mốc theo bài vừa tập, không theo bài sắp tập |
+
+## Tương tác
+| Hành động | Điều kiện | Phản hồi | Dữ liệu | Hoàn tác, lặp |
+|---|---|---|---|---|
+| Xong hiệp | S03a, c, d, bài rep | Âm ngắn, sang S03b, ô hiệp có số | Thêm hiệp với số điền sẵn. Đồng hồ nghỉ dừng | Hoàn tác tới khi ghi hiệp kế. QC-01 |
+| Bắt đầu nghỉ | S03b | Đồng hồ chạy từ 0:00 | Lưu giờ bắt đầu nghỉ | QC-01 |
+| Không nghỉ | S03b | Sang hiệp hoặc bài kế, không có đồng hồ | | QC-01 |
+| Hoàn tác | Ngay sau khi ghi, ở S03b, c, d | Về lúc trước khi ghi | Bỏ hiệp vừa ghi, trả lại bài, số điền sẵn và đồng hồ nghỉ trước đó | Một bước |
+| Sửa ở dòng Đã ghi, Vừa xong, hoặc chạm ô đã ghi | Có hiệp đã ghi | B02 | Bấm Xong mới đổi | Mở lại B02 |
+| Bắt đầu, bài giây | S03e | Đếm ngược theo S12, mỗi giây cuối một âm ngắn. Đặt 0 thì tính ngay | Đồng hồ nghỉ dừng khi bắt đầu tính giây | Hủy: không ghi, đồng hồ nghỉ còn nguyên |
+| Dừng | Đang giữ | S03b với số giây làm tròn xuống, ít nhất 1 | Thêm hiệp | Sửa nếu dừng trễ |
+| Dừng, bài đổi bên | Giữ xong bên trái | Nút thành Bắt đầu bên phải | Giữ tạm bên trái, chưa thành hiệp | Hoàn tác bỏ bên trái |
+| Hướng dẫn | Trừ lúc đếm ngược và đang giữ | S04 | Không đổi | |
+
+## B01 — Danh sách bài
+Tên buổi, Đổi bài, “15/25 hiệp, 6/10 bài, 60%”, danh sách bài, Kết thúc buổi. Mỗi dòng: hình nhỏ, tên, vạch, “2/4” hoặc “Bỏ qua”. Bài đang mở có viền trắng, bài đủ hiệp mờ đi. Mục đã đóng (QC-06) không hiện.
+
+| Hành động | Kết quả |
+|---|---|
+| Chạm bài | Mở bài đó ở hiệp kế tiếp. Bài đang bỏ qua thì bỏ dấu. Đồng hồ nghỉ giữ nguyên |
+| Đổi bài | Mở B01b |
+| Kết thúc buổi | Đã có hiệp: lưu, sang S08. Chưa có hiệp: bỏ buổi, về S01, “Buổi chưa ghi hiệp nào nên không lưu.” (CR-01) |
+
+## B01b — Đổi bài hôm nay
+“Chạm một bài để thay, bỏ qua hoặc đổi số hiệp. Cuối buổi mới hỏi có lưu vào plan không.” Danh sách có tay kéo. Chạm một bài thì mở ra và tự cuộn vào tầm nhìn.
+
+| Hành động | Điều kiện | Dữ liệu |
+|---|---|---|
+| Thay bài | Bài chưa đủ hiệp | Mở B03. Chưa có hiệp: thay tại chỗ, cùng số hiệp. Đã có hiệp: QC-06 (A2) |
+| Bỏ qua, Không bỏ qua | Bài chưa đủ hiệp | Đặt cờ. Đang mở bài đó thì sang bài kế tiếp |
+| Số hiệp hôm nay | | Từ số hiệp đã ghi đến 20 |
+| Kéo, Lên, Xuống | | Đổi thứ tự. Bài đang mở không đổi |
+| Thêm bài | | B03, thêm cuối danh sách, nhóm “Thêm hôm nay”, 3 hiệp, nghỉ 90 giây |
+| Xong | | Về thẳng S03 |
+
+Bài mới lấy mục tiêu, tạ, dây theo lần gần nhất tập bài đó, chưa có thì theo mặc định của bài. Giờ nghỉ lấy của bài cũ.
+
+## B02 — Sửa kết quả
+Tiêu đề “Hiệp 2, chưa ghi” hoặc “Sửa hiệp 1, Archer Pull-ups”. Dòng “Lần trước”. Số rep hoặc giây với − và +, chạm số để gõ. Bài đổi bên có hai hàng Trái, Phải. Bài có tạ: Không tạ, các mức ở S12, Khác, với chú thích “Tổng số tạ đeo.” hoặc “Số kg mỗi tay.”. Bài có dây: Không dây, các mức ở S12, “Dây trợ lực, số kg là lực đỡ của dây.” Xong lưu, Hủy bỏ. Nút Xong nằm cao hơn vị trí nút chính của S03 để không chạm nhầm.
+
+Với hiệp chưa ghi, B02 chỉ đổi số điền sẵn của hiệp đó. Sửa hiệp đã ghi không đổi đồng hồ nghỉ.
+
+## B03 — Chọn bài
+Ô tìm, nhóm “Cùng nhóm lưng” rồi “Bài khác”, xếp theo tên. Bài đang thay không hiện. Bài đang có trong buổi vẫn chọn được, có dòng “Đã có trong buổi”. Đang dở thì ghi “Đã làm 1/3 hiệp, phần này vẫn giữ. Bài mới nhận 2 hiệp còn lại.” Cách tìm như ô tìm ở [S05](S05-thu-vien.md). Không có kết quả: “Không có bài nào khớp.”
+
+## Trạng thái khác
+| Trạng thái | Hiện |
+|---|---|
+| 3D đang tải, lỗi, chưa có | QC-09 |
+| Mất mạng | Không báo, mọi việc như thường |
+| Chuyển ứng dụng, khóa máy, đóng ứng dụng | QC-08, phần Khôi phục ở trên |
+| Không lưu được xuống máy | QC-10 |
+| Bài đã bị xóa khỏi thư viện | Vẫn tập được với tên và thông số đã chép |
+
+## Khả năng sử dụng
+QC-11. Đọc khi đổi trạng thái: “Xong hiệp 2 trên 4. Đã ghi 7 rep, 8 kg.” Nút chính đứng đầu thứ tự đọc sau tên bài và số hiệp. Đổi màu ở mốc luôn kèm chữ.
+
+## Nghiệm thu
+| Mã | Cho trước | Khi | Thì |
+|---|---|---|---|
+| S03-1 | Upper 1, 25 hiệp, không sửa số | Tập từ S01 tới khi đóng S08 | Đúng 55 chạm, 100% |
+| S03-2 | Lần trước WPU hiệp 2 là 7 rep, 8 kg | Tới hiệp 2, chạm Xong hiệp | Ghi 7 rep, 8 kg, đồng hồ không tự chạy |
+| S03-3 | WPU 2/4, sang L-Sit Dips | Quay lại WPU | Hiệp 3/4, hai hiệp cũ còn nguyên |
+| S03-4 | Vừa chạm Xong hiệp | Chạm lần nữa trong 1 giây | Không có gì xảy ra |
+| S03-5 | Đang nghỉ 1:10, chạm Xong hiệp | Hoàn tác | Hiệp mất, đồng hồ chạy tiếp từ khoảng 1:10 |
+| S03-6 | Nghỉ 90–120 giây | Để tới 1:30 rồi 2:00 | Đổi màu và nhãn ở cả hai mốc, không tự chuyển việc |
+| S03-7 | Đang nghỉ 0:30, khóa máy 60 giây | Mở lại | Khoảng 1:30 |
+| S03-8 | Passive Hang, mục tiêu 30 | Bắt đầu, chờ 5 giây, giữ 33 giây, Dừng | Đảo màu ở giây 30, ghi 33, có Sửa |
+| S03-9 | Đang giữ | Đóng ứng dụng, mở lại | Hiệp chưa ghi, về trước khi giữ |
+| S03-10 | L-Sit Dips xong 1/3 | Thay bằng Ring Dips | Ring Dips 0/2, tổng vẫn 25, vẫn 10 bài |
+| S03-11 | Archer, lần trước trái 4, phải 4 | Chạm Xong hiệp | Ghi 4/4, tính một hiệp |
+| S03-12 | 3D lỗi | Mở WPU | Ảnh tĩnh, Thử lại, Xong hiệp dùng được |
+| S03-13 | Bài tự thêm, tính giây, đổi bên | Giữ trái 20, phải 18 | Một hiệp “20/18” |
+| S03-14 | Cỡ chữ gốc 23 px, máy 390×844 | Đi qua S03a đến S03d | Không tràn, khung 3D từ 300 px |
+| S03-15 | Chưa ghi hiệp nào | Kết thúc buổi | Về S01, không có trong lịch sử |
