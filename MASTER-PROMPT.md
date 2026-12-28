@@ -36,6 +36,8 @@ Mục tiêu tham khảo là giúp tôi biết hôm nay tập gì, xem lần trư
 
 ## 3. Quy trình làm việc và duyệt
 
+> **Áp dụng cho dự án fitness từ G4.** Theo [quyết định ủy quyền mới nhất](docs/APPROVALS.md), OpenAI Codex review độc lập và có thể duyệt thay chủ dự án tại các điểm dừng dưới đây, gồm từng phần G7. Claude Code triển khai và sửa theo kết quả review. Các yêu cầu về bằng chứng, thử thiết bị thật và các việc cần chủ dự án cho phép riêng vẫn giữ nguyên.
+
 Làm tuần tự G1 đến G8. Mỗi cổng là một điểm dừng. Câu trả lời khảo sát, phản hồi góp ý và việc chọn hướng thiết kế đều không tự động duyệt cả cổng. Không xem sự im lặng là đồng ý.
 
 Khi trình duyệt, ghi rõ phiên bản, đường dẫn, thay đổi so với lần trước, cách kiểm tra, điểm còn mở và câu lệnh duyệt cụ thể, ví dụ `Duyệt G4 v1.2`. Nếu cần sửa, cập nhật bản nháp rồi trình lại. Có thể duyệt từng màn hình nhưng chỉ đóng cổng khi đủ toàn bộ phạm vi.

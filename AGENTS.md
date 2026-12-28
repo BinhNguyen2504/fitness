@@ -9,4 +9,5 @@ Quy trình bắt buộc nằm trong [MASTER-PROMPT.md](MASTER-PROMPT.md). Trư�
 Yêu cầu của chủ dự án từ 2026-12-28:
 
 - Commit và push thẳng lên `main`. Không tách nhánh, không mở pull request.
-- Việc duyệt cổng đang được ủy quyền cho một agent review độc lập. Phạm vi và ngoại lệ nằm trong [docs/APPROVALS.md](docs/APPROVALS.md).
+- Từ G4, Claude Code triển khai và bàn giao. OpenAI Codex review độc lập, yêu cầu sửa hoặc duyệt thay chủ dự án, kể cả từng phần G7. Đọc quyết định mới nhất trong [nhật ký duyệt](docs/APPROVALS.md).
+- Claude chỉ chuyển cổng sau khi có bản duyệt đúng phiên bản và phạm vi. Khi Codex đã duyệt thay, không cần xin duyệt lại. Nếu còn vấn đề chỉ chủ dự án quyết định được, dừng riêng phần phụ thuộc và tiếp tục các việc độc lập được phép.

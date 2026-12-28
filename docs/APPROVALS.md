@@ -33,3 +33,12 @@ Cách áp dụng:
 
 - Từ G4 trở đi chỉ chủ dự án duyệt. Agent review chỉ còn góp ý, không duyệt thay.
 - G2 và G3 giữ kết quả duyệt thay ở bảng trên. Chủ dự án chưa tự xác nhận hai cổng này và đổi được bất kỳ lúc nào.
+
+### Ủy quyền lại cho Codex từ G4
+
+**2026-12-28 · Có hiệu lực sau quyết định dừng ủy quyền ở trên.** Chủ dự án giao cho OpenAI Codex quyền review độc lập và duyệt thay từ G4, gồm từng phần G7. Giữ nguyên kết quả G1–G3. Việc giao quyền tự nó chưa duyệt thêm cổng nào.
+
+- Claude Code triển khai, kiểm thử, sửa lỗi và bàn giao phiên bản kèm commit. Claude không tự duyệt. Codex đối chiếu yêu cầu, kiểm tra độc lập và quyết định trong phạm vi đã chốt. Không bên nào duyệt sản phẩm do chính mình triển khai.
+- **Cần sửa** thì Claude sửa và bàn giao lại. **Đủ điều kiện** thì Codex ghi DUYỆT THAY, cổng, phiên bản, phạm vi, commit và liên kết báo cáo trong `docs/reviews/` vào nhật ký này. Claude được tiếp tục theo đúng phạm vi đã duyệt, không cần chủ dự án xác nhận lại. Nếu thay đổi nội dung đã duyệt, kiểm tra lại phần bị ảnh hưởng.
+- Codex tự xử lý những gì có thể xác minh hoặc quyết định theo yêu cầu hiện hành. Khi thiếu thông tin chỉ chủ dự án cung cấp được, chỉ dừng phần phụ thuộc và nêu rõ việc cần xác nhận. Không suy đoán kết quả iPhone thật, cảm nhận cá nhân hay kết quả thẩm định chuyên môn.
+- Giữ các ngoại lệ cần chủ dự án cho phép riêng khi thay đổi yêu cầu đã chốt ở G1, công khai ứng dụng, phát sinh chi phí, tạo tài khoản, cấp khóa hoặc có nguy cơ mất dữ liệu. Chủ dự án có thể thay đổi quyết định bất cứ lúc nào.

@@ -7,9 +7,9 @@ Cập nhật: 2026-12-28
 - **Đã duyệt:** G1, [D01 v1.2](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), ngày 2026-12-28.
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
-- **Cổng hiện tại:** G4, [D04 v1.2](04-prototype.md), **chờ chủ dự án duyệt**. Đã sửa hết lỗi của [review v1.1](reviews/G4-v1.1.md). Lần review lại v1.2 bị ngắt giữa chừng nên chưa có kết luận.
+- **Cổng hiện tại:** G4, [D04 v1.2](04-prototype.md), **cần Claude sửa** G4-01 và G4-02 theo [review Codex](reviews/G4-v1.2.md). Chưa đóng G4.
 - **Đã soạn sẵn, chưa duyệt:** G5 [D05 v1.1](screens/README.md), G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
-- **Cách duyệt:** chủ dự án tự duyệt từ G4. Ủy quyền cho agent review đã dừng, xem [APPROVALS](APPROVALS.md).
+- **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Việc vừa làm
 
@@ -24,17 +24,17 @@ Cập nhật: 2026-12-28
 - Môi trường cloud được thêm quyền truy cập `moveatlas-3d.pages.dev`, chủ dự án đã đồng ý.
 - Từ 2026-12-28 mọi thứ commit và push thẳng lên `main`. Nhánh `claude/vibrant-rubin-ojjnxw` đã merge, chỉ giữ để link cũ còn mở được.
 
-## Chờ chủ dự án, không chặn việc hiện tại
+## Quyết định và việc cần xác nhận sau
 
-1. Xem lại các bước đã duyệt thay, đổi được bất cứ lúc nào. Cách ghi kg với bài hai tạ (UX-09), cần trước G5.
+1. Codex giữ quy ước UX-09 của G2 cho G5. Bài hai tạ ghi kg mỗi tay, bài đeo tạ ghi tổng kg đeo thêm. Chủ dự án có thể đổi.
 2. Thử bản bấm được trên iPhone theo [danh sách ngắn](04-prototype.md#4-việc-cần-thử-trên-iphone-thật). Nhìn hình giải phẫu lộ cơ, xương cả buổi có dễ chịu không, cần trả lời trước khi dựng 3D bốn bài còn lại.
-3. M-07: mẫu iPhone và phiên bản iOS, cần trước G4.
+3. M-07: cần mẫu iPhone và phiên bản iOS khi thử trên máy thật theo D01.
 4. Tư thế xoay vai và đẩy vai, dụng cụ cho Skin The Cat, cần trước khi dựng ba bài này.
 5. M-12: chủ dự án duyệt G1 mà không chọn đổi thứ tự, nên giữ thứ tự gốc của Upper 1.
 
 ## Việc tiếp theo
 
-1. Dừng ở G4, chờ chủ dự án. Sau khi G4 được duyệt mới trình G5 v1.1.
+1. Claude sửa phần lịch sử và thành tích S04 theo [G4-01 và G4-02](reviews/G4-v1.2.md), thêm kiểm thử và bàn giao lại. Codex kiểm tra bản sửa, ghi kết luận. Chỉ trình G5 sau khi G4 được duyệt.
 2. Sau G5 mới trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
 3. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
 4. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.

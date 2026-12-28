@@ -33,7 +33,7 @@ Phần 1 đến 4 không cần tài khoản nào, trừ địa chỉ web để t
 1. Ghi danh sách mã yêu cầu và màn hình trước khi viết.
 2. Kiểm thử quy tắc, toàn ứng dụng, ảnh so với mockup.
 3. Ghi `docs/qa/phan-N.md`: đã chạy gì, kết quả, sai lệch, chưa thử gì.
-4. Agent review độc lập duyệt theo ủy quyền. Kết quả máy thật luôn để riêng, chờ chủ dự án.
+4. Codex review độc lập và duyệt từng phần theo [phạm vi ủy quyền](APPROVALS.md). Kết quả máy thật luôn để riêng, chờ chủ dự án.
 5. Không sửa đặc tả cho khớp với lỗi. Muốn đổi thì viết `docs/changes/`.
 
 ## 4. Tiêu chí 3D, chốt trước khi đo
