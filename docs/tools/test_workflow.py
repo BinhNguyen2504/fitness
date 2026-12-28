@@ -101,6 +101,15 @@ class WorkflowTest(unittest.TestCase):
         self.tool("decide", "APPROVED", s["target_commit"], ok=False)
         self.assertEqual((self.repo / "docs/APPROVALS.md").read_text(), "demo")
 
+    def test_trial_cutoff(self):
+        from datetime import datetime
+        from runpy import run_path
+        check_trial = run_path(str(ROOT / "docs/tools/workflow.py"))["check_trial"]
+        check_trial(datetime.fromisoformat("2026-12-29T09:59:59+00:00"))
+        for timestamp in ["2026-12-29T10:00:00+00:00", "2026-12-29T17:00:01+07:00"]:
+            with self.assertRaises(SystemExit):
+                check_trial(datetime.fromisoformat(timestamp))
+
     def test_stop_after_g8(self):
         for gate in ["G4", "G5", "G6", *(f"G7-{n}" for n in range(1, 8)), "G8"]:
             self.decide(self.submit(gate), "APPROVED")

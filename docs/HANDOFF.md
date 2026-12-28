@@ -14,6 +14,8 @@ Cập nhật: 2026-12-28
 
 ## Điều phối hiện tại
 
+Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tech stack](TECH-STACK.md) phân biệt phần đã chốt với đề xuất cần xét ở G6. Lịch thử dừng trước 17:00 ngày 29/12/2026 giờ Việt Nam theo [quy trình](COLLABORATION.md). Khi tổng kết, đối chiếu các lượt bàn giao, thời gian chờ, lỗi tái mở và kết quả kiểm thử với lịch sử hai dịch vụ. Commit trên main không chứng minh tác vụ theo lịch đã chạy.
+
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quyết định này chưa duyệt G5.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”

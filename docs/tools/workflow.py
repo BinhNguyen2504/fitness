@@ -12,6 +12,11 @@ LOG = "docs/APPROVALS.md"
 GATES = ["G4", "G5", "G6", *(f"G7-{n}" for n in range(1, 8)), "G8"]
 DECISIONS = ["APPROVED", "CHANGES_REQUESTED", "NEED_OWNER", "NEED_EXPERT"]
 LIMIT = 3
+TRIAL_END = datetime.fromisoformat("2026-12-29T17:00:00+07:00")
+
+
+def check_trial(now):
+    require(now < TRIAL_END, "Đã hết thời gian chạy thử. Dừng tác vụ tự động.")
 
 
 def git(*args):
@@ -58,6 +63,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
+    sub.add_parser("check-trial", help="Kiểm tra hạn của phiên chạy theo lịch")
     submit = sub.add_parser("submit")
     submit.add_argument("gate", choices=GATES)
     submit.add_argument("version")
@@ -65,6 +71,10 @@ def main():
     decide.add_argument("decision", choices=DECISIONS)
     decide.add_argument("target_commit")
     args = parser.parse_args()
+    if args.command == "check-trial":
+        check_trial(datetime.now(timezone.utc))
+        print("Còn trong thời gian chạy thử tới", TRIAL_END.isoformat())
+        return
     s = read_state()
     head = git("rev-parse", "HEAD")
     marker = git("log", "-1", "--format=%H", "--", STATE)

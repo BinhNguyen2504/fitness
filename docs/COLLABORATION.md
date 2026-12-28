@@ -2,12 +2,16 @@
 
 [WORKFLOW.json](WORKFLOW.json) cho biết ai cần làm tiếp. [APPROVALS.md](APPROVALS.md) lưu quyền duyệt và các bản đã duyệt. Mỗi bên kiểm tra theo lịch riêng. Một commit lẻ chưa có tín hiệu bàn giao không phải yêu cầu duyệt. Mọi lần gửi đều dùng một lần push thường, không force, không tạo PR.
 
+## Hạn thử nghiệm
+
+Hai lịch dùng giờ Việt Nam. Phiên theo lịch chạy `python3 docs/tools/workflow.py check-trial` khi bắt đầu, trước khi quyết định và trước khi push. Từ 17:00 ngày 29/12/2026, lệnh kết thúc với mã khác 0 và phiên phải dừng. Không tự gia hạn. Đây là kiểm tra giờ ở cấp quy trình, không tắt công tắc của dịch vụ. Kiểm tra riêng công tắc Active và History trên Claude, đặc biệt nếu tác vụ dừng cần kết nối máy cá nhân.
+
 ## Thiết lập Claude Code Cloud một lần
 
 Trong [Scheduled Tasks](https://claude.ai/code/routines), tạo một tác vụ mới cho `BinhNguyen2504/fitness`, nhánh `main`, dùng môi trường phát triển hiện tại. Chọn **Schedule → Hourly** và xác nhận tác vụ có thể push lên main. Dán đoạn sau vào prompt, lưu rồi chọn **Run now** cho lần đầu. Chỉ chạy một tác vụ Claude cho repo này.
 
 ```text
-Bạn là Claude Code, developer của BinhNguyen2504/fitness. Làm việc trực tiếp trên main. Fetch origin main, dùng đúng bản mới nhất, đọc CLAUDE.md và docs/COLLABORATION.md. Chạy python3 docs/tools/workflow.py status. Nếu actor khác CLAUDE thì thoát, không ghi gì. Nếu đến lượt, xử lý đúng một lượt theo mục “Claude thực hiện”. Tự kiểm thử, bàn giao bằng submit, push cả hai commit cùng lúc lên main, rồi dừng. Không tự duyệt, không force push, không sửa quy tắc điều phối hoặc báo cáo Codex. Không triển khai công khai, tạo tài khoản, dùng dịch vụ trả phí, cấp khóa hoặc thao tác có nguy cơ mất dữ liệu. Khi vướng việc chỉ chủ dự án quyết định được, ghi bằng chứng để Codex xem xét và chuyển đúng người. Tất cả dữ liệu công khai chỉ dùng ví dụ.
+Bạn là Claude Code, developer của BinhNguyen2504/fitness. Làm việc trực tiếp trên main. Fetch origin main, dùng đúng bản mới nhất, đọc CLAUDE.md và docs/COLLABORATION.md. Kiểm tra python3 docs/tools/workflow.py check-trial ngay khi nhận bản mới, trước submit và trước push. Nếu lệnh thất bại thì dừng ngay. Chạy python3 docs/tools/workflow.py status. Nếu actor khác CLAUDE thì thoát, không ghi gì. Nếu đến lượt, xử lý đúng một lượt theo mục “Claude thực hiện”. Tự kiểm thử, bàn giao bằng submit, push cả hai commit cùng lúc lên main, rồi dừng. Không tự duyệt, không force push, không sửa quy tắc điều phối hoặc báo cáo Codex. Không triển khai công khai, tạo tài khoản, dùng dịch vụ trả phí, cấp khóa hoặc thao tác có nguy cơ mất dữ liệu. Khi vướng việc chỉ chủ dự án quyết định được, ghi bằng chứng để Codex xem xét và chuyển đúng người. Tất cả dữ liệu công khai chỉ dùng ví dụ.
 ```
 
 Giới hạn sử dụng áp dụng cho cả hai dịch vụ. Nếu tài khoản bật mua thêm lượt tự động, tắt tùy chọn đó nếu chỉ muốn dùng hạn mức sẵn có. Không cần lưu khóa API trong GitHub.
@@ -28,7 +32,7 @@ Giới hạn sử dụng áp dụng cho cả hai dịch vụ. Nếu tài khoản
 
 ## Codex thực hiện
 
-1. Chỉ review khi `READY_FOR_REVIEW`. Kiểm tra `target_commit` là cha trực tiếp của commit bàn giao và phần chênh lệch chỉ gồm WORKFLOW và HANDOFF. Đọc báo cáo trước từ lịch sử, so sánh toàn bộ phạm vi thay đổi. Dùng [checklist](REVIEW-CHECKLIST.md), tự chạy các kiểm thử phù hợp và kiểm tra lại từng lỗi. Phân biệt dữ liệu thật, giả lập, phần chưa thử và giả định chuyên môn.
+1. Chỉ review khi `READY_FOR_REVIEW`. Kiểm tra `target_commit` là cha trực tiếp của commit bàn giao và phần chênh lệch chỉ gồm WORKFLOW và HANDOFF. Đọc báo cáo trước từ lịch sử, so sánh toàn bộ phạm vi thay đổi. Đọc [skill điều phối](../.agents/skills/independent-review/SKILL.md) cùng các skill được chỉ định. Dùng [checklist](REVIEW-CHECKLIST.md), tự chạy các kiểm thử phù hợp và kiểm tra lại từng lỗi. Phân biệt dữ liệu thật, giả lập, phần chưa thử và giả định chuyên môn.
 2. Viết báo cáo mới tại `new_report` do lệnh status trả về. Dòng đầu theo mẫu `# G4 v1.3 · CHANGES_REQUESTED` với đúng cổng, phiên bản, kết luận. Ghi SHA đầy đủ, phạm vi, bằng chứng, lỗi theo mức độ, bước tái hiện, điều kiện đạt và việc tiếp theo. Không chỉnh sửa mã sản phẩm. Cập nhật HANDOFF và mục lục. Nếu duyệt, đồng bộ các dòng trạng thái tài liệu ở một lần cập nhật sau nếu cần, giữ nguyên nội dung đã duyệt tại SHA được ghi.
 3. Chạy `python3 docs/tools/workflow.py decide KET_LUAN SHA_DAY_DU` trước khi commit, thay hai tham số bằng giá trị thực tế. Khi duyệt, lệnh thêm một dòng vào nhật ký. Kiểm tra diff và `python3 docs/tools/check_trace.py`. Ghi báo cáo, trạng thái, bàn giao, mục lục và nhật ký nếu có trong cùng một commit, push theo mục trên. Nếu dùng kết nối GitHub, tạo một commit có cha BASE và chỉ cập nhật main khi SHA hiện hành vẫn bằng BASE.
 4. Nếu gặp lỗi hạ tầng tạm thời, không tiêu hao vòng review, không ghi duyệt. Lượt sau kiểm tra lại. Khi không có thay đổi, không thêm commit hay gửi thông báo.

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.3 |
-| Trạng thái | **Chờ duyệt**, đã sửa G4-01 và G4-02 của [review Codex v1.2](reviews/G4-v1.2.md) |
+| Trạng thái | **Đã duyệt thay** bởi Codex, [vòng 2 trên Chromium](reviews/G4-v1.3-r2-2e6f281f252a.md). Chưa xác nhận iPhone thật |
 | Căn cứ | [D01 v1.2](01-product.md), [D02 v1.1](02-ux.md), [D03 v1.1](03-ui.md) |
 | Mã nguồn | [prototype/](../prototype/), độc lập với sản phẩm |
 | Bản mở được | [Tập, bản thử](https://claude.ai/artifact/GB93kzLFtEANssMgFsdXoR), chỉ tài khoản chủ dự án mở được |

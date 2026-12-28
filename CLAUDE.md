@@ -1,5 +1,11 @@
 # Hướng dẫn cho AI
 
+## Hạn chạy thử của tác vụ tự động
+
+Chỉ áp dụng cho phiên do lịch kích hoạt. Dừng trước **17:00 ngày 29/12/2026 giờ Việt Nam** (10:00 UTC). Khi bắt đầu, trước khi chốt lượt và ngay trước mỗi push, kiểm tra bằng `python3 docs/tools/workflow.py check-trial`. Nếu lệnh thất bại hoặc đã đến hạn, kết thúc lượt ngay, không nhận việc, không ghi lên GitHub và không tự gia hạn. Phiên thủ công theo yêu cầu của chủ dự án không phụ thuộc lịch này.
+
+## Khởi động phiên
+
 Quy trình bắt buộc nằm trong [MASTER-PROMPT.md](MASTER-PROMPT.md). Trước khi làm việc, đọc:
 
 - [docs/README.md](docs/README.md): mục lục và phiên bản có hiệu lực
