@@ -5,7 +5,9 @@ const bad = (why) => { throw new BadFile(why); };
 const obj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const int = (v, lo, hi = Number.MAX_SAFE_INTEGER) => Number.isInteger(v) && v >= lo && v <= hi;
 const num = (v, lo, hi) => typeof v === 'number' && v >= lo && v <= hi;
-const str = (v, max = 80) => typeof v === 'string' && v.length > 0 && v.length <= max;
+// Postgres không nhận ký tự rỗng và nửa ký tự (surrogate đứng lẻ).
+const plain = (s) => !s.includes('\u0000') && !/\p{Surrogate}/u.test(s);
+const str = (v, max = 80) => typeof v === 'string' && v.length > 0 && v.length <= max && plain(v);
 const calc = (c) => Array.isArray(c) && c.length === 3 && ['rep', 'giây'].includes(c[0]) && typeof c[1] === 'boolean' && str(c[2]);
 const uniq = (l) => new Set(l).size === l.length;
 // null là chưa đặt, giống như thiếu trường.
@@ -23,7 +25,40 @@ const shape = {
   override: (d) => fields(d.f),
   settings: (d) => fields(d.f),
 };
-const MAX = 200000; // cùng mức với bảng docs
+
+// Mức của mỗi tài liệu: số byte UTF-8 khi Postgres viết jsonb ra chữ, đúng phép đo octet_length(data::text) ở bảng docs.
+// Không đo bằng độ dài chuỗi JavaScript (một chữ Việt là 1 đến 3 byte) hay pg_column_size (máy không tính lại được).
+export const MAX = 200000;
+const DEEP = 32, utf8 = new TextEncoder();
+// Postgres viết số dưới dạng đủ chữ số, không dùng số mũ như JavaScript: 1e+21 thành 1 và 21 số 0.
+const digits = (n) => { const [, sign, a, b = '', e] = /^(-?)(\d+)(?:\.(\d+))?(?:e([+-]\d+))?$/.exec(JSON.stringify(n)); if (!e) return JSON.stringify(n).length; return sign.length + (e > 0 ? Math.max(+e + 1, a.length + b.length) : 2 + b.length - e); };
+// Trả về Infinity khi Postgres không nhận được: ký tự hỏng, hoặc lồng quá sâu.
+export function size(v, deep = 0) {
+  if (deep > DEEP) return Infinity;
+  if (v === null || v === undefined) return 4;
+  if (typeof v === 'string') return plain(v) ? utf8.encode(JSON.stringify(v)).length : Infinity;
+  if (typeof v === 'number') return digits(v);
+  if (typeof v === 'boolean') return v ? 4 : 5;
+  // Postgres viết ": " và ", " có dấu cách.
+  const parts = Array.isArray(v) ? v.map((x) => size(x, deep + 1)) : Object.keys(v).filter((k) => v[k] !== undefined).map((k) => size(k) + 2 + size(v[k], deep + 1));
+  return 2 + parts.reduce((a, b) => a + b, 0) + 2 * Math.max(0, parts.length - 1);
+}
+export const fits = (data) => size(data) < MAX;
+
+// Cách tính cố định theo mã bài (D05 mục 2). Mỗi tài liệu cho biết vài điều không được đổi:
+// mã bài có cách tính nào, và mục hay hiệp đã ghi thuộc bài nào, cách tính nào.
+const facts = (d) => {
+  if (d.kind === 'exercise') return d.data?.calc ? [[`bài ${d.id}`, d.data.calc]] : [];
+  if (d.kind !== 'session' || !Array.isArray(d.data?.items)) return [];
+  return d.data.items.filter((i) => i?.calc).flatMap((i) => { const own = [i.ex, i.calc], done = Array.isArray(i.done) ? i.done : []; return [[`bài ${i.ex}`, i.calc], ...(done.length ? [[`mục ${d.id}/${i.id}`, own]] : []), ...done.map((s) => [`hiệp ${d.id}/${s.id}`, own])]; });
+};
+// Điều đầu tiên trong tệp trái với chính tệp đó hoặc với known, null nếu không có. known là tài liệu trên máy, buổi đang tập,
+// và bài có sẵn của ứng dụng ở dạng { kind: 'exercise', id, data: { calc } }. Mục đã xóa vẫn được so.
+export function clash(docs, known = []) {
+  const F = new Map(); for (const d of docs) for (const [k, v] of facts(d)) { const t = JSON.stringify(v); if (F.has(k) && F.get(k) !== t) return k; F.set(k, t); }
+  for (const d of known) for (const [k, v] of facts(d)) if (F.has(k) && F.get(k) !== JSON.stringify(v)) return k;
+  return null;
+}
 
 // Trả về { docs, local, img } đã đọc xong, ảnh đã đổi ra byte. Sai một chỗ thì ném lỗi, không trả về phần nào.
 export function readBackup(file, appv) {
@@ -36,7 +71,7 @@ export function readBackup(file, appv) {
   for (const x of [...f.docs, ...f.local]) if (obj(x) && obj(x.data) && int(x.data.v, appv + 1)) throw new NewerFile();
   f.docs.forEach((x, n) => {
     if (!obj(x) || !Object.hasOwn(shape, x.kind) || !str(x.id) || typeof x.deleted !== 'boolean' || !obj(x.data) || !int(x.data.v, 1) || !shape[x.kind](x.data)) bad(`mục ${n + 1}`);
-    const t = JSON.stringify(x.data); if (t.length >= MAX || t.includes('\\u0000')) bad(`mục ${n + 1} không gửi được`); // Postgres không nhận ký tự rỗng
+    if (!fits(x.data)) bad(`mục ${n + 1} không gửi được`);
   });
   // Buổi đang tập không bao giờ nằm trong tệp, nên cũng không nhận từ tệp.
   f.local.forEach((x, n) => { if (!obj(x) || !str(x.id) || !/^(draft|ask)(:.+)?$/.test(x.id) || !obj(x.data)) bad(`mục trên máy ${n + 1}`); });
@@ -46,5 +81,6 @@ export function readBackup(file, appv) {
     return { id: i.id, type: i.type, bytes: Uint8Array.from(s, (c) => c.charCodeAt(0)).buffer };
   });
   if (!uniq(f.docs.map((x) => `${x.kind}/${x.id}`)) || !uniq(f.local.map((x) => x.id)) || !uniq(img.map((i) => i.id))) bad('trùng mã');
+  const k = clash(f.docs); if (k) bad('cách tính không khớp: ' + k);
   return { docs: f.docs.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })), local: f.local.map(({ id, data }) => ({ id, data })), img };
 }

@@ -18,7 +18,8 @@ const union = (a, b, f) => { const m = new Map(a.map((i) => [i.id, i])); for (co
 // vì chỉ máy đã tập buổi đó mới mở lại và kết thúc lại được. fin là số lần đã kết thúc.
 export function mergeSession(a, b) {
   const frame = ({ items, ...o }) => o, top = (x, y) => (x.fin !== y.fin ? (x.fin > y.fin ? x : y) : text(x) >= text(y) ? x : y), h = top(frame(a), frame(b));
-  const item = (p, q) => { const { done: d, ...x } = p, { done: e, ...y } = q; return { ...top(x, y), done: union(d, e, mergeSet) }; };
+  // Hiệp đã ghi không được đổi sang bài hay cách tính khác. Mục chưa có hiệp thì đổi bài được.
+  const item = (p, q) => { const { done: d, ...x } = p, { done: e, ...y } = q, t = top(x, y); for (const [i, l] of [[x, d], [y, e]]) if (l.length && !same([i.ex, i.calc], [t.ex, t.calc])) throw new Error('cách tính khác nhau trên cùng một mục'); return { ...t, done: union(d, e, mergeSet) }; };
   return { ...h, items: union(a.items, b.items, item) };
 }
 // Mục ngoài khung của lần kết thúc sau cùng chỉ hiện khi còn hiệp chưa xóa. Dấu xóa vẫn nằm trong dữ liệu để trộn.
@@ -55,10 +56,13 @@ export function settle(kind, mine, theirs) {
 // "Lấy bản trong tệp" khi nạp sao lưu là một lần sửa mới của người dùng, nên phải thắng bản đang có ở mọi máy.
 export function takeFile(kind, cur, file, now) {
   if (kind === 'plan') return file;
-  if (kind !== 'session') return { ...file, f: Object.fromEntries(Object.entries(file.f).map(([k, v]) => [k, { ...v, ed: stamp(now, Math.max(v.ed, cur.f[k]?.ed || 0)) }])) };
-  const fin = Math.max(cur.fin, file.fin) + 1, sets = (l) => new Map(l.flatMap((i) => i.done.map((s) => [s.id, s]))), C = sets(cur.items), F = sets(file.items);
+  // Ô chỉ có ở bản đang có thì đặt về null (chưa đặt) kèm giờ mới, vì thiếu ô thì bản cũ ở máy khác sẽ đưa nó trở lại.
+  if (kind !== 'session') return { ...file, f: Object.fromEntries([...new Set([...Object.keys(cur.f), ...Object.keys(file.f)])].map((k) => [k, { ...(file.f[k] || { v: null }), ed: stamp(now, Math.max(file.f[k]?.ed || 0, cur.f[k]?.ed || 0)) }])) };
+  // Mục thuộc khung cuối của tệp nhận fin, mục khác nhận fin - 1. Cả hai đều lớn hơn mọi số ở bản đang có, nên thông số trong tệp thắng,
+  // mà mục đã rời khung không quay lại khung.
+  const fin = Math.max(cur.fin, file.fin) + 2, sets = (l) => new Map(l.flatMap((i) => i.done.map((s) => [s.id, s]))), C = sets(cur.items), F = sets(file.items);
   const flip = (s, want) => (alive(s) === want ? s.x : s.x + 1);
-  const items = file.items.map((i) => ({ ...i, fin, done: i.done.map((s) => { const c = C.get(s.id); return { ...s, ed: stamp(now, Math.max(s.ed, c?.ed || 0)), x: flip(c && c.x > s.x ? c : s, alive(s)) }; }) }));
+  const items = file.items.map((i) => ({ ...i, fin: i.fin === file.fin ? fin : fin - 1, done: i.done.map((s) => { const c = C.get(s.id); return { ...s, ed: stamp(now, Math.max(s.ed, c?.ed || 0)), x: flip(c && c.x > s.x ? c : s, alive(s)) }; }) }));
   // Hiệp chỉ có ở bản đang có thì thành đã xóa, để bản cũ ở máy khác không đưa nó trở lại.
   for (const i of cur.items) { const gone = i.done.filter((s) => !F.has(s.id)).map((s) => ({ ...s, x: flip(s, false) })); if (!gone.length) continue; const t = items.find((j) => j.id === i.id); if (t) t.done = [...t.done, ...gone].sort(byPlace); else items.push({ ...i, done: gone }); }
   return { ...file, fin, items: items.sort(byPlace) };

@@ -11,7 +11,8 @@ create table docs (
   owner   uuid not null default auth.uid(),
   kind    text not null check (kind in ('plan','session','exercise','override','settings')),
   id      text not null check (length(id) between 1 and 80),
-  data    jsonb not null check (pg_column_size(data) < 200000),
+  -- Cùng phép đo với size() trong check.js, nên máy biết trước mục nào sẽ bị từ chối. Đổi mức thì đổi cả hai nơi.
+  data    jsonb not null check (octet_length(data::text) < 200000),
   version int  not null default 1,
   op      uuid not null,
   ops     jsonb not null default '{}',   -- 20 lần ghi gần nhất và phiên bản mỗi lần tạo ra

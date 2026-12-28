@@ -12,7 +12,7 @@ PLAYWRIGHT=$(npm root -g)/playwright node test.mjs    # hai máy, Chromium và P
 
 Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi xóa, không đụng cơ sở dữ liệu có sẵn.
 
-## Kết quả ngày 2026-12-29, bản v1.2: 15/15 và 47/47 đạt, Chromium
+## Kết quả ngày 2026-12-29, bản v1.3: 23/23 và 55/55 đạt, Chromium
 
 | Tình huống | Kết quả |
 |---|---|
@@ -39,6 +39,14 @@ Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi x
 | Mục hỏng ở cuối tệp, mục mới hơn, có buổi đang tập trong tệp (G6-01) | Từ chối ngay lúc xem trước. Mọi kho và máy chủ y như trước, kể cả sau khi tải lại và đồng bộ |
 | Lỗi ở từng lệnh ghi khi đang nạp (G6-01) | Hủy trọn. Hết lỗi thì nạp được |
 | Lấy bản trong tệp khi máy có bài mà tệp không có (G6-04) | Bài đó không hiện ở cả hai máy, dấu xóa còn trong dữ liệu |
+| Xuất tệp từ bản vừa khôi phục, sửa, lấy lại tệp đó, ba vòng (G6-04) | Hai máy vẫn chỉ có bài trong khung, kể cả bài chưa tập. Dấu xóa còn |
+| Tệp đổi đơn vị, từng bên hoặc loại tải, ở buổi đang có hay buổi mới (G6-06) | Từ chối trọn. Hai máy vẫn 8 rep. Chỉ đổi tên thì nạp được |
+| Như trên, so với buổi đang tập, phần chưa ghi, bài vừa tới sau lúc xem trước | Từ chối trọn |
+| Như trên, máy chưa đồng bộ nên chưa biết | Bản trên máy chủ không đổi, mục khác vẫn gửi |
+| Tệp quanh ngưỡng 200.000 byte, chữ Việt và 3.000 trường (G6-07) | 199.999 byte thì nhận và gửi được. Từ 200.000 thì từ chối trọn, buổi ghi sau đó gửi được |
+| Tệp vừa mức nhưng gộp với bản đang có thì vượt | Xem trước nêu mục đó. Chọn lấy thì không ghi gì, giữ bản đang có thì nạp được phần còn lại |
+| Hai máy cùng sửa, trộn xong thì vượt mức | Mục đó nằm lại, mục khác vẫn gửi và kéo. Rút ngắn thì hết |
+| Máy và Postgres cùng đo kích thước, 400 tài liệu ngẫu nhiên | Cùng một số |
 | Giao dịch ghi bị hủy, **giả lập** (S03-33) | Giữ trong bộ nhớ tạm, ghi lại được thì đủ |
 | Như trên với **buổi đang tập**, thử lại hoặc ghi hiệp kế tiếp (G6-02) | Đủ hai hiệp, đúng thứ tự sau khi tải lại. Không vào đồng bộ hay bản sao lưu |
 | Kết thúc buổi khi không ghi được (G6-02) | Buổi dở còn nguyên. Ghi được lại thì vào lịch sử đúng một lần |
@@ -50,6 +58,8 @@ Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi x
 | Trộn ba bản, 3.000 bộ ngẫu nhiên | Mọi thứ tự cho cùng kết quả |
 
 Một buổi 25 hiệp chiếm 6,8 KB trong Postgres.
+
+Máy chủ thử trước v1.3 ghép thân yêu cầu theo từng mảnh mà không đặt bảng mã, nên chữ Việt nằm đúng ranh giới mảnh bị vỡ khi nội dung dài. Lỗi chỉ ở phần giả lập, đã sửa.
 
 ## Phá thử
 
@@ -88,6 +98,17 @@ Mười sáu lớp thêm ở v1.2, chạy trên bản sao. Bỏ lớp nào cũng
 
 Lần phá đầu có bốn lớp không ca nào bắt được, đã thêm bốn ca. Phần kiểm tra tệp thử bằng 38 kiểu hỏng trong `merge.test.mjs`, không nằm trong bảng này.
 
+Hai mươi tám lớp ở v1.3, cũng trên bản sao. Bỏ lớp nào cũng có ca hỏng:
+
+| Nhóm | Các lớp đã bỏ thử |
+|---|---|
+| Khung của buổi khi lấy bản trong tệp | Không tăng mục ngoài khung như mục trong khung. Mục ngoài khung vẫn thắng số cũ. Ô chỉ có ở bản đang có về `null` |
+| Cách tính | So trong tệp, với máy, với buổi đang tập, với phần chưa ghi. So lại trong giao dịch. So theo mã mục, theo mã hiệp. Bỏ qua mục của bản mới hơn. Trộn từ chối khi mâu thuẫn |
+| Phép đo | Byte UTF-8, số dạng mũ, dấu cách, ký tự hỏng, lồng sâu, phép đo ở bảng, mức ở bảng |
+| Nơi chặn kích thước | Đọc tệp, sau gộp, nạp lại bản y hệt, ứng dụng lưu, sau trộn khi đồng bộ |
+| Hàng gửi | Mục bị từ chối không chặn mục khác. Không báo xong khi còn mục nằm lại. Lỗi trộn không làm hỏng cả lượt |
+| Máy chủ thử | Bảng mã của thân yêu cầu |
+
 Bộ ngẫu nhiên cũng tìm ra một lỗi thật trong bản viết đầu: bỏ bài chưa có hiệp ngay lúc trộn làm ba máy có thể ra kết quả khác nhau. Nay chỉ ẩn lúc hiển thị (`shown`).
 
 ## Chưa chứng minh
@@ -100,3 +121,4 @@ Bộ ngẫu nhiên cũng tìm ra một lỗi thật trong bản viết đầu: b
 - Màn hình đang mở giữ bản cũ trong lúc bản mới được kéo về, rồi lưu. Quy tắc cho G7 ở [D06A mục 12](../../docs/06-architecture.md#12-rủi-ro-còn-lại), R14.
 - Mất một phần dữ liệu mà không ai sửa mục đã mất thì chưa tự nhận ra. Xem [D06A mục 8](../../docs/06-architecture.md#8-sao-lưu-và-khôi-phục).
 - Đếm ảnh thiếu trong tệp sao lưu.
+- So cách tính trong tệp với thư viện có sẵn của ứng dụng. Hàm đã nhận danh sách bài, mã thử không có thư viện.

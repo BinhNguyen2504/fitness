@@ -1,12 +1,12 @@
 // Kho trên máy: mỗi tài liệu giữ dữ liệu, phiên bản gốc và mã lần ghi còn chờ gửi.
 import { mergePlan, same, settle, shown, stamp, takeFile } from './merge.js';
-import { BadFile, NewerFile, readBackup } from './check.js';
+import { BadFile, NewerFile, clash, fits, readBackup } from './check.js';
 const APPV = 1; // số cấu trúc dữ liệu mà bản ứng dụng này hiểu
 const open = () => new Promise((ok, no) => { const r = indexedDB.open('tap', 1); r.onupgradeneeded = () => ['docs', 'meta', 'local', 'img'].forEach((s) => r.result.createObjectStore(s)); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const db = await open(), STORES = ['docs', 'meta', 'local', 'img'];
 // Chỉ trả về khi giao dịch đã ghi xong, nên màn hình không báo "đã ghi" trước khi thật sự ghi.
-// Lỗi ở bất cứ bước nào cũng hủy cả giao dịch. Lệnh đã xếp hàng trước chỗ lỗi không tự bị hủy, phải gọi abort.
-const tx = (mode, f) => new Promise((ok, no) => { const t = db.transaction(STORES, mode, { durability: 'strict' }), s = (n) => t.objectStore(n); let r, why; t.oncomplete = () => ok(r); t.onabort = () => no(why || t.error || new Error('không ghi được')); try { f(s('docs'), s('meta'), (v) => { r = v; }, s); } catch (e) { why = e; t.abort(); } });
+// Lỗi ở bất cứ bước nào cũng hủy cả giao dịch. Lệnh đã xếp hàng trước chỗ lỗi không tự bị hủy, phải gọi abort. Tham số cuối của f để hủy từ trong hàm chờ.
+const tx = (mode, f) => new Promise((ok, no) => { const t = db.transaction(STORES, mode, { durability: 'strict' }), s = (n) => t.objectStore(n); let r, why; t.oncomplete = () => ok(r); t.onabort = () => no(why || t.error || new Error('không ghi được')); try { f(s('docs'), s('meta'), (v) => { r = v; }, s, (e) => { why = e; t.abort(); }); } catch (e) { why = e; t.abort(); } });
 const key = (k, id) => `${k}/${id}`, uuid = () => crypto.randomUUID();
 const read = (store, k) => tx('readonly', (d, m, out, s) => { s(store).get(k).onsuccess = (e) => out(e.target.result); });
 export const all = (store = 'docs') => tx('readonly', (d, m, out, s) => { s(store).getAll().onsuccess = (e) => out(e.target.result); });
@@ -38,7 +38,8 @@ export const flush = async () => {
 const current = async (store) => { const m = new Map((await all(store)).map((x) => [store === 'docs' ? key(x.kind, x.id) : x.id, x])); for (const w of wait.values()) if (w.store === store) { if (w.v === undefined) m.delete(w.k); else m.set(w.k, { ...m.get(w.k), ...w.v }); } return [...m.values()]; };
 export const get = async (kind, id) => { const d = await read('docs', key(kind, id)), w = wait.get(`docs|${key(kind, id)}`); return w ? { ...d, ...w.v } : d; };
 const writable = async (kind, id) => { if ((await read('docs', key(kind, id)))?.data?.v > APPV) throw new Error('cần cập nhật ứng dụng'); };
-const doc = (kind, id, data, deleted = false) => hold('docs', key(kind, id), { kind, id, data, deleted, op: uuid() });
+// Bản vượt mức của máy chủ bị chặn ngay ở đây, trước khi vào bộ nhớ tạm, vì ghi rồi thì không bao giờ gửi được.
+const doc = (kind, id, data, deleted = false) => { if (!fits(data)) throw new Error('quá lớn'); return hold('docs', key(kind, id), { kind, id, data, deleted, op: uuid() }); };
 export const put = async (kind, id, data, deleted) => { await writable(kind, id); doc(kind, id, data, deleted); return flush(); };
 // Chỉ có trên máy này: buổi đang tập, bản nháp, câu hỏi lưu plan. Không bao giờ gửi.
 const local = (id, data) => hold('local', id, data === undefined ? undefined : { id, data });
@@ -48,9 +49,11 @@ export const kept = async (id) => (await current('local')).find((x) => x.id === 
 export const finish = async (id, data) => { await writable('session', id); doc('session', id, data); local('live'); return flush(); };
 export const addImg = (id, type, bytes) => { hold('img', id, { id, type, bytes }); return flush(); };
 
-async function api(path, body) { const r = await fetch('/api/' + path, { method: body ? 'POST' : 'GET', headers: { 'x-user': token || '' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error(r.status === 401 ? 'cần đăng nhập lại' : r.status); return r.json(); }
+// Máy chủ hoặc bước trộn không nhận chính mục này: để riêng nó lại, mọi mục khác vẫn đi tiếp.
+class Refused extends Error {}
+async function api(path, body) { const r = await fetch('/api/' + path, { method: body ? 'POST' : 'GET', headers: { 'x-user': token || '' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(8000) }); if (r.status === 422) throw new Refused((await r.json()).e); if (!r.ok) throw new Error(r.status === 401 ? 'cần đăng nhập lại' : r.status); return r.json(); }
 
-export const conflicts = new Map(), outdated = new Set();
+export const conflicts = new Map(), outdated = new Set(), refused = new Map();
 const change = (x, f) => tx('readwrite', (d) => { const k = key(x.kind, x.id); d.get(k).onsuccess = (e) => d.put({ kind: x.kind, id: x.id, ...f(e.target.result) }, k); });
 const clean = (r) => ({ base: r.version, data: r.data, deleted: r.deleted, dirty: false });
 
@@ -75,11 +78,13 @@ async function push(x) {
     // Người dùng có thể sửa tiếp trong lúc gửi: chỉ xóa dấu chờ khi vẫn là lần ghi đó.
     if (r.ok) return change(x, (c) => (c.op === x.op ? clean(r) : { ...c, base: r.mine, old: x.data }));
     if (r.data.v > APPV) return outdated.add(k);
-    let asked = false;
+    let asked = false, no;
     await change(x, (c) => {
-      const s = settle(x.kind, c, r); if (!s) { asked = true; return c; }
+      let s; try { s = settle(x.kind, c, r); if (s && !fits(s.data)) throw new Error('quá lớn sau khi trộn'); } catch (e) { no = e; return c; }
+      if (!s) { asked = true; return c; }
       return same([s.data, !!s.deleted], [r.data, !!r.deleted]) ? clean(r) : { base: r.version, data: s.data, deleted: s.deleted, op: uuid(), dirty: true, old: r.data };
     });
+    if (no) throw new Refused(no.message);
     if (asked) return conflicts.set(k, r);
     x = await read('docs', k); if (!x.dirty) return;
   }
@@ -89,13 +94,15 @@ async function once() {
   const info = await api('info');
   if (info.empty && (await all()).some((d) => d.base > 0)) throw new Error('nơi lưu trống'); // S12 hiện Gửi lại tất cả
   if ((await meta('epoch')) !== info.epoch) await rebase(info.epoch);
-  for (const x of (await all()).filter((d) => d.dirty && !conflicts.has(key(d.kind, d.id)))) await push(x);
+  refused.clear();
+  for (const x of (await all()).filter((d) => d.dirty && !conflicts.has(key(d.kind, d.id)))) try { await push(x); } catch (e) { if (!(e instanceof Refused)) throw e; refused.set(key(x.kind, x.id), e.message); }
   for (;;) {
     const after = (await meta('seq')) || 0, { epoch, rows } = await api('pull?after=' + after);
     if (epoch !== (await meta('epoch'))) throw MOVED; // không nhận dòng nào của đợt khác theo số phiên bản cũ
     if (!rows.length) break;
     await tx('readwrite', (d, m) => { for (const r of rows) { if (r.data.v > APPV) outdated.add(key(r.kind, r.id)); d.get(key(r.kind, r.id)).onsuccess = (e) => { const c = e.target.result; if (!c || (!c.dirty && r.version > c.base)) d.put({ kind: r.kind, id: r.id, ...clean(r) }, key(r.kind, r.id)); }; } m.put(rows.at(-1).seq, 'seq'); });
   }
+  if (refused.size) throw new Error(`${refused.size} mục không gửi được`); // không bao giờ báo xong khi còn mục nằm lại
 }
 let busy;
 export const sync = () => (busy ??= (async () => {
@@ -111,31 +118,42 @@ export const resolve = async (kind, id, how) => {
 // Sao lưu: một tệp JSON, ảnh ở dạng base64. Buổi đang tập dở không nằm trong tệp.
 const b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 export const backup = async () => JSON.stringify({ app: 'tap', v: APPV, docs: (await current('docs')).map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted: !!deleted })), local: (await current('local')).filter((x) => x.id !== 'live'), img: (await current('img')).map((i) => ({ ...i, bytes: b64(new Uint8Array(i.bytes)) })) });
-const calcOf = (x) => x.kind === 'exercise' && x.data.calc;
-export const preview = async (file) => {
-  let f; try { f = readBackup(file, APPV); } catch (e) { if (e instanceof NewerFile) throw new Error('từ phiên bản mới hơn'); if (e instanceof BadFile) throw new Error('không phải bản sao lưu', { cause: e }); throw e; }
-  const cur = new Map((await current('docs')).map((d) => [key(d.kind, d.id), d])), add = [], diff = [];
+// So tệp với bản đang có, dùng chung cho lúc xem trước và ngay trong giao dịch ghi. Trái một chỗ thì ném lỗi, không trả về phần nào.
+const SAI = (cause) => { throw new Error('không phải bản sao lưu', { cause }); };
+const weigh = (f, docs, live, now) => {
+  const cur = new Map(docs.map((d) => [key(d.kind, d.id), d])), add = [], diff = [], big = [], took = new Map();
+  const k = clash(f.docs, [...docs.filter((d) => !(d.data.v > APPV)), { kind: 'session', id: 'live', data: live }]); if (k) SAI('cách tính khác với dữ liệu trên máy: ' + k);
   for (const d of f.docs) {
     const k = key(d.kind, d.id), c = cur.get(k); if (!c) { add.push(k); continue; }
     if (c.data.v > APPV) throw new Error('cần cập nhật ứng dụng'); // QC-17: không lấy bản cũ đè lên dữ liệu mới hơn
-    if (!same(calcOf(c), calcOf(d))) throw new Error('không phải bản sao lưu', { cause: 'cách tính khác trên cùng mã ' + k });
-    if (!same([c.data, !!c.deleted], [d.data, d.deleted])) diff.push(k);
+    if (same([c.data, !!c.deleted], [d.data, d.deleted])) { took.set(k, c.data); continue; }
+    // Bản gộp có giờ sửa mới và dấu xóa của bản đang có, nên có thể dài hơn tệp. Mục trong big chỉ được giữ bản đang có.
+    diff.push(k); took.set(k, takeFile(d.kind, c.data, d.data, now)); if (!fits(took.get(k))) big.push(k);
   }
-  return { f, add, diff };
+  return { add, diff, big, took };
+};
+export const preview = async (file) => {
+  let f; try { f = readBackup(file, APPV); } catch (e) { if (e instanceof NewerFile) throw new Error('từ phiên bản mới hơn'); if (e instanceof BadFile) SAI(e); throw e; }
+  const { add, diff, big } = weigh(f, await current('docs'), await kept('live'), Date.now()); return { f, add, diff, big };
 };
 // Đọc và kiểm tra hết trước, rồi ghi trong một giao dịch: trọn hoặc không gì cả. Phần đang chờ ghi phải xuống máy trước.
+// Trong giao dịch so lại lần nữa theo bản đang có lúc đó, vì sau lúc xem trước có thể vừa có thứ mới ghi hoặc kéo về.
 export const restore = async (file, take = []) => {
   const { f } = await preview(file), now = Date.now(); await flush();
-  await tx('readwrite', (d, m, out, s) => {
+  await tx('readwrite', (d, m, out, s, fail) => {
     const fresh = (store, k, v) => { s(store).get(k).onsuccess = (e) => { if (!e.target.result) s(store).put(v, k); }; };
-    for (const x of f.docs) { const k = key(x.kind, x.id); d.get(k).onsuccess = (e) => { const c = e.target.result;
-      if (!c) d.put({ ...x, base: 0, op: uuid(), dirty: true }, k);
-      else if (take.includes(k)) d.put({ ...c, data: takeFile(x.kind, c.data, x.data, now), deleted: x.deleted, op: uuid(), dirty: true, old: c.dirty ? c.old : c.data }, k); }; }
-    for (const l of f.local) fresh('local', l.id, l);
-    for (const i of f.img) fresh('img', i.id, i);
+    s('local').get('live').onsuccess = (l) => { d.getAll().onsuccess = (e) => { try {
+      const docs = e.target.result, cur = new Map(docs.map((c) => [key(c.kind, c.id), c])), { big, took } = weigh(f, docs, l.target.result?.data, now);
+      if (big.some((k) => take.includes(k))) throw new Error('quá lớn sau khi gộp');
+      for (const x of f.docs) { const k = key(x.kind, x.id), c = cur.get(k);
+        if (!c) d.put({ ...x, base: 0, op: uuid(), dirty: true }, k);
+        else if (take.includes(k)) d.put({ ...c, data: took.get(k), deleted: x.deleted, op: uuid(), dirty: true, old: c.dirty ? c.old : c.data }, k); }
+      for (const l of f.local) fresh('local', l.id, l);
+      for (const i of f.img) fresh('img', i.id, i);
+    } catch (e) { fail(e); } }; };
   });
 };
 
 const reg = await navigator.serviceWorker.register('/sw.js');
-window.T = { tx, get, all, put, keep, kept, finish, addImg, meta, shown, sync, login, resolve, resendAll, conflicts, outdated, unsaved, flush, backup, preview, restore, mergePlan, stamp, reg, persist: () => navigator.storage.persist?.() };
+window.T = { tx, get, all, put, keep, kept, finish, addImg, meta, shown, sync, login, resolve, resendAll, conflicts, outdated, refused, unsaved, flush, backup, preview, restore, mergePlan, stamp, reg, persist: () => navigator.storage.persist?.() };
 await navigator.serviceWorker.ready; document.body.dataset.ready = 1;

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.2, sửa theo [review vòng 1](reviews/G6-v1.1-r1-890ba67807c5.md) |
+| Phiên bản | v1.3, đi cùng D06A v1.3. Nội dung kế hoạch không đổi so với v1.2 |
 | Trạng thái | **Chờ duyệt**, cùng [kiến trúc](06-architecture.md) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [Kiến trúc](06-architecture.md), [D05 v1.4](screens/README.md), [truy vết](05-traceability.md) |

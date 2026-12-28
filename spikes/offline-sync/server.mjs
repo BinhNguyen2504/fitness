@@ -17,7 +17,7 @@ export async function start({ port = 0, db, fault = {}, ver = 'v1' }) {
       if (u.pathname.startsWith('/api/')) {
         if (fault.down) return send(503, { e: 'tạm dừng' });
         // Giả lập đăng nhập: khóa phiên là "mã tài khoản~số". Phiên trong fault.expired bị từ chối như phiên hết hạn.
-        const token = q.headers['x-user'] || '', uid = token.split('~')[0]; let body = ''; for await (const x of q) body += x;
+        const token = q.headers['x-user'] || '', uid = token.split('~')[0]; let body = ''; q.setEncoding('utf8'); /* không đặt thì chữ Việt nằm giữa hai mảnh bị vỡ */ for await (const x of q) body += x;
         if (u.pathname === '/api/login') { const d = JSON.parse(body), id = fault.users?.[`${d.email}:${d.pass}`]; return id ? send(200, { uid: id, token: `${id}~${++logins}` }) : send(400, { e: 'sai thông tin' }); }
         if (fault.expired?.has(token)) return send(401, { e: 'phiên hết hạn' });
         if (u.pathname === '/api/info') { const r = await as(uid, async (c) => (await c.query('select sync_info() r')).rows[0].r); await fault.afterInfo?.(); return send(200, r); }

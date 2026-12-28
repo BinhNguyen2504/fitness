@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.2, sửa theo [review vòng 1](reviews/G6-v1.1-r1-890ba67807c5.md) |
+| Phiên bản | v1.3, sửa theo [review vòng 2](reviews/G6-v1.2-r2-566daa0fa989.md) |
 | Trạng thái | **Chờ duyệt**. Phần chờ chủ dự án ở [mục 13](#13-điều-kiện-đóng-g6) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [D01 v1.2](01-product.md), [D05 v1.4](screens/README.md), thử nghiệm [3D](../spikes/3d-body/README.md) và [đồng bộ](../spikes/offline-sync/README.md) |
@@ -43,7 +43,7 @@ flowchart LR
 
 | Phương án | Ưu | Nhược |
 |---|---|---|
-| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử [47 tình huống](../spikes/offline-sync/README.md) và 15 ca quy tắc trộn, kiểm tra tệp. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
+| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử [55 tình huống](../spikes/offline-sync/README.md) và 23 ca quy tắc trộn, kiểm tra tệp. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
 | B. Chỉ dùng Supabase trực tiếp | Ít mã nhất | Mất mạng là không ghi được, trái YC-31 |
 | C. Dịch vụ đồng bộ bên thứ ba | Có sẵn nhiều tính năng | Thêm một nơi giữ dữ liệu và thêm giới hạn miễn phí |
 
@@ -83,24 +83,25 @@ Chọn A nên S11 giữ nguyên như đặc tả, đóng O-04.
 | `deleted` | Đánh dấu xóa, để máy khác biết mà xóa theo |
 | `seq` | Số tăng dần, máy khác kéo về từ số đã có |
 
-Khóa chính là `owner, kind, id`. Lệnh SQL đã chạy thử ở [schema.sql](../spikes/offline-sync/schema.sql), gồm hai phần thêm so với bản nháp đầu:
+Khóa chính là `owner, kind, id`. Lệnh SQL đã chạy thử ở [schema.sql](../spikes/offline-sync/schema.sql). Ba điểm cần giữ khi viết lại:
 
 - **Cách tính cố định theo mã bài** được chặn ngay ở bảng. Ứng dụng khóa ô ở S07, còn bảng từ chối mọi lần ghi làm đổi cách tính của mã đã có, kể cả ghi thẳng không qua ứng dụng.
 - **Đợt của nơi lưu** (`epoch`). Số phiên bản và `seq` chỉ so được trong cùng một đợt. Xem [mục 4.2](#42-đợt-của-nơi-lưu).
+- **Mức kích thước** đo bằng `octet_length(data::text)`. Xem [mục 3.4](#34-kích-thước-mỗi-tài-liệu).
 
 **Nội dung `data` của từng loại:**
 
 | Loại | Cấu trúc | Lý do |
 |---|---|---|
-| `session` | Khung buổi và danh sách mục. Mỗi mục có mã, vị trí, mã bài, **tên và cách tính chép lúc vào buổi**, số hiệp gốc và hôm nay, cờ, các hiệp. Mỗi hiệp có mã, vị trí, rep hoặc giây, bên trái, tạ, dây, giờ ghi, giờ sửa cuối, số lần xóa và khôi phục. Buổi có `fin`, số lần đã kết thúc | Hiệp là đơn vị trộn. Trạng thái còn hay đã xóa tách khỏi số đã ghi |
-| `exercise` | Cách tính, và mỗi ô chữ kèm giờ sửa của ô đó | Trộn theo từng ô |
+| `session` | Khung buổi và danh sách mục. Mỗi mục có mã, vị trí, mã bài, **tên và cách tính chép lúc vào buổi**, số hiệp gốc và hôm nay, cờ, các hiệp. Mỗi hiệp có mã, vị trí, rep hoặc giây, bên trái, tạ, dây, giờ ghi, giờ sửa cuối, số lần xóa và khôi phục. Buổi có `fin`, tăng mỗi lần kết thúc hoặc lấy bản trong tệp. Mỗi mục có `fin` riêng: bằng của buổi là thuộc khung hiện tại, nhỏ hơn là đã rời khung | Hiệp là đơn vị trộn. Trạng thái còn hay đã xóa tách khỏi số đã ghi |
+| `exercise` | Cách tính, và mỗi ô chữ kèm giờ sửa của ô đó | Trộn theo từng ô. Ô có giá trị `null` là chưa đặt, giống như thiếu ô |
 | `override` | Như trên. Khôi phục bản gốc là đặt mọi ô về trống, không xóa tài liệu | Khôi phục cũng là một lần sửa có giờ |
 | `settings` | Tạ và dây đang có, mỗi ô kèm giờ sửa | Đếm ngược, âm báo, giữ sáng là của từng máy, không gửi |
 | `plan` | Tên, máy sửa cuối, danh sách mục có mã | So theo giá trị từng trường |
 
 **Ảnh** của bài tự thêm ở kho tệp riêng của Supabase, đường dẫn `mã tài khoản/mã ảnh`, không công khai. Mặc định kho [từ chối mọi thao tác](https://supabase.com/docs/guides/storage/security/access-control) cho tới khi có quy tắc, nên cần hai quy tắc: thêm và đọc, chỉ trong thư mục của mình. Một mã ảnh không bao giờ đổi nội dung, sửa ảnh là mã mới, nên ảnh không có xung đột. Ảnh được gửi **trước** tài liệu bài dẫn tới nó. Phần này chưa thử, vì cần Supabase thật.
 
-**Kích thước:** một buổi 25 hiệp đo được 6,8 KB trong Postgres, 150 buổi khoảng 1 MB. Mỗi tài liệu tối đa 200 KB.
+**Kích thước:** một buổi 25 hiệp đo được 6,8 KB trong Postgres, 150 buổi khoảng 1 MB. Mức tối đa ở [mục 3.4](#34-kích-thước-mỗi-tài-liệu).
 
 ### 3.3 Trên máy
 IndexedDB giữ mọi tài liệu, ảnh, vị trí kéo về, mã tài khoản của chủ dữ liệu. Mỗi tài liệu có dữ liệu, phiên bản gốc, dấu chờ gửi, mã lần ghi và bản gốc chung để trộn. Màn hình chỉ báo đã ghi khi giao dịch đã xong.
@@ -116,6 +117,22 @@ IndexedDB giữ mọi tài liệu, ảnh, vị trí kéo về, mã tài khoản 
 
 **Giao dịch hỏng:** lỗi ở bất cứ bước nào, kể cả lỗi trong mã, đều phải hủy cả giao dịch. Trình duyệt không tự hủy các lệnh đã xếp hàng khi hàm gọi ném lỗi.
 
+### 3.4 Kích thước mỗi tài liệu
+
+Mức là **dưới 200.000 byte**, đo bằng số byte UTF-8 của `data` khi Postgres viết ra chữ. Đổi từ `pg_column_size` vì đó là kích thước nhị phân nội bộ, máy không tính lại được. Đếm chữ trong JavaScript thì sai với chữ Việt: 66.650 chữ “ậ” là gần 200.000 byte.
+
+Hàm `size` ở `check.js` tính ra **đúng cùng một số** với Postgres, kể cả dấu cách và số viết dạng mũ. Đã đối chiếu 400 tài liệu ngẫu nhiên. Nó cũng loại thứ Postgres không nhận: ký tự rỗng, nửa ký tự, lồng quá 32 lớp. Đổi mức thì đổi ở cả hai nơi.
+
+| Lúc | Khi vượt mức |
+|---|---|
+| Đọc tệp sao lưu | Từ chối cả tệp, không ghi gì |
+| Lấy bản trong tệp, sau khi gộp với bản đang có | Xem trước nêu mục đó, chỉ giữ được bản đang có. Cố lấy thì không ghi gì. Nạp phần còn lại vẫn được |
+| Ứng dụng lưu | Báo lỗi trước khi ghi, bản đang có còn nguyên |
+| Đồng bộ, sau khi trộn hai máy | Mục đó nằm lại với dấu chờ, không đè bản nào. Rút ngắn rồi thì gửi được |
+| Bảng `docs` | Từ chối. Là lớp cuối, bình thường không tới đây |
+
+Dữ liệu thật cách mức này rất xa, một buổi 25 hiệp chỉ vài KB. Quy tắc này để một mục bất thường không làm kẹt phần còn lại.
+
 ## 4. Đồng bộ
 
 1. **Khi nào:** mở ứng dụng, quay lại ứng dụng, có mạng lại, sau khi lưu, và chạm Gửi ngay. Lỗi thì thử lại thưa dần, tối đa mỗi 5 phút.
@@ -123,6 +140,7 @@ IndexedDB giữ mọi tài liệu, ảnh, vị trí kéo về, mã tài khoản 
 3. **Gửi** từng tài liệu có dấu chờ, kèm phiên bản gốc, mã lần ghi và đợt máy đang biết.
 4. Máy chủ ghi khi phiên bản khớp. Trùng mã lần ghi thì trả kết quả cũ và phiên bản lần đó đã tạo. Không khớp thì trả bản đang có, không ghi đè.
 5. **Kéo** các tài liệu có `seq` lớn hơn số đã có. Không đè lên tài liệu đang có dấu chờ. Máy chủ khóa theo tài khoản khi ghi, nên số `seq` nhỏ luôn được ghi xong trước số lớn và lần kéo không sót.
+6. **Một mục bị từ chối không chặn mục khác.** Máy chủ từ chối chính nội dung của mục, hoặc bước trộn thấy cách tính mâu thuẫn hay vượt mức, thì mục đó giữ dấu chờ, các mục khác vẫn gửi và kéo. Lượt đồng bộ kết thúc bằng lỗi có số mục nằm lại, không báo xong. Lỗi mạng, hết phiên và máy chủ dừng thì vẫn dừng cả hàng như trước.
 
 Khi máy chủ trả bản khác, máy trộn rồi gửi lại. Chỉ plan mới có thể phải hỏi:
 
@@ -131,7 +149,7 @@ Khi máy chủ trả bản khác, máy trộn rồi gửi lại. Chỉ plan mớ
 | Plan | Hai bên giống nhau theo giá trị thì nhận luôn. Khác thì hỏi H01. Giữ cả hai thì trộn theo bảng ở [S06](screens/S06-soan-buoi.md) |
 | Hiệp đã tập, số đã ghi | Giờ sửa sau cùng thắng. **Trùng giờ thì so nội dung** theo một thứ tự cố định, để mọi máy ra cùng kết quả |
 | Hiệp đã tập, còn hay đã xóa | Số lần xóa và khôi phục lớn hơn thắng, không dùng giờ |
-| Khung của buổi | Lần kết thúc sau cùng. Chỉ máy đã tập buổi mới mở lại được, nên bình thường không có hai nơi cùng sửa. Nạp sao lưu ở hai máy có thể tạo hai khung cùng số lần, khi đó so nội dung như trên. Mục không thuộc lần kết thúc đó chỉ hiện, và chỉ được cộng số hiệp, khi **còn hiệp chưa xóa**. Dấu xóa vẫn giữ trong dữ liệu để trộn |
+| Khung của buổi | Lần kết thúc sau cùng. Chỉ máy đã tập buổi mới mở lại được, nên bình thường không có hai nơi cùng sửa. Nạp sao lưu ở hai máy có thể tạo hai khung cùng số lần, khi đó so nội dung như trên. Hai bản của cùng một mục đã có hiệp mà khác bài hoặc khác cách tính thì không trộn, xem bước 6. Mục không thuộc lần kết thúc đó chỉ hiện, và chỉ được cộng số hiệp, khi **còn hiệp chưa xóa**. Dấu xóa vẫn giữ trong dữ liệu để trộn |
 | Hướng dẫn, bài tự thêm, tạ, dây | Theo từng ô, giờ sửa sau cùng thắng, trùng giờ như trên |
 | Một bên xóa, một bên sửa | Plan: hỏi H01. Buổi đã tập: xóa thắng, vì H05 đã hỏi. Khác: bản sửa thắng. Bản còn lại không có ô nào mới hơn lúc xóa thì không phải là sửa, chỉ là bản cũ gửi trễ, nên vẫn xóa |
 
@@ -205,17 +223,29 @@ Buổi tập diễn ra khi ứng dụng đang mở trên kệ, nên giới hạn
 | Xóa nhầm buổi hoặc plan | Dòng đánh dấu xóa vẫn còn trong cơ sở dữ liệu, phục hồi bằng tay. Không có trong giao diện bản đầu |
 | Mọi thứ hỏng | Nạp tệp sao lưu tải từ S12. Tệp gồm cả ảnh, phần chưa gửi, bản nháp và câu hỏi lưu plan. Kiểm tra theo [mục 8.1](#81-kiểm-tra-tệp-trước-khi-nạp), rồi ghi trong một giao dịch. Quá 30 ngày chưa tải thì S12 ghi “Nên tải bản mới” |
 
-“Lấy bản trong tệp” là một lần sửa mới: giờ sửa mới, và hiệp nào đổi giữa còn và đã xóa thì tăng số lần. Nếu không, bản cũ ở máy kia sẽ đảo kết quả lại.
+“Lấy bản trong tệp” là một lần sửa mới, phải thắng bản cũ ở mọi máy và cho ra **đúng những gì tệp hiện**:
+
+- Giờ sửa mới. Hiệp nào đổi giữa còn và đã xóa thì tăng số lần.
+- Mục thuộc khung cuối của tệp nhận số kết thúc mới. Mục đã rời khung, chỉ còn để giữ dấu xóa, nhận số nhỏ hơn một đơn vị, nên không hiện lại dù xuất rồi nạp nhiều vòng.
+- Ô chữ chỉ có ở bản đang có thì về `null` kèm giờ mới. Bỏ trống ô thì bản cũ ở máy kia sẽ đưa nó trở lại.
 
 ### 8.1 Kiểm tra tệp trước khi nạp
 
 Mọi bước dưới đây xong **trước** lệnh ghi đầu tiên, và chạy ngay lúc xem trước. Sai một chỗ thì cả tệp bị từ chối, trên máy không đổi gì.
 
 1. Vỏ tệp, rồi số cấu trúc của tệp **và của từng mục**. Có mục mới hơn ứng dụng thì báo “từ phiên bản mới hơn”, vì bản cũ vẫn có thể đang giữ mục của bản mới (QC-17).
-2. Từng tài liệu: loại, mã, dấu xóa, `data` đúng cấu trúc của loại đó ở mục 3.2, số trong giới hạn QC-02, mã mục và mã hiệp không trùng. Không vượt mức 200 KB và không có ký tự mà Postgres từ chối, để không nạp được rồi kẹt ở hàng chờ.
+2. Từng tài liệu: loại, mã, dấu xóa, `data` đúng cấu trúc của loại đó ở mục 3.2, số trong giới hạn QC-02, mã mục và mã hiệp không trùng. Kích thước theo [mục 3.4](#34-kích-thước-mỗi-tài-liệu).
 3. Từng mục chỉ có trên máy: chỉ nhận bản nháp và câu hỏi lưu plan. Tệp có buổi đang tập thì bị từ chối.
 4. Từng ảnh: mã, loại, và giải mã được.
-5. So với máy: cùng mã bài mà khác cách tính thì từ chối.
+5. **Cách tính trong tệp phải khớp nhau.** Mỗi mã bài chỉ có một cách tính, tính trên bài tự thêm và mọi bản chép trong buổi, kể cả mục đã xóa. Khác tên thì được.
+6. **So với máy**, kể cả mục chỉ có trong tệp: cùng mã bài phải cùng cách tính với bài, buổi đã tập, phần chưa ghi và buổi đang tập trên máy. Mục hay hiệp cùng mã trong cùng buổi phải thuộc cùng bài, cùng cách tính.
+
+Bước 6 chạy lại ngay trong giao dịch ghi, theo dữ liệu lúc đó. Hai điều phải làm ở G7 vì mã thử chưa có:
+
+- **So với thư viện có sẵn.** `clash` nhận thêm danh sách bài, ứng dụng truyền bài trong source code vào. Mã thử không có thư viện.
+- **Có mạng thì đồng bộ trước khi xem trước.** Máy chưa kéo về đủ thì chưa biết hết cách tính. Mất mạng vẫn cho nạp. Tệp hỏng lọt qua lúc đó thì bản trên máy chủ không bị đổi đơn vị: mục mâu thuẫn nằm lại ở máy đó. Muốn bỏ nó thì theo đường của S12: tải bản sao lưu, đăng xuất, đăng nhập lại để lấy bản đúng.
+
+Tệp hỏng một cách tự khớp, ở bài mà cả máy lẫn thư viện chưa từng biết, thì không có gì để so nên không nhận ra được.
 
 Khi ghi, giao dịch đọc lại bản đang có rồi mới thêm, nên không đè lên thứ vừa ghi sau lúc xem trước. Mã đọc tệp nằm riêng ở `check.js`, dùng lại được cho G7. “Thiếu 1 ảnh” ở S12 không phải lỗi cấu trúc và vẫn nạp được. Phần đếm ảnh thiếu chưa có trong mã thử, làm ở phần 5.
 
@@ -244,7 +274,7 @@ Với Vercel Hobby, vượt giới hạn thì phần lớn trường hợp [ph�
 | Hình ảnh | So với mockup D03 ở 390×844, 375×667, 1440×900, chữ lớn |
 | Máy thật | Danh sách ngắn mỗi phần, chủ dự án thực hiện |
 
-Mỗi lớp bảo vệ dữ liệu phải có ca hỏng khi bỏ lớp đó đi. Ở mã thử đã làm vậy với 7 lớp ở v1.1 và 16 lớp ở v1.2, xem [README](../spikes/offline-sync/README.md#phá-thử).
+Mỗi lớp bảo vệ dữ liệu phải có ca hỏng khi bỏ lớp đó đi. Ở mã thử đã làm vậy với 7 lớp ở v1.1, 16 lớp ở v1.2 và 28 lớp ở v1.3, xem [README](../spikes/offline-sync/README.md#phá-thử).
 
 ## 11. Khả thi của yêu cầu bắt buộc
 
@@ -254,7 +284,7 @@ Mỗi lớp bảo vệ dữ liệu phải có ca hỏng khi bỏ lớp đó đi.
 | Mất mạng, YC-31 | Tắt máy chủ, tắt đột ngột, mất trả lời, dịch vụ dừng, phiên hết hạn, ghi hỏng khi đang tập đều giữ đủ hiệp | Safari trên iPhone. Hết chỗ lưu mới giả lập |
 | Đồng bộ, YC-25 | Hai máy sửa cùng plan, buổi, bài, và hội tụ sau khi nơi lưu mất dữ liệu. Postgres thật, Chromium | Supabase thật, ảnh |
 | Quyền riêng, YC-34 | Quy tắc quyền, so chủ khi đăng nhập lại | Đăng nhập Supabase thật, mới giả lập |
-| Bài tự thêm, YC-32 | Cách tính không đổi được ở cả máy và bảng | |
+| Bài tự thêm, YC-32 | Cách tính không đổi được ở bảng, khi nạp tệp và khi trộn | So với thư viện có sẵn khi nạp, làm ở G7 |
 | Đọc được trên kệ, YC-13 | Chỉ có mockup | Thử P2 trên máy thật |
 | Đồng hồ, YC-07, YC-08 | Giả lập khóa máy, mở lại | P3 và âm báo cùng nhạc trên iPhone |
 
@@ -285,7 +315,20 @@ Phần thiết kế không còn quyết định kỹ thuật nào mở. Còn hai
 
 Trong lúc chờ, không tạo mã trong `app/`. O-01 và O-02 chỉ chặn phần 6 của kế hoạch, không chặn G6.
 
-## 14. Thay đổi ở v1.2
+## 14. Thay đổi ở v1.3
+
+Theo [review vòng 2](reviews/G6-v1.2-r2-566daa0fa989.md).
+
+| Phát hiện | Xử lý | Bằng chứng |
+|---|---|---|
+| G6-06, nạp tệp đổi 8 rep thành 8 giây | Mục 8.1 bước 5 và 6, mục 4 bước 6 | `clash` ở `check.js`. Ba ca quy tắc, ba ca trên trình duyệt |
+| G6-04, bài đã bỏ hiện lại sau hai lần khôi phục | Mục 8, số kết thúc của từng mục | Ba ca quy tắc, một ca có 3.000 bộ ngẫu nhiên. Một ca hai máy, ba vòng |
+| G6-07, tệp quá lớn chặn hàng gửi | Mục 3.4, mục 4 bước 6 | `size` ở `check.js`. Một ca quy tắc, bốn ca trên trình duyệt |
+| Tìm thêm, cùng họ G6-04: ô chữ không có trong tệp trở lại khi trộn | Mục 8 | Một ca quy tắc |
+
+Một mục bị từ chối nằm lại thì S12 vẫn đếm nó trong “mục chờ gửi”. D05 chưa có câu riêng cho trường hợp này và cho mục quá lớn lúc xem trước. D06 không sửa D05. Đề nghị quyết câu chữ khi làm phần 5.
+
+## 15. Thay đổi ở v1.2
 
 | Phát hiện | Xử lý | Bằng chứng |
 |---|---|---|
@@ -297,7 +340,7 @@ Trong lúc chờ, không tạo mã trong `app/`. O-01 và O-02 chỉ chặn ph�
 | G6-05, S07-9 xếp trước khi có S10 | [Kế hoạch mục 3](06-delivery-plan.md#3-ca-nghiệm-thu-theo-phần) | `check_trace.py` nay báo lỗi với cách xếp cũ |
 | Thứ tự phần 6 | [Kế hoạch mục 2](06-delivery-plan.md#2-các-phần) | |
 
-## 15. Thay đổi ở v1.1
+## 16. Thay đổi ở v1.1
 
 | Vấn đề ở bản nháp v1.0 | Xử lý | Bằng chứng |
 |---|---|---|
