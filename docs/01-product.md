@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | D01 |
-| Phiên bản | v0.2 |
+| Phiên bản | v0.3 |
 | Trạng thái | **Nháp**, chưa trình duyệt |
 | Cập nhật | 2026-12-28 |
 | Liên quan | [Mục lục](README.md), [Nhật ký duyệt](APPROVALS.md), [Bàn giao](HANDOFF.md) |
@@ -41,7 +41,7 @@ Nhãn nguồn dùng trong tài liệu:
 
 ## 3. Kịch bản chính
 
-Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. **[ĐX]** Dùng Upper 1 trong [phụ lục A](#phụ-lục-a--buổi-tập-mẫu), vì buổi này có đủ bài tính rep, bài đeo tạ, bài đổi bên và bài tính giây. Còn thiếu thông số của một số bài, xem M-01.
+Tình huống xuyên suốt là buổi **Upper 1** trong [phụ lục A](#phụ-lục-a--buổi-tập-mẫu). **[XN]** Buổi này có đủ bài tính rep, bài đeo tạ, bài đổi bên và bài tính giây. Còn hai bài chưa rõ là bài nào, xem M-01.
 
 1. **Chuẩn bị:** thường là trên máy tính, tạo một buổi có tên, chọn danh sách bài, rồi đặt số hiệp, rep hoặc thời gian cho từng bài. Làm được cả trên iPhone. Có thể có nhiều buổi. [XN]
 2. **Chọn buổi:** mở ứng dụng, chọn buổi muốn tập hôm nay, thấy ngay danh sách bài. [XN]
@@ -49,8 +49,8 @@ Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. *
 4. **Tập:** thấy bài hiện tại, hiệp đang làm, hình 3D và vài lưu ý quan trọng. [XN]
 5. **Xong hiệp:** bấm xong. Rep hoặc giây và mức tạ đã điền sẵn theo lần trước, chỉ sửa khi khác. [XN]
 6. **Nghỉ:** tự bấm đồng hồ nghỉ. Với bài tính giây, tự bấm đồng hồ bài tập. [XN]
-7. **Đổi bài:** sang bài khác rồi quay lại, số hiệp đã xong vẫn còn. [XN]
-8. **Kết thúc:** buổi được lưu vào lịch sử, kèm phần trăm hoàn thành và thông tin tiến bộ. [XN]
+7. **Đổi bài:** sang bài khác rồi quay lại, số hiệp đã xong vẫn còn. Có thể đổi thứ tự, bỏ qua, thêm hoặc thay bài cho hôm đó. [XN]
+8. **Kết thúc:** buổi được lưu vào lịch sử, kèm phần trăm hoàn thành và thông tin tiến bộ. Nếu hôm đó có đổi bài, ứng dụng hỏi có lưu thay đổi vào plan không. [XN]
 
 ## 4. Yêu cầu
 
@@ -80,6 +80,10 @@ Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. *
 | YC-10 | Xem hướng dẫn rồi quay lại đúng chỗ, không mất dữ liệu đang có | [XN] theo MASTER-PROMPT |
 | YC-26 | Khi xong hiệp, rep hoặc giây và mức tạ được điền sẵn theo lần trước, một chạm là ghi xong, chỉ sửa khi khác | [XN] |
 | YC-27 | Bài tính giây có đếm ngược chuẩn bị trước khi bắt đầu tính, vì phải rời điện thoại trên kệ để vào tư thế | [ĐX] |
+| YC-28 | Đổi thứ tự, bỏ qua, thêm hoặc thay bài ngay trong lúc tập, chỉ áp dụng cho lần tập đó | [XN] |
+| YC-29 | Cuối buổi, nếu có thay đổi thì hỏi có lưu vào plan không | [XN] |
+| YC-30 | Bài đổi bên ghi riêng kết quả trái và phải, vẫn điền sẵn và xong bằng một chạm | [ĐX] |
+| YC-31 | Tập trọn buổi được khi mất mạng, gồm cả 3D của buổi đã tải trước. Có mạng lại thì tự đồng bộ | [ĐX] |
 | YC-11 | Sửa hoặc hoàn tác khi lỡ bấm xong hiệp | [ĐX] |
 | YC-12 | Mở lại đúng buổi đang dở nếu ứng dụng bị đóng giữa chừng | [ĐX] |
 | YC-13 | Chữ và số chính đọc được khi điện thoại nằm trên kệ | [ĐX], suy ra từ vị trí điện thoại |
@@ -99,7 +103,7 @@ Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. *
 | Mã | Yêu cầu | Nguồn |
 |---|---|---|
 | YC-19 | Lưu lịch sử các buổi đã tập và xem lại được | [XN] |
-| YC-20 | Cho biết tiến bộ dựa trên lịch sử | [XN], định nghĩa tiến bộ là [MỞ M-04] |
+| YC-20 | Cho biết tiến bộ dựa trên lịch sử | [XN], cách tính ở QT-13 là [ĐX] |
 
 ## 5. Lịch sử có thể cho biết điều gì [ĐX]
 
@@ -135,10 +139,17 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | QT-09 | Thời gian nghỉ là một khoảng thì báo hiệu ở cả hai mốc | Nghỉ 90–120 giây: báo ở 90 và ở 120 |
 | QT-10 | Bài tính giây đếm lên và báo khi chạm mốc mục tiêu. Nếu bấm dừng trễ thì sửa được số giây | Mục tiêu 5–10 giây, bấm dừng ở 13, sửa còn 10 |
 | QT-11 | Buổi đang tập giữ nguyên danh sách lúc bắt đầu, dù buổi đó vừa được sửa trên máy tính | Thêm bài trên máy tính khi đang tập: lần tập sau mới có |
+| QT-12 | Với bài đổi bên, một hiệp xong khi đã tập cả hai bên | Archer Pull-ups hiệp 1: trái 5, phải 4. Tính là một hiệp |
+| QT-13 | Tiến bộ là hơn lần trước hoặc hơn kết quả tốt nhất ở cùng một bài: nhiều rep hơn với cùng mức tạ, tạ nặng hơn mà vẫn đạt cận dưới của mục tiêu, giữ lâu hơn, hoặc dây trợ lực nhẹ hơn. Không gộp thành một điểm số chung | Lần trước 8 rep với 8 kg, lần này 9 rep với 8 kg: tiến bộ |
+| QT-14 | Phần trăm tính theo danh sách của lần tập đó. Bài bỏ qua vẫn nằm trong tổng, bài thêm làm tăng tổng, bài thay dùng số hiệp của bài mới | Plan 14 hiệp, thêm một bài 3 hiệp: tổng là 17 |
+| QT-15 | Chỉ hỏi lưu vào plan khi danh sách, thứ tự hoặc thông số đã đặt có thay đổi. Kết quả thực tế khác mục tiêu và bài bỏ qua không tính là thay đổi. Nếu không lưu, plan giữ nguyên | Đặt 8–12 rep, làm được 7: không hỏi |
+| QT-16 | Nếu plan cũng vừa được sửa trên thiết bị khác, cho người dùng xem khác biệt và chọn, không tự ghi đè | Thêm bài trên máy tính khi đang tập, cuối buổi muốn lưu thay đổi khác: hiện cả hai để chọn |
 
 ## 7. Phạm vi
 
-**Bản đầu [ĐX]:** YC-01 đến YC-27, LS-01 đến LS-05, phục vụ một người. Máy tính dùng để soạn buổi, tra cứu bài và xem lịch sử. iPhone làm được mọi việc, gồm cả tập. Số bài cần có 3D là [MỞ M-10].
+**Bản đầu [ĐX]:** YC-01 đến YC-31, LS-01 đến LS-05, phục vụ một người. Máy tính dùng để soạn buổi, tra cứu bài và xem lịch sử. iPhone làm được mọi việc, gồm cả tập. 
+
+**3D trong bản đầu [XN]:** đủ 8 bài của Upper 1. Các bài khác thêm dần sau, trong lúc chờ có hình tĩnh và hướng dẫn chữ [ĐX].
 
 **Để sau [ĐX]:** LS-06 đến LS-08, chế độ tập trên máy tính, nhiều người dùng, chia sẻ buổi tập.
 
@@ -162,7 +173,7 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | R5 | Màn hình tự tắt khi điện thoại nằm trên kệ | YC-13 | Thử trên iPhone thật, trước G6 |
 | R6 | Đồng bộ cần nơi lưu dữ liệu trên mạng và một cách xác nhận đúng người dùng, kéo theo chi phí và bảo mật | YC-25 | So sánh phương án ở G6, theo giới hạn M-09 |
 | R7 | Mất mạng khi đang tập, hoặc sửa cùng một buổi trên hai thiết bị | YC-12, YC-25 | Thử trước G6 |
-| R8 | Nhiều biến thể trong ba buổi mẫu có thể không có sẵn 3D, phải tự dựng | YC-14, YC-17 | Khảo sát nguồn sau G1 |
+| R8 | Một số bài trong Upper 1 có thể không có sẵn 3D đúng biến thể, phải tự dựng | YC-14, YC-17 | Khảo sát nguồn sau G1, ưu tiên 8 bài của Upper 1 |
 | R9 | Ảnh trong ghi chú là của bên thứ ba, chưa rõ quyền sử dụng. Ảnh của Tuck Front Lever và Tuck Back Lever trông như tư thế duỗi thẳng chân, không đúng biến thể tuck | YC-14, YC-18 | Không dùng các ảnh này. Tìm hoặc dựng tài nguyên khác |
 | R10 | Nội dung kỹ thuật trong ghi chú chưa rõ nguồn, nhất là cảnh báo chấn thương | YC-09, YC-16 | Đối chiếu nguồn, đánh dấu phần cần thẩm định |
 
@@ -170,17 +181,17 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 
 | Mã | Câu hỏi | Trạng thái |
 |---|---|---|
-| M-01 | Dùng Upper 1 làm tình huống thử? Thông số các bài còn thiếu, và mục “Dumbbell” là bài nào? | Đã có danh sách bài. Đang hỏi phần còn thiếu, lượt 3 |
+| M-01 | Trong Upper 1, “Dumbbell” là bài nào, Tricep extension dùng dụng cụ gì? | **Đã chọn Upper 1.** Đang hỏi hai bài chưa rõ, lượt 4. Thông số còn thiếu không chặn G1: nếu chưa có, bản mẫu dùng số minh họa có nhãn |
 | M-02 | Khi xong một hiệp thì ghi những gì? | **Đã trả lời:** B, điền sẵn theo lần trước, chỉ sửa khi khác |
 | M-03 | Soạn buổi và tập trên thiết bị nào? | **Đã trả lời:** B, ưu tiên soạn trên máy tính, iPhone cũng soạn được, tập trên iPhone |
-| M-04 | Với chủ dự án, thế nào là tiến bộ? | Chưa hỏi |
-| M-05 | Bài đổi bên như Archer Pull-ups đếm rep chung hay riêng trái, phải? | Chưa hỏi |
-| M-06 | Có đổi, thêm hoặc bỏ bài ngay trong lúc tập không? | Đang hỏi, lượt 3 |
-| M-07 | Mẫu iPhone và phiên bản iOS | Chưa hỏi |
-| M-08 | Chỗ tập có mạng ổn định không, có cần xem 3D khi mất mạng không? | Chưa hỏi |
-| M-09 | Giới hạn chi phí vận hành và cho tài nguyên 3D | Chưa hỏi |
-| M-10 | Bản đầu cần có 3D cho những bài nào? | Đang hỏi, lượt 3 |
-| M-11 | Có cần tự thêm bài mới và tự sửa hướng dẫn, ghi chú của bài không? | Chưa hỏi |
+| M-04 | Với chủ dự án, thế nào là tiến bộ? | Đã có đề xuất QT-13, chờ xác nhận khi duyệt G1 |
+| M-05 | Bài đổi bên đếm rep chung hay riêng trái, phải? | Đã có đề xuất YC-30 và QT-12, chờ xác nhận khi duyệt G1 |
+| M-06 | Có đổi, thêm hoặc bỏ bài ngay trong lúc tập không? | **Đã trả lời:** có, chỉ áp dụng hôm đó, cuối buổi hỏi có lưu vào plan không |
+| M-07 | Mẫu iPhone và phiên bản iOS | Không chặn G1. Cần trước khi thử trên máy ở G4 |
+| M-08 | Có cần tập và xem 3D khi mất mạng không? | Đã có đề xuất YC-31, chờ xác nhận khi duyệt G1 |
+| M-09 | Giới hạn chi phí vận hành và cho tài nguyên 3D | Đang hỏi, lượt 4 |
+| M-10 | Bản đầu cần có 3D cho những bài nào? | **Đã trả lời:** đủ các bài của Upper 1 trước |
+| M-11 | Có cần tự thêm bài mới và tự sửa hướng dẫn, ghi chú của bài không? | Đang hỏi, lượt 4 |
 
 ## 10. Tiêu chí nghiệm thu [ĐX]
 
@@ -199,13 +210,17 @@ Bản sơ bộ. Số liệu sẽ được thay bằng buổi thật sau M-01.
 | NT-10 | Đã soạn một buổi trên máy tính, iPhone có mạng | Mở ứng dụng trên iPhone | Thấy buổi đó với đúng bài, thứ tự và thông số | YC-03, YC-25 |
 | NT-11 | Lần trước hiệp 2 của một bài là 9 rep với 8 kg | Đến hiệp 2 của bài đó và bấm xong, không sửa gì | Ghi 9 rep, 8 kg chỉ với một chạm | YC-26 |
 | NT-12 | Bài tính giây, điện thoại trên kệ | Bấm bắt đầu | Có đếm ngược chuẩn bị rồi mới tính giây | YC-08, YC-27 |
+| NT-13 | Đang tập Upper 1 | Thay một bài, tập xong rồi chọn không lưu vào plan | Lịch sử có bài đã thay, plan Upper 1 giữ nguyên | YC-28, YC-29 |
+| NT-14 | Đang tập Upper 1 | Thêm một bài, tập xong rồi chọn lưu vào plan | Lần sau mở Upper 1 có bài mới trên cả iPhone và máy tính | YC-25, YC-28, YC-29 |
+| NT-15 | Tập đúng danh sách, chỉ khác số rep thực tế | Kết thúc buổi | Không hỏi lưu vào plan | YC-29 |
+| NT-16 | Đã mở buổi khi có mạng, sau đó mất mạng | Tập hết buổi rồi có mạng lại | Không mất hiệp nào, lịch sử xuất hiện trên máy tính | YC-25, YC-31 |
 | NT-09 | Lỡ bấm xong một hiệp | Hoàn tác | Số hiệp và phần trăm trở về trước đó | YC-11 |
 
 ## Phụ lục A — Buổi tập mẫu
 
 Chép từ ghi chú chủ dự án gửi ngày 2026-12-28. Đây là **dữ liệu mẫu** để thiết kế và thử, không phải giáo án cài sẵn trong ứng dụng. Lịch chia theo ngày trong tuần không được chép vì ứng dụng không đặt lịch thay người dùng. Dấu “—” là ghi chú chưa có thông số.
 
-### Upper 1 (đề xuất làm tình huống thử)
+### Upper 1 (tình huống thử, chủ dự án đã chọn)
 
 | Nhóm | Bài | Hiệp | Mục tiêu | Nghỉ | Ghi chú |
 |---|---|---|---|---|---|
@@ -258,3 +273,4 @@ Chỉ số, nhóm cơ mục tiêu, chuẩn bị, chuyển động và nhịp th�
 |---|---|---|
 | v0.1 | 2026-12-28 | Bản nháp đầu từ câu trả lời khảo sát lượt 1 |
 | v0.2 | 2026-12-28 | Thêm câu trả lời lượt 2: M-02, M-03, buổi tập mẫu. Thêm YC-21 đến YC-27, QT-07 đến QT-11, NT-10 đến NT-12, rủi ro R7 đến R10. Sửa R6 |
+| v0.3 | 2026-12-28 | Thêm câu trả lời lượt 3: chọn Upper 1, 3D đủ 8 bài của Upper 1, đổi bài trong lúc tập. Thêm YC-28 đến YC-31, QT-12 đến QT-16, NT-13 đến NT-16. Đề xuất cách giải quyết M-04, M-05, M-08 |
