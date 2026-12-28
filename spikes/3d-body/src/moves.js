@@ -38,4 +38,10 @@ export const MOVES = {
     ],
     track: [[0, 1]], swing: true,
   },
+  // Người đứng, dùng cho hình nhỏ và bài chưa có động tác. Cơ truyền vào khi gọi.
+  stand: {
+    name: 'Đứng', view: { yaw: 180, pitch: 2, dist: 4.4, y: .95 }, prime: [], assist: [], care: [], phases: [['Đứng', 1]],
+    keys: [0, 1].map(() => ({ pelvis: [0, .955, 0], tilt: [0, 0, 0], thoracic: [0, 0, 0], neck: [0, 0, 0], arms: { hand: [.36, .84, .06], pole: [.5, 0, -1], fingers: [.1, -1, .05], palm: [-1, 0, .1], shoulder: [0, 0, 0], curl: 18 }, legs: { hip: [0, 3, 0], knee: 2, point: 0 } })),
+    track: [[0, 1]],
+  },
 };
