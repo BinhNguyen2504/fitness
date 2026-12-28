@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Wireframe G2 v1.1</title>
+<meta name="claude:search" content="Bộ wireframe thang xám cho ứng dụng tập luyện tại nhà, gồm màn hình iPhone và máy tính. Mỗi khung có mã màn hình và ghi chú thao tác, xếp theo thứ tự một buổi tập từ chọn buổi tới xem lịch sử.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--ink:#17191d;--dim:#5d636e;--line:#c3c7cf;--soft:#eceef1;--mid:#d8dbe0;--note:#0a53c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 16px 64px}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}h2{font-size:24px;margin:48px 0 4px}p{margin:0 0 8px;max-width:70ch}.lead{color:var(--dim)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:12px}a{color:var(--note);display:inline-block;padding:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px 28px;margin-top:20px}
+figure{margin:0}figcaption{margin-bottom:10px}figcaption b{display:block;font-size:17px}figcaption span{color:var(--dim);font-size:14px;display:block;line-height:1.4}
+.ph{width:300px;max-width:100%;height:620px;border:2px solid var(--ink);border-radius:34px;padding:26px 14px 14px;display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden;background:#fff;font-size:14px;line-height:1.35}
+.desk{border:2px solid var(--ink);border-radius:14px;overflow-x:auto;background:#fff;font-size:14px;line-height:1.35}
+.dk{display:grid;min-width:1000px;height:600px}
+.b{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1.5px solid var(--ink);border-radius:12px;font-weight:600;padding:4px 10px;background:#fff}
+.pri{background:var(--ink);color:#fff}.big{min-height:74px;font-size:21px;border-radius:18px}
+.r{display:flex;gap:8px;align-items:center}.r>*{flex:1}.sheet .g{min-height:0}.sb{justify-content:space-between}.r>.n{flex:none}
+.c{border:1.5px solid var(--line);border-radius:12px;padding:9px 11px}.c.on{border:2.5px solid var(--ink)}
+.t{font-weight:700;font-size:19px}.d{color:var(--dim)}.s{font-size:12.5px}.g{flex:1}
+.td{background:var(--mid);border-radius:14px;display:grid;place-items:center;text-align:center;color:#3f444d;position:relative;padding:8px}
+.num{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.mid{text-align:center}
+.pr{height:7px;border-radius:9px;background:var(--mid);overflow:hidden}.pr i{display:block;height:100%;background:var(--ink)}
+.tab{display:flex;border-top:1.5px solid var(--line);margin:0 -14px -14px;padding:8px 0 14px;background:#fff}.tab span{flex:1;text-align:center;color:var(--dim)}.tab .on{color:var(--ink);font-weight:700}
+.h{font-weight:700;margin-top:2px;color:var(--dim);font-size:13px}.in{border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;min-height:40px}
+.dimbg{position:absolute;inset:0;background:#0006}.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;border-top:2px solid var(--ink);padding:12px 14px 18px;display:flex;flex-direction:column;gap:8px}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 2px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal span{padding:5px 0;border-radius:8px}.cal .x{background:var(--ink);color:#fff}
+.side{border-right:1.5px solid var(--line);padding:16px;display:grid;gap:6px;align-content:start}.side span{padding:9px 10px;border-radius:9px}.side .on{background:var(--soft);font-weight:700}
+.col{padding:16px;display:flex;flex-direction:column;gap:8px;border-right:1.5px solid var(--line);overflow:hidden}.col:last-child{border:0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;border-bottom:1.5px solid var(--soft)}th{color:var(--dim);font-size:13px}
+.sets{gap:6px}.sets span{border:1.5px solid var(--line);border-radius:9px;text-align:center;padding:6px 0;font-weight:700}.sets .e{color:var(--dim);font-weight:400;border-style:dashed}.sets .on{border:2.5px solid var(--ink)}
+.pill{position:absolute;right:10px;top:10px;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:3px 10px;font-weight:700;color:var(--ink)}
+</style></head><body><main>
+<h1>Wireframe G2 v1.1</h1>
+<p class="lead">Thang xám để xem bố cục và thao tác, chưa phải giao diện cuối. Số hiệp, rep, kg và ngày là số minh họa, trừ Skin The Cat và Pike Push-ups lấy từ ghi chú. Khối xám là chỗ đặt mô hình 3D.</p>
+<nav><a href="#chon">Chọn buổi</a><a href="#tap">Trong buổi</a><a href="#sau">Kết thúc và lịch sử</a><a href="#thuvien">Thư viện</a><a href="#soan">Soạn buổi</a><a href="#khac">Tài khoản</a></nav>
+<div id="app"></div></main>
+<script>{
+const tab=i=>`<div class="tab">${['Tập','Thư viện','Lịch sử'].map((t,k)=>`<span class="${k===i?'on':''}">${t}</span>`).join('')}</div>`;
+const td=(h,t,x='')=>`<div class="td" style="${h?`height:${h}px`:'flex:1'}">${t}${x}</div>`;
+const top=(l,m,r='')=>`<div class="r sb"><span class="n">${l}</span><b class="mid">${m}</b><span class="n">${r}</span></div>`;
+const bar=(p,t)=>`<div><div class="r sb s"><span>${t}</span><b class="n">${p}%</b></div><div class="pr"><i style="width:${p}%"></i></div></div>`;
+const head='<div class="r sb"><b class="n">‹ Ra ngoài</b><b class="n">☰ Danh sách bài</b></div>';
+const row=(a,b,on)=>`<div class="c r sb ${on?'on':''}"><span>${a}</span><b class="n">${b}</b></div>`;
+const sets=(a,on)=>`<div class="r sets">${a.map((x,i)=>`<span class="${i===on?'on':x==='–'?'e':''}">${x}</span>`).join('')}</div>`;
+const two=(a,b,c)=>`<div class="r"><div><div class="d s">Hiệp</div><div class="num">${a}<span class="d" style="font-size:22px"> / ${b}</span></div></div><div style="text-align:right"><div class="d s">Nghỉ</div><div class="num">${c}</div></div></div>`;
+const undo=x=>`<div class="r">${x}<b class="n s">Hoàn tác</b></div>`;
+const log=t=>`<div class="r sb s"><span>Đã ghi ${t}</span><b class="n">Sửa</b><b class="n">Hoàn tác</b></div>`;
+const cue='<div>• Ép vai xuống xa tai<br>• Hạ chậm, không thả rơi</div>';
+const F=[
+['chon','Chọn buổi','Từ lúc mở ứng dụng tới khi thấy hôm nay tập gì: một chạm.',[
+ ['S01 Tập','Trang mở đầu. Mở lại ứng dụng khi còn buổi dở thì vào thẳng S03.',
+  `<div class="r sb"><span class="t">Hôm nay tập gì?</span><span class="n">⚙</span></div>
+  ${['Upper 1|10 bài · lần trước 5 ngày trước','Upper 2|9 bài · lần trước 3 ngày trước','Upper 3|9 bài · lần trước hôm qua'].map(x=>{const[a,b]=x.split('|');return`<div class="c"><div class="t">${a}</div><div class="d">${b}</div></div>`}).join('')}
+  <div class="b">+ Tạo buổi mới</div><div class="g"></div>${tab(0)}`],
+ ['S01 khi đang tập dở','Chỉ thấy khi bấm Ra ngoài giữa buổi. Hiệp đã ghi và đồng hồ nghỉ vẫn còn.',
+  `<div class="r sb"><span class="t">Hôm nay tập gì?</span><span class="n">⚙</span></div><div class="c on"><div class="d s">Đang tập · nghỉ 0:47</div><div class="t">Upper 1</div><div>15/25 hiệp</div><div class="b pri" style="margin-top:8px">Tiếp tục</div></div>
+  ${['Upper 2|9 bài · lần trước 3 ngày trước','Upper 3|9 bài · lần trước hôm qua'].map(x=>{const[a,b]=x.split('|');return`<div class="c"><div class="t">${a}</div><div class="d">${b}</div></div>`}).join('')}
+  <div class="g"></div>${tab(0)}`],
+ ['S02 Chi tiết buổi','Danh sách bài hiện ngay. Chạm một bài để xem hướng dẫn đầy đủ (S04).',
+  `${top('‹','Upper 1','Sửa')}<div class="d mid">10 bài · 4 nhóm</div>
+  <div class="h">Warm up</div>${row('Skin The Cat','3 × 3–5')}${row('Dumbbell: xoay vai','1 × 10')}<div class="d s">… hai bài Dumbbell khác</div>
+  <div class="h">Push up</div>${row('Pike Push-ups','4 × 8–12')}${row('Tricep extension','3 × 10')}
+  <div class="h">Pull up</div>${row('Weighted Pull-ups','4 × 6–8 · 8 kg')}<div class="d s">… cuộn để xem tiếp</div>
+  <div class="g"></div><div class="b pri big">Bắt đầu tập</div>`]]],
+['tap','Trong buổi','Một nút lớn, luôn ở cùng một chỗ, đổi việc theo nhịp: Xong hiệp → Bắt đầu nghỉ → Xong hiệp. Sau mỗi lần đổi việc, nút bỏ qua chạm trong khoảng 1 giây.',[
+ ['S03a Đang tập, bài tính rep','Hàng ô cho biết từng hiệp đã ghi bao nhiêu. Chạm vào một ô để sửa hiệp đó.',
+  `${head}${bar(56,'14/25 hiệp · 6/10 bài')}${td(0,'3D Weighted Pull-ups<br>cơ xô, vùng vai và khuỷu','<span class="pill">Hướng dẫn</span>')}
+  <div class="t">Weighted Pull-ups</div><div class="num">Hiệp 2<span class="d" style="font-size:24px"> / 4</span></div>${sets(['7','–','–','–'],1)}${cue}
+  <div class="c r sb"><span><b style="font-size:20px">7 rep · 8 kg</b><br><span class="d s">lần trước 7 · mục tiêu 6–8</span></span><span class="n">Sửa ✎</span></div><div class="b pri big">Xong hiệp 2</div>`],
+ ['S03b Vừa xong hiệp','Sửa hoặc Hoàn tác ngay tại đây. Hai nút này còn ở đó tới khi ghi hiệp kế tiếp.',
+  `${head}${bar(60,'15/25 hiệp · 6/10 bài')}${td(0,'3D Weighted Pull-ups','<span class="pill">Hướng dẫn</span>')}
+  <div class="t">Weighted Pull-ups</div><div class="num">2<span class="d" style="font-size:24px"> / 4 hiệp đã xong</span></div>${sets(['7','7','–','–'],-1)}
+  ${log('hiệp 2: <b>7 rep · 8 kg</b>')}<div class="b">Không nghỉ, sang hiệp 3</div><div class="b pri big">Bắt đầu nghỉ</div>`],
+ ['S03c Đang nghỉ, rồi tập hiệp kế','Màn hình này giữ nguyên khi bắt đầu tập hiệp 3, nên luôn có tên bài, hiệp thứ mấy, lưu ý và đồng hồ. Tới mốc 1:30 và 2:00: âm báo và vùng đồng hồ đổi màu. Chạm ô hiệp để sửa.',
+  `${head}${bar(60,'15/25 hiệp · 6/10 bài')}${td(0,'3D Weighted Pull-ups','<span class="pill">Hướng dẫn</span>')}<div class="t">Weighted Pull-ups</div>${two(3,4,'0:47')}${undo(sets(['7','7','–','–'],2))}${cue}<div class="c r sb"><b style="font-size:20px">6 rep · 8 kg</b><span class="n">Sửa ✎</span></div><div class="b pri big">Xong hiệp 3</div>`],
+ ['S03d Nghỉ sau hiệp cuối của bài','Tự hiện 3D và lưu ý của bài tiếp theo trong lúc nghỉ, không cần chạm thêm.',
+  `${head}${bar(68,'17/25 hiệp · 7/10 bài')}${td(0,'3D Archer Pull-ups','<span class="pill">Hướng dẫn</span>')}<div class="d s">Bài tiếp theo</div><div class="t">Archer Pull-ups</div>${two(1,3,'0:31')}${sets(['–','–','–'],0)}<div>• Tay duỗi giữ thẳng<br>• Không xoay người</div><div class="r sb s"><span>Weighted Pull-ups 4/4 ✓</span><b class="n">Sửa</b><b class="n">Hoàn tác</b></div><div class="c r sb"><b>Trái 4 · Phải 4</b><span class="n">Sửa ✎</span></div><div class="b pri big">Xong hiệp 1</div>`],
+ ['S03e-1 Bài tính giây, trước khi giữ','Chạm Bắt đầu, có 5 giây để vào tư thế. Bài vừa tính giây vừa đổi bên thì ghi rõ đang giữ bên nào.',
+  `${head}${bar(92,'23/25 hiệp · 9/10 bài')}${td(0,'3D Passive Hang','<span class="pill">Hướng dẫn</span>')}<div class="t">Passive Hang</div><div class="num">Hiệp 1<span class="d" style="font-size:24px"> / 2</span></div>${sets(['–','–'],0)}<div>• Thở đều<br>• Bước xuống, không nhảy buông</div><div class="c">Mục tiêu <b>30 giây</b> <span class="d">· lần trước 32</span></div><div class="b pri big">Bắt đầu</div>`],
+ ['S03e-2 Đếm ngược chuẩn bị','Có tiếng từng giây. Chạm Hủy thì không ghi gì.',
+  `${head}${bar(92,'23/25 hiệp · 9/10 bài')}<div class="g"></div><div class="mid"><div class="t">Lên xà</div><div class="num" style="font-size:180px">3</div><div class="d">Passive Hang · hiệp 1 / 2</div></div><div class="g"></div><div class="b big">Hủy</div>`],
+ ['S03e-3 Đang giữ','Chạm mốc 30 giây: âm báo và cả màn hình đổi màu, rồi đếm tiếp. Dừng là ghi hiệp, sau đó sang S03b có Sửa và Hoàn tác.',
+  `${head}${bar(92,'23/25 hiệp · 9/10 bài')}<div class="g"></div><div class="mid"><div class="t">Passive Hang</div><div class="num" style="font-size:180px">18</div><div class="d">giây · mục tiêu 30</div></div><div class="g"></div><div class="b pri big">Dừng</div>`],
+ ['B01 Danh sách bài trong buổi','Bảng trượt từ S03. Chạm một bài để chuyển, số hiệp đã xong giữ nguyên.',
+  `${head}${td(200,'3D')}<div class="dimbg"></div><div class="sheet"><div class="grab"></div><div class="r sb"><span class="t">Upper 1</span><b class="n">Đổi bài</b></div>
+  ${row('Skin The Cat ✓','3/3')}${row('Pike Push-ups','2/4')}${row('Tricep extension ✓','3/3')}${row('Weighted Pull-ups · đang tập','2/4',1)}${row('Archer Pull-ups','0/3')}<div class="d s">Cuộn để xem đủ 10 bài.</div><div class="b">Kết thúc buổi</div></div>`],
+ ['B01b Đổi bài','Mở từ “Đổi bài”. Kéo ☰ để đổi thứ tự. Chạm một bài để mở các việc còn lại.',
+  `${head}<div class="dimbg"></div><div class="sheet" style="top:70px"><div class="grab"></div><div class="r sb"><span class="t">Đổi bài hôm nay</span><b class="n">Xong</b></div><div class="d s">Chỉ áp dụng cho buổi này. Cuối buổi mới hỏi có lưu vào plan không.</div>
+  ${row('☰ Archer Pull-ups','0/3')}<div class="c on"><div class="r sb"><b>☰ L-Sit Dips</b><b class="n">0/3</b></div><div class="r" style="margin-top:8px"><div class="b">Thay bài</div><div class="b">Bỏ qua</div></div><div class="r sb" style="margin-top:8px"><span>Số hiệp hôm nay</span><div class="b n">−</div><b class="n t">3</b><div class="b n">+</div></div></div>${row('☰ Passive Hang','0/2')}<div class="g"></div><div class="b">+ Thêm bài</div></div>`],
+ ['B03 Thay L-Sit Dips','Chạm một bài là thay ngay và trở về B01b. Số hiệp gợi ý là số hiệp còn lại của bài cũ.',
+  `${head}<div class="dimbg"></div><div class="sheet" style="top:70px"><div class="grab"></div><div class="r sb"><span class="t">Thay L-Sit Dips</span><b class="n">Hủy</b></div><div class="in d">Tìm bài tập</div><div class="h">Cùng nhóm cơ</div>${row('Ring Dips','3 hiệp')}${row('Weighted Dips','3 hiệp')}<div class="h">Tất cả</div>${row('Archer Pull-ups','3D')}${row('Bench press','ảnh')}<div class="g"></div><div class="d s">Đã làm 1/3 hiệp bài cũ thì hiệp đó vẫn được giữ, bài mới gợi ý 2 hiệp.</div></div>`],
+ ['B02 Sửa kết quả hiệp','Mở từ ô hiệp, từ Sửa, hoặc từ số điền sẵn. Nút Xong đặt cao hơn vị trí nút lớn của S03 để chạm đúp không ghi hiệp.',
+  `${head}${td(190,'3D Weighted Pull-ups')}<div class="dimbg"></div><div class="sheet"><div class="grab"></div><div class="r sb"><span class="t">Hiệp 1</span><b class="n">Hủy</b></div><div class="d">Lần trước: 7 rep · 8 kg</div>
+  <div class="r"><div class="b big n" style="width:74px">−</div><div class="num mid">8<div class="d s">rep</div></div><div class="b big n" style="width:74px">+</div></div>
+  <div class="r"><div class="b">3 kg</div><div class="b pri">8 kg</div><div class="b">Khác</div></div><div class="b pri big">Xong</div><div class="d s" style="min-height:64px">Bài đổi bên có hai hàng: Trái và Phải. Bài tính giây bước 1 giây. Bài hai tạ ghi số kg mỗi tay.</div></div>`],
+ ['S04 Hướng dẫn, mở từ buổi tập','Phủ toàn màn hình. Đồng hồ nghỉ vẫn chạy. Nút quay lại ghi rõ sẽ về đâu.',
+  `<div class="r sb"><b>‹ Về hiệp 3</b><b class="n">Nghỉ 0:47</b></div>${td(300,'3D, xoay bằng một ngón<br>kéo ngoài khung để cuộn')}
+  <div class="r"><div class="b">Tạm dừng</div><div class="b">Chậm</div><div class="b">Góc đầu</div></div><div class="r s"><span>■ Cơ chính</span><span>▨ Hỗ trợ</span><span>◌ Cẩn thận</span></div>
+  <span class="t">Lỗi cần tránh</span><div>Rụt vai gần tai → ép bả vai xuống</div><div>Thả rơi khi hạ → hạ chậm, giữ gồng</div><div class="d">Vùng cần cẩn thận, chuẩn bị, chuyển động… ↓</div>`]]],
+['sau','Kết thúc và lịch sử','Hiệp nào cũng được lưu ngay khi ghi. S08 chỉ tổng kết và hỏi về plan.',[
+ ['S08 Kết thúc buổi','Luôn có nút quay lại tập, kể cả khi đủ 100%. Chọn sẵn Chỉ hôm nay, và nút cuối nói rõ sẽ làm gì.',
+  `<div class="mid"><div class="d">Upper 1 · 28/12</div><div class="num" style="font-size:64px">96%</div><div>24/25 hiệp · 9/10 bài</div></div>
+  <span class="t">Tiến bộ</span>${row('Weighted Pull-ups','hiệp 1 hơn 1 rep')}${row('Pike Push-ups','bằng lần trước')}
+  <div class="c on"><b>Hôm nay có thay đổi</b><div>Thay L-Sit Dips bằng Ring Dips</div><div class="r" style="margin-top:8px"><div class="b pri">Chỉ hôm nay</div><div class="b">Lưu vào plan</div></div></div>
+  <div class="g"></div><div class="b">‹ Quay lại tập tiếp</div><div class="b pri big">Xong, chỉ hôm nay</div>`],
+ ['S09 Lịch sử','Lịch tháng, số buổi, danh sách buổi đã tập.',
+  `<span class="t">Lịch sử</span><div class="r sb"><b class="n">‹</b><b class="mid">Tháng 12</b><b class="n">›</b></div>
+  <div class="cal d s">${["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<span>${x}</span>`).join("")}</div><div class="cal"><span></span>${Array.from({length:31},(_,i)=>`<span class="${[2,5,6,9,12,13,16,19,20,23,25,27,28].includes(i+1)?'x':''}">${i+1}</span>`).join('')}</div>
+  <div class="r"><div class="c mid"><b class="t">1</b><div class="d s">buổi tuần này</div></div><div class="c mid"><b class="t">13</b><div class="d s">buổi tháng này</div></div></div>
+  ${row('28/12 · Upper 1','96%')}${row('27/12 · Upper 3','100%')}<div class="c"><b>Hay bỏ:</b> L-Sit Dips, 3 trong 5 buổi</div><div class="g"></div>${tab(2)}`],
+ ['S10 Buổi đã tập','Xem lại, sửa số ghi nhầm hoặc xóa buổi ghi nhầm. Danh sách là của hôm đó, không đổi theo plan.',
+  `${top('‹','Upper 1 · 23/12','Sửa')}${bar(100,'25/25 hiệp')}<div class="h">Warm up</div><div class="c"><b>Skin The Cat</b><div>4 · 4 · 3 rep</div></div>
+  <div class="h">Pull up</div><div class="c"><b>Weighted Pull-ups</b> <span class="d">8 kg</span><div>7 · 7 · 6 · 6 rep</div></div><div class="c"><b>Archer Pull-ups</b><div>T 4 · 4 · 3 &nbsp; P 4 · 3 · 3</div></div>
+  <div class="h">Core</div><div class="c"><b>Passive Hang</b><div>32 · 28 giây</div></div><div class="g"></div><div class="b">Xóa buổi đã tập này</div>`]]],
+['thuvien','Thư viện','Tra cứu đầy đủ, dùng được khi không tập.',[
+ ['S05 Thư viện','Tìm theo tên, lọc theo nhóm cơ và dụng cụ. Nhãn 3D cho biết bài nào đã có mô hình.',
+  `<span class="t">Thư viện</span><div class="in d">Tìm bài tập</div><div class="r"><div class="b">Nhóm cơ</div><div class="b">Dụng cụ</div><div class="b">Có 3D</div></div>
+  ${row('Archer Pull-ups','3D')}${row('Lateral raise','3D')}${row('Pike Push-ups','3D')}${row('Ring Dips','ảnh')}${row('Weighted Pull-ups','3D')}<div class="b">+ Thêm bài của tôi</div><div class="g"></div>${tab(1)}`],
+ ['S04 Hướng dẫn, mở từ thư viện','Cùng một màn hình với bản mở từ buổi tập, thêm mục Kết quả.',
+  `${top('‹ Thư viện','','Sửa')}${td(170,'3D Weighted Pull-ups')}<div class="r"><div class="b">Phát</div><div class="b">Chậm</div><div class="b">Góc đầu</div></div><div class="r s"><span>■ Cơ chính</span><span>▨ Hỗ trợ</span><span>◌ Cẩn thận</span></div><span class="t">Weighted Pull-ups</span><div class="r"><div class="b pri">Hướng dẫn</div><div class="b">Kết quả</div></div>
+  <div><b>Nhóm cơ</b><br>Xô, tay trước, giữa lưng</div><div><b>Vùng cần cẩn thận</b><br>Vai, khuỷu</div><b>Lỗi sai và cách sửa ›</b><b>Chuẩn bị ›</b><b>Chuyển động và nhịp thở ›</b><b>Cảm nhận cơ ›</b><div class="d s">Nguồn nội dung và mô hình</div>`],
+ ['S04 mục Kết quả','Lần trước và kết quả tốt nhất của riêng bài này.',
+  `${top('‹ Thư viện','','Sửa')}${td(120,'3D')}<span class="t">Weighted Pull-ups</span><div class="r"><div class="b">Hướng dẫn</div><div class="b pri">Kết quả</div></div>
+  <div class="r"><div class="c"><div class="d s">Nhiều rep nhất</div><b>8 rep · 8 kg</b></div><div class="c"><div class="d s">Nặng nhất</div><b>11 kg · 5 rep</b></div></div>
+  <div class="h">Các lần tập</div>${row('28/12 · 8 kg','8 · 7 · 6 · 6')}${row('23/12 · 8 kg','7 · 7 · 6 · 6')}${row('16/12 · 11 kg','5 · 4 · 4 · 3')}`],
+ ['S07 Thêm bài của tôi','Cuộn để thấy đủ các ô. Chỉ tên và cách tính là bắt buộc.',
+  `${top('Hủy','Bài của tôi','Lưu')}<div class="h">Tên bài</div><div class="in">Bulgarian split squat</div><div class="h">Tính theo</div><div class="r"><div class="b pri">Rep</div><div class="b">Giây</div></div><div class="r sb"><span>Tập từng bên</span><b class="n">Bật</b></div>
+  <div class="h">Lưu ý khi tập, tối đa hai dòng</div><div class="in">Gối không đổ vào trong</div><div class="h">Ảnh</div><div class="b">+ Thêm ảnh</div><b>Nhóm cơ ›</b><b>Lỗi sai và cách sửa ›</b><b>Vùng cần cẩn thận ›</b><b>Chuẩn bị, chuyển động ›</b><div class="d s">Bài tự thêm không có 3D</div>`],
+ ['S07 Sửa bài có sẵn','Sửa được phần chữ. Tên, cách tính và 3D giữ nguyên để lịch sử không lẫn.',
+  `${top('Hủy','Pike Push-ups','Lưu')}<div class="c"><b>Bạn đã sửa phần Lưu ý</b><br><span class="d">Bản gốc vẫn còn</span><div class="b" style="margin-top:8px">Khôi phục bản gốc</div></div><div class="h">Lưu ý khi tập, tối đa hai dòng</div><div class="in">Đầu chạm phía trước hai tay</div><div class="in">Khuỷu chếch về phía chân</div><b>Lỗi sai và cách sửa ›</b><b>Vùng cần cẩn thận ›</b><b>Chuẩn bị ›</b><b>Chuyển động và nhịp thở ›</b><b>Cảm nhận cơ ›</b>`]]],
+['soan','Soạn buổi','Ưu tiên máy tính: thư viện bên trái, buổi tập ở giữa, chỉnh ngay trong bảng.',[
+ ['S06 Soạn buổi trên iPhone','Cùng khả năng với máy tính. Chạm một bài để mở thông số.',
+  `${top('Hủy','Sửa Upper 1','Lưu')}<div class="in">Upper 1</div><div class="h">Pull up</div>
+  <div class="c on"><div class="r sb"><b>☰ Weighted Pull-ups</b><span class="n">▾</span></div><div class="r" style="margin-top:8px"><div><div class="d s">Hiệp</div><div class="in">4</div></div><div><div class="d s">Rep</div><div class="in">6–8</div></div></div><div class="r" style="margin-top:6px"><div><div class="d s">Tạ hoặc dây</div><div class="in">8 kg</div></div><div><div class="d s">Nghỉ (giây)</div><div class="in">90–120</div></div></div></div>
+  ${row('☰ Archer Pull-ups','3 × 4')}<div class="h">Core</div>${row('☰ L-Sit Dips','3 × 6')}<div class="r"><div class="b">+ Bài</div><div class="b">+ Nhóm</div></div><div class="g"></div><div class="b">Nhân bản hoặc xóa buổi</div>`]],
+ [['S06 Soạn buổi trên máy tính','Kéo thả bài từ thư viện vào nhóm, hoặc nhấn Enter khi đang chọn. Tự lưu nháp, bấm Lưu để đưa sang iPhone.',
+  `<div class="dk" style="grid-template-columns:150px 250px 1fr"><div class="side"><b>Tập luyện</b><span class="on">Buổi tập</span><span>Thư viện</span><span>Lịch sử</span><span>Cài đặt</span></div>
+  <div class="col"><b class="t">Thêm bài</b><div class="in d">Tìm bài tập</div>${['Archer Pull-ups','Bench press','Lateral raise','Passive Hang','Pike Push-ups','Ring Dips','Weighted Pull-ups'].map(x=>row(x,'+')).join('')}</div>
+  <div class="col"><div class="r sb"><div class="in t">Upper 1</div><span class="n d">10 bài · 25 hiệp</span><div class="b n">Hủy</div><div class="b pri n">Lưu</div></div>
+  <table><tr><th></th><th>Bài</th><th>Hiệp</th><th>Rep hoặc giây</th><th>Tạ hoặc dây</th><th>Nghỉ (giây)</th><th></th></tr>
+  ${[['Warm up'],['Skin The Cat','3','3–5 rep','—','90–120'],['Dumbbell: xoay vai','1','10 rep','3 kg','—'],['Push up'],['Pike Push-ups','4','8–12 rep','—','90'],['Pull up'],['Weighted Pull-ups','4','6–8 rep','8 kg','90–120'],['Archer Pull-ups','3','4 rep mỗi bên','—','120'],['Core'],['Passive Hang','2','30 giây','—','60']].map(r=>r.length<2?`<tr><td colspan="7"><b>${r[0]}</b></td></tr>`:`<tr><td>☰</td><td>${r[0]}</td>${r.slice(1).map(x=>`<td><span class="in" style="padding:4px 8px">${x}</span></td>`).join('')}<td>⋯</td></tr>`).join('')}</table><div class="r"><div class="b n">+ Nhóm</div><span class="d">… các bài còn lại</span></div></div></div>`],
+ ['S01 Danh sách buổi trên máy tính','Trang mở đầu trên máy tính. Nhân bản và xóa nằm ngay trên từng dòng. Xóa có hỏi lại (H02), lịch sử vẫn giữ.',
+  `<div class="dk" style="grid-template-columns:150px 1fr;height:330px"><div class="side"><b>Tập luyện</b><span class="on">Buổi tập</span><span>Thư viện</span><span>Lịch sử</span><span>Cài đặt</span></div><div class="col"><div class="r sb"><span class="t">Buổi tập</span><div class="b pri n">+ Tạo buổi mới</div></div><table><tr><th>Tên</th><th>Bài</th><th>Hiệp</th><th>Lần trước</th><th></th></tr>${[['Upper 1','10','25','23/12'],['Upper 2','9','24','25/12'],['Upper 3','9','26','27/12']].map(x=>`<tr>${x.map((y,i)=>`<td>${i?y:`<b>${y}</b>`}</td>`).join('')}<td>Sửa &nbsp; Nhân bản &nbsp; Xóa</td></tr>`).join('')}</table></div></div>`],
+ ['S05 và S04 trên máy tính','Danh sách và hướng dẫn cạnh nhau, không phải chuyển trang.',
+  `<div class="dk" style="grid-template-columns:150px 280px 1fr 300px"><div class="side"><b>Tập luyện</b><span>Buổi tập</span><span class="on">Thư viện</span><span>Lịch sử</span><span>Cài đặt</span></div>
+  <div class="col"><div class="in d">Tìm bài tập</div>${row('Archer Pull-ups','3D')}${row('Pike Push-ups','3D')}${row('Weighted Pull-ups','3D',1)}${row('Ring Dips','ảnh')}<div class="b">+ Thêm bài của tôi</div></div>
+  <div class="col">${td(0,'3D Weighted Pull-ups<br>xoay bằng chuột hoặc phím mũi tên')}<div class="r"><div class="b">Tạm dừng</div><div class="b">Chậm</div><div class="b">Góc đầu</div></div></div>
+  <div class="col"><span class="t">Weighted Pull-ups</span><div class="r"><div class="b pri">Hướng dẫn</div><div class="b">Kết quả</div></div><b>Nhóm cơ</b><b>Chuẩn bị</b><b>Chuyển động và nhịp thở</b><b>Cảm nhận cơ</b><b>Lỗi sai và cách sửa</b><b>Vùng cần cẩn thận</b><div class="g"></div><div class="b">Sửa hướng dẫn</div></div></div>`]]],
+['khac','Tài khoản, cài đặt và hộp thoại','',[
+ ['S11 Đăng nhập','Một lần trên mỗi thiết bị. Không có nút đăng ký. Cách xác nhận chốt ở G6.',
+  `<div class="g"></div><div class="mid"><span class="t">Tập luyện</span><div class="d">Đăng nhập để thấy plan và lịch sử của bạn trên máy này</div></div><div class="in d">Email</div><div class="b pri big">Tiếp tục</div><div class="g"></div>`],
+ ['S12 Cài đặt','Mở từ S01. Chỉ những mục cần cho bản đầu.',
+  `${top('‹','Cài đặt')}<div class="h">Đồng bộ</div>${row('Đã đồng bộ','2 phút trước')}${row('Chờ gửi lên','0 buổi')}<div class="h">Khi tập</div>${row('Đếm ngược chuẩn bị','5 giây')}${row('Âm báo','Bật')}${row('Giữ màn hình sáng','Bật')}<div class="h">Tạ và dây đang có</div>${row('Tạ đơn','3 kg, 8 kg')}${row('Dây trợ lực','10 kg, 30 kg')}<div class="h">Dữ liệu</div>${row('Tải bản sao lưu','›')}<div class="g"></div><div class="b">Đăng xuất</div>`],
+ ['H01 Plan bị sửa ở hai nơi','Hộp thoại, chỉ hiện khi lưu vào plan mà plan đã đổi trên thiết bị khác.',
+  `<div class="g"></div><div class="c on" style="display:grid;gap:10px"><span class="t">Upper 1 vừa được sửa trên máy tính</span><div class="c"><b>Trên máy tính</b><br>Thêm Ring Ab Rollout</div><div class="c"><b>Hôm nay trên iPhone</b><br>Thay L-Sit Dips bằng Ring Dips</div><div class="b pri">Giữ cả hai thay đổi</div><div class="b">Chỉ giữ bản máy tính</div><div class="b">Chỉ giữ bản iPhone</div></div><div class="g"></div>`],
+ ['H04 Đang dở buổi khác','Hiện khi bấm Bắt đầu tập mà còn buổi dở. Mỗi lúc chỉ có một buổi dở.',
+  `<div class="g"></div><div class="c on" style="display:grid;gap:10px"><span class="t">Bạn đang tập dở Upper 1</span><div>Đã xong 15/25 hiệp.</div><div class="b pri">Tiếp tục Upper 1</div><div class="b">Lưu Upper 1 ở 60%, bắt đầu Upper 2</div><div class="b">Hủy</div></div><div class="g"></div>`],
+ ['H05 Xóa buổi đã tập','Từ S10. Nêu rõ mất gì, có hỏi lại.',
+  `<div class="g"></div><div class="c on" style="display:grid;gap:10px"><span class="t">Xóa buổi Upper 1 ngày 23/12?</span><div>25 hiệp của buổi này sẽ mất khỏi lịch sử và kết quả từng bài. Plan không đổi.</div><div class="b">Giữ lại</div><div class="b pri">Xóa buổi</div></div><div class="g"></div>`]]]];
+document.getElementById('app').innerHTML=F.map(([id,t,d,ph,dk=[]])=>`<section id="${id}"><h2>${t}</h2><p class="lead">${d}</p>
+<div class="grid">${ph.map(([a,b,c])=>`<figure><figcaption><b>${a}</b><span>${b}</span></figcaption><div class="ph">${c}</div></figure>`).join('')}</div>
+${dk.map(([a,b,c])=>`<figure style="margin-top:32px"><figcaption><b>${a}</b><span>${b}</span></figcaption><div class="desk">${c}</div></figure>`).join('')}</section>`).join('');
+}</script></body></html>
