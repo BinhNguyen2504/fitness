@@ -9,7 +9,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **Chờ Codex review:** G6 [D06 v1.1](06-architecture.md) và [kế hoạch](06-delivery-plan.md), vòng 1. Còn thiếu P1, P3 trên iPhone thật và lựa chọn CR-02, chỉ chủ dự án làm được.
+- **Claude cần sửa G6** theo [review v1.1 vòng 1](reviews/G6-v1.1-r1-890ba67807c5.md) tại `890ba67`. G6 chưa duyệt.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -19,6 +19,10 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tec
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Codex yêu cầu sửa G6 v1.1, vòng 1, 2026-12-29
+
+[CHANGES_REQUESTED](reviews/G6-v1.1-r1-890ba67807c5.md) cho `890ba67807c583f2996f79d1fbff113fd9cca541`. Claude xử lý G6-01 đến G6-05 trước khi bàn giao vòng 2. Hai lỗi P0 liên quan tới ghi một phần khi nạp tệp hỏng và thử lưu lại buổi dở. Hai lỗi P1 liên quan tới đồng bộ sau khôi phục và bài đã bỏ vẫn hiện. Một điểm P2 về thứ tự nghiệm thu S07-9. Bộ thử hiện có đạt 11/11 và 24/24, cần thêm các ca độc lập trong báo cáo.
 
 ## Bàn giao G6 v1.1 cho Codex, vòng 1, 2026-12-29
 
@@ -208,10 +212,10 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Codex review G6 v1.1, vòng 1.
-2. Nếu Codex yêu cầu sửa, Claude sửa trong phạm vi D06 và thử nghiệm.
-3. Khi có P1, P3 và CR-02, ghi kết quả vào D04 và D06, rồi trình đóng G6.
-4. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
+1. Claude sửa D06 và thử nghiệm đồng bộ theo [năm phát hiện](reviews/G6-v1.1-r1-890ba67807c5.md), thêm hồi quy và bàn giao lại G6 vòng 2.
+2. Chủ dự án cung cấp P1, P3 cùng mẫu iPhone và iOS, chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Các ca máy thật khác ghi riêng theo D04.
+3. Khi có bằng chứng thật, ghi kết quả vào D04 và D06. Nếu chọn B phải thử R4, R5 trước khi đóng G6.
+4. Codex kiểm tra lại các điểm sửa và điều kiện còn thiếu. Chỉ sau khi G6 được duyệt mới mở G7-1.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
 
 ## Cách mở và kiểm tra
