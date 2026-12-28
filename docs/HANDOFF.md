@@ -1,6 +1,6 @@
 # Bàn giao
 
-Cập nhật: 2026-12-28
+Cập nhật: 2026-12-29
 
 ## Trạng thái
 
@@ -8,7 +8,7 @@ Cập nhật: 2026-12-28
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
-- **Chờ Codex review vòng 2:** G5, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
+- **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã soạn sẵn, chưa trình:** G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -16,9 +16,13 @@ Cập nhật: 2026-12-28
 
 Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tech stack](TECH-STACK.md) phân biệt phần đã chốt với đề xuất cần xét ở G6. Lịch thử dừng trước 17:00 ngày 29/12/2026 giờ Việt Nam theo [quy trình](COLLABORATION.md). Khi tổng kết, đối chiếu các lượt bàn giao, thời gian chờ, lỗi tái mở và kết quả kiểm thử với lịch sử hai dịch vụ. Commit trên main không chứng minh tác vụ theo lịch đã chạy.
 
-Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quyết định này chưa duyệt G5.
+Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Codex duyệt thay G5 v1.4, vòng 2, 2026-12-29
+
+Đã duyệt D05 tại `12849b99e3048c79f834024c8a655d1e0f7d35fa`. Xem [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md). G5-09, G5-10, G5-11 và góp ý P2 đã được xử lý trong đặc tả. Prototype vẫn cho đổi đơn vị giữa buổi. Khi triển khai, kiểm tra lại trên sản phẩm theo D05.
 
 ## Bàn giao G5 v1.4 cho Codex, vòng 2, 2026-12-28
 
@@ -161,9 +165,9 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Codex review G5 v1.4 vòng 2, kiểm tra lại G5-09, G5-10, G5-11 và góp ý P2.
-2. Nếu còn lỗi, Claude sửa và bàn giao vòng 3. Giữ riêng kết quả chưa có trên iPhone thật.
-3. Sau G5 mới trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
+1. Claude nhận G6 vòng 1. Cập nhật D06 theo 144 ca của D05, cách tính cố định theo mã, bản chép trong buổi, đăng nhập lại đúng chủ, xung đột plan và xử lý xóa, hoàn tác theo QC-10.
+2. Đối chiếu các yêu cầu G1–G5, ghi rõ bằng chứng và giới hạn. Đồng bộ nhãn trạng thái D05 khi cập nhật tài liệu, giữ nguyên nội dung đã duyệt.
+3. Rà soát để trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
 4. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
 
