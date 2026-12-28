@@ -37,21 +37,43 @@ begin
 end $$;
 create trigger keep_calc before update on docs for each row when (old.kind = 'exercise') execute function keep_calc();
 
--- Mã của lần dựng cơ sở dữ liệu. Đổi nghĩa là nơi lưu đã được dựng lại, số seq trên máy không còn dùng được.
+-- Đợt của nơi lưu. Số phiên bản và seq trên máy chỉ so được trong cùng một đợt.
+-- server_info: mã của lần dựng cơ sở dữ liệu. Đổi bằng tay sau khi khôi phục từ bản chép cũ, để mọi máy so lại từ đầu.
 create table server_info (epoch uuid not null default gen_random_uuid());
 insert into server_info default values;
 alter table server_info enable row level security;
 create policy any_read on server_info for select to authenticated using (true);
 revoke all on server_info from anon, authenticated, public;
 grant select on server_info to authenticated;
+-- rounds: mã đợt của từng tài khoản, tự đổi khi ghi dòng đầu tiên vào chỗ trống. Nhờ vậy mất dữ liệu mà tài khoản, bộ đếm và
+-- server_info còn nguyên thì các máy khác vẫn biết. Ứng dụng không xóa dòng nào, nên trống chỉ có thể là mới hoặc đã mất.
+create table rounds (owner uuid primary key default auth.uid(), round uuid not null default gen_random_uuid());
+alter table rounds enable row level security;
+create policy own_round on rounds for all to authenticated using (owner = auth.uid()) with check (owner = auth.uid());
+revoke all on rounds from anon, authenticated, public;
+grant select, insert, update on rounds to authenticated;
+create function new_round(p_owner uuid) returns void language sql security invoker set search_path = public as
+  $$ insert into rounds (owner) values (p_owner) on conflict (owner) do update set round = gen_random_uuid() $$;
+create function open_round() returns trigger language plpgsql set search_path = public as $$
+begin
+  if not exists (select 1 from docs where owner = new.owner) then perform new_round(new.owner); end if;
+  return new;
+end $$;
+create trigger open_round before insert on docs for each row execute function open_round();
+create function cur_epoch() returns text language sql stable security invoker set search_path = public as
+  $$ select (select epoch from server_info) || ':' || coalesce((select round::text from rounds where owner = auth.uid()), '') $$;
 create function sync_info() returns json language sql stable security invoker set search_path = public as
-  $$ select json_build_object('epoch', (select epoch from server_info), 'empty', not exists (select 1 from docs where owner = auth.uid())) $$;
-revoke all on function sync_info from public, anon;
-grant execute on function sync_info to authenticated;
+  $$ select json_build_object('epoch', cur_epoch(), 'empty', not exists (select 1 from docs where owner = auth.uid())) $$;
+-- Đợt và các dòng đọc trong cùng một lệnh, nên luôn thuộc về nhau.
+create function pull_docs(p_after bigint) returns json language sql stable security invoker set search_path = public as
+  $$ select json_build_object('epoch', cur_epoch(), 'rows', coalesce((select json_agg(r) from (select kind, id, data, version, deleted, seq from docs where owner = auth.uid() and seq > p_after order by seq limit 500) r), '[]')) $$;
+revoke all on function new_round, open_round, cur_epoch, sync_info, pull_docs from public, anon;
+grant execute on function new_round, cur_epoch, sync_info, pull_docs to authenticated;
 
 -- Ghi một tài liệu. base là phiên bản máy đang giữ, 0 nếu tạo mới. Gọi lại cùng op thì không ghi thêm.
+-- p_epoch là đợt máy đang biết. Khác đợt thì không ghi, vì p_base không còn nghĩa.
 -- mine là phiên bản mà chính lần ghi này đã tạo ra. Nhỏ hơn version nghĩa là sau đó máy khác đã ghi tiếp.
-create function push_doc(p_kind text, p_id text, p_base int, p_op uuid, p_data jsonb, p_deleted boolean default false)
+create function push_doc(p_kind text, p_id text, p_base int, p_op uuid, p_data jsonb, p_deleted boolean, p_epoch text)
 returns json language plpgsql security invoker set search_path = public as $$
 declare r docs; ok boolean := true; mine int;
 begin
@@ -59,12 +81,18 @@ begin
   -- Khóa theo người dùng để số seq tăng đúng thứ tự ghi xong, lần kéo về không sót dòng.
   perform pg_advisory_xact_lock(hashtext(auth.uid()::text));
   select * into r from docs where owner = auth.uid() and kind = p_kind and id = p_id;
-  if not found then
-    -- Máy từng đồng bộ tài liệu này mà ở đây không có: nơi lưu đã bị làm trống. Không ghi lẻ, máy phải hỏi Gửi lại tất cả.
-    if p_base > 0 then return json_build_object('ok', false, 'gone', true); end if;
+  -- Đúng lần ghi này đã được nhận: trả kết quả cũ, kể cả khi đợt đã đổi sau đó.
+  if found and r.ops ? p_op::text then mine := (r.ops->>p_op::text)::int;
+  elsif p_epoch is distinct from cur_epoch() then return json_build_object('ok', false, 'moved', true);
+  elsif r.id is null then
+    if p_base > 0 then
+      -- Máy từng đồng bộ tài liệu này mà ở đây không có. Trống hết: không ghi lẻ, máy phải hỏi Gửi lại tất cả.
+      if not exists (select 1 from docs where owner = auth.uid()) then return json_build_object('ok', false, 'gone', true); end if;
+      -- Chỉ mất một phần: mở đợt mới để mọi máy so lại toàn bộ.
+      perform new_round(auth.uid()); return json_build_object('ok', false, 'moved', true);
+    end if;
     insert into docs (kind, id, data, op, ops, deleted) values (p_kind, p_id, p_data, p_op, jsonb_build_object(p_op, 1), p_deleted) returning * into r;
     mine := 1;
-  elsif r.ops ? p_op::text then mine := (r.ops->>p_op::text)::int;
   elsif r.version = p_base then
     update docs set data = p_data, version = r.version + 1, op = p_op, deleted = p_deleted, seq = nextval('docs_seq'), at = now(),
         ops = coalesce((select jsonb_object_agg(k, v) from jsonb_each(r.ops) e(k, v) where v::int > r.version - 19), '{}') || jsonb_build_object(p_op, r.version + 1)
@@ -72,7 +100,7 @@ begin
     mine := r.version;
   else ok := false;
   end if;
-  return json_build_object('ok', ok, 'mine', mine, 'version', r.version, 'seq', r.seq, 'data', r.data, 'deleted', r.deleted);
+  return json_build_object('ok', ok, 'epoch', cur_epoch(), 'mine', mine, 'version', r.version, 'seq', r.seq, 'data', r.data, 'deleted', r.deleted);
 end $$;
 revoke all on function push_doc from public, anon;
 grant execute on function push_doc to authenticated;

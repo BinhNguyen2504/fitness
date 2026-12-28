@@ -20,9 +20,9 @@ export async function start({ port = 0, db, fault = {}, ver = 'v1' }) {
         const token = q.headers['x-user'] || '', uid = token.split('~')[0]; let body = ''; for await (const x of q) body += x;
         if (u.pathname === '/api/login') { const d = JSON.parse(body), id = fault.users?.[`${d.email}:${d.pass}`]; return id ? send(200, { uid: id, token: `${id}~${++logins}` }) : send(400, { e: 'sai thông tin' }); }
         if (fault.expired?.has(token)) return send(401, { e: 'phiên hết hạn' });
-        if (u.pathname === '/api/info') return send(200, await as(uid, async (c) => (await c.query('select sync_info() r')).rows[0].r));
-        if (u.pathname === '/api/pull') return send(200, await as(uid, async (c) => (await c.query('select kind,id,data,version,deleted,seq::int from docs where seq > $1 order by seq limit 500', [+u.searchParams.get('after')])).rows));
-        const d = JSON.parse(body), r = await as(uid, async (c) => (await c.query('select push_doc($1,$2,$3,$4,$5,$6) r', [d.kind, d.id, d.base, d.op, d.data, !!d.deleted])).rows[0].r);
+        if (u.pathname === '/api/info') { const r = await as(uid, async (c) => (await c.query('select sync_info() r')).rows[0].r); await fault.afterInfo?.(); return send(200, r); }
+        if (u.pathname === '/api/pull') return send(200, await as(uid, async (c) => (await c.query('select pull_docs($1) r', [+u.searchParams.get('after')])).rows[0].r));
+        const d = JSON.parse(body), r = await as(uid, async (c) => (await c.query('select push_doc($1,$2,$3,$4,$5,$6,$7) r', [d.kind, d.id, d.base, d.op, d.data, !!d.deleted, d.epoch ?? null])).rows[0].r);
         fault.pushed = (fault.pushed || 0) + 1; if (fault.downAfter && fault.pushed >= fault.downAfter) { fault.down = true; fault.downAfter = 0; }
         if (fault.dropAfterCommit) { fault.dropAfterCommit--; return q.socket.destroy(); }
         return send(200, r);

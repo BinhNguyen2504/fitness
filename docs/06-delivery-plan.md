@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.1 |
+| Phiên bản | v1.2, sửa theo [review vòng 1](reviews/G6-v1.1-r1-890ba67807c5.md) |
 | Trạng thái | **Chờ duyệt**, cùng [kiến trúc](06-architecture.md) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [Kiến trúc](06-architecture.md), [D05 v1.4](screens/README.md), [truy vết](05-traceability.md) |
@@ -26,25 +26,27 @@
 | **6. Đủ 3D Upper 1** (G7-6) | Skin The Cat, xoay vai, dang vai, đẩy vai có 3D | S03, S04 | **Trả lời O-01, O-02** |
 | **7. Lên Vercel** (G7-7) | Cài được lên iPhone từ địa chỉ riêng | | **Cho phép công khai, nối Vercel** |
 
-Phần 1 đến 4 không cần tài khoản nào, trừ địa chỉ web để thử máy ở cuối phần 1 nếu chọn A ở CR-02. Phần 5 viết và thử trước với Postgres trên máy, chỉ bước nối thật mới chờ. Phần 6 có thể làm bất cứ lúc nào sau phần 2 khi có câu trả lời, nhưng Codex vẫn duyệt theo thứ tự ở [quy trình](COLLABORATION.md). Tới lượt mà chưa có câu trả lời thì phần 7 cũng phải chờ, vì D01 yêu cầu bản đầu có đủ 3D của Upper 1.
+Phần 1 đến 4 không cần tài khoản nào, trừ địa chỉ web để thử máy ở cuối phần 1 nếu chọn A ở CR-02. Phần 5 viết và thử trước với Postgres trên máy, chỉ bước nối thật mới chờ. Các phần làm và duyệt lần lượt từ 1 đến 7, theo mục 1 và [quy trình](COLLABORATION.md). Phần 6 chỉ bắt đầu khi phần 5 đã được duyệt, dù câu trả lời cho O-01, O-02 có sớm hơn. Trả lời sớm chỉ giúp phần 6 không phải chờ. Tới lượt mà chưa có câu trả lời thì phần 7 cũng phải chờ, vì D01 yêu cầu bản đầu có đủ 3D của Upper 1.
 
 Cấu trúc dữ liệu ở [D06A mục 3](06-architecture.md#3-dữ-liệu) dùng đủ **ngay từ phần 1**: mã hiệp, giờ sửa, số lần xóa, bản chép cách tính. Thêm sau thì phải chuyển đổi buổi đã tập thật.
 
 ## 3. Ca nghiệm thu theo phần
 
-Mỗi ca của D05 nằm ở phần đầu tiên có đủ mọi thứ ca đó cần. `check_trace.py` kiểm tra đủ và không trùng.
+Mỗi ca của D05 nằm ở phần đầu tiên có đủ mọi thứ ca đó cần. `check_trace.py` kiểm tra đủ, không trùng, đúng số ca, không ca nào nêu màn hình mà tới phần sau mới có, và mỗi yêu cầu chỉ được ghi đủ ở phần có ca cuối cùng của nó.
 
 | Phần | Số ca | Ca nghiệm thu | Yêu cầu có đủ ca khi xong phần |
 |---|---|---|---|
 | 1 | 36 | S01: 1, 2, 3, 5; S02: 1, 3, 4, 5; S03: 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 18, 19, 21, 26, 27, 31, 32, 33, 35; S08: 1, 7, 8, 10, 16; S12: 1, 10 | YC-02, YC-06, YC-07, YC-08, YC-12, YC-26, YC-27, YC-30 |
 | 2 | 17 | S03: 12, 14, 23; S04: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; S05: 1, 2, 3, 4 | YC-04, YC-10, YC-13, YC-14, YC-15, YC-16, YC-17, YC-18 |
-| 3 | 39 | S01: 4, 7, 8, 9; S03: 10, 16, 20, 22, 25, 28, 29, 30, 34; S05: 5; S06: 1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14; S07: 1, 2, 3, 4, 5, 6, 9; S08: 5, 6, 9, 12, 18; S12: 2 | YC-09, YC-28 |
-| 4 | 18 | S03: 17; S08: 2, 3, 4, 14, 15; S09: 1, 3, 4, 5, 6, 7; S10: 1, 2, 3, 4, 5, 6 | YC-05, YC-19, YC-20 |
+| 3 | 38 | S01: 4, 7, 8, 9; S03: 10, 16, 20, 22, 25, 28, 29, 30, 34; S05: 5; S06: 1, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14; S07: 1, 2, 3, 4, 5, 6; S08: 5, 6, 9, 12, 18; S12: 2 | YC-09, YC-28 |
+| 4 | 19 | S03: 17; S07: 9; S08: 2, 3, 4, 14, 15; S09: 1, 3, 4, 5, 6, 7; S10: 1, 2, 3, 4, 5, 6 | YC-05, YC-19, YC-20 |
 | 5 | 34 | S01: 6; S02: 2; S03: 24; S06: 2, 6; S07: 7, 8, 10, 11; S08: 11, 13, 17, 19; S09: 2; S10: 7, 8, 9; S11: 1, 2, 3, 4, 5, 6, 7, 8, 9; S12: 3, 4, 5, 6, 7, 8, 9, 11 | YC-01, YC-03, YC-11, YC-21, YC-22, YC-23, YC-24, YC-25, YC-29, YC-31, YC-32, YC-33, YC-34 |
 | 6 | 0 mới | Chạy lại S03-12, S03-23, S04-1 đến S04-7, S05-3 với bốn bài mới | YC-14 đến YC-16 cho đủ 10 bài |
 | 7 | 0 mới | Chạy lại S03-24, S11-1, S11-2, S11-5, S12-10 trên địa chỉ thật và iPhone | YC-13 với NT-23 |
 
 - Ca dùng hai máy nằm ở phần 5. Nửa chạy được trên một máy của S02-2, S06-6, S07-8, S08-17 thì thử trước ở phần 3.
+- **S07-9** cần S10 nên nghiệm thu trọn ở phần 4. Phần 3 thử trước đoạn đã có đủ màn hình: ba ô cách tính bị khóa, đổi tên rồi mở lại ứng dụng, S03 ghi “Đã ghi 8 rep”, S04 ghi “Nhiều rep nhất” 8 rep và không có “Giữ lâu nhất”. Ghi là thử trước, không tính là đạt S07-9.
+- Ở phần 1 đến 3, ca có chữ “lịch sử” nhưng không nêu S09 hay S10 thì kiểm tra trong kho trên máy: đúng số buổi, phần trăm, giờ, hiệp. Các ca đó là S01-3, S01-8, S02-3, S02-5, S03-15, S07-1, S08-1, S08-8, S08-10, S08-12, S08-18. Phần 4 chạy lại và nhìn trên S09, S10.
 - Mỗi phần chạy lại toàn bộ ca của các phần trước.
 - YC-13 chỉ thật sự đạt khi chủ dự án đọc được trên kệ (P2).
 

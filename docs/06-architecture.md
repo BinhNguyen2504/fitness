@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.1 |
-| Trạng thái | **Chờ duyệt**, bản đầu trình Codex. Phần chờ chủ dự án ở [mục 13](#13-điều-kiện-đóng-g6) |
+| Phiên bản | v1.2, sửa theo [review vòng 1](reviews/G6-v1.1-r1-890ba67807c5.md) |
+| Trạng thái | **Chờ duyệt**. Phần chờ chủ dự án ở [mục 13](#13-điều-kiện-đóng-g6) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [D01 v1.2](01-product.md), [D05 v1.4](screens/README.md), thử nghiệm [3D](../spikes/3d-body/README.md) và [đồng bộ](../spikes/offline-sync/README.md) |
 | Đi cùng | [Kế hoạch triển khai](06-delivery-plan.md) |
@@ -43,7 +43,7 @@ flowchart LR
 
 | Phương án | Ưu | Nhược |
 |---|---|---|
-| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử [24 tình huống](../spikes/offline-sync/README.md) và 11 ca quy tắc trộn. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
+| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử [47 tình huống](../spikes/offline-sync/README.md) và 15 ca quy tắc trộn, kiểm tra tệp. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
 | B. Chỉ dùng Supabase trực tiếp | Ít mã nhất | Mất mạng là không ghi được, trái YC-31 |
 | C. Dịch vụ đồng bộ bên thứ ba | Có sẵn nhiều tính năng | Thêm một nơi giữ dữ liệu và thêm giới hạn miễn phí |
 
@@ -83,10 +83,10 @@ Chọn A nên S11 giữ nguyên như đặc tả, đóng O-04.
 | `deleted` | Đánh dấu xóa, để máy khác biết mà xóa theo |
 | `seq` | Số tăng dần, máy khác kéo về từ số đã có |
 
-Khóa chính là `owner, kind, id`. Lệnh SQL đã chạy thử ở [schema.sql](../spikes/offline-sync/schema.sql), gồm hai phần thêm ở v1.1:
+Khóa chính là `owner, kind, id`. Lệnh SQL đã chạy thử ở [schema.sql](../spikes/offline-sync/schema.sql), gồm hai phần thêm so với bản nháp đầu:
 
 - **Cách tính cố định theo mã bài** được chặn ngay ở bảng. Ứng dụng khóa ô ở S07, còn bảng từ chối mọi lần ghi làm đổi cách tính của mã đã có, kể cả ghi thẳng không qua ứng dụng.
-- **Mã của lần dựng cơ sở dữ liệu** (`epoch`). Mã đổi nghĩa là nơi lưu đã dựng lại, số `seq` máy đang nhớ không còn dùng được. Xem [mục 8](#8-sao-lưu-và-khôi-phục).
+- **Đợt của nơi lưu** (`epoch`). Số phiên bản và `seq` chỉ so được trong cùng một đợt. Xem [mục 4.2](#42-đợt-của-nơi-lưu).
 
 **Nội dung `data` của từng loại:**
 
@@ -107,13 +107,20 @@ IndexedDB giữ mọi tài liệu, ảnh, vị trí kéo về, mã tài khoản 
 
 **Không bao giờ gửi:** buổi đang tập, bản nháp S06, câu hỏi lưu plan. Bản plan lúc bắt đầu tập đi cùng buổi đang tập rồi cùng câu hỏi, trả lời xong thì bỏ, nên không nằm trong `session`. Kết thúc thì buổi thành tài liệu `session`.
 
-**Hết chỗ lưu (QC-10):** giao dịch hỏng thì phần chưa ghi ở lại bộ nhớ tạm. Mỗi lần ghi sau và nút Thử lại ghi toàn bộ phần còn thiếu trong một giao dịch.
+**Hết chỗ lưu (QC-10):** mọi lệnh ghi do người dùng tạo ra đi qua **một** bộ nhớ tạm, gồm cả buổi đang tập, bản nháp, câu hỏi lưu plan và ảnh. Không có đường ghi riêng nào bỏ qua nó.
+
+- Mỗi khóa giữ bản mới nhất, vì bản sau đã chứa mọi hiệp trước đó. Mỗi lần ghi sau và nút Thử lại ghi toàn bộ phần còn thiếu trong một giao dịch.
+- Một mục chỉ rời bộ nhớ tạm khi giao dịch chứa nó đã xong. Số mục còn lại quyết định thanh báo của S03.
+- **Kết thúc buổi** thêm `session` và bỏ buổi đang tập trong cùng một giao dịch, nên không có lúc nào mất cả hai hoặc còn cả hai.
+- Còn phần chưa ghi được thì chưa đồng bộ. Bản sao lưu tải lúc đó vẫn gồm phần chưa ghi, trừ buổi đang tập.
+
+**Giao dịch hỏng:** lỗi ở bất cứ bước nào, kể cả lỗi trong mã, đều phải hủy cả giao dịch. Trình duyệt không tự hủy các lệnh đã xếp hàng khi hàm gọi ném lỗi.
 
 ## 4. Đồng bộ
 
 1. **Khi nào:** mở ứng dụng, quay lại ứng dụng, có mạng lại, sau khi lưu, và chạm Gửi ngay. Lỗi thì thử lại thưa dần, tối đa mỗi 5 phút.
-2. **Kiểm tra trước:** phiên đăng nhập đúng chủ dữ liệu trên máy, nơi lưu không bị làm trống.
-3. **Gửi** từng tài liệu có dấu chờ, kèm phiên bản gốc và mã lần ghi.
+2. **Kiểm tra trước:** mọi thứ trên máy đã ghi xong, phiên đăng nhập đúng chủ dữ liệu trên máy, nơi lưu không bị làm trống, cùng đợt với lần trước.
+3. **Gửi** từng tài liệu có dấu chờ, kèm phiên bản gốc, mã lần ghi và đợt máy đang biết.
 4. Máy chủ ghi khi phiên bản khớp. Trùng mã lần ghi thì trả kết quả cũ và phiên bản lần đó đã tạo. Không khớp thì trả bản đang có, không ghi đè.
 5. **Kéo** các tài liệu có `seq` lớn hơn số đã có. Không đè lên tài liệu đang có dấu chờ. Máy chủ khóa theo tài khoản khi ghi, nên số `seq` nhỏ luôn được ghi xong trước số lớn và lần kéo không sót.
 
@@ -124,9 +131,9 @@ Khi máy chủ trả bản khác, máy trộn rồi gửi lại. Chỉ plan mớ
 | Plan | Hai bên giống nhau theo giá trị thì nhận luôn. Khác thì hỏi H01. Giữ cả hai thì trộn theo bảng ở [S06](screens/S06-soan-buoi.md) |
 | Hiệp đã tập, số đã ghi | Giờ sửa sau cùng thắng. **Trùng giờ thì so nội dung** theo một thứ tự cố định, để mọi máy ra cùng kết quả |
 | Hiệp đã tập, còn hay đã xóa | Số lần xóa và khôi phục lớn hơn thắng, không dùng giờ |
-| Khung của buổi | Lần kết thúc sau cùng. Chỉ máy đã tập buổi mới mở lại được, nên bình thường không có hai nơi cùng sửa. Nạp sao lưu ở hai máy có thể tạo hai khung cùng số lần, khi đó so nội dung như trên. Bài chưa có hiệp chỉ hiện khi lần kết thúc đó còn có nó |
+| Khung của buổi | Lần kết thúc sau cùng. Chỉ máy đã tập buổi mới mở lại được, nên bình thường không có hai nơi cùng sửa. Nạp sao lưu ở hai máy có thể tạo hai khung cùng số lần, khi đó so nội dung như trên. Mục không thuộc lần kết thúc đó chỉ hiện, và chỉ được cộng số hiệp, khi **còn hiệp chưa xóa**. Dấu xóa vẫn giữ trong dữ liệu để trộn |
 | Hướng dẫn, bài tự thêm, tạ, dây | Theo từng ô, giờ sửa sau cùng thắng, trùng giờ như trên |
-| Một bên xóa, một bên sửa | Plan: hỏi H01. Buổi đã tập: xóa thắng, vì H05 đã hỏi. Khác: bản sửa thắng |
+| Một bên xóa, một bên sửa | Plan: hỏi H01. Buổi đã tập: xóa thắng, vì H05 đã hỏi. Khác: bản sửa thắng. Bản còn lại không có ô nào mới hơn lúc xóa thì không phải là sửa, chỉ là bản cũ gửi trễ, nên vẫn xóa |
 
 **Ca kết hợp Codex nêu ở [review G5](reviews/G5-v1.4-r2-12849b99e304.md):** A xóa rồi khôi phục hiệp 8 rep, B sửa thành 10 với giờ muộn hơn. Kết quả là còn hiệp, 10 rep, vì hai phần được xét riêng. Đã có ca thử trên hai máy.
 
@@ -138,6 +145,22 @@ Khi máy chủ trả bản khác, máy trộn rồi gửi lại. Chỉ plan mớ
 - Phiên hết hạn: máy chủ từ chối, hàng chờ dừng, mọi thứ trên máy giữ nguyên.
 - Đăng nhập lại ở S11: xác thực bằng một phiên tạm chưa dùng để đồng bộ, so mã tài khoản, đúng chủ mới thay phiên cũ. Khác chủ thì bỏ phiên tạm, không gửi, không kéo.
 - Đăng xuất và bỏ phiên tạm phải dùng phạm vi `local`. Mặc định của thư viện JavaScript là [`global`](https://supabase.com/docs/guides/auth/signout.md), tức là đăng xuất luôn máy kia. Xóa phiên và kho trên máy phải làm được cả khi không gọi được máy chủ, vì mất project thì vẫn cần đăng xuất.
+
+### 4.2 Đợt của nơi lưu
+
+Sau khi nơi lưu mất dữ liệu rồi được gửi lại, số phiên bản đếm lại từ 1. Máy khác còn nhớ số lớn hơn sẽ bỏ qua bản mới và vẫn báo xong. Vì vậy mỗi máy phải biết đang ở đợt nào **trước khi** tin số phiên bản.
+
+`epoch` ghép từ hai mã:
+
+| Mã | Đổi khi | Ai đổi |
+|---|---|---|
+| Theo tài khoản, bảng `rounds` | Có dòng đầu tiên ghi vào chỗ trống, hoặc phát hiện mất một phần | Cơ sở dữ liệu tự đổi, trong cùng giao dịch với lần ghi. Không phụ thuộc máy nào gửi trước |
+| Chung, bảng `server_info` | Dựng lại cơ sở dữ liệu, hoặc khôi phục từ bản chép cũ | Tự có khi dựng lại. Khôi phục từ bản chép thì chạy một lệnh đổi mã, là bước bắt buộc |
+
+- **Khác đợt thì máy so lại toàn bộ:** đưa phiên bản gốc về 0 và vị trí kéo về 0, gửi mọi tài liệu từng đồng bộ, trộn theo bảng ở mục 4. Dấu xóa cũng được gửi. Câu hỏi H01 đang chờ của đợt cũ bị bỏ và hỏi lại theo bản đang có.
+- **Đợt được kiểm tra ở cả ba lệnh:** hỏi thông tin, gửi, kéo. Máy chủ từ chối ghi nếu khác đợt, trừ khi đúng lần ghi đó đã được nhận. Nếu mất dữ liệu xảy ra giữa lúc đồng bộ thì máy làm lại từ đầu, không ghi đè và không nhận nhầm.
+- **Máy vừa mở đợt mới** chỉ nhận mã mới khi không còn tài liệu nào mang số của đợt cũ. Còn thì lần sau nó tự so lại, để một mục mới không che mất việc các mục cũ phải gửi lại.
+- **Plan** khác nhau sau khi khôi phục thì vẫn hỏi H01, kể cả khi máy đó không sửa gì mà chỉ giữ bản cũ. Lúc này không có căn cứ để biết bản nào mới hơn, nên hỏi an toàn hơn tự chọn.
 
 ## 5. Cài đặt và cập nhật
 
@@ -175,12 +198,26 @@ Buổi tập diễn ra khi ứng dụng đang mở trên kệ, nên giới hạn
 |---|---|
 | Mất hoặc đổi iPhone | Đăng nhập trên máy mới, kéo về đủ. Đã thử với máy trống |
 | Supabase tạm dừng vì ít dùng | Vẫn tập được. Mở lại trong trang quản trị, hàng chờ tự gửi |
-| Dữ liệu trong project bị làm trống, tài khoản còn nguyên | Máy nhận ra nơi lưu trống, **dừng gửi lẻ** và S12 hiện Gửi lại tất cả. Máy thứ hai tự so lại toàn bộ và trộn. Đã thử với hai máy |
+| Dữ liệu trong project bị làm trống, tài khoản còn nguyên | Máy nhận ra nơi lưu trống, **dừng gửi lẻ** và S12 hiện Gửi lại tất cả. Mọi máy khác nhận ra đợt mới, tự so lại toàn bộ và trộn. Đã thử với hai máy, cả khi `epoch` chung giữ nguyên và khi đổi, cả khi máy kia có sửa ngoại tuyến, và khi một máy mới ghi vào chỗ trống trước |
+| Chỉ mất một phần các dòng | Máy sửa một mục đã mất thì cơ sở dữ liệu mở đợt mới, mọi máy tự gửi lại đủ. **Chưa nhận ra được** nếu không ai sửa mục đã mất: máy đang giữ vẫn còn, máy mới sẽ thiếu. Khi đó đổi mã ở `server_info` để buộc so lại |
+| Khôi phục cơ sở dữ liệu từ bản chép cũ | Đổi mã ở `server_info` ngay sau khi khôi phục, trước khi mở lại ứng dụng. Đã thử |
 | Project Supabase mất hẳn, phải tạo project mới | Tài khoản mới có mã khác nên S11 sẽ từ chối, đúng quy tắc khác chủ. Cách làm: tải bản sao lưu ở S12, đăng xuất, trỏ ứng dụng sang project mới, đăng nhập, nạp tệp. Đã thử phần sao lưu rồi nạp vào tài khoản khác |
 | Xóa nhầm buổi hoặc plan | Dòng đánh dấu xóa vẫn còn trong cơ sở dữ liệu, phục hồi bằng tay. Không có trong giao diện bản đầu |
-| Mọi thứ hỏng | Nạp tệp sao lưu tải từ S12. Tệp gồm cả ảnh, phần chưa gửi, bản nháp và câu hỏi lưu plan. Đọc và kiểm tra hết trước, rồi ghi trong một giao dịch. Quá 30 ngày chưa tải thì S12 ghi “Nên tải bản mới” |
+| Mọi thứ hỏng | Nạp tệp sao lưu tải từ S12. Tệp gồm cả ảnh, phần chưa gửi, bản nháp và câu hỏi lưu plan. Kiểm tra theo [mục 8.1](#81-kiểm-tra-tệp-trước-khi-nạp), rồi ghi trong một giao dịch. Quá 30 ngày chưa tải thì S12 ghi “Nên tải bản mới” |
 
 “Lấy bản trong tệp” là một lần sửa mới: giờ sửa mới, và hiệp nào đổi giữa còn và đã xóa thì tăng số lần. Nếu không, bản cũ ở máy kia sẽ đảo kết quả lại.
+
+### 8.1 Kiểm tra tệp trước khi nạp
+
+Mọi bước dưới đây xong **trước** lệnh ghi đầu tiên, và chạy ngay lúc xem trước. Sai một chỗ thì cả tệp bị từ chối, trên máy không đổi gì.
+
+1. Vỏ tệp, rồi số cấu trúc của tệp **và của từng mục**. Có mục mới hơn ứng dụng thì báo “từ phiên bản mới hơn”, vì bản cũ vẫn có thể đang giữ mục của bản mới (QC-17).
+2. Từng tài liệu: loại, mã, dấu xóa, `data` đúng cấu trúc của loại đó ở mục 3.2, số trong giới hạn QC-02, mã mục và mã hiệp không trùng. Không vượt mức 200 KB và không có ký tự mà Postgres từ chối, để không nạp được rồi kẹt ở hàng chờ.
+3. Từng mục chỉ có trên máy: chỉ nhận bản nháp và câu hỏi lưu plan. Tệp có buổi đang tập thì bị từ chối.
+4. Từng ảnh: mã, loại, và giải mã được.
+5. So với máy: cùng mã bài mà khác cách tính thì từ chối.
+
+Khi ghi, giao dịch đọc lại bản đang có rồi mới thêm, nên không đè lên thứ vừa ghi sau lúc xem trước. Mã đọc tệp nằm riêng ở `check.js`, dùng lại được cho G7. “Thiếu 1 ảnh” ở S12 không phải lỗi cấu trúc và vẫn nạp được. Phần đếm ảnh thiếu chưa có trong mã thử, làm ở phần 5.
 
 Gói miễn phí của Supabase [không có sao lưu tự động](https://supabase.com/pricing), nên hai lớp ở trên là bắt buộc.
 
@@ -207,15 +244,15 @@ Với Vercel Hobby, vượt giới hạn thì phần lớn trường hợp [ph�
 | Hình ảnh | So với mockup D03 ở 390×844, 375×667, 1440×900, chữ lớn |
 | Máy thật | Danh sách ngắn mỗi phần, chủ dự án thực hiện |
 
-Mỗi lớp bảo vệ dữ liệu phải có ca hỏng khi bỏ lớp đó đi. Ở mã thử đã làm vậy với bảy lớp, xem [README](../spikes/offline-sync/README.md#phá-thử).
+Mỗi lớp bảo vệ dữ liệu phải có ca hỏng khi bỏ lớp đó đi. Ở mã thử đã làm vậy với 7 lớp ở v1.1 và 16 lớp ở v1.2, xem [README](../spikes/offline-sync/README.md#phá-thử).
 
 ## 11. Khả thi của yêu cầu bắt buộc
 
 | Yêu cầu | Bằng chứng | Còn thiếu |
 |---|---|---|
 | 3D trong ứng dụng, YC-14 đến YC-16 | Sáu động tác chạy với mô hình 0,77 MB, mở đóng 10 lần | Độ mượt và nhiệt trên iPhone. Bốn động tác chưa dựng |
-| Mất mạng, YC-31 | Tắt máy chủ, tắt đột ngột, mất trả lời, dịch vụ dừng, phiên hết hạn đều giữ đủ hiệp | Safari trên iPhone. Hết chỗ lưu mới giả lập |
-| Đồng bộ, YC-25 | Hai máy sửa cùng plan, buổi, bài. Postgres thật, Chromium | Supabase thật, ảnh |
+| Mất mạng, YC-31 | Tắt máy chủ, tắt đột ngột, mất trả lời, dịch vụ dừng, phiên hết hạn, ghi hỏng khi đang tập đều giữ đủ hiệp | Safari trên iPhone. Hết chỗ lưu mới giả lập |
+| Đồng bộ, YC-25 | Hai máy sửa cùng plan, buổi, bài, và hội tụ sau khi nơi lưu mất dữ liệu. Postgres thật, Chromium | Supabase thật, ảnh |
 | Quyền riêng, YC-34 | Quy tắc quyền, so chủ khi đăng nhập lại | Đăng nhập Supabase thật, mới giả lập |
 | Bài tự thêm, YC-32 | Cách tính không đổi được ở cả máy và bảng | |
 | Đọc được trên kệ, YC-13 | Chỉ có mockup | Thử P2 trên máy thật |
@@ -234,7 +271,8 @@ Nếu 3D không mượt trên iPhone: giảm độ phân giải khung và số h
 | R6 | Supabase tạm dừng | Mục 8 |
 | R7 | Mất mạng, hai thiết bị | Đã thử trên Chromium và Postgres. Thử lại trên iPhone ở phần 5 |
 | R10 | Nội dung kỹ thuật chưa thẩm định | Giữ dòng báo trong S04 tới khi có người thẩm định |
-| R13 | Tự viết phần đồng bộ | Chép nguyên bộ quy tắc trộn đã thử và kiểm thử của nó, không viết lại từ đầu |
+| R13 | Tự viết phần đồng bộ | Chép nguyên bộ quy tắc trộn, kiểm tra tệp và kiểm thử của chúng, không viết lại từ đầu |
+| R14 | Màn hình đang mở giữ bản cũ trong lúc bản mới được kéo về, rồi lưu đè | Mã thử chưa xử lý. Ở phần 5, lệnh lưu phải kèm số phiên bản mà màn hình đã đọc. Khác số thì đi qua bước trộn hoặc H01 như hai máy cùng sửa, và phải có ca kiểm thử riêng |
 
 ## 13. Điều kiện đóng G6
 
@@ -247,7 +285,19 @@ Phần thiết kế không còn quyết định kỹ thuật nào mở. Còn hai
 
 Trong lúc chờ, không tạo mã trong `app/`. O-01 và O-02 chỉ chặn phần 6 của kế hoạch, không chặn G6.
 
-## 14. Thay đổi ở v1.1
+## 14. Thay đổi ở v1.2
+
+| Phát hiện | Xử lý | Bằng chứng |
+|---|---|---|
+| G6-01, nạp tệp lỗi vẫn ghi | Mục 3.3, 8.1. Kiểm tra từng mục trước khi ghi, hủy trọn khi có lỗi | `check.js`, ba ca G6-01 trên trình duyệt, một ca kiểm tra từng kiểu hỏng |
+| G6-02, mất hiệp đang tập khi thử ghi lại | Mục 3.3. Một bộ nhớ tạm cho mọi kho, kết thúc buổi trong một giao dịch | Bốn ca G6-02 |
+| G6-03, hai máy báo xong nhưng lệch số | Mục 4.2, 8. Đợt theo tài khoản do cơ sở dữ liệu tự đổi, kiểm tra ở cả ba lệnh | Mười ca G6-03, sáu ca liền sau |
+| Tìm thấy khi sửa G6-03: bài đã xóa sống lại khi máy kia gửi lại bản cũ | Mục 4, bảng xóa và sửa | Ca trộn, ca máy B sửa ngoại tuyến |
+| G6-04, bài đã bỏ vẫn hiện | Mục 4, bảng khung của buổi | Hai ca trộn, một ca hai máy |
+| G6-05, S07-9 xếp trước khi có S10 | [Kế hoạch mục 3](06-delivery-plan.md#3-ca-nghiệm-thu-theo-phần) | `check_trace.py` nay báo lỗi với cách xếp cũ |
+| Thứ tự phần 6 | [Kế hoạch mục 2](06-delivery-plan.md#2-các-phần) | |
+
+## 15. Thay đổi ở v1.1
 
 | Vấn đề ở bản nháp v1.0 | Xử lý | Bằng chứng |
 |---|---|---|

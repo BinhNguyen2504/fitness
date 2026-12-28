@@ -20,6 +20,23 @@ for f in glob.glob('screens/*.md') + ['05-traceability.md']:
     err += [f'{f}: {c} không tồn tại' for c in sorted(set(re.findall(r'QC-\d\d', rd(f))) - qc)]
 phase = [f'{m[1]}-{n}' for r in re.finditer(r'^\| \d \| \d+ \| (S\d\d: .*?) \|', rd('06-delivery-plan.md'), re.M) for m in re.finditer(r'(S\d\d): ([\d, ]+)', r[1]) for n in re.findall(r'\d+', m[2])]
 err += [f'{c}: xuất hiện {phase.count(c)} lần trong các phần triển khai' for c in sorted(set(defs) | set(phase)) if phase.count(c) != 1 or c not in defs]
+# Ca của một phần chỉ được dùng màn hình đã có ở phần đó hoặc phần trước. Không bắt được ca chỉ ghi "lịch sử" mà không nêu mã màn hình.
+plan = rd('06-delivery-plan.md')
+born = {}
+for m in re.finditer(r'^\| \*\*(\d)\..*?\(G7-\d\) \| .*? \| (.*?) \|', plan, re.M):
+    for c in re.findall(r'\bS\d\d\b', m[2]): born.setdefault(c, int(m[1]))
+at = {f'{m[1]}-{n}': int(r[1]) for r in re.finditer(r'^\| (\d) \| \d+ \| (S\d\d: .*?) \|', plan, re.M) for m in re.finditer(r'(S\d\d): ([\d, ]+)', r[2]) for n in re.findall(r'\d+', m[2])}
+text = {m[1]: m[2] for f in glob.glob('screens/S*.md') for m in re.finditer(r'^\| (S\d\d-\d+) \| (.*)$', rd(f), re.M)}
+for c, p in sorted(at.items()):
+    for s in sorted({c[:3]} | set(re.findall(r'\bS\d\d\b(?!-\d)', text.get(c, '')))):
+        if born.get(s, 99) > p: err.append(f'{c}: xếp ở phần {p} nhưng cần {s}, tới phần {born.get(s, "?")} mới có')
+for r in re.finditer(r'^\| (\d) \| (\d+) \| S\d\d: ', plan, re.M):
+    if (n := sum(p == int(r[1]) for p in at.values())) != int(r[2]): err.append(f'phần {r[1]}: ghi {r[2]} ca, đếm được {n}')
+# Yêu cầu chỉ được ghi là đủ ca ở phần cuối cùng có ca của nó.
+done = {c: int(r[1]) for r in re.finditer(r'^\| (\d) \| \d+ \| S\d\d: .*? \| (YC-.*?) \|$', plan, re.M) for c in re.findall(r'YC-\d\d', r[2])}
+for m in re.finditer(r'^\| (YC-\d\d) \| L\d+ \|.* \| (.*?) \|$', tr, re.M):
+    need = max((at[c] for c in re.findall(r'S\d\d-\d+', m[2]) if c in at), default=0)
+    if done.get(m[1]) != need: err.append(f'{m[1]}: ghi đủ ca ở phần {done.get(m[1])}, ca cuối nằm ở phần {need}')
 for f in glob.glob('**/*.md', recursive=True):
     for t in re.findall(r'\]\(([^)\s#]+)', rd(f)):
         if not t.startswith('http') and not os.path.exists(os.path.join(os.path.dirname(f), t)): err.append(f'{f}: liên kết hỏng {t}')

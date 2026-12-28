@@ -6,13 +6,13 @@ Trả lời rủi ro R6, R7 của [D01](../../docs/01-product.md) và kiểm ch�
 
 ```bash
 npm ci
-node merge.test.mjs                                   # quy tắc trộn, không cần gì thêm
+node merge.test.mjs                                   # quy tắc trộn và kiểm tra tệp sao lưu, không cần gì thêm
 PLAYWRIGHT=$(npm root -g)/playwright node test.mjs    # hai máy, Chromium và PostgreSQL
 ```
 
 Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi xóa, không đụng cơ sở dữ liệu có sẵn.
 
-## Kết quả ngày 2026-12-29: 11/11 và 24/24 đạt, Chromium
+## Kết quả ngày 2026-12-29, bản v1.2: 15/15 và 47/47 đạt, Chromium
 
 | Tình huống | Kết quả |
 |---|---|
@@ -28,9 +28,20 @@ Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi x
 | Hai máy sửa hai ô của cùng bài (S07-8) | Có cả hai |
 | Đổi cách tính của bài, ghi thẳng vào bảng | Cơ sở dữ liệu từ chối |
 | Phiên hết hạn, sai mật khẩu, khác chủ, đứt giữa chừng (S11-4, S11-6 đến S11-9) | Không mất mục chờ, tài khoản khác không nhận dòng nào, gửi đủ, nháp và buổi dở còn |
-| Nơi lưu bị làm trống | Dừng gửi lẻ. Gửi lại tất cả thì đủ, máy thứ hai tự khớp |
+| Nơi lưu mất hết dòng, thử cả khi giữ và khi đổi `epoch` chung (G6-03) | Dừng gửi lẻ. Gửi lại tất cả thì đủ, máy thứ hai tự khớp, thấy cả lần sửa ngay sau đó, dấu xóa còn |
+| Như trên, máy kia có sửa ngoại tuyến và plan khác | Hiệp và dấu xóa tự trộn. Plan hỏi H01, không tự đè |
+| Như trên, máy mới ghi vào chỗ trống trước | Máy cũ vẫn nhận ra và gửi lại đủ |
+| Như trên, H01 đang chờ trả lời | Câu hỏi cũ bị bỏ, hỏi lại theo bản đang có |
+| Mất dữ liệu giữa lúc đang đồng bộ, trước khi gửi hoặc trước khi kéo | Làm lại từ đầu, không ghi đè, không nhận nhầm |
+| Mất một phần, rồi sửa mục đã mất | Mọi máy so lại, không kẹt |
+| Khôi phục từ bản chép cũ rồi đổi mã ở `server_info` | Hai máy hội tụ |
 | Sao lưu rồi nạp vào tài khoản mới, nạp hai lần, tệp hỏng, tệp mới hơn | Đủ dữ liệu, ảnh, nháp. Không trùng. Tệp sai thì không đổi gì |
+| Mục hỏng ở cuối tệp, mục mới hơn, có buổi đang tập trong tệp (G6-01) | Từ chối ngay lúc xem trước. Mọi kho và máy chủ y như trước, kể cả sau khi tải lại và đồng bộ |
+| Lỗi ở từng lệnh ghi khi đang nạp (G6-01) | Hủy trọn. Hết lỗi thì nạp được |
+| Lấy bản trong tệp khi máy có bài mà tệp không có (G6-04) | Bài đó không hiện ở cả hai máy, dấu xóa còn trong dữ liệu |
 | Giao dịch ghi bị hủy, **giả lập** (S03-33) | Giữ trong bộ nhớ tạm, ghi lại được thì đủ |
+| Như trên với **buổi đang tập**, thử lại hoặc ghi hiệp kế tiếp (G6-02) | Đủ hai hiệp, đúng thứ tự sau khi tải lại. Không vào đồng bộ hay bản sao lưu |
+| Kết thúc buổi khi không ghi được (G6-02) | Buổi dở còn nguyên. Ghi được lại thì vào lịch sử đúng một lần |
 | Dữ liệu từ bản ứng dụng mới hơn (QC-17) | Máy cũ không ghi đè, máy cũ vẫn ghi tại chỗ |
 | Hai lần ghi cùng lúc | Lần sau chờ lần trước, lần kéo về không sót |
 | Người khác, người chưa đăng nhập | Không đọc, không ghi được. Quyền do Postgres chặn |
@@ -42,7 +53,7 @@ Một buổi 25 hiệp chiếm 6,8 KB trong Postgres.
 
 ## Phá thử
 
-Bỏ từng lớp bảo vệ rồi chạy lại, để chắc rằng ca thử bắt được lỗi. Làm tay ngày 2026-12-29, mã đã trả về như cũ.
+Bỏ từng lớp bảo vệ rồi chạy lại, để chắc rằng ca thử bắt được lỗi. Bảng đầu làm tay ở v1.1.
 
 | Bỏ | Ca hỏng |
 |---|---|
@@ -54,6 +65,29 @@ Bỏ từng lớp bảo vệ rồi chạy lại, để chắc rằng ca thử b�
 | So chủ khi đăng nhập lại | S11-6 đến S11-9 |
 | Khóa thứ tự khi ghi | Hai lần ghi cùng lúc |
 
+Mười sáu lớp thêm ở v1.2, chạy trên bản sao. Bỏ lớp nào cũng có ca hỏng:
+
+| Bỏ | Ca hỏng |
+|---|---|
+| Hủy giao dịch khi hàm ném lỗi | G6-01, ngoại lệ sau khi đã xếp lệnh ghi |
+| Chỉ xóa bộ nhớ tạm sau khi ghi xong | Bốn ca G6-02, S03-33 |
+| Buổi đang tập đi qua bộ nhớ tạm | Hai ca G6-02 |
+| Kết thúc buổi trong một giao dịch | G6-02, kết thúc khi hết chỗ |
+| Bản sao lưu gồm phần chưa ghi | G6-02, lần ghi kế tiếp |
+| Ghi hết phần còn thiếu trước khi đồng bộ | G6-02, đồng bộ khi còn thiếu |
+| Tự mở đợt mới khi ghi vào chỗ trống | Năm ca G6-03 giữ `epoch`, hai ca mất dữ liệu giữa lúc đồng bộ |
+| So đợt khi gửi | Hai ca G6-03, mất dữ liệu giữa lúc đồng bộ |
+| So đợt khi kéo | Mất dữ liệu ngay trước lúc kéo, trước lúc gửi |
+| Bỏ câu hỏi H01 của đợt cũ | Hai ca G6-03, H01 đang chờ |
+| Chỉ nhận đợt mới khi không còn số của đợt cũ | Mất dữ liệu ngay trước lúc gửi mục mới |
+| Mở đợt mới khi mất một phần | Nơi lưu mất một phần |
+| Giữ mã lần ghi khi sang đợt mới | Mất trả lời rồi sang đợt mới |
+| Không gửi lại mục chưa từng đồng bộ như mục mới | Ba ca mất trả lời |
+| Ẩn bài ngoài khung khi không còn hiệp | Ba ca G6-04 |
+| Bản cũ gửi trễ không làm bài đã xóa sống lại | Ca trộn, hai ca G6-03 |
+
+Lần phá đầu có bốn lớp không ca nào bắt được, đã thêm bốn ca. Phần kiểm tra tệp thử bằng 38 kiểu hỏng trong `merge.test.mjs`, không nằm trong bảng này.
+
 Bộ ngẫu nhiên cũng tìm ra một lỗi thật trong bản viết đầu: bỏ bài chưa có hiệp ngay lúc trộn làm ba máy có thể ra kết quả khác nhau. Nay chỉ ẩn lúc hiển thị (`shown`).
 
 ## Chưa chứng minh
@@ -62,4 +96,7 @@ Bộ ngẫu nhiên cũng tìm ra một lỗi thật trong bản viết đầu: b
 - Supabase thật. Đăng nhập được giả lập bằng một tiêu đề và danh sách tài khoản ví dụ, quy tắc phân quyền thì chạy thật trên Postgres.
 - Gửi ảnh lên kho tệp. Mới thử giữ ảnh trên máy và trong tệp sao lưu.
 - Máy hết chỗ thật. Lệnh giới hạn dung lượng của Chromium không có tác dụng ở môi trường thử, nên lỗi ghi được tạo bằng cách làm hỏng lệnh ghi.
-- Chuyển kho trên máy từ cấu trúc cũ sang mới.
+- Chuyển kho trên máy từ cấu trúc cũ sang mới, và nạp tệp từ bản ứng dụng cũ hơn.
+- Màn hình đang mở giữ bản cũ trong lúc bản mới được kéo về, rồi lưu. Quy tắc cho G7 ở [D06A mục 12](../../docs/06-architecture.md#12-rủi-ro-còn-lại), R14.
+- Mất một phần dữ liệu mà không ai sửa mục đã mất thì chưa tự nhận ra. Xem [D06A mục 8](../../docs/06-architecture.md#8-sao-lưu-và-khôi-phục).
+- Đếm ảnh thiếu trong tệp sao lưu.

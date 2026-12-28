@@ -21,9 +21,9 @@ export function mergeSession(a, b) {
   const item = (p, q) => { const { done: d, ...x } = p, { done: e, ...y } = q; return { ...top(x, y), done: union(d, e, mergeSet) }; };
   return { ...h, items: union(a.items, b.items, item) };
 }
-// Bài không có hiệp nào chỉ hiện khi lần kết thúc sau cùng vẫn có nó. Lọc lúc hiện, không lọc lúc trộn:
-// bỏ ngay khi trộn thì ba máy có thể ra kết quả khác nhau tùy bản nào tới trước.
-export const shown = (s) => s.items.filter((i) => i.done.length || i.fin === s.fin);
+// Mục ngoài khung của lần kết thúc sau cùng chỉ hiện khi còn hiệp chưa xóa. Dấu xóa vẫn nằm trong dữ liệu để trộn.
+// Lọc lúc hiện, không lọc lúc trộn: bỏ ngay khi trộn thì ba máy có thể ra kết quả khác nhau tùy bản nào tới trước.
+export const shown = (s) => s.items.filter((i) => i.fin === s.fin || i.done.some(alive));
 
 // Bài tự thêm, bản sửa hướng dẫn, tạ và dây đang có: { calc, f: { tên ô: { v, ed } } }. calc không đổi được nên không trộn.
 export function mergeFields(a, b) {
@@ -47,9 +47,9 @@ export function settle(kind, mine, theirs) {
   if (kind === 'plan') return same(mine.data, theirs.data) && !!mine.deleted === !!theirs.deleted ? theirs : null;
   if (kind === 'session') return mine.deleted || theirs.deleted ? { data: theirs.data, deleted: true } : { data: mergeSession(mine.data, theirs.data), deleted: false };
   if (mine.deleted && theirs.deleted) return theirs;
-  // Một máy xóa, máy kia sửa: giữ bản sửa.
-  if (mine.deleted) return { data: theirs.data, deleted: false };
-  return { data: theirs.deleted ? mine.data : mergeFields(mine.data, theirs.data), deleted: false };
+  // Một máy xóa, máy kia sửa: giữ bản sửa. Bản còn lại không có gì mới hơn lúc xóa thì chỉ là bản cũ gửi trễ, vẫn xóa.
+  if (mine.deleted || theirs.deleted) { const [gone, left] = mine.deleted ? [mine, theirs] : [theirs, mine]; return same(mergeFields(gone.data, left.data), gone.data) ? { data: gone.data, deleted: true } : { data: left.data, deleted: false }; }
+  return { data: mergeFields(mine.data, theirs.data), deleted: false };
 }
 
 // "Lấy bản trong tệp" khi nạp sao lưu là một lần sửa mới của người dùng, nên phải thắng bản đang có ở mọi máy.
