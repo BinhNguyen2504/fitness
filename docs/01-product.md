@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | D01 |
-| Phiên bản | v0.3 |
+| Phiên bản | v0.4 |
 | Trạng thái | **Nháp**, chưa trình duyệt |
 | Cập nhật | 2026-12-28 |
 | Liên quan | [Mục lục](README.md), [Nhật ký duyệt](APPROVALS.md), [Bàn giao](HANDOFF.md) |
@@ -41,7 +41,7 @@ Nhãn nguồn dùng trong tài liệu:
 
 ## 3. Kịch bản chính
 
-Tình huống xuyên suốt là buổi **Upper 1** trong [phụ lục A](#phụ-lục-a--buổi-tập-mẫu). **[XN]** Buổi này có đủ bài tính rep, bài đeo tạ, bài đổi bên và bài tính giây. Còn hai bài chưa rõ là bài nào, xem M-01.
+Tình huống xuyên suốt là buổi **Upper 1** trong [phụ lục A](#phụ-lục-a--buổi-tập-mẫu). **[XN]** Buổi này có đủ bài tính rep, bài đeo tạ, bài đổi bên và bài tính giây. Còn Tricep extension chưa rõ dụng cụ, xem M-01.
 
 1. **Chuẩn bị:** thường là trên máy tính, tạo một buổi có tên, chọn danh sách bài, rồi đặt số hiệp, rep hoặc thời gian cho từng bài. Làm được cả trên iPhone. Có thể có nhiều buổi. [XN]
 2. **Chọn buổi:** mở ứng dụng, chọn buổi muốn tập hôm nay, thấy ngay danh sách bài. [XN]
@@ -67,6 +67,8 @@ Tình huống xuyên suốt là buổi **Upper 1** trong [phụ lục A](#phụ-
 | YC-24 | Soạn được trên máy tính và iPhone. Ưu tiên trải nghiệm soạn trên máy tính | [XN] |
 | YC-25 | Buổi soạn trên máy tính tự có trên iPhone và ngược lại | [XN], suy ra trực tiếp từ YC-24 |
 | YC-04 | Thư viện bài tập để tra cứu đầy đủ, dùng được cả khi không tập | [XN] |
+| YC-32 | Tự thêm bài mới với tên, cách tính (rep hoặc giây), hướng dẫn chữ và ảnh. Bài tự thêm không có 3D | [XN] |
+| YC-33 | Sửa được hướng dẫn của bài có sẵn trong thư viện | [XN] |
 
 ### Trong buổi
 
@@ -144,12 +146,13 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | QT-14 | Phần trăm tính theo danh sách của lần tập đó. Bài bỏ qua vẫn nằm trong tổng, bài thêm làm tăng tổng, bài thay dùng số hiệp của bài mới | Plan 14 hiệp, thêm một bài 3 hiệp: tổng là 17 |
 | QT-15 | Chỉ hỏi lưu vào plan khi danh sách, thứ tự hoặc thông số đã đặt có thay đổi. Kết quả thực tế khác mục tiêu và bài bỏ qua không tính là thay đổi. Nếu không lưu, plan giữ nguyên | Đặt 8–12 rep, làm được 7: không hỏi |
 | QT-16 | Nếu plan cũng vừa được sửa trên thiết bị khác, cho người dùng xem khác biệt và chọn, không tự ghi đè | Thêm bài trên máy tính khi đang tập, cuối buổi muốn lưu thay đổi khác: hiện cả hai để chọn |
+| QT-17 | Sửa hướng dẫn của bài có sẵn thì luôn khôi phục lại được bản gốc | Sửa lưu ý của Pike Push-ups, chọn khôi phục: về nội dung ban đầu |
 
 ## 7. Phạm vi
 
-**Bản đầu [ĐX]:** YC-01 đến YC-31, LS-01 đến LS-05, phục vụ một người. Máy tính dùng để soạn buổi, tra cứu bài và xem lịch sử. iPhone làm được mọi việc, gồm cả tập. 
+**Bản đầu [ĐX]:** YC-01 đến YC-33, LS-01 đến LS-05, phục vụ một người. Máy tính dùng để soạn buổi, tra cứu bài và xem lịch sử. iPhone làm được mọi việc, gồm cả tập.
 
-**3D trong bản đầu [XN]:** đủ 8 bài của Upper 1. Các bài khác thêm dần sau, trong lúc chờ có hình tĩnh và hướng dẫn chữ [ĐX].
+**3D trong bản đầu [XN]:** đủ các bài của Upper 1, hiện là 10 bài vì mục “Dumbbell” gồm ba bài. Các bài khác thêm dần sau, trong lúc chờ có hình tĩnh và hướng dẫn chữ [ĐX].
 
 **Để sau [ĐX]:** LS-06 đến LS-08, chế độ tập trên máy tính, nhiều người dùng, chia sẻ buổi tập.
 
@@ -173,7 +176,7 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | R5 | Màn hình tự tắt khi điện thoại nằm trên kệ | YC-13 | Thử trên iPhone thật, trước G6 |
 | R6 | Đồng bộ cần nơi lưu dữ liệu trên mạng và một cách xác nhận đúng người dùng, kéo theo chi phí và bảo mật | YC-25 | So sánh phương án ở G6, theo giới hạn M-09 |
 | R7 | Mất mạng khi đang tập, hoặc sửa cùng một buổi trên hai thiết bị | YC-12, YC-25 | Thử trước G6 |
-| R8 | Một số bài trong Upper 1 có thể không có sẵn 3D đúng biến thể, phải tự dựng | YC-14, YC-17 | Khảo sát nguồn sau G1, ưu tiên 8 bài của Upper 1 |
+| R8 | Một số bài trong Upper 1 có thể không có sẵn 3D đúng biến thể, phải tự dựng | YC-14, YC-17 | Khảo sát nguồn sau G1, ưu tiên 10 bài của Upper 1 |
 | R9 | Ảnh trong ghi chú là của bên thứ ba, chưa rõ quyền sử dụng. Ảnh của Tuck Front Lever và Tuck Back Lever trông như tư thế duỗi thẳng chân, không đúng biến thể tuck | YC-14, YC-18 | Không dùng các ảnh này. Tìm hoặc dựng tài nguyên khác |
 | R10 | Nội dung kỹ thuật trong ghi chú chưa rõ nguồn, nhất là cảnh báo chấn thương | YC-09, YC-16 | Đối chiếu nguồn, đánh dấu phần cần thẩm định |
 
@@ -181,7 +184,7 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 
 | Mã | Câu hỏi | Trạng thái |
 |---|---|---|
-| M-01 | Trong Upper 1, “Dumbbell” là bài nào, Tricep extension dùng dụng cụ gì? | **Đã chọn Upper 1.** Đang hỏi hai bài chưa rõ, lượt 4. Thông số còn thiếu không chặn G1: nếu chưa có, bản mẫu dùng số minh họa có nhãn |
+| M-01 | Tricep extension trong Upper 1 dùng dụng cụ và tư thế nào? Skin The Cat khởi động 1 hiệp hay 4 hiệp? | Đã rõ “Dumbbell” gồm ba bài, mỗi bài 1 hiệp. Đang hỏi phần còn lại, lượt 5. Thông số còn thiếu không chặn G1: nếu chưa có, bản mẫu dùng số minh họa có nhãn |
 | M-02 | Khi xong một hiệp thì ghi những gì? | **Đã trả lời:** B, điền sẵn theo lần trước, chỉ sửa khi khác |
 | M-03 | Soạn buổi và tập trên thiết bị nào? | **Đã trả lời:** B, ưu tiên soạn trên máy tính, iPhone cũng soạn được, tập trên iPhone |
 | M-04 | Với chủ dự án, thế nào là tiến bộ? | Đã có đề xuất QT-13, chờ xác nhận khi duyệt G1 |
@@ -189,9 +192,9 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | M-06 | Có đổi, thêm hoặc bỏ bài ngay trong lúc tập không? | **Đã trả lời:** có, chỉ áp dụng hôm đó, cuối buổi hỏi có lưu vào plan không |
 | M-07 | Mẫu iPhone và phiên bản iOS | Không chặn G1. Cần trước khi thử trên máy ở G4 |
 | M-08 | Có cần tập và xem 3D khi mất mạng không? | Đã có đề xuất YC-31, chờ xác nhận khi duyệt G1 |
-| M-09 | Giới hạn chi phí vận hành và cho tài nguyên 3D | Đang hỏi, lượt 4 |
+| M-09 | Giới hạn chi phí vận hành (nơi lưu dữ liệu, chạy web, tên miền) và chi phí mua tài nguyên 3D một lần | Chủ dự án hỏi lại chi phí cho việc gì. Đã giải thích, chờ trả lời, lượt 5 |
 | M-10 | Bản đầu cần có 3D cho những bài nào? | **Đã trả lời:** đủ các bài của Upper 1 trước |
-| M-11 | Có cần tự thêm bài mới và tự sửa hướng dẫn, ghi chú của bài không? | Đang hỏi, lượt 4 |
+| M-11 | Có cần tự thêm bài mới và tự sửa hướng dẫn, ghi chú của bài không? | **Đã trả lời:** C, tự thêm bài và sửa được hướng dẫn của bài có sẵn |
 
 ## 10. Tiêu chí nghiệm thu [ĐX]
 
@@ -214,6 +217,8 @@ Bản sơ bộ. Số liệu sẽ được thay bằng buổi thật sau M-01.
 | NT-14 | Đang tập Upper 1 | Thêm một bài, tập xong rồi chọn lưu vào plan | Lần sau mở Upper 1 có bài mới trên cả iPhone và máy tính | YC-25, YC-28, YC-29 |
 | NT-15 | Tập đúng danh sách, chỉ khác số rep thực tế | Kết thúc buổi | Không hỏi lưu vào plan | YC-29 |
 | NT-16 | Đã mở buổi khi có mạng, sau đó mất mạng | Tập hết buổi rồi có mạng lại | Không mất hiệp nào, lịch sử xuất hiện trên máy tính | YC-25, YC-31 |
+| NT-17 | Thư viện chưa có bài cần tập | Tự thêm bài với tên, cách tính, chữ và ảnh | Chọn được bài đó khi soạn buổi, ghi hiệp và xem lịch sử như bài khác | YC-32 |
+| NT-18 | Đã sửa hướng dẫn của một bài có sẵn | Mở bài đó trong buổi tập, trên thiết bị khác | Thấy nội dung đã sửa, lịch sử của bài không đổi | YC-25, YC-33 |
 | NT-09 | Lỡ bấm xong một hiệp | Hoàn tác | Số hiệp và phần trăm trở về trước đó | YC-11 |
 
 ## Phụ lục A — Buổi tập mẫu
@@ -224,8 +229,10 @@ Chép từ ghi chú chủ dự án gửi ngày 2026-12-28. Đây là **dữ li�
 
 | Nhóm | Bài | Hiệp | Mục tiêu | Nghỉ | Ghi chú |
 |---|---|---|---|---|---|
-| Warm up | Skin The Cat | 4 | 3–5 rep | 90–120 giây | |
-| Warm up | Dumbbell | — | — | — | Chưa rõ là bài nào |
+| Warm up | Skin The Cat | 4 | 3–5 rep | 90–120 giây | Theo ghi chú cũ. Cần xác nhận có giảm còn 1 hiệp không |
+| Warm up | Dumbbell: xoay vai, tạ nhẹ | 1 | — | — | Cần chọn đúng biến thể khi khảo sát nguồn |
+| Warm up | Dumbbell: dang vai, tạ nhẹ | 1 | — | — | Có thể cùng bài với Lateral raise ở Upper 2, chỉ khác thông số |
+| Warm up | Dumbbell: đẩy vai, tạ nhẹ | 1 | — | — | |
 | Push up | Pike Push-ups | 4 | 8–12 rep | 90 giây | |
 | Push up | Tricep extension | — | — | — | Chưa rõ dụng cụ |
 | Pull up | Weighted Pull-ups | — | — | — | Có đeo tạ |
@@ -261,7 +268,7 @@ Chép từ ghi chú chủ dự án gửi ngày 2026-12-28. Đây là **dữ li�
 | Core | Ring Ab Rollout | — | — | — | |
 | Core | Treo người thụ động (Passive Hang) | — | — | — | |
 
-Ba buổi có 22 bài khác nhau đã rõ tên và 2 mục chưa rõ là bài nào. Ghi chú còn có Diamond push up và Explosive push up, chưa nằm trong buổi nào ở trên.
+Ba buổi có 24 bài khác nhau đã rõ tên, nếu tính dang vai và Lateral raise là một bài, và 1 mục chưa rõ là bài nào (Kéo xô). Ghi chú còn có Diamond push up và Explosive push up, chưa nằm trong buổi nào ở trên.
 
 ### Cấu trúc hướng dẫn chủ dự án đang dùng
 
@@ -274,3 +281,4 @@ Chỉ số, nhóm cơ mục tiêu, chuẩn bị, chuyển động và nhịp th�
 | v0.1 | 2026-12-28 | Bản nháp đầu từ câu trả lời khảo sát lượt 1 |
 | v0.2 | 2026-12-28 | Thêm câu trả lời lượt 2: M-02, M-03, buổi tập mẫu. Thêm YC-21 đến YC-27, QT-07 đến QT-11, NT-10 đến NT-12, rủi ro R7 đến R10. Sửa R6 |
 | v0.3 | 2026-12-28 | Thêm câu trả lời lượt 3: chọn Upper 1, 3D đủ 8 bài của Upper 1, đổi bài trong lúc tập. Thêm YC-28 đến YC-31, QT-12 đến QT-16, NT-13 đến NT-16. Đề xuất cách giải quyết M-04, M-05, M-08 |
+| v0.4 | 2026-12-28 | Thêm câu trả lời lượt 4: “Dumbbell” gồm ba bài, tự thêm bài và sửa hướng dẫn. Thêm YC-32, YC-33, QT-17, NT-17, NT-18. Phạm vi 3D thành 10 bài. Làm rõ M-09 |

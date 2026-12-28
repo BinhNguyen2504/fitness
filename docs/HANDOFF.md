@@ -6,18 +6,18 @@ Cập nhật: 2026-12-28
 
 - **Cổng hiện tại:** G1, đang khảo sát.
 - **Đã duyệt:** chưa có cổng nào.
-- **Điểm dừng:** chờ chủ dự án trả lời ba câu hỏi lượt 4 bên dưới. D01 v0.3 vẫn là nháp, chưa trình duyệt.
+- **Điểm dừng:** chờ chủ dự án trả lời ba câu hỏi lượt 5 bên dưới. D01 v0.4 vẫn là nháp, chưa trình duyệt.
 
 ## Việc vừa làm
 
-- Nhận câu trả lời lượt 3: dùng Upper 1 làm tình huống thử, làm 3D đủ bài của Upper 1 trước, được đổi bài trong lúc tập và cuối buổi hỏi có lưu vào plan không.
-- Nâng [D01](01-product.md) lên v0.3. Thay đổi được ghi ở cuối tài liệu. Tài liệu nằm trên nhánh `claude/vibrant-rubin-ojjnxw`, pull request số 1.
+- Nhận câu trả lời lượt 4: “Dumbbell” trong Upper 1 gồm xoay vai, dang vai, đẩy vai với tạ nhẹ, mỗi bài 1 hiệp. Chủ dự án tự thêm được bài và sửa được hướng dẫn. Chủ dự án hỏi lại chi phí là cho việc gì, đã giải thích trong chat.
+- Nâng [D01](01-product.md) lên v0.4. Thay đổi được ghi ở cuối tài liệu. Tài liệu nằm trên nhánh `claude/vibrant-rubin-ojjnxw`, pull request số 1.
 
-## Câu hỏi đang chờ trả lời (lượt 4)
+## Câu hỏi đang chờ trả lời (lượt 5)
 
-1. **M-01:** Trong Upper 1, “Dumbbell” ở phần Warm up là bài nào, Tricep extension tập với tạ, dây hay vòng treo?
-2. **M-11:** Thư viện bài tập do ai thêm? A: cố định, AI thêm khi được yêu cầu. B: chủ dự án tự thêm bài với tên, cách tính, hướng dẫn chữ và ảnh, không có 3D. C: như B, và sửa được hướng dẫn của bài có sẵn.
-3. **M-09:** Giới hạn chi phí? A: 0 đồng, chỉ dùng gói miễn phí. B: chấp nhận một khoản nhỏ hằng tháng. C: như A hoặc B, và chấp nhận mua tài nguyên 3D một lần.
+1. **M-01:** Tricep extension trong Upper 1 tập với tạ đơn, dây hay vòng treo, ở tư thế nào?
+2. **M-01:** Skin The Cat khởi động 1 hiệp, hay giữ 4 hiệp như ghi chú?
+3. **M-09:** Chi phí: A: bắt đầu với 0 đồng, có khoản nào cần trả thì hỏi riêng. B: đặt sẵn mức tối đa mỗi tháng và mức tối đa mua 3D một lần.
 
 ## Việc tiếp theo
 
