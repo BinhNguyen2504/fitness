@@ -4,7 +4,7 @@
 |---|---|
 | Mã | D01 |
 | Phiên bản | v1.2 |
-| Trạng thái | **Chờ duyệt** |
+| Trạng thái | **Đã duyệt** ngày 2026-12-28, xem [Nhật ký duyệt](APPROVALS.md) |
 | Cập nhật | 2026-12-28 |
 | Liên quan | [Mục lục](README.md), [Nhật ký duyệt](APPROVALS.md), [Bàn giao](HANDOFF.md) |
 
