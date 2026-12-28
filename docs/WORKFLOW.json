@@ -1,8 +1,8 @@
 {
-  "gate": "G4",
+  "gate": "G5",
   "version": "v1.3",
-  "round": 2,
-  "status": "APPROVED",
-  "target_commit": "2e6f281f252a233ab987b27d6096576f27c03f6d",
-  "report": "docs/reviews/G4-v1.3-r2-2e6f281f252a.md"
+  "round": 1,
+  "status": "READY_FOR_REVIEW",
+  "target_commit": "e6b537ff9190d49c1eb11b1b6ca79f53c88710de",
+  "report": null
 }
