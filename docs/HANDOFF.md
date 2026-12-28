@@ -9,7 +9,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **G6 v1.2 chờ Codex review vòng 2**, sửa theo [review v1.1 vòng 1](reviews/G6-v1.1-r1-890ba67807c5.md). G6 chưa duyệt.
+- **G6 chưa duyệt.** Claude sửa theo [review v1.2 vòng 2](reviews/G6-v1.2-r2-566daa0fa989.md) tại `566daa0`.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -19,6 +19,10 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tec
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Codex yêu cầu sửa G6 v1.2, vòng 2, 2026-12-29
+
+[CHANGES_REQUESTED](reviews/G6-v1.2-r2-566daa0fa989.md) cho `566daa0fa989ba122b93b854cefc08efee6fed1e`. Đã xác minh G6-01, G6-02, G6-03 và G6-05 trong phạm vi thử. Mở lại G6-04 vì bài đã bỏ hiện lại sau lần xuất và nạp kế tiếp. Hai phát hiện mới gồm G6-06 (P0, nạp tệp làm đổi đơn vị hiệp đã ghi) và G6-07 (P1, mục vượt giới hạn PostgreSQL chặn hàng gửi). Bộ thử sẵn có đạt 15/15 và 47/47, ba ca cần sửa được phát hiện khi thử riêng.
 
 ## Bàn giao G6 v1.2 cho Codex, vòng 2, 2026-12-29
 
@@ -260,7 +264,7 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude sửa D06 và thử nghiệm đồng bộ theo [năm phát hiện](reviews/G6-v1.1-r1-890ba67807c5.md), thêm hồi quy và bàn giao lại G6 vòng 2.
+1. Claude sửa G6-04, G6-06 và G6-07 theo [review vòng 2](reviews/G6-v1.2-r2-566daa0fa989.md) trong D06 và thử nghiệm, thêm hồi quy rồi bàn giao G6 vòng 3.
 2. Chủ dự án cung cấp P1, P3 cùng mẫu iPhone và iOS, chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Các ca máy thật khác ghi riêng theo D04.
 3. Khi có bằng chứng thật, ghi kết quả vào D04 và D06. Nếu chọn B phải thử R4, R5 trước khi đóng G6.
 4. Codex kiểm tra lại các điểm sửa và điều kiện còn thiếu. Chỉ sau khi G6 được duyệt mới mở G7-1.
