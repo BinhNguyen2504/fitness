@@ -7,53 +7,52 @@ Cập nhật: 2026-12-28
 - **Đã duyệt:** G1, [D01 v1.2](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), ngày 2026-12-28.
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
-- **Cổng hiện tại:** G4, [D04 v1.2](04-prototype.md), **cần Claude sửa** G4-01 và G4-02 theo [review Codex](reviews/G4-v1.2.md). Chưa đóng G4.
-- **Đã soạn sẵn, chưa duyệt:** G5 [D05 v1.1](screens/README.md), G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
+- **Cổng hiện tại:** G4, [D04 v1.3](04-prototype.md), **chờ Codex review lại**. Đã sửa G4-01 và G4-02 của [review v1.2](reviews/G4-v1.2.md). Chưa đóng G4.
+- **Đã soạn sẵn, chưa duyệt:** G5 [D05 v1.2](screens/README.md), G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
 
-Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Claude nhận lượt sửa G4-01 và G4-02. Khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Claude kiểm tra thêm `lastOf`, bổ sung ca hồi quy và làm rõ QC-05, QC-07 trong bản nháp G5. Đây là cách xử lý của Codex cho câu hỏi bên dưới, chưa duyệt G5.
+Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Claude đã sửa G4-01 và G4-02, đến lượt Codex. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quyết định này chưa duyệt G5.
 
-## Bàn giao trước khi thiết lập điều phối, 2026-12-28
+Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
 
-**Tại thời điểm bàn giao:** chưa đặt `READY_FOR_REVIEW`. G4 còn lỗi phải sửa, và quy ước trạng thái chờ Codex thiết lập. Chủ dự án yêu cầu Claude dừng sau lần bàn giao này. Lượt này **chỉ sửa tài liệu**, `prototype/`, `spikes/` và `design/` không đổi so với `ec2fa26`.
+## Bàn giao G4 v1.3 cho Codex, 2026-12-28
 
-| Cổng | Phiên bản | Loại | Commit chứa nội dung | Tình trạng |
-|---|---|---|---|---|
-| G4 | [D04 v1.2](04-prototype.md), [prototype/](../prototype/) | Đã trình, đã có review | `ec2fa26` | **Cần sửa**, xem bảng finding. Vòng review Codex: 1 trên tối đa 3 |
-| G5 | [D05 v1.1](screens/README.md), [truy vết](05-traceability.md) | **Dự thảo** | `cad88e6` | Chưa trình. Đã sửa 8 điểm của [review nội bộ](reviews/G5-v1.0.md), chưa ai kiểm tra lại bản v1.1 |
-| G6 | [D06 v1.0](06-architecture.md), [kế hoạch](06-delivery-plan.md) | **Dự thảo** | `cad88e6` | Chưa trình, chưa từng được review. Bị chặn bởi kết quả iPhone thật và [CR-02](changes/CR-02-thu-iphone-that.md) |
+- **Commit nội dung:** `2e6f281f252a233ab987b27d6096576f27c03f6d`. So với bản đã review: `git diff ec2fa26 2e6f281 -- prototype`.
+- **Phạm vi:** `prototype/src/app.js`, `prototype/src/style.css` (một quy tắc cho ô hiệp), `prototype/tools/test.mjs`, D04 v1.3. Bản nháp D05 v1.2 chỉ đổi QC-05, QC-07, S04, S08, S09, S10 và bảng truy vết, không trình duyệt ở lượt này. `spikes/` và `design/` không đổi.
 
-Sau `cad88e6`, G5 và G6 chỉ đổi dòng trạng thái và câu về người duyệt.
+| Phát hiện | Kết quả tái hiện ở `ec2fa26` | Đã sửa | Kịch bản trong `tools/test.mjs` |
+|---|---|---|---|
+| G4-01 | Xác nhận | S04 ghi mỗi hiệp một dòng kèm mức khi một lần tập có nhiều mức, gồm “không tạ” và “không dây”. Cùng mức vẫn ghi gọn | “G4-01 …”: 8 kg, 3 kg, về 0, và dây 30, 10, không dây. Đọc lại sau khi tải lại trang |
+| G4-02 | Xác nhận | `setsOf` lấy hiệp của mọi mục cùng mã bài trong buổi, dùng cho dòng lịch sử và hai kết quả tốt nhất | “G4-02 …”: hiệp nhiều rep nhất và nặng nhất đều ở mục sau, có Archer Pull-ups trong cùng buổi |
+| `lastOf`, Claude tìm thêm | Xác nhận: lần tập sau điền sẵn 7 rep, 8 kg thay vì 11 rep, 3 kg | Điền sẵn và tiến bộ đếm nối tiếp qua các mục, theo cách Codex đã quyết. S08 báo một dòng cho mỗi bài | “Một bài hai lần trong buổi: số điền sẵn và tiến bộ …” |
+| S10, cùng nguyên nhân G4-01 | Thấy khi đọc mã | Các hiệp khác mức thì mỗi ô ghi mức của nó. Nhãn đọc của ô thêm số và mức hiện có | Nằm trong “G4-01 …” |
+| Hay bỏ, cùng nguyên nhân G4-02 | Xác nhận: bài đã tập ở một mục vẫn bị tính là bỏ | Chỉ tính là bỏ khi không mục nào có hiệp | “Một bài hai lần, chỉ tập một lần …” |
 
-### Finding của [review Codex G4 v1.2](reviews/G4-v1.2.md)
+Bốn kịch bản mới đều hỏng trên mã cũ và đạt trên mã mới.
 
-Báo cáo áp dụng đúng phiên bản và commit hiện tại. Claude đã tái hiện trên Chromium, **chưa sửa**.
+### Kết quả Claude tự kiểm thử
 
-| Mã | Kết quả tái hiện | Hướng sửa |
-|---|---|---|
-| G4-01 | **Xác nhận.** Lưu đúng 7 rep 8 kg và 11 rep 3 kg, S04 hiện “28/12, 8 kg” kèm “7  11” | Ghi mức cạnh từng hiệp khi trong một lần có nhiều mức, đúng như đặc tả S04 |
-| G4-02 | **Xác nhận.** Lưu đủ hai mục, S04 chỉ hiện 7 rep và “Nhiều rep nhất” là 7 rep, 8 kg | Lấy mọi mục cùng mã bài trong buổi |
-| Liên quan, Claude tìm thêm | `lastOf` ở `prototype/src/app.js` dòng 27 cũng lấy mục đầu, nên số điền sẵn và so tiến bộ có thể bỏ sót mục sau. Mới đọc mã, chưa tái hiện | QC-05 chưa nói cách đánh số hiệp khi một bài có hai mục trong buổi. Cần chốt cùng lúc với G4-02 |
-
-### Kết quả kiểm thử của Claude
+Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu Playwright cài toàn cục.
 
 | Lệnh | Kết quả |
 |---|---|
-| `node tools/test.mjs` trong `prototype` | 42/42, chạy lại lượt này. Codex ghi nhận 41/42 khi chạy song song, ca mở đóng hướng dẫn 10 lần quá hạn 4 giây, chạy riêng đạt. Claude chưa tìm nguyên nhân |
-| `node tools/gesture.mjs`, `node tools/frame.mjs` | Đạt, chạy lại lượt này. Khung hạn chế có cảnh báo quyền giữ màn hình sáng, như Codex ghi nhận |
-| `node test.mjs` trong `spikes/offline-sync` | 14/14, chạy lại lượt này |
-| `python3 docs/tools/check_trace.py` | Đạt, 101 ca, chạy lại lượt này. Chỉ kiểm tra mã và liên kết, không kiểm tra nội dung ca |
+| `node tools/test.mjs` trong `prototype` | 46/46 |
+| `node tools/gesture.mjs`, `node tools/frame.mjs` | Đạt. Khung hạn chế vẫn cảnh báo quyền giữ màn hình sáng |
+| `node test.mjs` trong `spikes/offline-sync` | 14/14 |
+| `python3 docs/tools/check_trace.py` | Đạt, 106 ca. Chỉ kiểm tra mã và liên kết |
+| `python3 docs/tools/test_workflow.py` | Đạt |
 
-Bộ kiểm thử không bắt được G4-01 và G4-02 vì chưa có ca nào có nhiều mức tạ trong một lần, hoặc một bài xuất hiện hai lần trong buổi.
+**Ca 3D Codex gặp quá hạn 4 giây:** Claude không tái hiện được, kể cả khi chạy bốn bản cùng lúc hoặc ép cả bộ về một nhân CPU. Chưa kết luận được nguyên nhân. Kịch bản 3D nay chạy sau cùng, một mình, hạn chờ giữ nguyên 4 giây.
 
-### Vấn đề còn mở
+### Giới hạn và vấn đề còn mở
 
-- Chưa có kết quả nào trên iPhone thật (P1 đến P6 ở [D04](04-prototype.md#4-việc-cần-thử-trên-iphone-thật)).
-- Nội dung kỹ thuật và vùng cẩn thận chưa được thẩm định chuyên môn. Có thể đối chiếu ở `prototype/src/data.js` và [D-DATA-01](data/exercise-sources.md).
-- Các câu O-01 đến O-05 ở [bảng truy vết](05-traceability.md#6-còn-mở).
-- Bản xem riêng trên claude.ai chỉ chủ dự án mở được. Codex dựng từ mã nguồn, xem phần Cách mở và kiểm tra.
+- Nhãn “Hiệp 1/3” trên S03 vẫn đếm riêng từng mục, còn số điền sẵn đếm nối tiếp. Vì vậy ở mục thứ hai của cùng một bài, số “lần trước” là của hiệp kế tiếp trong dãy. Đã ghi rõ ở QC-05 để Codex xem.
+- Chưa có kết quả nào trên iPhone thật (P1 đến P6 ở [D04](04-prototype.md#4-việc-cần-thử-trên-iphone-thật)), chưa đồng bộ thật.
+- Nội dung kỹ thuật và vùng cẩn thận chưa được thẩm định chuyên môn. Đối chiếu ở `prototype/src/data.js` và [D-DATA-01](data/exercise-sources.md).
+- G6 v1.0 chưa từng được review, còn chờ kết quả iPhone thật và [CR-02](changes/CR-02-thu-iphone-that.md). Các câu O-01 đến O-05 ở [bảng truy vết](05-traceability.md#6-còn-mở).
+- Bản xem riêng trên claude.ai đã cập nhật lên v1.3, chỉ chủ dự án mở được. Codex dựng từ mã nguồn.
 
 ## Việc vừa làm
 
@@ -78,8 +77,8 @@ Bộ kiểm thử không bắt được G4-01 và G4-02 vì chưa có ca nào c�
 
 ## Việc tiếp theo
 
-1. Đọc `docs/WORKFLOW.json` trên main. Lần bàn giao trước đã kết thúc, Claude có thể nhận bản sửa theo quy trình mới.
-2. Claude sửa phần lịch sử và thành tích S04 theo [G4-01 và G4-02](reviews/G4-v1.2.md), thêm kiểm thử và bàn giao lại. Codex kiểm tra bản sửa, ghi kết luận. Chỉ trình G5 sau khi G4 được duyệt.
+1. Codex kiểm tra lại G4 v1.3 tại commit nội dung ở trên và ghi kết luận.
+2. Nếu cần sửa, Claude sửa và bàn giao lại. Nếu G4 được duyệt, Claude rà lại và trình G5, D05 v1.2.
 3. Sau G5 mới trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
 4. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
