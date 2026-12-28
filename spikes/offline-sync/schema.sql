@@ -37,6 +37,30 @@ begin
   return new;
 end $$;
 create trigger keep_calc before update on docs for each row when (old.kind = 'exercise') execute function keep_calc();
+-- Buổi chép cách tính của bài, nên mỗi lần ghi phải so với mọi bản chép của tài khoản, không chỉ với tài liệu bài.
+-- Tên trigger đứng sau keep_calc vì Postgres chạy theo thứ tự tên. Cùng số cấu trúc v mới so được, vì bản sau có thể ghi cách tính theo dạng khác.
+create function calcs(p_kind text, p_id text, p_data jsonb) returns table (ex text, calc jsonb, v jsonb) language sql immutable set search_path = public as $$
+  select p_id, p_data->'calc', p_data->'v' where p_kind = 'exercise' and p_data ? 'calc'
+  union all select i->>'ex', i->'calc', p_data->'v' from jsonb_array_elements(case when p_kind = 'session' and jsonb_typeof(p_data->'items') = 'array' then p_data->'items' else '[]' end) i where i ? 'calc'
+$$;
+create function one_calc() returns trigger language plpgsql set search_path = public as $$
+declare bad text;
+begin
+  -- Mỗi mã mục và mã hiệp chỉ có một lần trong buổi.
+  if new.kind = 'session' then
+    select x #>> '{}' into bad from jsonb_path_query(new.data, '$.items[*].id') x group by x having count(*) > 1 limit 1;
+    if bad is null then select x #>> '{}' into bad from jsonb_path_query(new.data, '$.items[*].done[*].id') x group by x having count(*) > 1 limit 1; end if;
+    if bad is not null then raise exception 'mã % có hai lần trong buổi %', bad, new.id using errcode = '23514'; end if;
+  end if;
+  with mine as materialized (select * from calcs(new.kind, new.id, new.data))
+  select m.ex into bad from mine m join (select * from mine union all select c.* from docs d, calcs(d.kind, d.id, d.data) c where d.owner = new.owner and d.kind in ('exercise', 'session') and exists (select 1 from mine)) o
+    on o.ex = m.ex and o.v is not distinct from m.v and o.calc is distinct from m.calc limit 1;
+  if bad is not null then raise exception 'cách tính khác với dữ liệu đã có của bài %', bad using errcode = '23514'; end if;
+  return new;
+end $$;
+create trigger one_calc before insert or update on docs for each row when (new.kind in ('exercise', 'session')) execute function one_calc();
+revoke all on function keep_calc, calcs, one_calc from public, anon;
+grant execute on function calcs to authenticated;
 
 -- Đợt của nơi lưu. Số phiên bản và seq trên máy chỉ so được trong cùng một đợt.
 -- server_info: mã của lần dựng cơ sở dữ liệu. Đổi bằng tay sau khi khôi phục từ bản chép cũ, để mọi máy so lại từ đầu.

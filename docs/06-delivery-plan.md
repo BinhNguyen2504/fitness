@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.3, đi cùng D06A v1.3. Nội dung kế hoạch không đổi so với v1.2 |
+| Phiên bản | v1.4, đi cùng D06A v1.4. So với v1.3 chỉ cập nhật CR-02 đã chọn A |
 | Trạng thái | **Chờ duyệt**, cùng [kiến trúc](06-architecture.md) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [Kiến trúc](06-architecture.md), [D05 v1.4](screens/README.md), [truy vết](05-traceability.md) |

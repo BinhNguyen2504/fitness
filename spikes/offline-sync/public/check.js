@@ -46,11 +46,11 @@ export function size(v, deep = 0) {
 export const fits = (data) => size(data) < MAX;
 
 // Cách tính cố định theo mã bài (D05 mục 2). Mỗi tài liệu cho biết vài điều không được đổi:
-// mã bài có cách tính nào, và mục hay hiệp đã ghi thuộc bài nào, cách tính nào.
+// mã bài có cách tính nào, mục đã ghi thuộc bài nào, và hiệp đã ghi nằm ở mục nào.
 const facts = (d) => {
   if (d.kind === 'exercise') return d.data?.calc ? [[`bài ${d.id}`, d.data.calc]] : [];
   if (d.kind !== 'session' || !Array.isArray(d.data?.items)) return [];
-  return d.data.items.filter((i) => i?.calc).flatMap((i) => { const own = [i.ex, i.calc], done = Array.isArray(i.done) ? i.done : []; return [[`bài ${i.ex}`, i.calc], ...(done.length ? [[`mục ${d.id}/${i.id}`, own]] : []), ...done.map((s) => [`hiệp ${d.id}/${s.id}`, own])]; });
+  return d.data.items.filter((i) => i?.calc).flatMap((i) => { const own = [i.id, i.ex, i.calc], done = Array.isArray(i.done) ? i.done : []; return [[`bài ${i.ex}`, i.calc], ...(done.length ? [[`mục ${d.id}/${i.id}`, own]] : []), ...done.map((s) => [`hiệp ${d.id}/${s.id}`, own])]; });
 };
 // Điều đầu tiên trong tệp trái với chính tệp đó hoặc với known, null nếu không có. known là tài liệu trên máy, buổi đang tập,
 // và bài có sẵn của ứng dụng ở dạng { kind: 'exercise', id, data: { calc } }. Mục đã xóa vẫn được so.
@@ -59,6 +59,13 @@ export function clash(docs, known = []) {
   for (const d of known) for (const [k, v] of facts(d)) if (F.has(k) && F.get(k) !== JSON.stringify(v)) return k;
   return null;
 }
+
+// Sổ cách tính theo mã bài của những gì đang có trên máy, để xét từng dòng kéo về mà không phải so lại toàn bộ.
+// add ghi thêm một tài liệu, odd trả về mã bài đầu tiên mà tài liệu đó tính khác với sổ.
+export const ledger = () => {
+  const F = new Map(), units = (d) => facts(d).filter(([k]) => k.startsWith('bài ')).map(([k, v]) => [k.slice(4), JSON.stringify(v)]);
+  return { add: (d) => { for (const [k, v] of units(d)) if (!F.has(k)) F.set(k, v); }, odd: (d) => units(d).find(([k, v]) => F.has(k) && F.get(k) !== v)?.[0] ?? null };
+};
 
 // Trả về { docs, local, img } đã đọc xong, ảnh đã đổi ra byte. Sai một chỗ thì ném lỗi, không trả về phần nào.
 export function readBackup(file, appv) {

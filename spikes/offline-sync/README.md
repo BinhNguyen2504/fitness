@@ -12,7 +12,7 @@ PLAYWRIGHT=$(npm root -g)/playwright node test.mjs    # hai máy, Chromium và P
 
 Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi xóa, không đụng cơ sở dữ liệu có sẵn.
 
-## Kết quả ngày 2026-12-29, bản v1.3: 23/23 và 55/55 đạt, Chromium
+## Kết quả ngày 2026-12-29, bản v1.4: 27/27 và 68/68 đạt, Chromium
 
 | Tình huống | Kết quả |
 |---|---|
@@ -43,6 +43,13 @@ Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi x
 | Tệp đổi đơn vị, từng bên hoặc loại tải, ở buổi đang có hay buổi mới (G6-06) | Từ chối trọn. Hai máy vẫn 8 rep. Chỉ đổi tên thì nạp được |
 | Như trên, so với buổi đang tập, phần chưa ghi, bài vừa tới sau lúc xem trước | Từ chối trọn |
 | Như trên, máy chưa đồng bộ nên chưa biết | Bản trên máy chủ không đổi, mục khác vẫn gửi |
+| Nạp tệp sai khi mất mạng rồi có mạng lại: buổi mới cùng mã bài, hoặc cùng buổi khác mã mục, trùng hay không trùng mã hiệp, có dấu xóa. Sáu dạng tệp, hai thứ tự đồng bộ, tải lại (G6-06) | Máy chủ và máy kia còn đúng một hiệp 8 rep. Máy nạp tệp nêu đúng mục phải xử lý, buổi độc lập vẫn gửi. Xuất từ máy kia rồi nạp vào tài khoản trống vẫn đúng một hiệp |
+| Như trên, đăng nhập lại với kho trống | Có bản đúng và buổi độc lập |
+| Hai máy cùng sửa một buổi, bản trộn trái với bài đang có trên một máy | Mục đó nằm lại, không đè sửa của ai, bản sao lưu vẫn nạp được |
+| Bản sai tới máy chủ trước khi máy đúng gửi lần nào | Không máy nào bị trộn, máy đúng giữ 8 rep và báo lỗi. **Phải sửa bằng tay** ở cơ sở dữ liệu, rồi hội tụ |
+| Kéo hơn 500 dòng, có dòng mâu thuẫn | Các dòng khác vẫn nhận đủ, dòng đó được xét lại mỗi lượt |
+| Ghi thẳng vào bảng buổi khác cách tính, trùng mã mục hoặc mã hiệp | Cơ sở dữ liệu từ chối. Tài khoản khác không bị ảnh hưởng |
+| H01, Giữ cả hai với hai bản 980 mục (G6-08) | Từ chối trước khi ghi, hai bản gốc và câu hỏi còn nguyên, kể cả sau khi tải lại. Rút ngắn thì gộp được |
 | Tệp quanh ngưỡng 200.000 byte, chữ Việt và 3.000 trường (G6-07) | 199.999 byte thì nhận và gửi được. Từ 200.000 thì từ chối trọn, buổi ghi sau đó gửi được |
 | Tệp vừa mức nhưng gộp với bản đang có thì vượt | Xem trước nêu mục đó. Chọn lấy thì không ghi gì, giữ bản đang có thì nạp được phần còn lại |
 | Hai máy cùng sửa, trộn xong thì vượt mức | Mục đó nằm lại, mục khác vẫn gửi và kéo. Rút ngắn thì hết |
@@ -108,6 +115,15 @@ Hai mươi tám lớp ở v1.3, cũng trên bản sao. Bỏ lớp nào cũng có
 | Nơi chặn kích thước | Đọc tệp, sau gộp, nạp lại bản y hệt, ứng dụng lưu, sau trộn khi đồng bộ |
 | Hàng gửi | Mục bị từ chối không chặn mục khác. Không báo xong khi còn mục nằm lại. Lỗi trộn không làm hỏng cả lượt |
 | Máy chủ thử | Bảng mã của thân yêu cầu |
+
+Hai mươi ba lớp ở v1.4, cũng trên bản sao. Bỏ lớp nào cũng có ca hỏng. Lượt đầu ba lớp không ca nào bắt được, đã thêm ca rồi thử lại:
+
+| Nhóm | Các lớp đã bỏ thử |
+|---|---|
+| Bước trộn | Cùng bài khác cách tính, hiệp ở hai mục, bản mâu thuẫn có dấu xóa, hiệp gắn với mã mục khi nạp tệp, kích thước ở H01 |
+| So với máy | Bản trộn, bản mới kèm trong trả lời trễ, dòng kéo về, buổi đang tập, trừ chính nó, bỏ qua bản mới hơn ứng dụng ở hai chiều |
+| Vị trí kéo và báo lỗi | Dừng trước dòng chưa nhận, dừng trước mục bị từ chối, đọc tiếp trang sau, báo dòng chưa nhận, bỏ danh sách cũ mỗi lượt |
+| Bảng `docs` | So với mọi tài liệu, so trong chính buổi, chỉ cùng tài khoản, chỉ cùng số cấu trúc, mã hiệp trùng, mã mục trùng |
 
 Bộ ngẫu nhiên cũng tìm ra một lỗi thật trong bản viết đầu: bỏ bài chưa có hiệp ngay lúc trộn làm ba máy có thể ra kết quả khác nhau. Nay chỉ ẩn lúc hiển thị (`shown`).
 

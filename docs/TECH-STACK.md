@@ -1,6 +1,6 @@
 # Tech stack của Fitness
 
-**Trạng thái ngày 29/12/2026.** Đây là bản tóm tắt để đối chiếu. Căn cứ là [D01 đã duyệt](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), [nền tảng trong quy trình](../MASTER-PROMPT.md), [D06A v1.3](06-architecture.md) và [kế hoạch D06B](06-delivery-plan.md). Kiểm tra [nhật ký duyệt](APPROVALS.md) trước khi dùng lựa chọn của G6 để triển khai.
+**Trạng thái ngày 29/12/2026.** Đây là bản tóm tắt để đối chiếu. Căn cứ là [D01 đã duyệt](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), [nền tảng trong quy trình](../MASTER-PROMPT.md), [D06A v1.4](06-architecture.md) và [kế hoạch D06B](06-delivery-plan.md). Kiểm tra [nhật ký duyệt](APPROVALS.md) trước khi dùng lựa chọn của G6 để triển khai.
 
 | Thành phần | Phương án | Mức xác nhận |
 |---|---|---|

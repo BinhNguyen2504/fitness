@@ -20,7 +20,13 @@ export function mergeSession(a, b) {
   const frame = ({ items, ...o }) => o, top = (x, y) => (x.fin !== y.fin ? (x.fin > y.fin ? x : y) : text(x) >= text(y) ? x : y), h = top(frame(a), frame(b));
   // Hiệp đã ghi không được đổi sang bài hay cách tính khác. Mục chưa có hiệp thì đổi bài được.
   const item = (p, q) => { const { done: d, ...x } = p, { done: e, ...y } = q, t = top(x, y); for (const [i, l] of [[x, d], [y, e]]) if (l.length && !same([i.ex, i.calc], [t.ex, t.calc])) throw new Error('cách tính khác nhau trên cùng một mục'); return { ...t, done: union(d, e, mergeSet) }; };
-  return { ...h, items: union(a.items, b.items, item) };
+  const items = union(a.items, b.items, item), calcs = new Map(), sets = new Set();
+  // Hai mục khác mã không đi qua item ở trên, nên phải xét cả buổi: mỗi mã bài một cách tính, mỗi mã hiệp ở đúng một mục.
+  for (const i of items) {
+    if (calcs.has(i.ex) && !same(calcs.get(i.ex), i.calc)) throw new Error('cách tính khác nhau trên cùng một bài'); calcs.set(i.ex, i.calc);
+    for (const s of i.done) { if (sets.has(s.id)) throw new Error('một hiệp nằm ở hai mục'); sets.add(s.id); }
+  }
+  return { ...h, items };
 }
 // Mục ngoài khung của lần kết thúc sau cùng chỉ hiện khi còn hiệp chưa xóa. Dấu xóa vẫn nằm trong dữ liệu để trộn.
 // Lọc lúc hiện, không lọc lúc trộn: bỏ ngay khi trộn thì ba máy có thể ra kết quả khác nhau tùy bản nào tới trước.
@@ -46,7 +52,8 @@ export function mergePlan(old, mine, theirs) {
 // Hai bản của cùng một tài liệu mà không cần hỏi. Plan khác nhau thì trả về null, phải hỏi H01.
 export function settle(kind, mine, theirs) {
   if (kind === 'plan') return same(mine.data, theirs.data) && !!mine.deleted === !!theirs.deleted ? theirs : null;
-  if (kind === 'session') return mine.deleted || theirs.deleted ? { data: theirs.data, deleted: true } : { data: mergeSession(mine.data, theirs.data), deleted: false };
+  // Trộn thử cả khi một bên đã xóa: bản mâu thuẫn thì không được dùng để xóa buổi đúng.
+  if (kind === 'session') { const data = mergeSession(mine.data, theirs.data); return mine.deleted || theirs.deleted ? { data: theirs.data, deleted: true } : { data, deleted: false }; }
   if (mine.deleted && theirs.deleted) return theirs;
   // Một máy xóa, máy kia sửa: giữ bản sửa. Bản còn lại không có gì mới hơn lúc xóa thì chỉ là bản cũ gửi trễ, vẫn xóa.
   if (mine.deleted || theirs.deleted) { const [gone, left] = mine.deleted ? [mine, theirs] : [theirs, mine]; return same(mergeFields(gone.data, left.data), gone.data) ? { data: gone.data, deleted: true } : { data: left.data, deleted: false }; }
