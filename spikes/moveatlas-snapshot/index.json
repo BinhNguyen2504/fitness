@@ -1,0 +1,4204 @@
+[
+ {
+  "id": "a_skip",
+  "vi": "Bước nhảy A",
+  "en": "A-skip",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/a-skip/"
+ },
+ {
+  "id": "ab_wheel_rollout",
+  "vi": "Lăn bánh xe bụng",
+  "en": "Ab wheel rollout",
+  "equipment": [
+   "wheel",
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/ab-wheel-rollout/"
+ },
+ {
+  "id": "ankle_pump",
+  "vi": "Bơm cổ chân",
+  "en": "Ankle pump",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/ankle-pump/"
+ },
+ {
+  "id": "arnold_press",
+  "vi": "Đẩy vai xoay tay",
+  "en": "Arnold press",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/arnold-press/"
+ },
+ {
+  "id": "assisted_pull_up",
+  "vi": "Kéo xà có máy trợ lực",
+  "en": "Assisted pull-up",
+  "equipment": [
+   "machine",
+   "bar"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/assisted-pull-up/"
+ },
+ {
+  "id": "back_extension",
+  "vi": "Duỗi hông trên ghế 45°",
+  "en": "45-degree back extension",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/back-extension/"
+ },
+ {
+  "id": "back_squat",
+  "vi": "Squat tạ đòn sau",
+  "en": "Barbell back squat",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/back-squat/"
+ },
+ {
+  "id": "backpedal",
+  "vi": "Chạy lùi thấp người",
+  "en": "Backpedal",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/backpedal/"
+ },
+ {
+  "id": "band_ankle_dorsiflexion",
+  "vi": "Gập mu bàn chân với dây",
+  "en": "Banded ankle dorsiflexion",
+  "equipment": [
+   "band",
+   "mat",
+   "roller"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/band-ankle-dorsiflexion/"
+ },
+ {
+  "id": "band_ankle_eversion",
+  "vi": "Nghiêng bàn chân ra ngoài với dây",
+  "en": "Banded ankle eversion",
+  "equipment": [
+   "band",
+   "mat",
+   "roller"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/band-ankle-eversion/"
+ },
+ {
+  "id": "band_ankle_inversion",
+  "vi": "Nghiêng bàn chân vào trong với dây",
+  "en": "Banded ankle inversion",
+  "equipment": [
+   "band",
+   "mat",
+   "roller"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/band-ankle-inversion/"
+ },
+ {
+  "id": "band_external_rotation",
+  "vi": "Xoay ngoài vai với dây",
+  "en": "Band external rotation",
+  "equipment": [
+   "band"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/band-external-rotation/"
+ },
+ {
+  "id": "band_internal_rotation",
+  "vi": "Xoay trong vai với dây",
+  "en": "Band internal rotation",
+  "equipment": [
+   "band"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/band-internal-rotation/"
+ },
+ {
+  "id": "band_lateral_walk",
+  "vi": "Bước ngang với dây kháng lực",
+  "en": "Band lateral walk",
+  "equipment": [
+   "band"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/band-lateral-walk/"
+ },
+ {
+  "id": "band_pull_apart",
+  "vi": "Kéo giãn dây trước ngực",
+  "en": "Band pull-apart",
+  "equipment": [
+   "band"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/band-pull-apart/"
+ },
+ {
+  "id": "band_row",
+  "vi": "Đứng kéo dây kháng lực về sườn",
+  "en": "Standing band row",
+  "equipment": [
+   "band"
+  ],
+  "fields": [
+   "rehab",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/band-row/"
+ },
+ {
+  "id": "barrel_side_lift",
+  "vi": "Side lift over the ladder barrel",
+  "en": "Side lift over the ladder barrel",
+  "equipment": [
+   "barrel"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/barrel-side-lift/"
+ },
+ {
+  "id": "barrel_swan",
+  "vi": "Swan on the ladder barrel",
+  "en": "Swan on the ladder barrel",
+  "equipment": [
+   "barrel"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/barrel-swan/"
+ },
+ {
+  "id": "bear_crawl",
+  "vi": "Bò kiểu gấu",
+  "en": "Bear crawl",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bear-crawl/"
+ },
+ {
+  "id": "bench_dip",
+  "vi": "Chống đẩy ngược trên ghế",
+  "en": "Bench dip",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bench-dip/"
+ },
+ {
+  "id": "bench_press",
+  "vi": "Đẩy ngực với tạ đòn",
+  "en": "Barbell bench press",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bench-press/"
+ },
+ {
+  "id": "bent_over_row",
+  "vi": "Chèo tạ đòn gập người",
+  "en": "Barbell bent-over row",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bent-over-row/"
+ },
+ {
+  "id": "biceps_curl",
+  "vi": "Cuốn tạ đơn (tay trước)",
+  "en": "Dumbbell biceps curl",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/biceps-curl/"
+ },
+ {
+  "id": "bicycle_crunch",
+  "vi": "Gập bụng đạp xe",
+  "en": "Bicycle crunch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bicycle-crunch/"
+ },
+ {
+  "id": "bird_dog",
+  "vi": "Bird dog",
+  "en": "Bird dog",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "yoga",
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bird-dog/"
+ },
+ {
+  "id": "boat",
+  "vi": "Con thuyền",
+  "en": "Boat pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/boat/"
+ },
+ {
+  "id": "bodyweight_squat",
+  "vi": "Squat không tạ",
+  "en": "Bodyweight squat",
+  "equipment": [],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bodyweight-squat/"
+ },
+ {
+  "id": "bound_angle",
+  "vi": "Cánh bướm (góc cố định)",
+  "en": "Bound angle pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bound-angle/"
+ },
+ {
+  "id": "bounding",
+  "vi": "Chạy bật đổi chân",
+  "en": "Alternate-leg bounding",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bounding/"
+ },
+ {
+  "id": "bow_pose",
+  "vi": "Cánh cung",
+  "en": "Bow pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bow-pose/"
+ },
+ {
+  "id": "box_jump",
+  "vi": "Bật nhảy lên bục",
+  "en": "Box jump",
+  "equipment": [
+   "box"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/box-jump/"
+ },
+ {
+  "id": "broad_jump",
+  "vi": "Bật xa tại chỗ",
+  "en": "Standing broad jump",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/broad-jump/"
+ },
+ {
+  "id": "bulgarian_split_squat",
+  "vi": "Squat một chân, chân sau gác ghế",
+  "en": "Bulgarian split squat",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/bulgarian-split-squat/"
+ },
+ {
+  "id": "burpee",
+  "vi": "Burpee",
+  "en": "Burpee",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/burpee/"
+ },
+ {
+  "id": "cable_crossover",
+  "vi": "Kéo cáp chéo ép ngực",
+  "en": "Cable crossover",
+  "equipment": [
+   "cable"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cable-crossover/"
+ },
+ {
+  "id": "cable_crunch",
+  "vi": "Quỳ gập bụng với cáp",
+  "en": "Kneeling cable crunch",
+  "equipment": [
+   "cable",
+   "mat"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cable-crunch/"
+ },
+ {
+  "id": "cable_curl",
+  "vi": "Cuốn cáp",
+  "en": "Cable curl",
+  "equipment": [
+   "cable",
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cable-curl/"
+ },
+ {
+  "id": "cable_kickback",
+  "vi": "Đá chân ra sau với cáp",
+  "en": "Cable glute kickback",
+  "equipment": [
+   "cable"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cable-kickback/"
+ },
+ {
+  "id": "cable_woodchop",
+  "vi": "Chặt củi với cáp, từ cao xuống thấp",
+  "en": "Cable woodchop (high to low)",
+  "equipment": [
+   "cable"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cable-woodchop/"
+ },
+ {
+  "id": "cadillac_push_through",
+  "vi": "Cadillac seated push-through",
+  "en": "Cadillac seated push-through",
+  "equipment": [
+   "cadillac"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cadillac-push-through/"
+ },
+ {
+  "id": "cadillac_roll_back",
+  "vi": "Cadillac roll back with springs",
+  "en": "Cadillac roll back with springs",
+  "equipment": [
+   "cadillac"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cadillac-roll-back/"
+ },
+ {
+  "id": "camel_pose",
+  "vi": "Lạc đà",
+  "en": "Camel pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/camel-pose/"
+ },
+ {
+  "id": "cat_cow",
+  "vi": "Mèo – bò",
+  "en": "Cat-cow",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cat-cow/"
+ },
+ {
+  "id": "cervical_rotation_mobility",
+  "vi": "Xoay cổ chủ động",
+  "en": "Active neck rotation",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cervical-rotation-mobility/"
+ },
+ {
+  "id": "chair_cat_cow",
+  "vi": "Mèo bò trên ghế",
+  "en": "Chair cat-cow",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chair-cat-cow/"
+ },
+ {
+  "id": "chair_pose",
+  "vi": "Tư thế chiếc ghế",
+  "en": "Chair pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chair-pose/"
+ },
+ {
+  "id": "chair_seated_pump",
+  "vi": "Seated double-leg pump on the chair",
+  "en": "Seated double-leg pump on the chair",
+  "equipment": [
+   "chair"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chair-seated-pump/"
+ },
+ {
+  "id": "chair_standing_pump",
+  "vi": "Standing single-leg pump on the chair",
+  "en": "Standing single-leg pump on the chair",
+  "equipment": [
+   "chair"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chair-standing-pump/"
+ },
+ {
+  "id": "chair_twist",
+  "vi": "Vặn mình trên ghế",
+  "en": "Chair twist",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chair-twist/"
+ },
+ {
+  "id": "change_direction",
+  "vi": "Đổi hướng có kế hoạch",
+  "en": "Planned change of direction (cut)",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/change-direction/"
+ },
+ {
+  "id": "chaturanga",
+  "vi": "Tấm ván thấp",
+  "en": "Chaturanga (low plank)",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chaturanga/"
+ },
+ {
+  "id": "chest_lift",
+  "vi": "Chest lift",
+  "en": "Chest lift",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chest-lift/"
+ },
+ {
+  "id": "chest_press_machine",
+  "vi": "Máy đẩy ngực ngồi",
+  "en": "Seated chest press machine",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chest-press-machine/"
+ },
+ {
+  "id": "chest_supported_row",
+  "vi": "Kéo tạ đơn tựa ngực trên ghế dốc",
+  "en": "Chest-supported dumbbell row",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chest-supported-row/"
+ },
+ {
+  "id": "child_pose",
+  "vi": "Em bé",
+  "en": "Child's pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/child-pose/"
+ },
+ {
+  "id": "chin_tuck",
+  "vi": "Thu cằm",
+  "en": "Chin tuck",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chin-tuck/"
+ },
+ {
+  "id": "chin_up",
+  "vi": "Hít xà ngửa tay",
+  "en": "Chin-up",
+  "equipment": [
+   "bar"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/chin-up/"
+ },
+ {
+  "id": "clam",
+  "vi": "Clam",
+  "en": "Clam",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/clam/"
+ },
+ {
+  "id": "close_grip_bench_press",
+  "vi": "Đẩy ngực tay hẹp",
+  "en": "Close-grip bench press",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/close-grip-bench-press/"
+ },
+ {
+  "id": "cobra",
+  "vi": "Rắn hổ mang",
+  "en": "Cobra pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cobra/"
+ },
+ {
+  "id": "concentration_curl",
+  "vi": "Cuốn tạ tập trung",
+  "en": "Concentration curl",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/concentration-curl/"
+ },
+ {
+  "id": "copenhagen_plank",
+  "vi": "Plank khép đùi",
+  "en": "Copenhagen plank",
+  "equipment": [
+   "bench",
+   "mat"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/copenhagen-plank/"
+ },
+ {
+  "id": "corkscrew",
+  "vi": "Corkscrew",
+  "en": "Corkscrew",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/corkscrew/"
+ },
+ {
+  "id": "corpse_pose",
+  "vi": "Xác chết (thả lỏng cuối buổi)",
+  "en": "Corpse pose (Savasana)",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/corpse-pose/"
+ },
+ {
+  "id": "countermovement_jump",
+  "vi": "Bật nhảy có lấy đà",
+  "en": "Countermovement jump",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/countermovement-jump/"
+ },
+ {
+  "id": "cow_face_pose",
+  "vi": "Mặt bò",
+  "en": "Cow face pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cow-face-pose/"
+ },
+ {
+  "id": "criss_cross",
+  "vi": "Criss cross",
+  "en": "Criss cross",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/criss-cross/"
+ },
+ {
+  "id": "cross_body_shoulder_stretch",
+  "vi": "Giãn vai chéo thân",
+  "en": "Cross-body shoulder stretch",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/cross-body-shoulder-stretch/"
+ },
+ {
+  "id": "crow_pose",
+  "vi": "Con quạ",
+  "en": "Crow pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/crow-pose/"
+ },
+ {
+  "id": "crunch",
+  "vi": "Gập bụng ngắn",
+  "en": "Crunch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/crunch/"
+ },
+ {
+  "id": "dancer_pose",
+  "vi": "Vũ công",
+  "en": "Dancer pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/dancer-pose/"
+ },
+ {
+  "id": "dead_bug",
+  "vi": "Dead bug",
+  "en": "Dead bug",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/dead-bug/"
+ },
+ {
+  "id": "deadlift",
+  "vi": "Deadlift tạ đòn",
+  "en": "Barbell deadlift",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/deadlift/"
+ },
+ {
+  "id": "depth_jump",
+  "vi": "Rơi bục bật nhảy",
+  "en": "Depth jump",
+  "equipment": [
+   "box"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/depth-jump/"
+ },
+ {
+  "id": "dolphin_pose",
+  "vi": "Cá heo",
+  "en": "Dolphin pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/dolphin-pose/"
+ },
+ {
+  "id": "doorway_chest_stretch",
+  "vi": "Giãn ngực ở khung cửa",
+  "en": "Doorway chest stretch",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/doorway-chest-stretch/"
+ },
+ {
+  "id": "double_leg_kick",
+  "vi": "Double leg kick",
+  "en": "Double leg kick",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/double-leg-kick/"
+ },
+ {
+  "id": "double_leg_stretch",
+  "vi": "Double leg stretch",
+  "en": "Double leg stretch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/double-leg-stretch/"
+ },
+ {
+  "id": "double_straight_leg_lower",
+  "vi": "Double straight leg lower",
+  "en": "Double straight leg lower",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/double-straight-leg-lower/"
+ },
+ {
+  "id": "downward_dog",
+  "vi": "Chó úp mặt",
+  "en": "Downward-facing dog",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/downward-dog/"
+ },
+ {
+  "id": "drop_stick",
+  "vi": "Rơi nhanh và đáp giữ",
+  "en": "Snap-down drop and stick",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/drop-stick/"
+ },
+ {
+  "id": "dumbbell_bench_press",
+  "vi": "Đẩy ngực với tạ đơn",
+  "en": "Dumbbell bench press",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/dumbbell-bench-press/"
+ },
+ {
+  "id": "dumbbell_fly",
+  "vi": "Ép ngực với tạ đơn",
+  "en": "Dumbbell fly",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/dumbbell-fly/"
+ },
+ {
+  "id": "dumbbell_jump_squat",
+  "vi": "Squat bật nhảy với tạ đơn",
+  "en": "Dumbbell jump squat",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/dumbbell-jump-squat/"
+ },
+ {
+  "id": "dumbbell_romanian_deadlift",
+  "vi": "Deadlift Romania với tạ đơn",
+  "en": "Dumbbell Romanian deadlift",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/dumbbell-romanian-deadlift/"
+ },
+ {
+  "id": "dumbbell_shoulder_press",
+  "vi": "Ngồi đẩy vai với tạ đơn",
+  "en": "Seated dumbbell shoulder press",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/dumbbell-shoulder-press/"
+ },
+ {
+  "id": "eagle_pose",
+  "vi": "Đại bàng",
+  "en": "Eagle pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/eagle-pose/"
+ },
+ {
+  "id": "easy_pose",
+  "vi": "Ngồi xếp bằng",
+  "en": "Easy pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/easy-pose/"
+ },
+ {
+  "id": "easy_run",
+  "vi": "Chạy nhẹ",
+  "en": "Easy run",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/easy-run/"
+ },
+ {
+  "id": "eccentric_heel_drop",
+  "vi": "Hạ gót ly tâm trên bậc",
+  "en": "Eccentric heel drop",
+  "equipment": [
+   "box",
+   "bar"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/eccentric-heel-drop/"
+ },
+ {
+  "id": "extended_side_angle",
+  "vi": "Góc nghiêng mở rộng",
+  "en": "Extended side angle",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/extended-side-angle/"
+ },
+ {
+  "id": "face_pull",
+  "vi": "Kéo cáp về mặt",
+  "en": "Cable face pull",
+  "equipment": [
+   "cable"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/face-pull/"
+ },
+ {
+  "id": "farmer_carry",
+  "vi": "Xách tạ đi bộ",
+  "en": "Farmer carry",
+  "equipment": [
+   "kettlebell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/farmer-carry/"
+ },
+ {
+  "id": "figure_four_stretch",
+  "vi": "Giãn mông hình số 4",
+  "en": "Figure-four stretch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "gym",
+   "pilates",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/figure-four-stretch/"
+ },
+ {
+  "id": "fish_pose",
+  "vi": "Con cá",
+  "en": "Fish pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/fish-pose/"
+ },
+ {
+  "id": "floor_calf_raise",
+  "vi": "Nhón gót hai chân, tay vịn tường",
+  "en": "Two-leg heel raise at the wall",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "rehab",
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/floor-calf-raise/"
+ },
+ {
+  "id": "floor_to_stand",
+  "vi": "Đứng dậy từ sàn với ghế",
+  "en": "Floor-to-stand with a chair",
+  "equipment": [
+   "mat",
+   "bench"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/floor-to-stand/"
+ },
+ {
+  "id": "foam_roller_thoracic_extension",
+  "vi": "Duỗi lưng ngực trên con lăn",
+  "en": "Foam roller thoracic extension",
+  "equipment": [
+   "roller",
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/foam-roller-thoracic-extension/"
+ },
+ {
+  "id": "forearm_plank",
+  "vi": "Plank cẳng tay kiểu yoga (tấm ván cá heo)",
+  "en": "Dolphin plank (yoga forearm plank)",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/forearm-plank/"
+ },
+ {
+  "id": "forearm_rotation",
+  "vi": "Xoay cẳng tay với tạ nhẹ (sấp – ngửa)",
+  "en": "Forearm rotation with a light dumbbell",
+  "equipment": [
+   "bench",
+   "box",
+   "dumbbell"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/forearm-rotation/"
+ },
+ {
+  "id": "forward_lunge",
+  "vi": "Chùng chân bước tới",
+  "en": "Forward lunge",
+  "equipment": [],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/forward-lunge/"
+ },
+ {
+  "id": "four_way_step",
+  "vi": "Bước qua vạch theo các hướng",
+  "en": "Multi-directional line step",
+  "equipment": [],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/four-way-step/"
+ },
+ {
+  "id": "front_raise",
+  "vi": "Nâng tạ trước",
+  "en": "Front raise",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/front-raise/"
+ },
+ {
+  "id": "front_squat",
+  "vi": "Squat tạ đòn trước",
+  "en": "Barbell front squat",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/front-squat/"
+ },
+ {
+  "id": "garland_pose",
+  "vi": "Vòng hoa",
+  "en": "Garland pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/garland-pose/"
+ },
+ {
+  "id": "goblet_squat",
+  "vi": "Squat ôm tạ ấm trước ngực",
+  "en": "Kettlebell goblet squat",
+  "equipment": [
+   "kettlebell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/goblet-squat/"
+ },
+ {
+  "id": "goddess_pose",
+  "vi": "Nữ thần",
+  "en": "Goddess pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/goddess-pose/"
+ },
+ {
+  "id": "good_morning",
+  "vi": "Gập hông với tạ đòn trên lưng",
+  "en": "Barbell good morning",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/good-morning/"
+ },
+ {
+  "id": "hack_squat",
+  "vi": "Squat trên máy nghiêng",
+  "en": "Machine hack squat",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hack-squat/"
+ },
+ {
+  "id": "half_forward_fold",
+  "vi": "Nửa gập người đứng",
+  "en": "Half standing forward fold",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/half-forward-fold/"
+ },
+ {
+  "id": "half_kneeling_hip_flexor_stretch",
+  "vi": "Giãn cơ gập hông tư thế quỳ một chân",
+  "en": "Half-kneeling hip flexor stretch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/half-kneeling-hip-flexor-stretch/"
+ },
+ {
+  "id": "half_lord_of_fishes",
+  "vi": "Nửa vua cá (ngồi vặn mình)",
+  "en": "Half lord of the fishes",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/half-lord-of-fishes/"
+ },
+ {
+  "id": "half_moon",
+  "vi": "Nửa vầng trăng",
+  "en": "Half moon pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/half-moon/"
+ },
+ {
+  "id": "half_roll_back",
+  "vi": "Half roll back",
+  "en": "Half roll back",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/half-roll-back/"
+ },
+ {
+  "id": "hammer_curl",
+  "vi": "Cuốn tạ kiểu búa",
+  "en": "Hammer curl",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hammer-curl/"
+ },
+ {
+  "id": "hang_power_clean",
+  "vi": "Kéo bật tạ từ trên gối",
+  "en": "Hang power clean",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hang-power-clean/"
+ },
+ {
+  "id": "hanging_leg_raise",
+  "vi": "Treo người nâng chân",
+  "en": "Hanging leg raise",
+  "equipment": [
+   "bar"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hanging-leg-raise/"
+ },
+ {
+  "id": "happy_baby",
+  "vi": "Em bé vui vẻ",
+  "en": "Happy baby",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/happy-baby/"
+ },
+ {
+  "id": "head_to_knee",
+  "vi": "Gập người một chân (đầu chạm gối)",
+  "en": "Head-to-knee pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/head-to-knee/"
+ },
+ {
+  "id": "headstand",
+  "vi": "Đứng đầu (chống cẳng tay)",
+  "en": "Supported headstand",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/headstand/"
+ },
+ {
+  "id": "heel_slide",
+  "vi": "Trượt gót gập gối",
+  "en": "Heel slide",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/heel-slide/"
+ },
+ {
+  "id": "heel_to_toe_walk",
+  "vi": "Đi nối gót trên vạch",
+  "en": "Heel-to-toe walk",
+  "equipment": [],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/heel-to-toe-walk/"
+ },
+ {
+  "id": "high_knees",
+  "vi": "Chạy nâng cao đùi",
+  "en": "High knees",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/high-knees/"
+ },
+ {
+  "id": "high_lunge",
+  "vi": "Chùng chân cao",
+  "en": "High lunge",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/high-lunge/"
+ },
+ {
+  "id": "hip_abduction_machine",
+  "vi": "Máy dạng hông",
+  "en": "Seated hip abduction machine",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hip-abduction-machine/"
+ },
+ {
+  "id": "hip_adduction_machine",
+  "vi": "Máy khép hông",
+  "en": "Seated hip adduction machine",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hip-adduction-machine/"
+ },
+ {
+  "id": "hip_hike",
+  "vi": "Nâng hạ khung chậu trên bục",
+  "en": "Hip hike (pelvic drop)",
+  "equipment": [
+   "box",
+   "bar"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hip-hike/"
+ },
+ {
+  "id": "hip_thrust",
+  "vi": "Đẩy hông với tạ đòn",
+  "en": "Barbell hip thrust",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hip-thrust/"
+ },
+ {
+  "id": "hollow_hold",
+  "vi": "Giữ thân lòng thuyền",
+  "en": "Hollow hold",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hollow-hold/"
+ },
+ {
+  "id": "hundred",
+  "vi": "The Hundred",
+  "en": "The Hundred",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/hundred/"
+ },
+ {
+  "id": "incline_barbell_press",
+  "vi": "Đẩy ngực dốc lên với tạ đòn",
+  "en": "Incline barbell press",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/incline-barbell-press/"
+ },
+ {
+  "id": "incline_dumbbell_press",
+  "vi": "Đẩy ngực dốc lên với tạ đơn",
+  "en": "Incline dumbbell press",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/incline-dumbbell-press/"
+ },
+ {
+  "id": "inverted_row",
+  "vi": "Kéo người dưới xà thấp",
+  "en": "Inverted row",
+  "equipment": [
+   "bar"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/inverted-row/"
+ },
+ {
+  "id": "isometric_hip_abduction",
+  "vi": "Gồng dạng hông tại chỗ với đai",
+  "en": "Isometric hip abduction with a belt",
+  "equipment": [
+   "band"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/isometric-hip-abduction/"
+ },
+ {
+  "id": "jackknife",
+  "vi": "Jackknife",
+  "en": "Jackknife",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/jackknife/"
+ },
+ {
+  "id": "jumping_jack",
+  "vi": "Nhảy dang tay chân",
+  "en": "Jumping jack",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/jumping-jack/"
+ },
+ {
+  "id": "kettlebell_swing",
+  "vi": "Vung tạ ấm hai tay",
+  "en": "Two-hand kettlebell swing",
+  "equipment": [
+   "kettlebell"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/kettlebell-swing/"
+ },
+ {
+  "id": "knee_push_up",
+  "vi": "Chống đẩy quỳ gối",
+  "en": "Knee push-up",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "pilates",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/knee-push-up/"
+ },
+ {
+  "id": "knee_to_wall",
+  "vi": "Đưa gối chạm tường",
+  "en": "Knee-to-wall ankle mobilisation",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "rehab",
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/knee-to-wall/"
+ },
+ {
+  "id": "knees_down_chaturanga",
+  "vi": "Tấm ván thấp, chống gối",
+  "en": "Knees-down chaturanga",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/knees-down-chaturanga/"
+ },
+ {
+  "id": "lat_pulldown",
+  "vi": "Kéo xô trên máy",
+  "en": "Lat pulldown",
+  "equipment": [
+   "cable",
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/lat-pulldown/"
+ },
+ {
+  "id": "lateral_bound",
+  "vi": "Bật ngang một chân",
+  "en": "Lateral bound",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/lateral-bound/"
+ },
+ {
+  "id": "lateral_lunge",
+  "vi": "Chùng chân sang ngang",
+  "en": "Lateral lunge",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/lateral-lunge/"
+ },
+ {
+  "id": "lateral_raise",
+  "vi": "Dang tay ngang với tạ đơn",
+  "en": "Dumbbell lateral raise",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/lateral-raise/"
+ },
+ {
+  "id": "lateral_shuffle",
+  "vi": "Trượt ngang tư thế thấp",
+  "en": "Lateral shuffle",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/lateral-shuffle/"
+ },
+ {
+  "id": "lateral_step_down",
+  "vi": "Bước xuống bục sang bên",
+  "en": "Lateral step-down",
+  "equipment": [
+   "box"
+  ],
+  "fields": [
+   "rehab",
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/lateral-step-down/"
+ },
+ {
+  "id": "leg_extension",
+  "vi": "Đá đùi trước trên máy",
+  "en": "Leg extension",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/leg-extension/"
+ },
+ {
+  "id": "leg_press",
+  "vi": "Đạp đùi trên máy",
+  "en": "Leg press",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/leg-press/"
+ },
+ {
+  "id": "leg_pull_back",
+  "vi": "Leg pull back",
+  "en": "Leg pull back",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/leg-pull-back/"
+ },
+ {
+  "id": "leg_pull_front",
+  "vi": "Leg pull front",
+  "en": "Leg pull front",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/leg-pull-front/"
+ },
+ {
+  "id": "legs_up_wall",
+  "vi": "Gác chân lên tường",
+  "en": "Legs up the wall",
+  "equipment": [
+   "mat",
+   "wall"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/legs-up-wall/"
+ },
+ {
+  "id": "line_hops",
+  "vi": "Nhảy nhanh qua vạch",
+  "en": "Line hops",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/line-hops/"
+ },
+ {
+  "id": "locust",
+  "vi": "Châu chấu",
+  "en": "Locust pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/locust/"
+ },
+ {
+  "id": "low_lunge",
+  "vi": "Chùng chân thấp, gối chạm sàn",
+  "en": "Low lunge",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/low-lunge/"
+ },
+ {
+  "id": "lying_leg_curl",
+  "vi": "Móc đùi sau nằm sấp",
+  "en": "Lying leg curl",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/lying-leg-curl/"
+ },
+ {
+  "id": "lying_leg_raise",
+  "vi": "Nằm ngửa nâng hai chân",
+  "en": "Lying leg raise",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/lying-leg-raise/"
+ },
+ {
+  "id": "machine_shoulder_press",
+  "vi": "Đẩy vai trên máy",
+  "en": "Machine shoulder press",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/machine-shoulder-press/"
+ },
+ {
+  "id": "median_nerve_glide",
+  "vi": "Trượt thần kinh giữa",
+  "en": "Median nerve glide",
+  "equipment": [],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/median-nerve-glide/"
+ },
+ {
+  "id": "medicine_ball_chest_pass",
+  "vi": "Đẩy bóng tạ từ ngực",
+  "en": "Medicine ball chest pass",
+  "equipment": [
+   "ball"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/medicine-ball-chest-pass/"
+ },
+ {
+  "id": "medicine_ball_slam",
+  "vi": "Đập bóng tạ",
+  "en": "Medicine ball slam",
+  "equipment": [
+   "ball"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/medicine-ball-slam/"
+ },
+ {
+  "id": "mermaid_stretch",
+  "vi": "Mermaid",
+  "en": "Mermaid",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/mermaid-stretch/"
+ },
+ {
+  "id": "mini_squat",
+  "vi": "Squat nông",
+  "en": "Mini squat",
+  "equipment": [],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/mini-squat/"
+ },
+ {
+  "id": "mountain_climber",
+  "vi": "Leo núi",
+  "en": "Mountain climber",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/mountain-climber/"
+ },
+ {
+  "id": "mountain_pose",
+  "vi": "Trái núi",
+  "en": "Mountain pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/mountain-pose/"
+ },
+ {
+  "id": "neck_isometric_side",
+  "vi": "Đẳng trường nghiêng cổ",
+  "en": "Isometric neck side bend",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/neck-isometric-side/"
+ },
+ {
+  "id": "neck_pull",
+  "vi": "Neck pull",
+  "en": "Neck pull",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/neck-pull/"
+ },
+ {
+  "id": "neck_side_stretch",
+  "vi": "Giãn cổ bên",
+  "en": "Neck side stretch",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "yoga",
+   "gym",
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/neck-side-stretch/"
+ },
+ {
+  "id": "ninety_ninety_hip_switch",
+  "vi": "Đổi hông 90/90",
+  "en": "90/90 hip switch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/ninety-ninety-hip-switch/"
+ },
+ {
+  "id": "nordic_curl",
+  "vi": "Quỳ ngả thân tập đùi sau",
+  "en": "Nordic hamstring curl",
+  "equipment": [
+   "mat",
+   "bar"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/nordic-curl/"
+ },
+ {
+  "id": "one_arm_dumbbell_row",
+  "vi": "Chèo tạ đơn một tay",
+  "en": "One-arm dumbbell row",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/one-arm-dumbbell-row/"
+ },
+ {
+  "id": "open_book",
+  "vi": "Open book",
+  "en": "Open book",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "yoga",
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/open-book/"
+ },
+ {
+  "id": "open_leg_rocker",
+  "vi": "Open leg rocker",
+  "en": "Open leg rocker",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/open-leg-rocker/"
+ },
+ {
+  "id": "overhead_press",
+  "vi": "Đẩy vai đứng với tạ đòn",
+  "en": "Standing barbell overhead press",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/overhead-press/"
+ },
+ {
+  "id": "overhead_squat",
+  "vi": "Squat tạ trên đầu",
+  "en": "Overhead squat",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/overhead-squat/"
+ },
+ {
+  "id": "overhead_triceps_extension",
+  "vi": "Duỗi tay sau qua đầu",
+  "en": "Overhead triceps extension",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/overhead-triceps-extension/"
+ },
+ {
+  "id": "pallof_press",
+  "vi": "Đẩy cáp chống xoay",
+  "en": "Pallof press",
+  "equipment": [
+   "cable"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pallof-press/"
+ },
+ {
+  "id": "parallel_bar_dip",
+  "vi": "Nhún xà kép",
+  "en": "Parallel bar dip",
+  "equipment": [
+   "bar"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/parallel-bar-dip/"
+ },
+ {
+  "id": "pec_deck",
+  "vi": "Máy ép ngực",
+  "en": "Pec deck",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pec-deck/"
+ },
+ {
+  "id": "pelvic_tilt",
+  "vi": "Nghiêng khung chậu nằm ngửa",
+  "en": "Supine pelvic tilt",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pelvic-tilt/"
+ },
+ {
+  "id": "pigeon_pose",
+  "vi": "Bồ câu (gập người)",
+  "en": "Pigeon pose (folded)",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pigeon-pose/"
+ },
+ {
+  "id": "pilates_push_up",
+  "vi": "Pilates push up",
+  "en": "Pilates push up",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pilates-push-up/"
+ },
+ {
+  "id": "pistol_squat",
+  "vi": "Squat một chân",
+  "en": "Pistol squat",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pistol-squat/"
+ },
+ {
+  "id": "plank",
+  "vi": "Plank cẳng tay",
+  "en": "Forearm plank",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "sport",
+   "pilates",
+   "gym",
+   "rehab",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/plank/"
+ },
+ {
+  "id": "plantar_fascia_stretch",
+  "vi": "Giãn cân gan chân",
+  "en": "Seated plantar fascia stretch",
+  "equipment": [],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/plantar-fascia-stretch/"
+ },
+ {
+  "id": "plow_pose",
+  "vi": "Cái cày",
+  "en": "Plow pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/plow-pose/"
+ },
+ {
+  "id": "pogo_hops",
+  "vi": "Nhảy lò xo cổ chân",
+  "en": "Pogo hops",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pogo-hops/"
+ },
+ {
+  "id": "power_clean",
+  "vi": "Kéo bật tạ lên vai",
+  "en": "Power clean",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/power-clean/"
+ },
+ {
+  "id": "preacher_curl",
+  "vi": "Cuốn tạ trên ghế dốc",
+  "en": "Preacher curl",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/preacher-curl/"
+ },
+ {
+  "id": "prone_hip_extension",
+  "vi": "Nằm sấp nâng chân",
+  "en": "Prone hip extension",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/prone-hip-extension/"
+ },
+ {
+  "id": "prone_knee_flexion",
+  "vi": "Nằm sấp gập gối",
+  "en": "Prone knee flexion",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/prone-knee-flexion/"
+ },
+ {
+  "id": "prone_press_up",
+  "vi": "Nằm sấp chống tay ưỡn lưng",
+  "en": "Prone press-up",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/prone-press-up/"
+ },
+ {
+  "id": "prone_t_raise",
+  "vi": "Nằm sấp nâng tay chữ T",
+  "en": "Prone T raise",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/prone-t-raise/"
+ },
+ {
+  "id": "prone_y_raise",
+  "vi": "Nằm sấp nâng tay chữ Y",
+  "en": "Prone Y raise",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/prone-y-raise/"
+ },
+ {
+  "id": "pull_up",
+  "vi": "Hít xà (tay sấp)",
+  "en": "Pull-up",
+  "equipment": [
+   "bar"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pull-up/"
+ },
+ {
+  "id": "push_press",
+  "vi": "Đẩy vai có nhún gối",
+  "en": "Push press",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/push-press/"
+ },
+ {
+  "id": "push_up",
+  "vi": "Chống đẩy",
+  "en": "Push-up",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/push-up/"
+ },
+ {
+  "id": "pyramid_pose",
+  "vi": "Kim tự tháp",
+  "en": "Pyramid pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/pyramid-pose/"
+ },
+ {
+  "id": "quad_set",
+  "vi": "Gồng cơ tứ đầu tại chỗ",
+  "en": "Quad set",
+  "equipment": [
+   "mat",
+   "roller"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/quad-set/"
+ },
+ {
+  "id": "rear_delt_fly",
+  "vi": "Dang tay cúi người cho vai sau",
+  "en": "Bent-over rear delt fly",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/rear-delt-fly/"
+ },
+ {
+  "id": "reclined_bound_angle",
+  "vi": "Nằm cánh bướm",
+  "en": "Reclined bound angle",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reclined-bound-angle/"
+ },
+ {
+  "id": "reformer_elephant",
+  "vi": "Reformer elephant",
+  "en": "Reformer elephant",
+  "equipment": [
+   "reformer"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reformer-elephant/"
+ },
+ {
+  "id": "reformer_feet_in_straps",
+  "vi": "Reformer feet in straps: leg lowers",
+  "en": "Reformer feet in straps: leg lowers",
+  "equipment": [
+   "reformer"
+  ],
+  "fields": [
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reformer-feet-in-straps/"
+ },
+ {
+  "id": "reformer_footwork",
+  "vi": "Reformer footwork",
+  "en": "Reformer footwork",
+  "equipment": [
+   "reformer"
+  ],
+  "fields": [
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reformer-footwork/"
+ },
+ {
+  "id": "reformer_knee_stretch",
+  "vi": "Reformer knee stretch, round back",
+  "en": "Reformer knee stretch, round back",
+  "equipment": [
+   "reformer"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reformer-knee-stretch/"
+ },
+ {
+  "id": "reformer_long_stretch",
+  "vi": "Reformer long stretch",
+  "en": "Reformer long stretch",
+  "equipment": [
+   "reformer"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reformer-long-stretch/"
+ },
+ {
+  "id": "reformer_pulling_straps",
+  "vi": "Reformer pulling straps",
+  "en": "Reformer pulling straps",
+  "equipment": [
+   "reformer",
+   "box"
+  ],
+  "fields": [
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reformer-pulling-straps/"
+ },
+ {
+  "id": "reformer_short_box_round",
+  "vi": "Reformer short box: round back",
+  "en": "Reformer short box: round back",
+  "equipment": [
+   "reformer",
+   "box"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reformer-short-box-round/"
+ },
+ {
+  "id": "reverse_crunch",
+  "vi": "Gập bụng ngược",
+  "en": "Reverse crunch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "pilates",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reverse-crunch/"
+ },
+ {
+  "id": "reverse_lunge",
+  "vi": "Chùng chân bước lùi với tạ đơn",
+  "en": "Dumbbell reverse lunge",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reverse-lunge/"
+ },
+ {
+  "id": "reverse_warrior",
+  "vi": "Chiến binh ngả sau",
+  "en": "Reverse warrior",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reverse-warrior/"
+ },
+ {
+  "id": "reverse_wrist_curl",
+  "vi": "Cuốn cổ tay ngược",
+  "en": "Reverse wrist curl",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/reverse-wrist-curl/"
+ },
+ {
+  "id": "revolved_triangle",
+  "vi": "Tam giác xoắn",
+  "en": "Revolved triangle",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/revolved-triangle/"
+ },
+ {
+  "id": "rib_breathing",
+  "vi": "Lateral rib breathing",
+  "en": "Lateral rib breathing",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/rib-breathing/"
+ },
+ {
+  "id": "roll_over",
+  "vi": "Roll over",
+  "en": "Roll over",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/roll-over/"
+ },
+ {
+  "id": "roll_up",
+  "vi": "Roll up",
+  "en": "Roll up",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/roll-up/"
+ },
+ {
+  "id": "rolling_like_a_ball",
+  "vi": "Rolling like a ball",
+  "en": "Rolling like a ball",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/rolling-like-a-ball/"
+ },
+ {
+  "id": "romanian_deadlift",
+  "vi": "Deadlift Romania với tạ đòn",
+  "en": "Romanian deadlift",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/romanian-deadlift/"
+ },
+ {
+  "id": "rotational_ball_throw",
+  "vi": "Ném bóng xoay người",
+  "en": "Rotational medicine ball throw",
+  "equipment": [
+   "ball"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/rotational-ball-throw/"
+ },
+ {
+  "id": "russian_twist",
+  "vi": "Xoay thân kiểu Nga",
+  "en": "Russian twist",
+  "equipment": [
+   "ball",
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/russian-twist/"
+ },
+ {
+  "id": "saw",
+  "vi": "Saw",
+  "en": "Saw",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/saw/"
+ },
+ {
+  "id": "scaption_raise",
+  "vi": "Nâng tay mặt phẳng xương vai",
+  "en": "Scaption raise",
+  "equipment": [],
+  "fields": [
+   "rehab",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/scaption-raise/"
+ },
+ {
+  "id": "scapular_isolation",
+  "vi": "Supine scapular isolation",
+  "en": "Supine scapular isolation",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/scapular-isolation/"
+ },
+ {
+  "id": "scapular_pull_up",
+  "vi": "Kéo xà bằng xương vai",
+  "en": "Scapular pull-up",
+  "equipment": [
+   "bar"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/scapular-pull-up/"
+ },
+ {
+  "id": "scapular_push_up",
+  "vi": "Chống đẩy xương vai",
+  "en": "Scapular push-up",
+  "equipment": [],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates",
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/scapular-push-up/"
+ },
+ {
+  "id": "scissors",
+  "vi": "Scissors (single straight leg stretch)",
+  "en": "Scissors (single straight leg stretch)",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/scissors/"
+ },
+ {
+  "id": "seal",
+  "vi": "Seal",
+  "en": "Seal",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seal/"
+ },
+ {
+  "id": "seated_breathing",
+  "vi": "Thở bụng ngồi thiền",
+  "en": "Seated belly breathing",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seated-breathing/"
+ },
+ {
+  "id": "seated_cable_row",
+  "vi": "Chèo cáp ngồi",
+  "en": "Seated cable row",
+  "equipment": [
+   "cable",
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seated-cable-row/"
+ },
+ {
+  "id": "seated_calf_raise",
+  "vi": "Nhón gót ngồi trên máy",
+  "en": "Seated calf raise",
+  "equipment": [
+   "machine",
+   "box"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seated-calf-raise/"
+ },
+ {
+  "id": "seated_forward_fold",
+  "vi": "Ngồi gập người về trước",
+  "en": "Seated forward fold",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seated-forward-fold/"
+ },
+ {
+  "id": "seated_knee_extension",
+  "vi": "Ngồi ghế duỗi gối",
+  "en": "Seated knee extension",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seated-knee-extension/"
+ },
+ {
+  "id": "seated_leg_curl",
+  "vi": "Móc đùi sau ngồi",
+  "en": "Seated leg curl",
+  "equipment": [
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seated-leg-curl/"
+ },
+ {
+  "id": "seated_scapular_retraction",
+  "vi": "Khép xương vai khi ngồi",
+  "en": "Seated scapular retraction",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "rehab",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seated-scapular-retraction/"
+ },
+ {
+  "id": "seated_thoracic_rotation",
+  "vi": "Xoay cột sống ngực khi ngồi",
+  "en": "Seated thoracic rotation",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/seated-thoracic-rotation/"
+ },
+ {
+  "id": "short_arc_quad",
+  "vi": "Duỗi gối cung ngắn trên con lăn",
+  "en": "Short arc quad",
+  "equipment": [
+   "mat",
+   "roller"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/short-arc-quad/"
+ },
+ {
+  "id": "short_foot",
+  "vi": "Thu ngắn bàn chân",
+  "en": "Short foot",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/short-foot/"
+ },
+ {
+  "id": "shoulder_bridge",
+  "vi": "Shoulder bridge",
+  "en": "Shoulder bridge",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "gym",
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/shoulder-bridge/"
+ },
+ {
+  "id": "shoulder_pendulum",
+  "vi": "Đung đưa vai con lắc",
+  "en": "Shoulder pendulum (Codman)",
+  "equipment": [
+   "box"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/shoulder-pendulum/"
+ },
+ {
+  "id": "shoulder_stand",
+  "vi": "Đứng vai",
+  "en": "Shoulder stand",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/shoulder-stand/"
+ },
+ {
+  "id": "shrug",
+  "vi": "Nhún vai với tạ đơn",
+  "en": "Dumbbell shrug",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/shrug/"
+ },
+ {
+  "id": "side_bend",
+  "vi": "Side bend",
+  "en": "Side bend",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/side-bend/"
+ },
+ {
+  "id": "side_kick",
+  "vi": "Side kick",
+  "en": "Side kick",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/side-kick/"
+ },
+ {
+  "id": "side_leg_lift",
+  "vi": "Side-lying leg lift",
+  "en": "Side-lying leg lift",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/side-leg-lift/"
+ },
+ {
+  "id": "side_lying_external_rotation",
+  "vi": "Xoay ngoài vai nằm nghiêng",
+  "en": "Side-lying external rotation",
+  "equipment": [
+   "mat",
+   "dumbbell"
+  ],
+  "fields": [
+   "rehab",
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/side-lying-external-rotation/"
+ },
+ {
+  "id": "side_lying_rest",
+  "vi": "Nằm nghiêng nghỉ có gối đỡ",
+  "en": "Side-lying rest",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/side-lying-rest/"
+ },
+ {
+  "id": "side_plank",
+  "vi": "Plank nghiêng",
+  "en": "Side plank",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "sport",
+   "pilates",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/side-plank/"
+ },
+ {
+  "id": "side_plank_hip_lift",
+  "vi": "Plank nghiêng nâng hạ hông",
+  "en": "Side plank hip lift",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/side-plank-hip-lift/"
+ },
+ {
+  "id": "side_plank_vasisthasana",
+  "vi": "Plank nghiêng kiểu yoga",
+  "en": "Side plank (Vasisthasana)",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/side-plank-vasisthasana/"
+ },
+ {
+  "id": "single_knee_to_chest",
+  "vi": "Kéo một gối về ngực",
+  "en": "Single knee to chest",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-knee-to-chest/"
+ },
+ {
+  "id": "single_leg_calf_raise",
+  "vi": "Nhón gót một chân trên bục",
+  "en": "Single-leg calf raise",
+  "equipment": [
+   "box",
+   "wall"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-leg-calf-raise/"
+ },
+ {
+  "id": "single_leg_circle",
+  "vi": "Single leg circle",
+  "en": "Single leg circle",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-leg-circle/"
+ },
+ {
+  "id": "single_leg_deadlift",
+  "vi": "Deadlift một chân",
+  "en": "Single-leg deadlift",
+  "equipment": [
+   "kettlebell"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-leg-deadlift/"
+ },
+ {
+  "id": "single_leg_glute_bridge",
+  "vi": "Cầu mông một chân",
+  "en": "Single-leg glute bridge",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-leg-glute-bridge/"
+ },
+ {
+  "id": "single_leg_hop_stick",
+  "vi": "Nhảy một chân và giữ",
+  "en": "Single-leg hop and stick",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-leg-hop-stick/"
+ },
+ {
+  "id": "single_leg_kick",
+  "vi": "Single leg kick",
+  "en": "Single leg kick",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-leg-kick/"
+ },
+ {
+  "id": "single_leg_stance",
+  "vi": "Đứng một chân",
+  "en": "Single-leg stance",
+  "equipment": [],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-leg-stance/"
+ },
+ {
+  "id": "single_leg_stretch",
+  "vi": "Single leg stretch",
+  "en": "Single leg stretch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/single-leg-stretch/"
+ },
+ {
+  "id": "sit_to_stand",
+  "vi": "Ngồi – đứng từ ghế",
+  "en": "Sit to stand",
+  "equipment": [
+   "bench"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/sit-to-stand/"
+ },
+ {
+  "id": "sit_up",
+  "vi": "Gập bụng ngồi dậy",
+  "en": "Sit-up",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/sit-up/"
+ },
+ {
+  "id": "skipping_rope",
+  "vi": "Nhảy dây",
+  "en": "Skipping rope",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/skipping-rope/"
+ },
+ {
+  "id": "skull_crusher",
+  "vi": "Nằm duỗi tay sau",
+  "en": "Lying triceps extension (skull crusher)",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/skull-crusher/"
+ },
+ {
+  "id": "sleeper_stretch",
+  "vi": "Giãn vai nằm nghiêng",
+  "en": "Sleeper stretch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/sleeper-stretch/"
+ },
+ {
+  "id": "soleus_wall_stretch",
+  "vi": "Giãn cơ dép gập gối vào tường",
+  "en": "Bent-knee soleus wall stretch",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/soleus-wall-stretch/"
+ },
+ {
+  "id": "sphinx",
+  "vi": "Nhân sư",
+  "en": "Sphinx pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/sphinx/"
+ },
+ {
+  "id": "spine_stretch_forward",
+  "vi": "Spine stretch forward",
+  "en": "Spine stretch forward",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/spine-stretch-forward/"
+ },
+ {
+  "id": "spine_twist",
+  "vi": "Spine twist",
+  "en": "Spine twist",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/spine-twist/"
+ },
+ {
+  "id": "split_brake",
+  "vi": "Phanh vào thế chân trước chân sau",
+  "en": "Split-stance deceleration",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/split-brake/"
+ },
+ {
+  "id": "split_jump",
+  "vi": "Bật nhảy đổi chân",
+  "en": "Alternating split jump",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/split-jump/"
+ },
+ {
+  "id": "split_squat",
+  "vi": "Squat chân trước chân sau với tạ đơn",
+  "en": "Dumbbell split squat",
+  "equipment": [
+   "dumbbell"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/split-squat/"
+ },
+ {
+  "id": "sprint_start",
+  "vi": "Xuất phát đổ người",
+  "en": "Falling sprint start",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/sprint-start/"
+ },
+ {
+  "id": "sprint_stride",
+  "vi": "Bước chạy nước rút",
+  "en": "Sprint stride",
+  "equipment": [],
+  "fields": [
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/sprint-stride/"
+ },
+ {
+  "id": "squat_jump",
+  "vi": "Bật nhảy từ tư thế squat",
+  "en": "Squat jump",
+  "equipment": [],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/squat-jump/"
+ },
+ {
+  "id": "standing_back_extension",
+  "vi": "Ngửa lưng khi đứng",
+  "en": "Standing back extension",
+  "equipment": [],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-back-extension/"
+ },
+ {
+  "id": "standing_balance_reach",
+  "vi": "Standing balance with arm reach",
+  "en": "Standing balance with arm reach",
+  "equipment": [],
+  "fields": [
+   "pilates",
+   "rehab",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-balance-reach/"
+ },
+ {
+  "id": "standing_calf_raise",
+  "vi": "Nhón gót đứng trên máy",
+  "en": "Standing calf raise",
+  "equipment": [
+   "machine",
+   "box"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-calf-raise/"
+ },
+ {
+  "id": "standing_forward_fold",
+  "vi": "Gập người đứng",
+  "en": "Standing forward fold",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-forward-fold/"
+ },
+ {
+  "id": "standing_hand_to_toe",
+  "vi": "Đứng duỗi chân với dây",
+  "en": "Standing hand-to-big-toe pose (with strap)",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-hand-to-toe/"
+ },
+ {
+  "id": "standing_hip_abduction",
+  "vi": "Đứng dạng hông có vịn",
+  "en": "Standing hip abduction",
+  "equipment": [
+   "bar"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-hip-abduction/"
+ },
+ {
+  "id": "standing_quad_stretch",
+  "vi": "Giãn đùi trước khi đứng",
+  "en": "Standing quad stretch",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-quad-stretch/"
+ },
+ {
+  "id": "standing_roll_down",
+  "vi": "Standing roll down",
+  "en": "Standing roll down",
+  "equipment": [],
+  "fields": [
+   "pilates",
+   "yoga",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-roll-down/"
+ },
+ {
+  "id": "standing_side_bend",
+  "vi": "Đứng nghiêng người – Trăng lưỡi liềm",
+  "en": "Standing side bend (Crescent)",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/standing-side-bend/"
+ },
+ {
+  "id": "stationary_bike",
+  "vi": "Đạp xe tại chỗ",
+  "en": "Stationary bike",
+  "equipment": [
+   "bike"
+  ],
+  "fields": [
+   "gym",
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/stationary-bike/"
+ },
+ {
+  "id": "step_up",
+  "vi": "Bước lên bục",
+  "en": "Step-up",
+  "equipment": [
+   "box"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/step-up/"
+ },
+ {
+  "id": "stick_external_rotation",
+  "vi": "Xoay ngoài vai bằng gậy",
+  "en": "Stick-assisted shoulder external rotation",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/stick-external-rotation/"
+ },
+ {
+  "id": "straight_arm_pulldown",
+  "vi": "Kéo cáp tay thẳng",
+  "en": "Straight-arm pulldown",
+  "equipment": [
+   "cable",
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/straight-arm-pulldown/"
+ },
+ {
+  "id": "straight_leg_raise",
+  "vi": "Nâng chân thẳng",
+  "en": "Straight leg raise",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/straight-leg-raise/"
+ },
+ {
+  "id": "sumo_deadlift",
+  "vi": "Deadlift chân rộng",
+  "en": "Sumo deadlift",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/sumo-deadlift/"
+ },
+ {
+  "id": "sun_salutation",
+  "vi": "Chào mặt trời",
+  "en": "Sun salutation",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/sun-salutation/"
+ },
+ {
+  "id": "supine_hamstring_stretch",
+  "vi": "Nằm ngửa giãn đùi sau với dây",
+  "en": "Supine hamstring stretch with strap",
+  "equipment": [
+   "mat",
+   "band"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "pilates",
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/supine-hamstring-stretch/"
+ },
+ {
+  "id": "supine_lumbar_rotation",
+  "vi": "Lăn gối hai bên nằm ngửa",
+  "en": "Supine lumbar rotation",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/supine-lumbar-rotation/"
+ },
+ {
+  "id": "supine_march",
+  "vi": "Nhấc chân luân phiên nằm ngửa",
+  "en": "Supine march",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/supine-march/"
+ },
+ {
+  "id": "supine_twist",
+  "vi": "Nằm vặn mình",
+  "en": "Supine twist",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/supine-twist/"
+ },
+ {
+  "id": "supported_bound_angle",
+  "vi": "Góc cố định nằm tựa gối ôm",
+  "en": "Supported reclined bound angle",
+  "equipment": [
+   "mat",
+   "roller",
+   "box"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/supported-bound-angle/"
+ },
+ {
+  "id": "supported_bridge",
+  "vi": "Cây cầu có kê gạch",
+  "en": "Supported bridge",
+  "equipment": [
+   "mat",
+   "box"
+  ],
+  "fields": [
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/supported-bridge/"
+ },
+ {
+  "id": "supported_child_pose",
+  "vi": "Em bé có gối ôm",
+  "en": "Supported child's pose",
+  "equipment": [
+   "mat",
+   "roller"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/supported-child-pose/"
+ },
+ {
+  "id": "swan",
+  "vi": "Swan",
+  "en": "Swan",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/swan/"
+ },
+ {
+  "id": "swimming",
+  "vi": "Swimming",
+  "en": "Swimming",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/swimming/"
+ },
+ {
+  "id": "t_bar_row",
+  "vi": "Chèo đòn chữ T",
+  "en": "T-bar row",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/t-bar-row/"
+ },
+ {
+  "id": "table_slide_flexion",
+  "vi": "Trượt tay trên bàn",
+  "en": "Table slide",
+  "equipment": [
+   "bench",
+   "box"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/table-slide-flexion/"
+ },
+ {
+  "id": "tandem_stance",
+  "vi": "Đứng nối gót",
+  "en": "Tandem stance",
+  "equipment": [],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/tandem-stance/"
+ },
+ {
+  "id": "teaser",
+  "vi": "Teaser",
+  "en": "Teaser",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/teaser/"
+ },
+ {
+  "id": "terminal_knee_extension_band",
+  "vi": "Duỗi gối cuối tầm với dây",
+  "en": "Banded terminal knee extension",
+  "equipment": [
+   "band"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/terminal-knee-extension-band/"
+ },
+ {
+  "id": "thread_the_needle",
+  "vi": "Xỏ kim",
+  "en": "Thread the needle",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga",
+   "pilates",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/thread-the-needle/"
+ },
+ {
+  "id": "thruster",
+  "vi": "Squat trước nối đẩy tạ qua đầu",
+  "en": "Thruster",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/thruster/"
+ },
+ {
+  "id": "tibialis_raise",
+  "vi": "Nâng mũi chân tựa tường",
+  "en": "Tibialis raise",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/tibialis-raise/"
+ },
+ {
+  "id": "tree",
+  "vi": "Cái cây",
+  "en": "Tree pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/tree/"
+ },
+ {
+  "id": "triangle",
+  "vi": "Tam giác",
+  "en": "Triangle pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/triangle/"
+ },
+ {
+  "id": "triceps_kickback",
+  "vi": "Đá tạ tay sau",
+  "en": "Triceps kickback",
+  "equipment": [
+   "dumbbell",
+   "bench"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/triceps-kickback/"
+ },
+ {
+  "id": "triceps_pushdown",
+  "vi": "Nhấn cáp tay sau",
+  "en": "Triceps pushdown",
+  "equipment": [
+   "cable",
+   "machine"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/triceps-pushdown/"
+ },
+ {
+  "id": "turkish_get_up",
+  "vi": "Đứng dậy kiểu Thổ Nhĩ Kỳ",
+  "en": "Turkish get-up",
+  "equipment": [
+   "dumbbell",
+   "mat"
+  ],
+  "fields": [
+   "sport",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/turkish-get-up/"
+ },
+ {
+  "id": "upright_row",
+  "vi": "Kéo tạ thẳng đứng",
+  "en": "Barbell upright row",
+  "equipment": [
+   "barbell"
+  ],
+  "fields": [
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/upright-row/"
+ },
+ {
+  "id": "upward_dog",
+  "vi": "Chó ngửa mặt",
+  "en": "Upward-facing dog",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/upward-dog/"
+ },
+ {
+  "id": "v_up",
+  "vi": "Gập bụng chữ V",
+  "en": "V-up",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "pilates"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/v-up/"
+ },
+ {
+  "id": "walking_gait",
+  "vi": "Chu kỳ dáng đi",
+  "en": "Walking gait cycle",
+  "equipment": [],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/walking-gait/"
+ },
+ {
+  "id": "wall_calf_stretch",
+  "vi": "Giãn bắp chân với tường",
+  "en": "Wall calf stretch",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wall-calf-stretch/"
+ },
+ {
+  "id": "wall_downward_dog",
+  "vi": "Chó úp mặt với tường",
+  "en": "Wall downward dog",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "yoga",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wall-downward-dog/"
+ },
+ {
+  "id": "wall_push_up",
+  "vi": "Chống đẩy tường",
+  "en": "Wall push-up",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "rehab",
+   "gym"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wall-push-up/"
+ },
+ {
+  "id": "wall_sit",
+  "vi": "Ngồi tựa tường",
+  "en": "Wall sit",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "gym",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wall-sit/"
+ },
+ {
+  "id": "wall_slide",
+  "vi": "Trượt tay trên tường",
+  "en": "Wall slide",
+  "equipment": [
+   "wall"
+  ],
+  "fields": [
+   "gym",
+   "pilates",
+   "sport",
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wall-slide/"
+ },
+ {
+  "id": "wand_shoulder_flexion",
+  "vi": "Nâng gậy qua đầu nằm ngửa",
+  "en": "Supine wand shoulder flexion",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "rehab"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wand-shoulder-flexion/"
+ },
+ {
+  "id": "warrior_one",
+  "vi": "Chiến binh 1",
+  "en": "Warrior I",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/warrior-one/"
+ },
+ {
+  "id": "warrior_three",
+  "vi": "Chiến binh 3",
+  "en": "Warrior III",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/warrior-three/"
+ },
+ {
+  "id": "warrior_two",
+  "vi": "Chiến binh 2",
+  "en": "Warrior II",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/warrior-two/"
+ },
+ {
+  "id": "wheel_pose",
+  "vi": "Bánh xe",
+  "en": "Wheel pose",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wheel-pose/"
+ },
+ {
+  "id": "wide_leg_forward_fold",
+  "vi": "Gập người chân rộng",
+  "en": "Wide-legged forward fold",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wide-leg-forward-fold/"
+ },
+ {
+  "id": "worlds_greatest_stretch",
+  "vi": "Giãn toàn thân ở thế chùng chân",
+  "en": "World's greatest stretch",
+  "equipment": [
+   "mat"
+  ],
+  "fields": [
+   "sport",
+   "gym",
+   "yoga"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/worlds-greatest-stretch/"
+ },
+ {
+  "id": "wrist_curl",
+  "vi": "Cuốn cổ tay",
+  "en": "Wrist curl",
+  "equipment": [
+   "barbell",
+   "bench"
+  ],
+  "fields": [
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wrist-curl/"
+ },
+ {
+  "id": "wrist_extensor_eccentric",
+  "vi": "Hạ tạ chậm cho cơ duỗi cổ tay",
+  "en": "Eccentric wrist extensor lowering",
+  "equipment": [
+   "bench",
+   "box",
+   "dumbbell"
+  ],
+  "fields": [
+   "rehab",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wrist-extensor-eccentric/"
+ },
+ {
+  "id": "wrist_flexor_stretch",
+  "vi": "Giãn cơ gấp cổ tay",
+  "en": "Wrist flexor stretch",
+  "equipment": [],
+  "fields": [
+   "rehab",
+   "gym",
+   "sport"
+  ],
+  "url": "https://moveatlas-3d.pages.dev/vi/bai-tap/wrist-flexor-stretch/"
+ }
+]

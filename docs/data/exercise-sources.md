@@ -3,14 +3,15 @@
 | | |
 |---|---|
 | Mã | D-DATA-01 |
-| Phiên bản | v0.1 |
+| Phiên bản | v0.2 |
 | Trạng thái | **Nháp** |
 | Ngày kiểm tra | 2026-12-28 |
 | Liên quan | [D01](../01-product.md), [Thử nghiệm 3D](../../spikes/3d-weighted-pull-up/README.md), [Bàn giao](../HANDOFF.md) |
 
 ## 1. Kết luận
 
-- MoveAtlas có khoảng 330 trang bài tập. Trong 10 bài của Upper 1: **1 khớp chính xác, 5 gần giống, 4 chưa tìm thấy**. Vì vậy không thể chỉ dựa vào MoveAtlas.
+- MoveAtlas có 329 bài. Đã lưu toàn bộ một lần, tra cứu bằng [bản lưu](../../spikes/moveatlas-snapshot/README.md), không tải lại trang.
+- Trong 10 bài của Upper 1: **1 khớp chính xác, 5 gần giống, 4 chưa tìm thấy**. Vì vậy không thể chỉ dựa vào MoveAtlas.
 - Mô hình cơ thể có giấy phép rõ, dùng lại được nếu ghi công và chia sẻ cùng giấy phép. **Chuyển động và lời viết không thấy ghi giấy phép**, nên không sao chép.
 - Trang ghi rõ phần lời và chuyển động soạn với hỗ trợ của AI, chưa qua chuyên gia thẩm định. Có thể dùng để đối chiếu, không coi là nguồn thẩm định.
 - Các trang đã đọc có câu lưu ý an toàn bằng chữ, nhưng không có vùng dễ chấn thương được đánh dấu. Phần này phải tự làm (R2 trong D01).
@@ -21,7 +22,7 @@ Nguồn: [trang giấy phép](https://moveatlas-3d.pages.dev/vi/nguon-giay-phep/
 
 | Tài nguyên | Giấy phép ghi trên trang | Dùng trong dự án |
 |---|---|---|
-| Mô hình cơ thể của MoveAtlas | CC BY-SA 4.0, phái sinh từ Z-Anatomy | Được phép nếu ghi công, nêu thay đổi và giữ cùng giấy phép cho phần mô hình. Trang không nói tới tệp tải về, API hay nhúng |
+| Mô hình cơ thể của MoveAtlas | CC BY-SA 4.0, phái sinh từ Z-Anatomy | Được phép nếu ghi công, nêu thay đổi và giữ cùng giấy phép cho phần mô hình. ATTRIBUTION.md ghi người nhận ứng dụng hoặc mô hình được chép, sửa, chia sẻ lại phần mô hình |
 | Z-Anatomy, nguồn gốc của mô hình | CC BY-SA 4.0 | Như trên. Chưa đọc trực tiếp kho nguồn |
 | BodyParts3D, nguồn của phần lớn lưới | CC BY 4.0 | Được phép nếu ghi công. Chưa đọc trực tiếp nguồn |
 | Ảnh thẻ dựng từ mô hình | CC BY-SA 4.0 | Được phép với điều kiện như mô hình |
@@ -46,6 +47,23 @@ Nguồn: [trang giấy phép](https://moveatlas-3d.pages.dev/vi/nguon-giay-phep/
 | 8 | Archer Pull-ups | Xà đơn | **Chưa tìm thấy** | [Hít xà tay sấp](https://moveatlas-3d.pages.dev/vi/bai-tap/pull-up/) | Archer kéo lệch một bên, tay kia duỗi |
 | 9 | L-Sit Dips | Xà kép | **Gần giống** | [Nhún xà kép](https://moveatlas-3d.pages.dev/vi/bai-tap/parallel-bar-dip/) | Trang không giữ chân chữ L |
 | 10 | Passive Hang | Xà đơn | **Gần giống** | [Kéo xà bằng xương vai](https://moveatlas-3d.pages.dev/vi/bai-tap/scapular-pull-up/) | Trang là treo chủ động, có tư thế treo ở đầu và cuối |
+
+### Các bài khác trong Upper 2 và Upper 3
+
+| Bài | Phân loại | Mã trong bản lưu |
+|---|---|---|
+| Push up normal | **Khớp chính xác** | `push_up` |
+| Bench press với tạ đơn | **Khớp chính xác** | `dumbbell_bench_press` |
+| Frontal raise | **Khớp chính xác** | `front_raise` |
+| Pull up normal | **Khớp chính xác** | `pull_up` |
+| Ring Dips | **Gần giống**, khác dụng cụ | `parallel_bar_dip` |
+| Weighted Dips | **Gần giống**, không đeo tạ | `parallel_bar_dip` |
+| Hanging L-sit Flutter Kicks | **Gần giống**, khác chuyển động chân | `hanging_leg_raise` |
+| Dip Bar Leg Raises | **Gần giống**, khác điểm tựa | `hanging_leg_raise` |
+| Ring Ab Rollout | **Gần giống**, khác dụng cụ | `ab_wheel_rollout` |
+| Tuck Front Lever Hold, Tuck Back Lever Hold, Tuck Planche Hold, Pseudo push up | **Chưa tìm thấy** | — |
+
+Tính cả ba buổi, trong 23 bài đã rõ tên có 5 bài khớp chính xác, 10 bài gần giống và 8 bài chưa tìm thấy. MoveAtlas không có bài nào dùng vòng treo.
 
 ## 4. Nội dung nháp cho từng bài
 
@@ -72,7 +90,7 @@ Viết bằng lời riêng. Cột nguồn: **GC** là ghi chú của chủ dự 
 | Hình thức | Đơn giản, vùng cơ khái quát | Cơ chi tiết, gần MoveAtlas hơn | Như MoveAtlas |
 | Giấy phép | Của dự án | Phần mô hình phải giữ CC BY-SA 4.0 và ghi công | Không sao chép gì |
 | Chi phí | 0 đồng | 0 đồng cho tài nguyên, công chuẩn bị nhiều hơn | 0 đồng |
-| Đã kiểm chứng | Chạy được trên trình duyệt giả lập, chưa đo trên iPhone | Chưa thử: phải giản lược lưới, gắn khung xương, kiểm tra dung lượng | Rời khỏi ứng dụng, chỉ là dự phòng |
+| Đã kiểm chứng | Chạy được trên trình duyệt giả lập, chưa đo trên iPhone | Chưa thử. Mô hình trong bản lưu đã có 80 đoạn xương và trọng số để cử động, nên không phải tự gắn khung. Còn phải chuyển định dạng Godot và giản lược 346.455 đỉnh cho iPhone | Rời khỏi ứng dụng, chỉ là dự phòng |
 
 **Đề xuất:** dùng A cho bản đầu. Nếu chủ dự án xem bản thử và thấy hình quá đơn giản thì thử B với một động tác, so sánh rồi mới quyết định. Lựa chọn này chờ chủ dự án.
 
@@ -87,3 +105,4 @@ Viết bằng lời riêng. Cột nguồn: **GC** là ghi chú của chủ dự 
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | v0.1 | 2026-12-28 | Bản đầu |
+| v0.2 | 2026-12-28 | Lưu toàn bộ dữ liệu MoveAtlas. Thêm phân loại cho Upper 2 và Upper 3. Cập nhật phương án B |

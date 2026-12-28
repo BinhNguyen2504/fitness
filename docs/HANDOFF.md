@@ -13,7 +13,9 @@ Cập nhật: 2026-12-28
 - Ghi nhận duyệt G1.
 - Dựng thử [3D Weighted Pull-ups](../spikes/3d-weighted-pull-up/README.md) bằng mã. Bản xem riêng của chủ dự án: https://claude.ai/artifact/ThuiVHjWbX6k1h9ffJuwBk
 - Viết D02 và wireframe. Bản xem riêng: https://claude.ai/artifact/HThqrBv7SC9FtVbkpgMhbY
-- Khảo sát MoveAtlas, lập [D-DATA-01 v0.1](data/exercise-sources.md): 1 bài khớp, 5 gần giống, 4 chưa tìm thấy.
+- Khảo sát MoveAtlas, lập [D-DATA-01 v0.2](data/exercise-sources.md). Upper 1 có 1 bài khớp, 5 gần giống, 4 chưa tìm thấy.
+- Lưu toàn bộ 329 bài của MoveAtlas thành JSON. **Từ nay tra cứu bằng [bản lưu](../spikes/moveatlas-snapshot/README.md), không tải lại trang**, chỉ tải riêng phần thiếu. Đây là yêu cầu của chủ dự án.
+- Dữ liệu tải về không nằm trong Git vì repository công khai và phần lời, chuyển động chưa rõ giấy phép. Chủ dự án giữ tệp `moveatlas-snapshot-2026-12-28.zip`. Phiên mới: giải nén tệp đó hoặc chạy ba lệnh trong README của bản lưu.
 - Môi trường cloud được thêm quyền truy cập `moveatlas-3d.pages.dev`, chủ dự án đã đồng ý.
 - Mọi thứ nằm trên nhánh `claude/vibrant-rubin-ojjnxw`, pull request số 1.
 
