@@ -2,7 +2,7 @@
   "gate": "G4",
   "version": "v1.3",
   "round": 2,
-  "status": "READY_FOR_REVIEW",
+  "status": "APPROVED",
   "target_commit": "2e6f281f252a233ab987b27d6096576f27c03f6d",
-  "report": null
+  "report": "docs/reviews/G4-v1.3-r2-2e6f281f252a.md"
 }

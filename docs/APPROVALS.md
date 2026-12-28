@@ -56,3 +56,5 @@ Claude ghi lại nguyên văn từ tin nhắn chủ dự án gửi ngày 2026-12
 > “Sau tối đa 3 vòng sửa và review chưa thống nhất, báo cáo cho tôi quyết định.”
 
 Cùng tin nhắn có nhắc “quyết định tôi tự duyệt từ G4”. Cách hiểu đang áp dụng: Codex duyệt thay từ G4, chủ dự án giữ quyền quyết định cuối cùng và có thể đổi kết luận bất cứ lúc nào.
+
+- 2026-12-28 · Codex **DUYỆT THAY** G4 v1.3 · [Phạm vi và bằng chứng](reviews/G4-v1.3-r2-2e6f281f252a.md) · [2e6f281f252a](https://github.com/BinhNguyen2504/fitness/tree/2e6f281f252a233ab987b27d6096576f27c03f6d)

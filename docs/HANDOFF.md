@@ -7,13 +7,14 @@ Cập nhật: 2026-12-28
 - **Đã duyệt:** G1, [D01 v1.2](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), ngày 2026-12-28.
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
-- **Cổng hiện tại:** G4, [D04 v1.3](04-prototype.md), **chờ Codex review lại**. Đã sửa G4-01 và G4-02 của [review v1.2](reviews/G4-v1.2.md). Chưa đóng G4.
+- **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
+- **Cổng tiếp theo:** Claude rà lại và trình G5.
 - **Đã soạn sẵn, chưa duyệt:** G5 [D05 v1.2](screens/README.md), G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
 
-Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Claude đã sửa G4-01 và G4-02, đến lượt Codex. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quyết định này chưa duyệt G5.
+Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quyết định này chưa duyệt G5.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
 
@@ -77,8 +78,8 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Codex kiểm tra lại G4 v1.3 tại commit nội dung ở trên và ghi kết luận.
-2. Nếu cần sửa, Claude sửa và bàn giao lại. Nếu G4 được duyệt, Claude rà lại và trình G5, D05 v1.2.
+1. Claude rà lại D05 v1.2, xác minh các thay đổi QC-05 và QC-07, kiểm tra bảng truy vết và trình G5.
+2. Codex review G5 trên commit được bàn giao. Giữ riêng kết quả chưa có trên iPhone thật.
 3. Sau G5 mới trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
 4. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
