@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Nháp |
+| Phiên bản, trạng thái | v1.3, Chờ duyệt |
 | Mục đích | Lập và sửa danh sách bài với thông số, nhanh nhất trên máy tính |
 | Yêu cầu | YC-01, YC-03, YC-21 đến YC-25 |
 | Mockup | [Máy tính](../../design/g3/v1.1/D-S06.webp), [cửa sổ hẹp](../../design/g3/v1.1/D-S06-hep.webp), [iPhone](../../design/g3/v1.1/S06-soan-iphone.webp), [buổi mới](../../design/g3/v1.1/S06-buoi-moi.webp), [H01](../../design/g3/v1.1/H01-hai-noi-sua.webp) |
@@ -29,7 +29,7 @@
 | Tên nhóm | Nhóm của bài phía trên, bài đầu là “Bài tập” | Sửa ngay trên dòng nhóm, đổi cho mọi bài liền nhau trong nhóm. Tối đa 30 ký tự |
 | Số hiệp | 3 | QC-02 |
 | Mục tiêu | Mặc định của bài ([README mục 2](README.md#2-dữ-liệu-dùng-chung)) | Rep hoặc giây theo bài, từ và đến |
-| Tạ hoặc dây | Tạ: mức nhỏ nhất ở S12. Dây: Không dây | Theo loại bài, QC-04. Bài không dùng thì để trống |
+| Tạ hoặc dây | Tạ: mức nhỏ nhất ở S12, S12 trống thì Không tạ. Dây: Không dây | Theo loại bài, QC-04. Bài không dùng thì để trống |
 | Nghỉ | 90 giây | Từ và đến. Trống là không đặt, ô ghi “Không” |
 
 ## Tương tác
@@ -44,9 +44,16 @@
 
 **Bản nháp** giữ trên máy sau mỗi thay đổi, tới khi Lưu hoặc Bỏ thay đổi. Mở lại đúng buổi đó: “Có bản đang soạn dở” với Soạn tiếp và Bỏ bản dở. Nháp của buổi chưa từng lưu mở lại từ thẻ ở [S01](S01-tap.md). Nháp không sang máy khác.
 
-**H01 — sửa ở hai nơi** hiện khi lưu hoặc gửi lên mà plan đã có phiên bản mới hơn, từ máy khác hoặc do vừa sửa ngay trên máy này trong lúc tập. Nêu tên buổi, thay đổi ở mỗi bên.
-1. **Giữ cả hai thay đổi** (an toàn): lấy bản mới hơn, áp thêm thay đổi của máy này. Chi tiết ở bảng dưới.
-2. Chỉ giữ bản kia. 3. Chỉ giữ bản này.
+**H01 — sửa ở hai nơi** hiện khi lưu hoặc gửi lên mà plan đã có phiên bản mới hơn, từ máy khác hoặc do vừa sửa ngay trên máy này trong lúc tập. Nêu tên buổi, thay đổi ở mỗi bên, viết như danh sách ở S08.
+
+| Nơi sửa kia | Tiêu đề và nội dung | Lựa chọn 2 | Lựa chọn 3 |
+|---|---|---|---|
+| Máy tính, đang ở iPhone | “Upper 1 vừa được sửa trên máy tính”. “Trên máy tính: …”, “Hôm nay trên iPhone: …” | Chỉ giữ bản máy tính | Chỉ giữ bản iPhone |
+| iPhone, đang ở máy tính | “Upper 1 vừa được sửa trên iPhone”. “Trên iPhone: …”, “Trên máy tính: …” | Chỉ giữ bản iPhone | Chỉ giữ bản máy tính |
+| Cùng máy này, trong lúc tập | “Upper 1 đã được sửa trong lúc bạn tập”. “Plan vừa sửa: …”, “Hôm nay khi tập: …” | Chỉ giữ plan vừa sửa | Chỉ giữ thay đổi hôm nay |
+| Máy khác cùng loại | “Upper 1 vừa được sửa trên máy khác”. “Trên máy khác: …”, “Trên máy này: …” | Chỉ giữ bản máy khác | Chỉ giữ bản máy này |
+
+Lựa chọn 1, an toàn, luôn là **Giữ cả hai thay đổi**: lấy bản mới hơn, áp thêm thay đổi của máy này theo bảng dưới.
 
 | Hai bên đã làm | Kết quả của Giữ cả hai |
 |---|---|
@@ -90,6 +97,8 @@ QC-11. Mỗi ô có nhãn đầy đủ, ví dụ “Nghỉ từ, Weighted Pull-u
 | S06-9 | Đang tập đã thay L-Sit Dips, plan vừa bỏ Passive Hang | Lưu vào plan, Giữ cả hai | Plan không còn Passive Hang, có Ring Dips 3 hiệp |
 | S06-10 | H01 đang mở | Đóng ứng dụng, mở lại | Còn thẻ hỏi, chọn lại được, không mất thay đổi |
 | S06-11 | Plan đổi L-Sit Dips thành 5–20, hôm nay thay bằng Ring Dips | Giữ cả hai | Ring Dips với mục tiêu của Ring Dips |
+| S06-13 | iPhone, buổi mới | Tạo hai nhóm, 4 hiệp, 8–12 rep, nghỉ 90–120, tạ 8 kg, đổi thứ tự bằng Lên, Xuống, Lưu, đóng rồi mở lại | Đúng nhóm, thứ tự, thông số, như khi soạn trên máy tính |
+| S06-14 | Dòng WPU, 8 kg, nghỉ 90–120 | Gõ tạ “12.5”, rồi “400”, rồi “abc”. Gõ hiệp 0. Gõ nghỉ từ 0 | Tạ 12,5, rồi 300, rồi vẫn 300. Hiệp 1. Nghỉ thành không đặt cả khoảng |
 | S06-12 | Đang soạn buổi mới, đóng trình duyệt | Mở lại | S01 có thẻ bản nháp, Soạn tiếp còn đủ |
 | S06-7 | Passive Hang có ở ba buổi | Đổi giây ở Upper 1 | Hai buổi kia không đổi |
 | S06-8 | Đang soạn trên máy tính | Thu cửa sổ xuống 390 px | Dữ liệu đang nhập còn nguyên |

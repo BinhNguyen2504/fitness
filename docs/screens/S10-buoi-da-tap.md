@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.2, Nháp |
+| Phiên bản, trạng thái | v1.3, Chờ duyệt |
 | Mục đích | Xem lại từng hiệp, sửa số ghi nhầm, xóa buổi ghi nhầm |
 | Yêu cầu | YC-11, YC-19, LS-03, LS-04 |
 | Mockup | [Buổi đã tập](../../design/g3/v1.1/S10-buoi-da-tap.webp), [H05](../../design/g3/v1.1/H05-xoa-da-tap.webp) |
@@ -13,15 +13,15 @@
 Vào từ S09. Quay lại → S09 đúng tháng. Chạm tên bài → S04, thẻ Kết quả. Sau khi xóa → S09.
 
 ## Bố cục
-Lịch sử và Xóa buổi ở đầu trang. Tên buổi, “23/12, 63 phút, 25/25 hiệp”, “Chạm một hiệp để sửa số ghi nhầm.” Bài theo thứ tự đã tập, mỗi bài có số hiệp, mức tạ hoặc dây, và các ô hiệp. Máy tính: cùng nội dung, một cột tối đa 720 px.
+Lịch sử và Xóa buổi ở đầu trang. Tên buổi, “23/12”. Hai số cỡ lớn như S08: “100%” với “25/25 hiệp”, “63” với “phút”. “Chạm một hiệp để sửa số ghi nhầm.” Bài theo thứ tự đã tập, mỗi bài có số hiệp, mức tạ hoặc dây, và các ô hiệp. Máy tính: cùng nội dung, một cột tối đa 720 px.
 
 ## Thành phần
 | Thành phần | Quy tắc |
 |---|---|
 | Ô hiệp | Chỉ có số: “7”, đổi bên “5/4” trái trước. Mức tạ hoặc dây ghi một lần cạnh số hiệp, ví dụ “4/4, 8 kg”. Các hiệp khác mức thì mỗi ô ghi mức của nó, kể cả “không tạ”, “không dây”. Bài có nhiều mục thì giữ từng mục như lúc tập |
-| Bài bỏ qua | “Bỏ qua” |
-| Bài thiếu hiệp | “2/4 hiệp” |
-| Bài đã thay | “1/3 hiệp, sau đó thay bằng Ring Dips” |
+| Bài không ghi hiệp nào | “0/2” và “Đã bỏ qua” |
+| Bài thiếu hiệp | “2/4” |
+| Bài đã thay | “1/3, sau đó thay bằng Ring Dips”. Mẫu số là số hiệp gốc |
 
 ## Tương tác
 | Hành động | Phản hồi | Dữ liệu | Hoàn tác |
@@ -30,7 +30,7 @@ Lịch sử và Xóa buổi ở đầu trang. Tên buổi, “23/12, 63 phút, 2
 | Xóa hiệp này | Hiệp mất, phần trăm tính lại | Như trên. Hiệp cuối cùng của buổi thì mở H05 thay vì xóa | Thông báo ngắn có Hoàn tác |
 | Xóa buổi | H05 | Chọn Xóa: buổi biến mất ở mọi thiết bị | Không |
 
-**H05:** “Xóa buổi Upper 1 ngày 23/12?”, “Các hiệp của buổi này sẽ mất và không tính vào lần trước nữa.” Giữ lại, Xóa.
+**H05:** “Xóa buổi tập này?”, “Các hiệp của Upper 1 ngày 23/12 sẽ mất khỏi lịch sử và kết quả từng bài. Plan không đổi.” Giữ lại, Xóa buổi.
 
 Sửa lịch sử làm đổi “lần trước”, kết quả tốt nhất và Hay bỏ ngay. Buổi đang tập giữ số điền sẵn đã hiện.
 
@@ -44,7 +44,9 @@ QC-11. Mỗi ô đọc “Sửa hiệp 2, đang là 7 rep, 8 kg”.
 | Mã | Cho trước | Khi | Thì |
 |---|---|---|---|
 | S10-1 | Hiệp 2 ghi nhầm 17 rep | Sửa thành 7 | Lần tập sau điền sẵn 7, Kết quả không còn 17 |
-| S10-2 | Buổi ghi nhầm | Xóa buổi, Giữ lại, rồi Xóa | Lần đầu còn nguyên, lần sau mất khỏi lịch và “lần trước” |
+| S10-2 | Buổi ghi nhầm | Xóa buổi, Giữ lại, rồi Xóa buổi lần nữa và xác nhận | Lần đầu còn nguyên, lần sau mất khỏi lịch và “lần trước” |
 | S10-3 | Plan đã bỏ một bài | Mở buổi cũ | Bài đó vẫn còn (QT-05) |
 | S10-4 | Buổi chỉ có một hiệp | Xóa hiệp đó | Hỏi H05 |
+| S10-6 | Upper 1 ngày 23/12, 25/25 hiệp | Xóa hiệp 4 của Pike Push-ups, rồi Hoàn tác | 24/25 và 96%, Pike 3/4. Sau đó về 25/25 và 100% |
+| S10-7 | iPhone sửa hiệp 1, máy tính sửa hiệp 2 của cùng buổi khi mất mạng | Cả hai có mạng lại | Hai máy đều có cả hai chỗ sửa |
 | S10-5 | L-Sit Dips: 5 rep dây 30 kg, 6 rep dây 10 kg, 4 rep không dây | Mở buổi | Mỗi ô ghi đúng mức, cạnh số hiệp không ghi mức chung |

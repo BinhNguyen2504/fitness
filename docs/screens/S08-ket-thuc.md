@@ -3,14 +3,14 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.2, Nháp |
+| Phiên bản, trạng thái | v1.3, Chờ duyệt |
 | Mục đích | Biết đã làm được bao nhiêu, tiến bộ chỗ nào, và quyết định giữ thay đổi cho lần sau |
 | Yêu cầu | YC-05, YC-19, YC-20, YC-29, QT-13 đến QT-16 |
 | Mockup | [Không đổi bài](../../design/g3/v1.1/S08-ket-thuc.webp), [có thay đổi](../../design/g3/v1.1/S08-co-thay-doi.webp) |
 | Trong bản thử | S03, Danh sách, Kết thúc buổi |
 
 ## Điều hướng
-- **Vào:** Kết thúc buổi ở S03 hoặc B01, khi đã có ít nhất một hiệp.
+- **Vào:** Kết thúc buổi ở S03, B01 hoặc H03, khi đã có ít nhất một hiệp. Kết thúc qua H04 thì sang thẳng buổi mới, không qua S08.
 - **Đi:** Xong → S01. Quay lại tập tiếp → S03, cùng buổi, cùng chỗ.
 - Đóng ứng dụng ở đây: buổi đã lưu. Mở lại vào S01, có thẻ hỏi plan nếu chưa trả lời (A3).
 
@@ -22,8 +22,8 @@ Quay lại tập tiếp ở góc trên. Tên buổi. Phần trăm và số phút
 |---|---|
 | Phần trăm, “25/25 hiệp” | QC-06 |
 | Phút | Từ lúc bắt đầu tới lúc bấm Kết thúc, làm tròn, ít nhất 1. Kết thúc qua H03 hoặc H04 thì tính tới hiệp cuối |
-| Tiến bộ | QC-07, mỗi bài một dòng, chỉ bài có tiến bộ, theo thứ tự tập |
-| Hôm nay bạn đã đổi | Chỉ hiện khi có thay đổi theo QT-15. Mỗi thay đổi một dòng: “Thay L-Sit Dips bằng Ring Dips, lưu 3 hiệp”, “Thêm Ring Ab Rollout, 3 hiệp”, “Weighted Pull-ups từ 4 thành 5 hiệp”, “Đổi thứ tự bài” |
+| Tiến bộ | QC-07, mỗi bài một mục, chỉ bài có tiến bộ, theo thứ tự bài trong buổi. Nhiều loại tiến bộ thì mỗi loại một dòng |
+| Hôm nay bạn đã đổi | Chỉ hiện khi có thay đổi theo QT-15. Mỗi thay đổi một dòng: “Thay L-Sit Dips bằng Ring Dips, lưu 3 hiệp”, “Thêm Ring Ab Rollout, 3 hiệp”, “Weighted Pull-ups: 4 thành 5 hiệp”, “Đổi thứ tự bài” |
 | Chỉ hôm nay, Lưu vào plan | Chọn sẵn Chỉ hôm nay |
 | Nút cuối | “Xong”, “Xong, chỉ hôm nay” hoặc “Xong, lưu vào plan” |
 
@@ -64,5 +64,7 @@ QC-11. Tiêu điểm vào tên buổi khi mở, đọc “Upper 1, 100 phần tr
 | S08-12 | Thay L-Sit Dips khi tập | Để nguyên Chỉ hôm nay, Xong | Lịch sử có Ring Dips, plan vẫn là L-Sit Dips, S01 không hỏi lại |
 | S08-13 | Đang tập Upper 1 đã đổi bài, plan bị xóa ở máy khác | Kết thúc | Không hỏi lưu plan, buổi vẫn vào lịch sử |
 | S08-14 | Lần trước WPU có hai mục: 7 rep 8 kg, 11 rep 3 kg | Hôm nay cũng hai mục: 7 rep 8 kg, 12 rep 3 kg | Mục sau điền sẵn 11 rep, 3 kg. Một dòng “Hiệp 2 hơn 1 rep” |
+| S08-15 | Lần trước WPU 7, 7, 6, 6 rep với 8 kg | Ghi 8 rep 8 kg, 7 rep 11 kg, 7 rep 13 kg | Hai dòng theo thứ tự: “2 hiệp nặng hơn tới 5 kg”, “Hiệp 1 hơn 1 rep” |
+| S08-16 | Lịch sử trống | Ghi một hiệp rồi kết thúc | “Lần đầu tập các bài này, chưa có gì để so.” |
 | S08-10 | Quay lại tập tiếp, hoàn tác hiệp duy nhất | Kết thúc lại | Lịch sử không còn buổi đó |
 | S08-8 | Quay lại tập tiếp, ghi thêm một hiệp | Kết thúc lại | Một buổi trong lịch sử |

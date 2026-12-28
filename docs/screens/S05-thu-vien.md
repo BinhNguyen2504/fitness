@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Nháp |
+| Phiên bản, trạng thái | v1.3, Chờ duyệt |
 | Mục đích | Tìm nhanh một bài để tra cứu |
 | Yêu cầu | YC-04, YC-17, YC-32 |
 | Mockup | [iPhone](../../design/g3/v1.1/S05-thu-vien.webp), [máy tính](../../design/g3/v1.1/D-S05.webp) |

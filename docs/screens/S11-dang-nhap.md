@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Nháp |
+| Phiên bản, trạng thái | v1.3, Chờ duyệt |
 | Mục đích | Chỉ chủ dự án xem được dữ liệu của mình, đăng nhập một lần trên mỗi máy |
 | Yêu cầu | YC-34 |
 | Mockup | [Đăng nhập](../../design/g5/v1.1/S11-dang-nhap.webp). Thay mockup G3, vì G3 vẽ trước khi chọn cách đăng nhập |
@@ -23,6 +23,8 @@ Tên ứng dụng, “Đăng nhập một lần trên máy này để thấy pla
 | Đăng nhập | Bật khi cả hai ô có chữ. Khi chờ ghi “Đang đăng nhập”, không nhận chạm thêm |
 
 Phiên đăng nhập tự gia hạn. **Hết hạn lúc mất mạng hoặc đang tập không đẩy ra S11:** ứng dụng vẫn dùng dữ liệu trên máy, S12 ghi “Cần đăng nhập lại để đồng bộ”.
+
+**Quên mật khẩu:** không có nút trong ứng dụng. Chủ dự án đặt lại ở trang quản trị của nơi lưu dữ liệu. Dữ liệu trên máy và trên tài khoản không mất.
 
 Dùng email và mật khẩu, lý do ở [D06](../06-architecture.md). Nếu G6 đổi cách thì cập nhật tệp này và mockup.
 

@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Nháp |
+| Phiên bản, trạng thái | v1.3, Chờ duyệt |
 | Mục đích | Thấy cả buổi trước khi tập, xem trước từng bài, bắt đầu |
 | Yêu cầu | YC-02, YC-04, YC-23 |
 | Mockup | [iPhone](../../design/g3/v1.1/S02-xem-buoi.webp), [máy tính](../../design/g3/v1.1/D-S02.webp), [H04](../../design/g3/v1.1/H04-dang-do.webp) |
@@ -32,7 +32,7 @@
 
 **H04:** “Bạn đang tập dở Upper 1”, “Đã xong 15/25 hiệp.”
 1. Tiếp tục Upper 1 (an toàn) → S03 của buổi cũ.
-2. “Lưu Upper 1 ở 60%, bắt đầu Upper 2”. Buổi cũ vào lịch sử với giờ kết thúc là giờ của hiệp cuối, như H03, có thay đổi thì câu hỏi lưu plan hiện ở S01 (A3). Buổi cũ chưa ghi hiệp nào thì nút là “Bỏ Upper 1, bắt đầu Upper 2”.
+2. “Lưu Upper 1 ở 60%, bắt đầu Upper 2”. Buổi cũ vào lịch sử với giờ kết thúc là giờ của hiệp cuối, như H03, có thay đổi thì câu hỏi lưu plan hiện ở S01 (A3). Buổi cũ chưa ghi hiệp nào thì nút là “Bỏ Upper 1, bắt đầu Upper 2”. Đang dở chính Upper 1 thì nhãn là “Lưu Upper 1 ở 60%, bắt đầu Upper 1”, và buổi mới là một buổi riêng, bắt đầu từ hiệp 1.
 3. Hủy.
 
 ## Trạng thái
@@ -51,4 +51,5 @@ QC-11. Chữ lớn: dòng bài cao lên, nút ở đáy không che bài cuối.
 | S02-1 | Upper 1 theo phụ lục A | Mở S02 | 10 bài, 4 nhóm, đúng thứ tự gốc, Skin The Cat đứng đầu |
 | S02-2 | Plan sửa trên máy tính sau khi đã bắt đầu tập | Tiếp tục tập | Danh sách đang tập không đổi |
 | S02-3 | Đang dở Upper 1 có hiệp đã ghi | Bắt đầu Upper 2, chọn lưu Upper 1 | Lịch sử có Upper 1 với phần trăm thật, S03 mở Upper 2 |
+| S02-5 | Đang dở Upper 1, 15/25 hiệp | Mở Upper 1, Bắt đầu tập, chọn lưu và bắt đầu | Lịch sử có một buổi 60%, S03 ở bài đầu, 0/25 hiệp |
 | S02-4 | Cửa sổ 1440 px | Mở S02 | Không có Bắt đầu tập |
