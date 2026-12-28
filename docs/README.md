@@ -14,6 +14,7 @@ Căn cứ phát triển là phiên bản **đã duyệt có hiệu lực**. Bả
 
 Tệp điều phối:
 
+- [Quy trình Claude và Codex](COLLABORATION.md), [trạng thái](WORKFLOW.json), [checklist review](REVIEW-CHECKLIST.md)
 - [Nhật ký duyệt](APPROVALS.md)
 - [Bàn giao giữa các phiên](HANDOFF.md)
 

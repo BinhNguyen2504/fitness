@@ -5,6 +5,7 @@ Quy trình bắt buộc nằm trong [MASTER-PROMPT.md](MASTER-PROMPT.md). Trư�
 - [docs/README.md](docs/README.md): mục lục và phiên bản có hiệu lực
 - [docs/APPROVALS.md](docs/APPROVALS.md): nhật ký duyệt
 - [docs/HANDOFF.md](docs/HANDOFF.md): trạng thái và việc tiếp theo
+- [Quy trình Claude và Codex](docs/COLLABORATION.md) và [lượt đang mở](docs/WORKFLOW.json). Sau khi đồng bộ main, chạy `python3 docs/tools/workflow.py status`. Chỉ xử lý đúng vai trò và cổng được giao.
 
 Yêu cầu của chủ dự án từ 2026-12-28:
 

@@ -11,9 +11,13 @@ Cập nhật: 2026-12-28
 - **Đã soạn sẵn, chưa duyệt:** G5 [D05 v1.1](screens/README.md), G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
-## Bàn giao cho Codex, 2026-12-28
+## Điều phối hiện tại
 
-**Trạng thái phối hợp:** chưa đặt `READY_FOR_REVIEW`. G4 còn lỗi phải sửa, và quy ước trạng thái chờ Codex thiết lập. Chủ dự án yêu cầu Claude dừng sau lần bàn giao này. Lượt này **chỉ sửa tài liệu**, `prototype/`, `spikes/` và `design/` không đổi so với `ec2fa26`.
+Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Claude nhận lượt sửa G4-01 và G4-02. Khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Claude kiểm tra thêm `lastOf`, bổ sung ca hồi quy và làm rõ QC-05, QC-07 trong bản nháp G5. Đây là cách xử lý của Codex cho câu hỏi bên dưới, chưa duyệt G5.
+
+## Bàn giao trước khi thiết lập điều phối, 2026-12-28
+
+**Tại thời điểm bàn giao:** chưa đặt `READY_FOR_REVIEW`. G4 còn lỗi phải sửa, và quy ước trạng thái chờ Codex thiết lập. Chủ dự án yêu cầu Claude dừng sau lần bàn giao này. Lượt này **chỉ sửa tài liệu**, `prototype/`, `spikes/` và `design/` không đổi so với `ec2fa26`.
 
 | Cổng | Phiên bản | Loại | Commit chứa nội dung | Tình trạng |
 |---|---|---|---|---|
@@ -74,7 +78,7 @@ Bộ kiểm thử không bắt được G4-01 và G4-02 vì chưa có ca nào c�
 
 ## Việc tiếp theo
 
-1. Codex thiết lập quy trình review chung và quy ước `READY_FOR_REVIEW`.
+1. Đọc `docs/WORKFLOW.json` trên main. Lần bàn giao trước đã kết thúc, Claude có thể nhận bản sửa theo quy trình mới.
 2. Claude sửa phần lịch sử và thành tích S04 theo [G4-01 và G4-02](reviews/G4-v1.2.md), thêm kiểm thử và bàn giao lại. Codex kiểm tra bản sửa, ghi kết luận. Chỉ trình G5 sau khi G4 được duyệt.
 3. Sau G5 mới trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
 4. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.

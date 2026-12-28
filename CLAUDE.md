@@ -5,6 +5,7 @@ Quy trình bắt buộc nằm trong [MASTER-PROMPT.md](MASTER-PROMPT.md). Trư�
 - [docs/README.md](docs/README.md): mục lục và phiên bản có hiệu lực
 - [docs/APPROVALS.md](docs/APPROVALS.md): nhật ký duyệt
 - [docs/HANDOFF.md](docs/HANDOFF.md): trạng thái và việc tiếp theo
+- [Quy trình Claude và Codex](docs/COLLABORATION.md) và [lượt đang mở](docs/WORKFLOW.json). Sau khi đồng bộ main, chạy `python3 docs/tools/workflow.py status`. Chỉ xử lý đúng vai trò và cổng được giao.
 
 Yêu cầu của chủ dự án từ 2026-12-28:
 
@@ -16,13 +17,13 @@ Yêu cầu của chủ dự án từ 2026-12-28:
 
 Chủ dự án là Product Owner và có quyền phê duyệt cuối cùng. Claude Code là Developer: thiết kế, viết mã, kiểm thử, sửa lỗi, cập nhật tài liệu. Codex là Independent Reviewer, làm việc ở môi trường riêng. Hai bên chỉ trao đổi qua repository này.
 
-**Trước khi làm:** `git fetch origin main`, đọc commit mới của Codex rồi fast-forward. Không force push, không ghi đè thay đổi của Codex. Push bị từ chối thì fetch, merge, kiểm tra lại rồi push.
+**Trước khi làm:** `git fetch origin main`, đọc commit mới của Codex rồi fast-forward. Không force push, không ghi đè thay đổi của Codex. Nếu main đã đổi, dừng gửi kết quả cũ, đọc lại lượt mới nhất. Không ghép kết luận cũ vào phiên bản mới.
 
 **Khi bàn giao:**
 
-1. Tự kiểm thử, commit và push hết thay đổi liên quan.
+1. Tự kiểm thử và commit nội dung tại máy. Chưa push giữa chừng.
 2. Ghi vào [docs/HANDOFF.md](docs/HANDOFF.md): cổng, phiên bản, phạm vi thay đổi, commit SHA, kết quả kiểm thử, phần chưa kiểm chứng, vấn đề còn mở.
-3. Đặt trạng thái `READY_FOR_REVIEW` theo quy ước do Codex thiết lập. Chưa có quy ước thì ghi rõ là chưa đặt.
+3. Chạy `python3 docs/tools/workflow.py submit G4 v1.3` với cổng và phiên bản thực tế. Commit riêng WORKFLOW và HANDOFF rồi push cả hai commit cùng lúc lên main theo quy trình.
 4. Dừng ở phạm vi vừa bàn giao và chờ review.
 
 **Khi nhận review trong `docs/reviews/`:**

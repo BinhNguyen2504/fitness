@@ -1,0 +1,111 @@
+"""Kiểm tra trong Git tạm, không ghi vào repository làm việc hoặc gọi mạng."""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class WorkflowTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name)
+        for name in ["docs/tools/workflow.py", "docs/reviews/initial.md", "docs/APPROVALS.md"]:
+            p = self.repo / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("demo")
+        shutil.copy(ROOT / "docs/tools/workflow.py", self.repo / "docs/tools")
+        self.git("init", "-q", "-b", "main")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.invalid")
+        self.commit()
+        state = dict(gate="G4", version="v1.2", round=1, status="CHANGES_REQUESTED",
+                     target_commit=self.git("rev-parse", "HEAD"), report="docs/reviews/initial.md")
+        (self.repo / "docs/WORKFLOW.json").write_text(json.dumps(state))
+        self.commit()
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.repo, text=True).strip()
+
+    def commit(self):
+        self.git("add", ".")
+        self.git("commit", "-qm", "test")
+
+    def tool(self, *args, ok=True):
+        run = subprocess.run([sys.executable, "docs/tools/workflow.py", *args],
+                             cwd=self.repo, capture_output=True, text=True)
+        self.assertEqual(run.returncode == 0, ok, run.stderr)
+        return run.stdout
+
+    def status(self):
+        return json.loads(self.tool("status"))
+
+    def submit(self, gate="G4", version="v1.3"):
+        (self.repo / "work").write_text(gate + version)
+        self.commit()
+        sha = self.git("rev-parse", "HEAD")
+        self.tool("submit", gate, version)
+        self.commit()
+        state = self.status()
+        self.assertEqual((state["actor"], state["target_commit"]), ("CODEX", sha))
+        return state
+
+    def decide(self, state, decision):
+        path = self.repo / state["new_report"]
+        path.write_text(f"# {state['gate']} {state['version']} · {decision}\n{state['target_commit']}")
+        self.tool("decide", decision, state["target_commit"])
+        self.commit()
+
+    def test_review_rework_approval_and_next_gate(self):
+        self.assertEqual(self.status()["actor"], "CLAUDE")
+        self.decide(self.submit(), "CHANGES_REQUESTED")
+        s = self.submit(version="v1.4")
+        self.assertEqual(s["round"], 3)
+        self.decide(s, "APPROVED")
+        self.assertIn(s["target_commit"], (self.repo / "docs/APPROVALS.md").read_text())
+        self.tool("decide", "APPROVED", s["target_commit"], ok=False)
+        self.assertEqual(self.status()["next_gate"], "G5")
+        self.assertEqual(self.submit("G5", "v1.1")["round"], 1)
+
+    def test_stop_at_limit(self):
+        self.decide(self.submit(), "CHANGES_REQUESTED")
+        s = self.submit(version="v1.4")
+        self.tool("decide", "CHANGES_REQUESTED", s["target_commit"], ok=False)
+        self.decide(s, "NEED_OWNER")
+        self.assertEqual(self.status()["actor"], "STOP")
+        self.tool("submit", "G4", "v1.5", ok=False)
+
+    def test_invalid_handover(self):
+        self.tool("submit", "G4", "v1.3", ok=False)
+        (self.repo / "work").write_text("change")
+        self.commit()
+        self.tool("submit", "G5", "v1.1", ok=False)
+        self.tool("submit", "G4", "v1.3")
+        (self.repo / "work").write_text("extra")
+        self.commit()
+        s = self.status()
+        (self.repo / s["new_report"]).write_text("# G4 v1.3 · APPROVED\n" + s["target_commit"])
+        self.tool("decide", "APPROVED", s["target_commit"], ok=False)
+
+    def test_stale_and_missing_evidence(self):
+        s = self.submit()
+        self.tool("decide", "APPROVED", s["target_commit"], ok=False)
+        (self.repo / s["new_report"]).write_text("# G4 v1.3 · APPROVED\n" + s["target_commit"])
+        self.tool("decide", "APPROVED", "0"*40, ok=False)
+        self.git("commit", "--allow-empty", "-qm", "concurrent update")
+        self.tool("decide", "APPROVED", s["target_commit"], ok=False)
+        self.assertEqual((self.repo / "docs/APPROVALS.md").read_text(), "demo")
+
+    def test_stop_after_g8(self):
+        for gate in ["G4", "G5", "G6", *(f"G7-{n}" for n in range(1, 8)), "G8"]:
+            self.decide(self.submit(gate), "APPROVED")
+        self.assertEqual(self.status()["actor"], "STOP")
+
+
+if __name__ == "__main__":
+    unittest.main()
