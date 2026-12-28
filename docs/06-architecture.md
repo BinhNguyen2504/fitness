@@ -297,7 +297,7 @@ Nếu 3D không mượt trên iPhone: giảm độ phân giải khung và số h
 | Mã | Rủi ro | Xử lý |
 |---|---|---|
 | R3 | Đồng hồ khi khóa máy hoặc sang ứng dụng khác | **Thử trước khi đóng G6**, bằng P3 |
-| R4, R5 | Âm báo làm ngắt nhạc, màn hình tự tắt | D01 yêu cầu thử trước G6. Chỉ dời được nếu chủ dự án chọn A ở [CR-02](changes/CR-02-thu-iphone-that.md). Bản nháp v1.0 ghi thử ở phần 1 là vượt quyền, đã sửa |
+| R4, R5 | Âm báo làm ngắt nhạc, màn hình tự tắt | Thử trên iPhone thật cuối G7-1 trước khi duyệt phần 1 theo [CR-02, phương án A](changes/CR-02-thu-iphone-that.md). Cần phép riêng cho địa chỉ thử |
 | R6 | Supabase tạm dừng | Mục 8 |
 | R7 | Mất mạng, hai thiết bị | Đã thử trên Chromium và Postgres. Thử lại trên iPhone ở phần 5 |
 | R10 | Nội dung kỹ thuật chưa thẩm định | Giữ dòng báo trong S04 tới khi có người thẩm định |
@@ -306,12 +306,11 @@ Nếu 3D không mượt trên iPhone: giảm độ phân giải khung và số h
 
 ## 13. Điều kiện đóng G6
 
-Phần thiết kế không còn quyết định kỹ thuật nào mở. Còn hai việc **chỉ chủ dự án làm được**, không có bằng chứng thay thế trong repository:
+Cần kiểm tra lại các điểm kỹ thuật trong [review vòng 3](reviews/G6-v1.3-r3-7216e7c49225.md) và đối chiếu kết quả thiết bị thật dưới đây. [CR-02](changes/CR-02-thu-iphone-that.md) đã chốt A, chuyển riêng R4 và R5 sang cuối G7-1.
 
 | Việc | Vì sao bắt buộc | Cần gì | Nếu kết quả không tốt |
 |---|---|---|---|
 | **P1 và P3** trên iPhone thật, kèm mẫu máy và phiên bản iOS (M-07) | D01 ghi R3 thử trước G6. 3D là phần chính của S03 | Mở [bản thử](04-prototype.md#4-việc-cần-thử-trên-iphone-thật), hai thao tác | P1: giảm độ phân giải khung và số hình mỗi giây, rồi giảm số đỉnh, thử lại. P3: đồng hồ đã tính từ giờ bắt đầu, nên sai là lỗi phải sửa trước khi viết mã |
-| **CR-02**, chọn A hoặc B | D01 ghi R4, R5 thử trước G6. Dời là đổi điều đã duyệt ở G1 | Trả lời một chữ | A: viết phần 1 rồi thử ở cuối phần. B: cho phép một địa chỉ web thử ngay |
 
 Trong lúc chờ, không tạo mã trong `app/`. O-01 và O-02 chỉ chặn phần 6 của kế hoạch, không chặn G6.
 

@@ -20,6 +20,12 @@ Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đ�
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
 
+## Quyết định CR-02 ngày 29/12/2026
+
+Chủ dự án giao riêng quyết định ở mục 3 cho Codex. Codex chọn **[CR-02 phương án A](changes/CR-02-thu-iphone-that.md)**. Thử âm báo cùng nhạc (R4) và giữ màn hình sáng (R5) trên PWA đã cài vào cuối G7-1, trước khi duyệt phần 1. Cần phép riêng cho địa chỉ thử. Quyết định này thay thế các ghi chú chờ chọn A hoặc B bên dưới.
+
+Chủ dự án phản hồi “OK” cho mục 2 về 3D và đồng hồ trên iPhone. Chưa có mẫu máy, phiên bản iOS và xác nhận cụ thể hai thao tác P1, P3. Giữ điều kiện kiểm chứng trước khi đóng G6. Claude tiếp tục sửa G6-06 và G6-08 theo lượt đang mở.
+
 ## Chủ dự án cho phép mở lại G6 ngày 29/12/2026
 
 Chủ dự án trả lời “1. Ok” cho mục 1 trong đề nghị của Codex sau [vòng 3](reviews/G6-v1.3-r3-7216e7c49225.md), đồng ý mở thêm **tối đa 3 vòng review G6**. Đặt lại số vòng đã dùng về 0, lần trình tiếp theo là vòng 1. Giữ nguyên báo cáo tại `7216e7c` và lịch sử ba vòng trước.
@@ -319,8 +325,8 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 ## Việc tiếp theo
 
 1. Claude sửa G6-06 và G6-08 trong D06 và thử nghiệm đồng bộ theo [báo cáo](reviews/G6-v1.3-r3-7216e7c49225.md), kiểm thử rồi bàn giao vòng 1 của chu kỳ mới.
-2. Chủ dự án cung cấp P1, P3 cùng mẫu iPhone và iOS, chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Các ca máy thật khác ghi riêng theo D04.
-3. Khi có bằng chứng thật, ghi kết quả vào D04 và D06. Nếu chọn B phải thử R4, R5 trước khi đóng G6.
+2. Bổ sung mẫu iPhone, phiên bản iOS và kết quả P1, P3 vào D04 và D06 khi đã xác nhận. Các ca máy thật khác ghi riêng theo D04.
+3. Áp dụng [CR-02 phương án A](changes/CR-02-thu-iphone-that.md) khi lập kế hoạch kiểm thử G7-1. Thử R4 và R5 trước khi duyệt phần đó.
 4. Codex kiểm tra lại các điểm sửa và điều kiện còn thiếu. Chỉ sau khi G6 được duyệt mới mở G7-1.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
 

@@ -15,5 +15,5 @@
 ## Điều cần làm rõ khi xét G6
 
 - G4 dùng JavaScript, CSS, esbuild và localStorage với dữ liệu mẫu. Các lựa chọn này phục vụ bản thử. G7 mới triển khai mã sản phẩm trong app/ sau khi đủ duyệt.
-- Chứng minh đồng hồ và 3D trên iPhone thật theo P3 và P1. Giải quyết [CR-02](changes/CR-02-thu-iphone-that.md) về thời điểm thử âm báo cùng nhạc và giữ sáng màn hình. D06A v1.3 đã theo đúng thời điểm của D01, điều kiện còn thiếu ở [mục 13](06-architecture.md#13-điều-kiện-đóng-g6).
+- Chứng minh đồng hồ và 3D trên iPhone thật theo P3 và P1. [CR-02](changes/CR-02-thu-iphone-that.md) đã chọn A. Thử âm báo cùng nhạc và giữ sáng màn hình vào cuối G7-1. Xem [điều kiện đóng G6](06-architecture.md#13-điều-kiện-đóng-g6).
 - Phân biệt thử nghiệm đồng bộ trên Postgres cục bộ với dịch vụ thật. Kiểm tra cách bảo vệ ảnh, khôi phục và hạn mức gói miễn phí tại thời điểm kết nối. Không mở tài khoản, phát hành hoặc phát sinh phí chỉ dựa vào bản tóm tắt này.

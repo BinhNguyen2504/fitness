@@ -2,30 +2,30 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.1 |
-| Trạng thái | **Chờ chủ dự án**. Agent review kết luận [ngoài phạm vi ủy quyền](../reviews/CR-02.md) |
-| Thay đổi | Cột Kiểm chứng của R4, R5 trong [D01 v1.2](../01-product.md) mục 8 |
-| Ngày | 2026-12-28 |
+| Phiên bản | v1.2 |
+| Trạng thái | **Đã chọn A** ngày 29/12/2026. Codex quyết định theo ủy quyền riêng của chủ dự án |
+| Phạm vi | Chỉ đổi thời điểm kiểm chứng R4 và R5 ở [D01 v1.2 mục 8](../01-product.md#L188) |
+| Căn cứ | Sau [review G6 v1.3 vòng 3](../reviews/G6-v1.3-r3-7216e7c49225.md), chủ dự án giao Codex quyết định mục 3 về CR-02 |
 
-## Hiện tại
+## Quyết định
 
-D01 yêu cầu thử R3 (đồng hồ khi khóa máy), R4 (âm báo cùng nhạc), R5 (màn hình tự tắt) trên iPhone thật **trước G6**.
+**Thử R4 và R5 trên iPhone thật ở cuối G7-1, trước khi duyệt phần 1.** Mốc cũ là trước khi đóng G6. G7-1 chỉ bắt đầu khi G6 được duyệt. P1 (3D) và P3 (đồng hồ nghỉ sau khi khóa máy) vẫn cần kết quả trước khi đóng G6.
 
-| Việc | Thử được ngay không | Xử lý |
+Phần 1 có màn hình tập, đồng hồ nghỉ và cài đặt âm báo, giữ sáng. Thử trên chính bản này cho phép kiểm tra cả hành vi khi quay lại ứng dụng. Nếu có lỗi, phải xử lý ngay trong phần 1. Phương án B cần một địa chỉ thử sớm hơn để thử trước G6.
+
+Cần xin phép riêng trước khi đưa bản thử lên địa chỉ web để cài PWA. Quyết định này chỉ đổi mốc thử, chưa cho phép công khai, tạo tài khoản hay phát sinh chi phí.
+
+## Nghiệm thu cuối G7-1
+
+Trên iPhone cài PWA, ghi mẫu máy, phiên bản iOS, điều kiện thử và kết quả từng ca vào báo cáo QA phần 1. Đối chiếu [QC-14](../screens/README.md#qc-14-âm-báo-và-màn-hình-sáng).
+
+| Rủi ro | Thao tác | Bằng chứng cần ghi |
 |---|---|---|
-| R3, và 3D có mượt không | Được, bằng P1 và P3 ở [D04](../04-prototype.md#4-việc-cần-thử-trên-iphone-thật) | **Giữ nguyên trước G6** |
-| R4, R5 | Không. Cần ứng dụng cài lên màn hình chính, tức là cần một địa chỉ web | Chủ dự án chọn A hoặc B |
-| R7 | Đã thử trên Chromium và Postgres, [14/14](../../spikes/offline-sync/README.md). Safari chưa chứng minh | Không thuộc CR này |
+| R4 | Mở nhạc, bật âm báo ở S12 rồi chạy đồng hồ nghỉ qua các mốc. Thử lại khi tắt âm báo | Nhạc có bị ngắt hay tạm dừng, âm có phát đúng lúc bật và im khi tắt. Khi không phát được, kiểm tra tín hiệu đổi màu |
+| R5 | Bật giữ sáng, ở S03 lâu hơn thời gian tự khóa, chuyển ứng dụng rồi quay lại. Thử khi hệ thống từ chối nếu có thể | Màn hình có giữ sáng, ứng dụng có xin lại khi quay về và vẫn cho tập khi không được cấp quyền. Tách rõ trường hợp chưa thử |
 
-## Hai lựa chọn cho R4, R5
+Ghi riêng lần thử ban đầu và kết quả sau sửa. Không dùng kết quả trên Chromium thay cho thiết bị thật.
 
-- **A.** Cho bắt đầu viết phần 1, thử hai việc này ở cuối phần 1. Lúc đó cần cho phép một địa chỉ web để thử.
-- **B.** Cho phép một địa chỉ web thử ngay bây giờ. Thử xong mới viết mã.
+## Lịch sử
 
-AI nghiêng về A nếu R3 và 3D cho kết quả tốt. Hai việc này đã có đường lui: mốc nghỉ báo bằng đổi màu, và có thể tăng thời gian tự khóa của iPhone.
-
-**Rủi ro của A:** nếu hỏng thì phải sửa phần âm báo và giữ sáng màn hình đã viết. Lưu, đồng bộ và 3D không phụ thuộc vào hai việc này.
-
-## Nếu chưa chọn
-
-G6 chưa đóng, chưa tạo mã sản phẩm.
+[Bản v1.1](https://github.com/BinhNguyen2504/fitness/blob/210cd399ec184432a7d09c779d93222174466897/docs/changes/CR-02-thu-iphone-that.md) chờ chủ dự án theo [review ban đầu](../reviews/CR-02.md). Ủy quyền mới chỉ áp dụng cho lựa chọn A hoặc B của CR-02.

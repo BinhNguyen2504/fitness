@@ -18,7 +18,7 @@
 
 | Phần | Làm được gì khi xong | Màn hình | Cần chủ dự án |
 |---|---|---|---|
-| **1. Tập trọn một buổi** (G7-1) | Mở Upper 1, tập, nghỉ, bài tính giây, đổi bên, hoàn tác, kết thúc. Dữ liệu trên máy, mở lại không mất, chạy khi mất mạng, bản mới không thay giữa buổi | S01, S02, S03 với ảnh tĩnh, S08 chưa có tiến bộ, nhóm Khi tập của S12 | Thử máy thật. Chọn A ở CR-02 thì thêm một địa chỉ web để thử R4, R5 |
+| **1. Tập trọn một buổi** (G7-1) | Mở Upper 1, tập, nghỉ, bài tính giây, đổi bên, hoàn tác, kết thúc. Dữ liệu trên máy, mở lại không mất, chạy khi mất mạng, bản mới không thay giữa buổi | S01, S02, S03 với ảnh tĩnh, S08 chưa có tiến bộ, nhóm Khi tập của S12 | Xin phép dùng địa chỉ thử, cài PWA trên iPhone và thử R4, R5 trước khi duyệt G7-1 theo [CR-02](changes/CR-02-thu-iphone-that.md) |
 | **2. Hướng dẫn và 3D** (G7-2) | Xem 3D sáu bài ở S03 và S04, hướng dẫn đủ, thư viện, kết quả từng bài | S03, S04, S05 | Nhìn mô hình có dễ chịu không |
 | **3. Soạn buổi và đổi bài** (G7-3) | Soạn trên máy tính và iPhone, đổi bài khi tập, lưu vào plan, H01 trên cùng một máy, thêm và sửa bài | S06, S07, B01b, B03, S08, mức tạ và dây ở S12 | |
 | **4. Lịch sử và tiến bộ** (G7-4) | Lịch, hay bỏ, xem lại, sửa, xóa, tiến bộ | S09, S10, S08 | |
@@ -26,7 +26,7 @@
 | **6. Đủ 3D Upper 1** (G7-6) | Skin The Cat, xoay vai, dang vai, đẩy vai có 3D | S03, S04 | **Trả lời O-01, O-02** |
 | **7. Lên Vercel** (G7-7) | Cài được lên iPhone từ địa chỉ riêng | | **Cho phép công khai, nối Vercel** |
 
-Phần 1 đến 4 không cần tài khoản nào, trừ địa chỉ web để thử máy ở cuối phần 1 nếu chọn A ở CR-02. Phần 5 viết và thử trước với Postgres trên máy, chỉ bước nối thật mới chờ. Các phần làm và duyệt lần lượt từ 1 đến 7, theo mục 1 và [quy trình](COLLABORATION.md). Phần 6 chỉ bắt đầu khi phần 5 đã được duyệt, dù câu trả lời cho O-01, O-02 có sớm hơn. Trả lời sớm chỉ giúp phần 6 không phải chờ. Tới lượt mà chưa có câu trả lời thì phần 7 cũng phải chờ, vì D01 yêu cầu bản đầu có đủ 3D của Upper 1.
+Phần 1 đến 4 không cần tài khoản dịch vụ dữ liệu. Cuối phần 1 cần địa chỉ web được chủ dự án cho phép để thử trên iPhone. Phần 5 viết và thử trước với Postgres trên máy, chỉ bước nối thật mới chờ. Các phần làm và duyệt lần lượt từ 1 đến 7, theo mục 1 và [quy trình](COLLABORATION.md). Phần 6 chỉ bắt đầu khi phần 5 đã được duyệt, dù câu trả lời cho O-01, O-02 có sớm hơn. Trả lời sớm chỉ giúp phần 6 không phải chờ. Tới lượt mà chưa có câu trả lời thì phần 7 cũng phải chờ, vì D01 yêu cầu bản đầu có đủ 3D của Upper 1.
 
 Cấu trúc dữ liệu ở [D06A mục 3](06-architecture.md#3-dữ-liệu) dùng đủ **ngay từ phần 1**: mã hiệp, giờ sửa, số lần xóa, bản chép cách tính. Thêm sau thì phải chuyển đổi buổi đã tập thật.
 
@@ -82,7 +82,7 @@ Trước phần 5: tạo project Supabase miễn phí, tạo một tài khoản 
 | Mã | Cần gì từ chủ dự án | Chặn gì |
 |---|---|---|
 | R3, 3D | Kết quả P1 và P3 trên iPhone thật | Đóng G6, tức là toàn bộ phần 1 trở đi |
-| [CR-02](changes/CR-02-thu-iphone-that.md) | Chọn A hoặc B cho âm báo và giữ màn hình sáng | Đóng G6. Chọn A thì cuối phần 1 cần thêm một địa chỉ web để thử |
+| [CR-02](changes/CR-02-thu-iphone-that.md) | Cho phép địa chỉ thử và cung cấp kết quả R4, R5 trên iPhone đã cài PWA | Duyệt G7-1 theo phương án A |
 | O-01, O-02 | Hình giải phẫu, tư thế và dụng cụ | Phần 6 |
 
 Bảng này khớp [D06A mục 13](06-architecture.md#13-điều-kiện-đóng-g6), ở đó có cách xử lý khi kết quả không tốt.

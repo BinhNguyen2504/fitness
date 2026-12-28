@@ -15,6 +15,7 @@ Căn cứ phát triển là phiên bản **đã duyệt có hiệu lực**. Bả
 Tệp điều phối:
 
 - [Tech stack và trạng thái duyệt](TECH-STACK.md)
+- [CR-02 đã chọn A, thử âm báo và giữ sáng cuối G7-1](changes/CR-02-thu-iphone-that.md)
 - [Bộ kỹ năng review Fitness](../.agents/skills/README.md)
 
 - [Quy trình Claude và Codex](COLLABORATION.md), [trạng thái](WORKFLOW.json), [checklist review](REVIEW-CHECKLIST.md)
