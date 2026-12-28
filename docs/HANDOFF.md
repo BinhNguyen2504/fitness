@@ -7,7 +7,7 @@ Cập nhật: 2026-12-28
 - **Đã duyệt:** G1, [D01 v1.2](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), ngày 2026-12-28.
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
-- **Cổng hiện tại:** G4, [D04 v1.0](04-prototype.md) đang chờ agent review. Phần thử trên iPhone thật chờ chủ dự án.
+- **Cổng hiện tại:** G4, [D04 v1.1](04-prototype.md) và G5, [D05 v1.0](screens/README.md), đang chờ agent review. G6 đã có [bản nháp](06-architecture.md). Phần thử trên iPhone thật chờ chủ dự án.
 - **Cách duyệt:** chủ dự án ủy quyền cho agent review độc lập từ 2026-12-28, xem [APPROVALS](APPROVALS.md). Agent làm không tự duyệt.
 
 ## Việc vừa làm
@@ -33,9 +33,9 @@ Cập nhật: 2026-12-28
 
 ## Việc tiếp theo
 
-1. G4: agent review D04 v1.0.
-2. G5: đặc tả từng màn hình. Chốt A1, A2, A3 trong [review G2 v1.1](reviews/G2-v1.1.md) và các điểm ở [review G3 v1.1](reviews/G3-v1.1.md).
-3. G6: kiến trúc và kế hoạch, thử mất mạng và cài PWA trong `spikes/`.
+1. Nhận kết quả review G4 v1.1, G5 v1.0 và [CR-02](changes/CR-02-thu-iphone-that.md).
+2. Trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 13/13.
+3. Sau G6 mới tạo mã sản phẩm trong `app/`.
 4. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
 
 ## Cách mở và kiểm tra
@@ -49,7 +49,7 @@ Cập nhật: 2026-12-28
 - Chưa có gì chạy trên iPhone thật: độ mượt 3D, âm báo, khóa màn hình, chuyển ứng dụng.
 - Nội dung kỹ thuật và vùng cần cẩn thận chưa được người có chuyên môn thẩm định.
 - Chưa đọc trực tiếp kho nguồn Z-Anatomy và BodyParts3D.
-- Giới hạn gói miễn phí của Supabase và Vercel mới tra qua kết quả tìm kiếm ngày 2026-12-28, cần đọc lại trang chính thức ở G6.
+- Giới hạn gói miễn phí của Supabase và Vercel mới tra qua kết quả tìm kiếm ngày 2026-12-28. Môi trường cloud chặn `supabase.com`, `vercel.com`, `webkit.org`, nên cần đọc lại trang chính thức trước khi tạo tài khoản.
 
 ## Lưu ý
 

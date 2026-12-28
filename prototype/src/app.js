@@ -206,7 +206,7 @@ root.addEventListener('input', (e) => { const d = e.target.dataset; if ('search'
 // Không vẽ lại khi ô nhập mất tiêu điểm: nút đang được chạm sẽ bị thay và cú chạm mất.
 const dirtyMark = () => { const m = $('.top > span'); if (m && JSON.stringify(S.r.p) !== S.r.orig) m.textContent = 'Chưa lưu'; };
 root.addEventListener('focusin', (e) => { if ('num' in e.target.dataset) e.target.select(); });
-root.addEventListener('focusout', (e) => { if ('num' in e.target.dataset) { typed(e.target); e.target.blur(); setTimeout(syncN); save(); } });
+root.addEventListener('focusout', (e) => { if ('num' in e.target.dataset) { typed(e.target); syncN(); save(); } });
 root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && 'num' in e.target.dataset) e.target.blur(); });
 root.addEventListener('change', (e) => { const d = e.target.dataset; if (d.band !== undefined) { S.r.p.items[+d.band].band = +e.target.value; dirtyMark(); setTimeout(syncN); save(); } if ('eq' in d) { S.r.f = { ...S.r.f, eq: e.target.value }; draw(); } if (d.grp !== undefined) { const it = S.r.p.items, o = it[d.grp].sec; for (let i = +d.grp; i < it.length && it[i].sec === o; i++) it[i].sec = e.target.value || 'Bài tập'; dirtyMark(); save(); } if ('photo' in d && e.target.files[0]) { shrink(e.target.files[0]).then((u) => { S.r.f.photo = u; }, () => { S.toast = 'Không đọc được ảnh này. Chọn ảnh khác.'; }).then(draw); } });
 // Thu nhỏ và vẽ lại ảnh, nhờ vậy vị trí chụp cũng không được lưu.
