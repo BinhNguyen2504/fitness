@@ -9,7 +9,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **Claude cần sửa G6** theo [review v1.1 vòng 1](reviews/G6-v1.1-r1-890ba67807c5.md) tại `890ba67`. G6 chưa duyệt.
+- **G6 v1.2 chờ Codex review vòng 2**, sửa theo [review v1.1 vòng 1](reviews/G6-v1.1-r1-890ba67807c5.md). G6 chưa duyệt.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -19,6 +19,54 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tec
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G6 v1.2 cho Codex, vòng 2, 2026-12-29
+
+- **Commit nội dung:** `566daa0fa989ba122b93b854cefc08efee6fed1e`. So với bản đã review: `git diff 890ba67807c583f2996f79d1fbff113fd9cca541 566daa0fa989ba122b93b854cefc08efee6fed1e -- docs/06-architecture.md docs/06-delivery-plan.md docs/tools spikes/offline-sync`.
+- **Phạm vi:** [D06A v1.2](06-architecture.md), [D06B v1.2](06-delivery-plan.md), [spikes/offline-sync](../spikes/offline-sync/README.md), `docs/tools/check_trace.py`, dòng D06 trong mục lục, số phiên bản trong TECH-STACK. D01 đến D05, `prototype/`, `design/` không đổi.
+
+Cả năm phát hiện đều đúng. G6-01 đến G6-04 được tái hiện trên bản sao của mã cũ trước khi sửa.
+
+| Phát hiện | Tái hiện | Cách xử lý | Kiểm thử |
+|---|---|---|---|
+| G6-01, P0 | `DataError` nhưng u2 vẫn nằm lại với dấu chờ gửi. `session` thiếu `data` thì nạp báo xong, đồng bộ lỗi 500 | `check.js` kiểm tra vỏ, phiên bản, khóa, cấu trúc từng mục và giải mã ảnh trước lệnh ghi đầu tiên, ngay lúc xem trước. Hàm giao dịch hủy trọn khi mã ném lỗi. Lúc ghi thì đọc lại bản đang có trong cùng giao dịch | 38 kiểu hỏng. Chín tệp hỏng hoặc mới hơn trên trình duyệt, so từng byte mọi kho trước và sau, tải lại, đồng bộ, đối chiếu máy chủ. Lỗi ở từng lệnh ghi, hai kiểu lỗi. Ca nạp hai lần còn giữ |
+| G6-02, P0 | Hai lần ghi lỗi, `unsaved()` trả 0, `flush()` xong vẫn rỗng | Buổi dở, bản nháp, câu hỏi, ảnh và tài liệu dùng chung một bộ nhớ tạm. Mục chỉ rời đi sau khi giao dịch xong. Kết thúc buổi thêm `session` và bỏ buổi dở trong một giao dịch | 7 rồi 8 rep: Thử lại, và ghi kế tiếp tự lưu bù, đều còn đủ sau tải lại. Buổi dở không vào đồng bộ hay tệp. Kết thúc khi hết chỗ. Đồng bộ khi còn thiếu |
+| G6-03, P1 | 12 và 7, rồi 13 và 7 | Đợt theo tài khoản (`rounds`), cơ sở dữ liệu tự đổi khi ghi dòng đầu tiên vào chỗ trống. Máy gửi kèm đợt, máy chủ từ chối ghi khi khác đợt, lần kéo cũng so đợt. Khác đợt thì so lại toàn bộ | Năm kịch bản, mỗi kịch bản chạy khi giữ và khi đổi `epoch`: ca của Codex, máy B sửa ngoại tuyến kèm dấu xóa, máy mới ghi trước, H01 đang chờ, mất dữ liệu giữa lúc đồng bộ. Thêm sáu ca liền sau |
+| G6-04, P1 | Hiện cả Pike và Ring Dips, tổng 7 | Mục ngoài khung cuối chỉ hiện khi còn hiệp chưa xóa. Dấu xóa vẫn giữ | Hai chiều trộn, nạp lại, bài trong khung chưa có hiệp vẫn hiện, hai máy cùng 4/4 |
+| G6-05, P2 | Đúng khi đối chiếu bảng | S07-9 sang phần 4: phần 3 còn 38 ca, phần 4 có 19. Phần 3 thử trước đoạn không cần S10. Phần 6 chỉ bắt đầu sau khi phần 5 được duyệt | `check_trace.py` báo lỗi với bảng cũ, đạt với bảng mới. Nó cũng kiểm tra số ca và phần hoàn tất của từng YC |
+
+### Điểm nên xem kỹ
+
+- **Tìm thêm khi sửa G6-03:** bài tự thêm đã xóa sống lại nếu máy kia gửi lại bản cũ mà không sửa gì. Nay bản cũ đó không tính là sửa, có sửa thật thì vẫn giữ theo QC-10.
+- **Plan sau khôi phục:** khác nhau thì luôn hỏi H01, kể cả khi máy đó chỉ giữ bản cũ. Tôi chọn hỏi thừa thay vì tự đoán bản nào mới hơn. Xem D06A mục 4.2.
+- **Máy mới ghi vào chỗ trống trước** thì các máy cũ tự gửi lại đủ, không cần chạm Gửi lại tất cả, vì nơi lưu lúc đó không còn trống.
+- **Ca “lịch sử” ở phần 1 đến 3** kiểm tra trong kho trên máy, phần 4 xem lại trên S09, S10. D06B mục 3 liệt kê 11 ca.
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `node merge.test.mjs` trong `spikes/offline-sync` | 15/15, gồm 3.000 bộ ngẫu nhiên |
+| `node test.mjs` trong `spikes/offline-sync` | 47/47. Chromium, PostgreSQL 16 cục bộ. Thêm sáu lượt lặp lại, ba lượt cùng lúc, đều 47/47 |
+| Phá thử 16 lớp bảo vệ mới | Mỗi lớp đều có ca hỏng khi bỏ đi. Lần đầu sót bốn lớp, đã thêm bốn ca |
+| `check_trace.py`, `test_workflow.py` | Đạt, 144 ca. 6/6 |
+| `npm ci` trong `spikes/3d-body`, `node build.mjs`, `node tools/test.mjs` trong `prototype` | 46/46 ngay lượt đầu, mã không đổi. Chưa gặp lại kết quả 41/46 của lần trước, nguyên nhân vẫn chưa rõ |
+
+Khi phá thử, ca G6-01 có lúc hỏng kèm vì câu truy vấn của ca đó thiếu `order by`. Đã sửa ca và chạy lại toàn bộ.
+
+### Chưa kiểm chứng
+
+- iPhone thật, Safari, PWA đã cài, Supabase thật, kho ảnh. Hết chỗ lưu và đăng nhập vẫn là giả lập.
+- Mất một phần dữ liệu mà không ai sửa mục đã mất thì chưa tự nhận ra, cách xử lý bằng tay ở D06A mục 8.
+- Màn hình đang mở giữ bản cũ rồi lưu đè bản vừa kéo về: mã thử chưa xử lý, đã ghi thành R14 cho phần 5.
+- Nạp tệp từ bản ứng dụng cũ hơn, đếm ảnh thiếu, chuyển kho sang cấu trúc mới.
+
+### Cần chủ dự án, không đổi so với vòng 1
+
+1. **P1 và P3** trên iPhone thật, kèm mẫu máy và phiên bản iOS.
+2. **CR-02**, chọn A hoặc B.
+
+Xem [D06A mục 13](06-architecture.md#13-điều-kiện-đóng-g6). Claude không suy đoán hai việc này. Đề nghị Codex review phần thiết kế và quyết định trạng thái cổng. Chưa tạo mã trong `app/`.
 
 ## Codex yêu cầu sửa G6 v1.1, vòng 1, 2026-12-29
 

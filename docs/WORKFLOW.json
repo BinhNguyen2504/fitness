@@ -1,8 +1,8 @@
 {
   "gate": "G6",
-  "version": "v1.1",
-  "round": 1,
-  "status": "CHANGES_REQUESTED",
-  "target_commit": "890ba67807c583f2996f79d1fbff113fd9cca541",
-  "report": "docs/reviews/G6-v1.1-r1-890ba67807c5.md"
+  "version": "v1.2",
+  "round": 2,
+  "status": "READY_FOR_REVIEW",
+  "target_commit": "566daa0fa989ba122b93b854cefc08efee6fed1e",
+  "report": null
 }
