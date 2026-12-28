@@ -32,7 +32,8 @@ def read_state():
     state = json.loads((ROOT / STATE).read_text(encoding="utf-8"))
     require(state["gate"] in GATES and state["status"] in DECISIONS + ["READY_FOR_REVIEW"],
             "Cổng hoặc trạng thái không hợp lệ")
-    require(1 <= state["round"] <= LIMIT and re.fullmatch(r"v[0-9]+(?:\.[0-9]+)+", state["version"]),
+    require(type(state["round"]) is int and 0 <= state["round"] <= LIMIT
+            and re.fullmatch(r"v[0-9]+(?:\.[0-9]+)+", state["version"]),
             "Sai vòng hoặc phiên bản")
     require(re.fullmatch("[0-9a-f]{40}", state["target_commit"]), "Sai SHA")
     require((state["status"] == "READY_FOR_REVIEW") == (state["report"] is None),
@@ -40,6 +41,14 @@ def read_state():
     if state["report"]:
         require(re.fullmatch(r"docs/reviews/[A-Za-z0-9._-]+\.md", state["report"])
                 and (ROOT / state["report"]).is_file(), "Thiếu báo cáo")
+    # Chỉ dùng 0 trước lần submit đầu của chu kỳ đã được chủ dự án cho mở lại.
+    if state["round"] == 0:
+        require(state["status"] == "CHANGES_REQUESTED"
+                and state["report"] == report_name(dict(state, round=LIMIT)),
+                "Vòng 0 chỉ dùng để mở lại sau khi hết số vòng")
+        prior = (ROOT / state["report"]).read_text(encoding="utf-8")
+        require(prior.startswith(f"# {state['gate']} {state['version']} · NEED_OWNER\n")
+                and state["target_commit"] in prior, "Thiếu căn cứ dừng ở vòng cuối")
     return state
 
 

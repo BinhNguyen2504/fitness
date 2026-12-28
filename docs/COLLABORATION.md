@@ -43,4 +43,6 @@ Giới hạn sử dụng áp dụng cho cả hai dịch vụ. Nếu tài khoản
 | APPROVED | Codex đã kiểm tra đủ và ghi duyệt thay. Claude nhận cổng kế tiếp, bắt đầu vòng 1. Thứ tự G4, G5, G6, G7-1 đến G7-7, G8. Sau G8 dừng. |
 | NEED_OWNER / NEED_EXPERT | Tạm dừng vòng tự động. Nêu đúng bằng chứng hoặc quyết định còn thiếu. Chỉ chủ dự án hoặc Codex theo xác nhận mới được mở lại, ghi căn cứ vào HANDOFF và chuyển về CHANGES_REQUESTED. Nếu hết ba vòng, chỉ mở chu kỳ mới khi chủ dự án đồng ý và ghi rõ số vòng được đặt lại. |
 
+Sau khi chủ dự án xác nhận mở lại từ vòng 1, ghi căn cứ trong HANDOFF, giữ nguyên cổng, phiên bản, SHA và báo cáo NEED_OWNER vòng 3. Đặt `status` thành `CHANGES_REQUESTED` và `round` thành 0 để chờ Claude sửa. Lệnh `submit` kế tiếp bắt đầu vòng 1. Vòng 0 không tính vào số lượt review. Không tự mở lại hoặc gia hạn lịch.
+
 Lịch này không cấp quyền phát hành, phát sinh chi phí hoặc tự bỏ qua kiểm chứng trên iPhone. Tạm dừng cả hai tác vụ trên trang quản lý tương ứng nếu muốn dừng phối hợp.

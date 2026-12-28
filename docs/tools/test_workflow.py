@@ -80,6 +80,32 @@ class WorkflowTest(unittest.TestCase):
         self.assertEqual(self.status()["actor"], "STOP")
         self.tool("submit", "G4", "v1.5", ok=False)
 
+    def test_owner_reopens_after_limit(self):
+        self.decide(self.submit(), "CHANGES_REQUESTED")
+        self.decide(self.submit(version="v1.4"), "NEED_OWNER")
+        path = self.repo / "docs/WORKFLOW.json"
+        stopped = json.loads(path.read_text())
+        path.write_text(json.dumps(dict(stopped, round=0, status="CHANGES_REQUESTED")))
+        self.commit()
+        s = self.status()
+        self.assertEqual((s["actor"], s["next_gate"], s["report"]),
+                         ("CLAUDE", stopped["gate"], stopped["report"]))
+        self.tool("submit", "G4", "v1.5", ok=False)
+        for n in range(1, 4):
+            s = self.submit(version=f"v1.{4+n}")
+            self.assertEqual(s["round"], n)
+            self.decide(s, "CHANGES_REQUESTED" if n < 3 else "NEED_OWNER")
+        self.assertEqual(self.status()["actor"], "STOP")
+
+    def test_zero_is_not_a_review_round(self):
+        path = self.repo / "docs/WORKFLOW.json"
+        state = json.loads(path.read_text())
+        for status in ["CHANGES_REQUESTED", "READY_FOR_REVIEW", "APPROVED", "NEED_OWNER"]:
+            report = None if status == "READY_FOR_REVIEW" else state["report"]
+            path.write_text(json.dumps(dict(state, round=0, status=status, report=report)))
+            self.commit()
+            self.tool("status", ok=False)
+
     def test_invalid_handover(self):
         self.tool("submit", "G4", "v1.3", ok=False)
         (self.repo / "work").write_text("change")
