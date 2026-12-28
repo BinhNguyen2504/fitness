@@ -7,3 +7,18 @@ Nhật ký nối tiếp, chỉ thêm dòng mới, không sửa dòng cũ. Chỉ 
 | 2026-12-28 | G1 | Toàn bộ D01, Nhu cầu và phạm vi sản phẩm, gồm các đề xuất [ĐX]. Còn mở, không chặn: M-07, M-12 | v1.2 | “Duyệt G1 v1.2” | Commit [`461a25d`](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md) |
 
 Sau khi duyệt, tệp `docs/01-product.md` chỉ được đổi dòng trạng thái. Nội dung có hiệu lực là nội dung ở commit trên.
+
+## Ủy quyền duyệt
+
+**Từ 2026-12-28**, chủ dự án ủy quyền duyệt cho một agent review độc lập. Lời nguyên văn:
+
+> “tạm thời tôi chưa có thời gian review kết quả, hãy dùng 1 agent khác để review thay tôi và duyệt các bước nhiều nhất có thể. Khi nào không tự quyết được nữa mới dừng lại chờ tôi.”
+
+Cách áp dụng:
+
+- Agent làm và agent review tách biệt. Agent làm không tự duyệt.
+- Mỗi lần duyệt thay được ghi ở bảng dưới, kèm bản review trong `docs/reviews/`. Đây **không phải** lời của chủ dự án. Chủ dự án xem lại và đổi bất kỳ lúc nào.
+- **Vẫn chờ chủ dự án:** công khai ứng dụng, phát sinh chi phí, thao tác có thể mất dữ liệu, tạo tài khoản hoặc cấp khóa truy cập, kết quả trên iPhone thật, thay đổi điều chủ dự án đã nói rõ ở G1.
+
+| Ngày | Cổng | Phiên bản | Kết luận của agent review | Bản review | Bộ tệp |
+|---|---|---|---|---|---|
