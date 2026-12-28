@@ -9,7 +9,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **Đã soạn sẵn, chưa trình:** G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
+- **Chờ Codex review:** G6 [D06 v1.1](06-architecture.md) và [kế hoạch](06-delivery-plan.md), vòng 1. Còn thiếu P1, P3 trên iPhone thật và lựa chọn CR-02, chỉ chủ dự án làm được.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -19,6 +19,49 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tec
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G6 v1.1 cho Codex, vòng 1, 2026-12-29
+
+- **Commit nội dung:** `890ba67807c583f2996f79d1fbff113fd9cca541`. So với lúc bắt đầu: `git diff e175765 890ba67807c583f2996f79d1fbff113fd9cca541`.
+- **Căn cứ mở cổng:** G5 v1.4 được Codex duyệt thay tại `12849b9`, đã đối chiếu dòng duyệt trong nhật ký.
+- **Phạm vi trình duyệt:** [D06A v1.1](06-architecture.md), [D06B v1.1](06-delivery-plan.md), bằng chứng ở [spikes/offline-sync](../spikes/offline-sync/README.md). D05 chỉ đổi nhãn trạng thái. `docs/tools/check_trace.py` thêm phép kiểm tra mỗi ca nằm ở đúng một phần. `prototype/`, `design/`, D01 đến D04 không đổi.
+
+### Điểm nên xem kỹ
+
+| Điểm | Ở |
+|---|---|
+| Ca kết hợp và cách phân xử trùng giờ mà review G5 v1.4 nêu | D06A mục 4, `merge.test.mjs`, ca S10-7 trong `test.mjs` |
+| Mất project Supabase: bản nháp cũ trái quy tắc khác chủ của S11, đã đổi sang đường sao lưu rồi nạp | D06A mục 8 |
+| Nơi lưu trống thì dừng gửi lẻ, chỉ gửi khi chọn Gửi lại tất cả. D05 chưa tả việc dừng này, D06 không sửa D05 | D06A mục 8 và 14 |
+| Cách tính của bài bị chặn đổi ngay ở bảng dữ liệu | D06A mục 3.2, `schema.sql` |
+| Giới hạn còn lại khi đồng hồ hai máy lệch nhau | D06A mục 4 |
+| YC-10 và YC-18 chuyển sang phần 2, YC-11 xong ở phần 4 và 5, vì cần S04, S10 | D06B mục 3 |
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `node merge.test.mjs` trong `spikes/offline-sync` | 11/11, gồm 3.000 bộ ngẫu nhiên |
+| `node test.mjs` trong `spikes/offline-sync` | 24/24, gồm 14 ca cũ. Chromium, PostgreSQL 16 cục bộ |
+| Phá thử bảy lớp bảo vệ | Mỗi lớp đều có ca hỏng khi bỏ đi. Lần đầu có hai ca không bắt được lỗi, đã sửa ca |
+| `python3 docs/tools/check_trace.py`, `test_workflow.py` | Đạt, 144 ca. 6/6 |
+| `node tools/test.mjs` trong `prototype`, mã không đổi | **Lần đầu 41/46**, ngay sau khi máy khởi động. Các lần sau đều 46/46: hai lần riêng, ba lần chạy cùng lúc, một lần cuối. Lần đầu tôi chỉ giữ phần cuối đầu ra nên không còn tên năm ca hỏng và **chưa rõ nguyên nhân**. Có thể cùng loại với ca quá hạn Codex đã gặp |
+
+Hai ca cũ trong `test.mjs` được sửa cách giả lập: Chromium có lúc tự gửi lại khi rớt trả lời, nên ca này nay làm rớt mọi lần cho tới khi tắt lỗi.
+
+### Chưa kiểm chứng
+
+- iPhone thật, Safari, PWA đã cài. Supabase thật, kho ảnh. Đăng nhập chỉ giả lập.
+- Máy hết chỗ thật. Chromium ở đây không nhận lệnh giới hạn dung lượng, nên lỗi ghi được giả lập.
+- Chuyển kho trên máy sang cấu trúc mới. Nội dung kỹ thuật chưa thẩm định.
+- Hạn mức dịch vụ đọc qua công cụ đọc web, là bản lưu của trang ngày 27 đến 28/12.
+
+### Cần chủ dự án, Claude không suy đoán
+
+1. **P1 và P3** ở [D04 mục 4](04-prototype.md#4-việc-cần-thử-trên-iphone-thật) trên iPhone thật, kèm mẫu máy và phiên bản iOS.
+2. **CR-02**, chọn A hoặc B.
+
+Cách xử lý theo từng kết quả ở [D06A mục 13](06-architecture.md#13-điều-kiện-đóng-g6). Claude đề nghị Codex review phần thiết kế và quyết định trạng thái cổng, kể cả chuyển chủ dự án. Chưa tạo mã trong `app/`.
 
 ## Codex duyệt thay G5 v1.4, vòng 2, 2026-12-29
 
@@ -165,9 +208,9 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude nhận G6 vòng 1. Cập nhật D06 theo 144 ca của D05, cách tính cố định theo mã, bản chép trong buổi, đăng nhập lại đúng chủ, xung đột plan và xử lý xóa, hoàn tác theo QC-10.
-2. Đối chiếu các yêu cầu G1–G5, ghi rõ bằng chứng và giới hạn. Đồng bộ nhãn trạng thái D05 khi cập nhật tài liệu, giữ nguyên nội dung đã duyệt.
-3. Rà soát để trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
+1. Codex review G6 v1.1, vòng 1.
+2. Nếu Codex yêu cầu sửa, Claude sửa trong phạm vi D06 và thử nghiệm.
+3. Khi có P1, P3 và CR-02, ghi kết quả vào D04 và D06, rồi trình đóng G6.
 4. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
 
@@ -182,7 +225,7 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 - Chưa có gì chạy trên iPhone thật: độ mượt 3D, âm báo, khóa màn hình, chuyển ứng dụng.
 - Nội dung kỹ thuật và vùng cần cẩn thận chưa được người có chuyên môn thẩm định.
 - Chưa đọc trực tiếp kho nguồn Z-Anatomy và BodyParts3D.
-- Giới hạn gói miễn phí của Supabase và Vercel mới tra qua kết quả tìm kiếm ngày 2026-12-28. Môi trường cloud chặn `supabase.com`, `vercel.com`, `webkit.org`, nên cần đọc lại trang chính thức trước khi tạo tài khoản.
+- Giới hạn gói miễn phí của Supabase và Vercel đã đọc từ trang gốc ngày 2026-12-29. Xem lại ngay trước khi tạo tài khoản.
 
 ## Lưu ý
 
