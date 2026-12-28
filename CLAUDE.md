@@ -9,4 +9,4 @@ Quy trình bắt buộc nằm trong [MASTER-PROMPT.md](MASTER-PROMPT.md). Trư�
 Yêu cầu của chủ dự án từ 2026-12-28:
 
 - Commit và push thẳng lên `main`. Không tách nhánh, không mở pull request.
-- Việc duyệt cổng đang được ủy quyền cho một agent review độc lập. Phạm vi và ngoại lệ nằm trong [docs/APPROVALS.md](docs/APPROVALS.md).
+- Chủ dự án tự duyệt từ G4 trở đi. Việc ủy quyền cho agent review đã dừng, xem [docs/APPROVALS.md](docs/APPROVALS.md). Đến cổng cần duyệt thì dừng, báo cáo và chờ.

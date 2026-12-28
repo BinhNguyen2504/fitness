@@ -24,3 +24,12 @@ Cách áp dụng:
 |---|---|---|---|---|---|
 | 2026-12-28 | G2 | v1.1 | DUYỆT, kèm ba điểm phải chốt ở G5 | [G2-v1.1](reviews/G2-v1.1.md) | Commit [`7ff91f3`](https://github.com/BinhNguyen2504/fitness/blob/7ff91f3/docs/02-ux.md) |
 | 2026-12-28 | G3 | v1.1 | DUYỆT, kèm điểm phải làm ở G4 và G5 | [G3-v1.1](reviews/G3-v1.1.md) | Commit [`fb83ed2`](https://github.com/BinhNguyen2504/fitness/blob/fb83ed2/docs/03-ui.md) |
+
+### Dừng ủy quyền
+
+**Cùng ngày 2026-12-28**, chủ dự án quay lại và tự duyệt. Lời nguyên văn:
+
+> “Tôi đã quay lại. Đến gate cần duyệt gần nhất thì dừng lại cho tôi biết bạn đã làm đến đâu và chờ tôi duyệt”
+
+- Từ G4 trở đi chỉ chủ dự án duyệt. Agent review chỉ còn góp ý, không duyệt thay.
+- G2 và G3 giữ kết quả duyệt thay ở bảng trên. Chủ dự án chưa tự xác nhận hai cổng này và đổi được bất kỳ lúc nào.

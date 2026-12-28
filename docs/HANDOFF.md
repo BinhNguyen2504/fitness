@@ -7,8 +7,9 @@ Cập nhật: 2026-12-28
 - **Đã duyệt:** G1, [D01 v1.2](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), ngày 2026-12-28.
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
-- **Cổng hiện tại:** G4, [D04 v1.2](04-prototype.md) và G5, [D05 v1.1](screens/README.md), đã sửa theo review và chờ agent review lại. G6, [D06 v1.0](06-architecture.md), chờ review nhưng **chưa đóng được** tới khi chủ dự án thử iPhone. Phần thử trên iPhone thật chờ chủ dự án.
-- **Cách duyệt:** chủ dự án ủy quyền cho agent review độc lập từ 2026-12-28, xem [APPROVALS](APPROVALS.md). Agent làm không tự duyệt.
+- **Cổng hiện tại:** G4, [D04 v1.2](04-prototype.md), **chờ chủ dự án duyệt**. Đã sửa hết lỗi của [review v1.1](reviews/G4-v1.1.md). Lần review lại v1.2 bị ngắt giữa chừng nên chưa có kết luận.
+- **Đã soạn sẵn, chưa duyệt:** G5 [D05 v1.1](screens/README.md), G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
+- **Cách duyệt:** chủ dự án tự duyệt từ G4. Ủy quyền cho agent review đã dừng, xem [APPROVALS](APPROVALS.md).
 
 ## Việc vừa làm
 
@@ -33,8 +34,8 @@ Cập nhật: 2026-12-28
 
 ## Việc tiếp theo
 
-1. Nhận kết quả review G4 v1.2, G5 v1.1, D06 v1.0.
-2. Trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
+1. Dừng ở G4, chờ chủ dự án. Sau khi G4 được duyệt mới trình G5 v1.1.
+2. Sau G5 mới trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
 3. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
 4. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
 
