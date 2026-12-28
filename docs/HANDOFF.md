@@ -4,31 +4,44 @@ Cập nhật: 2026-12-28
 
 ## Trạng thái
 
-- **Cổng hiện tại:** G1, đã trình duyệt [D01 v1.2](01-product.md).
-- **Đã duyệt:** chưa có cổng nào.
-- **Điểm dừng:** chờ chủ dự án gửi `Duyệt G1 v1.2` hoặc góp ý. Không làm G2 trước khi có lời duyệt.
+- **Đã duyệt:** G1, [D01 v1.2](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), ngày 2026-12-28.
+- **Cổng hiện tại:** G2, đã trình [D02 v1.0](02-ux.md) kèm [wireframe v1.0](../design/g2-wireframes/v1.0/).
+- **Điểm dừng:** chờ chủ dự án gửi `Duyệt G2 v1.0` hoặc góp ý. Không làm G3 trước khi có lời duyệt.
 
 ## Việc vừa làm
 
-- Trình D01 v1.0. Chủ dự án chưa duyệt mà bổ sung: Skin The Cat 3 hiệp, Tricep extension trong Upper 1 tập với vòng treo, và nhờ cân nhắc bài skill nên đặt đầu hay cuối buổi.
-- Nâng D01 lên v1.2, trình lại. Tài liệu nằm trên nhánh `claude/vibrant-rubin-ojjnxw`, pull request số 1.
+- Ghi nhận duyệt G1.
+- Dựng thử [3D Weighted Pull-ups](../spikes/3d-weighted-pull-up/README.md) bằng mã. Bản xem riêng của chủ dự án: https://claude.ai/artifact/ThuiVHjWbX6k1h9ffJuwBk
+- Viết D02 và wireframe. Bản xem riêng: https://claude.ai/artifact/HThqrBv7SC9FtVbkpgMhbY
+- Khảo sát MoveAtlas, lập [D-DATA-01 v0.1](data/exercise-sources.md): 1 bài khớp, 5 gần giống, 4 chưa tìm thấy.
+- Môi trường cloud được thêm quyền truy cập `moveatlas-3d.pages.dev`, chủ dự án đã đồng ý.
+- Mọi thứ nằm trên nhánh `claude/vibrant-rubin-ojjnxw`, pull request số 1.
 
-## Còn mở, không chặn G1
+## Chờ chủ dự án
 
-- **M-12:** có đổi thứ tự Upper 1 theo đề xuất ở phụ lục A không?
-- **M-07:** mẫu iPhone và phiên bản iOS, cần trước G4.
+1. Duyệt hoặc góp ý G2 v1.0.
+2. Xem bản thử 3D trên iPhone: hình có đủ dùng không, và ba số ở mục “Đo trên máy này”. Không chặn G2.
+3. M-07: mẫu iPhone và phiên bản iOS, cần trước G4.
+4. Tư thế xoay vai và đẩy vai, dụng cụ cho Skin The Cat, cần trước khi dựng ba bài này.
+5. M-12: chủ dự án duyệt G1 mà không chọn đổi thứ tự, nên giữ thứ tự gốc của Upper 1.
 
 ## Việc tiếp theo
 
-1. Khi được duyệt: ghi `docs/APPROVALS.md` với lời xác nhận nguyên văn và commit của bộ tệp, chuyển D01 sang Đã duyệt, cập nhật mục lục.
-2. Lập `docs/data/exercise-sources.md` cho 10 bài của Upper 1 và thử dựng một động tác 3D trong `spikes/` theo RB-07.
-3. Bắt đầu G2 với `docs/02-ux.md`.
-4. Nếu có góp ý: sửa D01, tăng phiên bản, trình lại.
+1. Khi G2 được duyệt: ghi `docs/APPROVALS.md` với lời xác nhận nguyên văn và commit, chuyển D02 sang Đã duyệt, cập nhật mục lục.
+2. G3: viết `docs/03-ui.md` và trình hai phương án trực quan, dừng để chủ dự án chọn hướng.
+3. Chọn phương án 3D A hoặc B theo phần 5 của D-DATA-01.
+4. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
+
+## Cách mở và kiểm tra
+
+- Wireframe và bản thử 3D: mở trực tiếp `index.html` trong thư mục tương ứng, không cần cài đặt.
+- Dựng lại bản thử 3D: `npm install` rồi `npm run build` trong `spikes/3d-weighted-pull-up/`.
 
 ## Chưa xác minh
 
-- Chưa kiểm tra nguồn, giấy phép và mức độ bao phủ của MoveAtlas.
-- Các rủi ro kỹ thuật ở phần 8 của D01 là nhận định ban đầu, chưa thử trên iPhone.
+- Chưa có gì chạy trên iPhone thật: độ mượt 3D, âm báo, khóa màn hình, chuyển ứng dụng.
+- Nội dung kỹ thuật và vùng cần cẩn thận chưa được người có chuyên môn thẩm định.
+- Chưa đọc trực tiếp kho nguồn Z-Anatomy và BodyParts3D.
 - Giới hạn gói miễn phí của Supabase và Vercel mới tra qua kết quả tìm kiếm ngày 2026-12-28, cần đọc lại trang chính thức ở G6.
 
 ## Lưu ý
