@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.2 |
-| Trạng thái | **Chờ duyệt** |
+| Trạng thái | **Nháp**, cần sửa G4-01 và G4-02 theo [review Codex](reviews/G4-v1.2.md) |
 | Căn cứ | [D01 v1.2](01-product.md), [D02 v1.1](02-ux.md), [D03 v1.1](03-ui.md) |
 | Mã nguồn | [prototype/](../prototype/), độc lập với sản phẩm |
 | Bản mở được | [Tập, bản thử](https://claude.ai/artifact/GB93kzLFtEANssMgFsdXoR), chỉ tài khoản chủ dự án mở được |

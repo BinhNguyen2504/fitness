@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Chờ duyệt |
+| Phiên bản, trạng thái | v1.1, Nháp |
 | Mục đích | Biết ngay hôm nay tập gì, chọn buổi trong một chạm |
 | Yêu cầu | YC-01, YC-02, YC-12, YC-25, YC-31, LS-01 |
 | Mockup | [Chọn buổi](../../design/g3/v1.1/S01-chon-buoi.webp), [buổi dở](../../design/g3/v1.1/S01-buoi-do.webp), [nhiều buổi](../../design/g3/v1.1/S01-nhieu-buoi.webp), [trống](../../design/g3/v1.1/S01-trong.webp), [máy tính](../../design/g3/v1.1/D-S01.webp), [H02](../../design/g3/v1.1/H02-xoa-buoi.webp), [H03](../../design/g3/v1.1/H03-buoi-cu.webp) |

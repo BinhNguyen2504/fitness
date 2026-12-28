@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Chờ duyệt |
+| Phiên bản, trạng thái | v1.1, Nháp |
 | Mục đích | Đặt cách báo giờ, bộ tạ, xem đồng bộ và sao lưu |
 | Yêu cầu | YC-25, YC-27, YC-31, YC-34 |
 | Mockup | [Cài đặt](../../design/g3/v1.1/S12-cai-dat.webp) |

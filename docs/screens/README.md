@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.1 |
-| Trạng thái | **Chờ duyệt** |
+| Trạng thái | **Nháp**, trình sau khi G4 được duyệt |
 | Căn cứ | [D01 v1.2](../01-product.md), [D02 v1.1](../02-ux.md), [D03 v1.1](../03-ui.md), [D04](../04-prototype.md) |
 | Truy vết | [05-traceability.md](../05-traceability.md) |
 

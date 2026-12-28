@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.0 |
-| Trạng thái | **Chờ review** |
+| Trạng thái | **Nháp**, trình sau khi G5 được duyệt |
 | Ngày | 2026-12-28 |
 | Căn cứ | [D01 v1.2](01-product.md), [D05](screens/README.md), thử nghiệm [3D](../spikes/3d-body/README.md) và [đồng bộ](../spikes/offline-sync/README.md) |
 | Đi cùng | [Kế hoạch triển khai](06-delivery-plan.md) |

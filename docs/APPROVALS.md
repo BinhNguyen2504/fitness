@@ -42,3 +42,17 @@ Cách áp dụng:
 - **Cần sửa** thì Claude sửa và bàn giao lại. **Đủ điều kiện** thì Codex ghi DUYỆT THAY, cổng, phiên bản, phạm vi, commit và liên kết báo cáo trong `docs/reviews/` vào nhật ký này. Claude được tiếp tục theo đúng phạm vi đã duyệt, không cần chủ dự án xác nhận lại. Nếu thay đổi nội dung đã duyệt, kiểm tra lại phần bị ảnh hưởng.
 - Codex tự xử lý những gì có thể xác minh hoặc quyết định theo yêu cầu hiện hành. Khi thiếu thông tin chỉ chủ dự án cung cấp được, chỉ dừng phần phụ thuộc và nêu rõ việc cần xác nhận. Không suy đoán kết quả iPhone thật, cảm nhận cá nhân hay kết quả thẩm định chuyên môn.
 - Giữ các ngoại lệ cần chủ dự án cho phép riêng khi thay đổi yêu cầu đã chốt ở G1, công khai ứng dụng, phát sinh chi phí, tạo tài khoản, cấp khóa hoặc có nguy cơ mất dữ liệu. Chủ dự án có thể thay đổi quyết định bất cứ lúc nào.
+
+#### Lời của chủ dự án về việc ủy quyền cho Codex
+
+Claude ghi lại nguyên văn từ tin nhắn chủ dự án gửi ngày 2026-12-28, để làm bằng chứng cho mục trên. Không thêm lượt duyệt nào.
+
+> “Tôi là Product Owner và là người có quyền phê duyệt cuối cùng tại mỗi Gate.”
+>
+> “Không sử dụng agent nội bộ để thay thế kết luận review độc lập của Codex.”
+>
+> “Codex quyết định duyệt Gate thay tôi cho đến khi không quyết định được nữa mới dừng lại chờ tôi.”
+>
+> “Sau tối đa 3 vòng sửa và review chưa thống nhất, báo cáo cho tôi quyết định.”
+
+Cùng tin nhắn có nhắc “quyết định tôi tự duyệt từ G4”. Cách hiểu đang áp dụng: Codex duyệt thay từ G4, chủ dự án giữ quyền quyết định cuối cùng và có thể đổi kết luận bất cứ lúc nào.

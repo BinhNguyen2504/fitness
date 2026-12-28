@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.1, Chờ duyệt |
+| Phiên bản, trạng thái | v1.1, Nháp |
 | Mục đích | Nhìn hình là biết tập gì, ghi hiệp bằng một chạm, biết đang ở hiệp mấy và đã nghỉ bao lâu |
 | Yêu cầu | YC-05 đến YC-13, YC-26 đến YC-31, LS-04 |
 | Mockup | [S03a](../../design/g3/v1.1/S03a-dang-tap.webp), [S03b](../../design/g3/v1.1/S03b-vua-xong.webp), [S03c](../../design/g3/v1.1/S03c-dang-nghi.webp), [tới mốc](../../design/g3/v1.1/S03c-toi-moc.webp), [S03d](../../design/g3/v1.1/S03d-sang-bai-moi.webp), [trước bài giây](../../design/g3/v1.1/S03d-truoc-bai-giay.webp), [trước khi giữ](../../design/g3/v1.1/S03e1-truoc-khi-giu.webp), [đếm ngược](../../design/g3/v1.1/S03e2-dem-nguoc.webp), [đang giữ](../../design/g3/v1.1/S03e3-dang-giu.webp), [đủ mục tiêu](../../design/g3/v1.1/S03e3-du-muc-tieu.webp), [đổi bên](../../design/g3/v1.1/S03-doi-ben.webp), [lỗi 3D](../../design/g3/v1.1/S03-loi-3d.webp), [chữ lớn](../../design/g3/v1.1/S03d-chu-lon.webp), [nằm ngang](../../design/g5/v1.1/S03-nam-ngang.webp), [B01](../../design/g3/v1.1/B01-danh-sach.webp), [B01b](../../design/g3/v1.1/B01b-mo-bai.webp), [B02](../../design/g3/v1.1/B02-sua-so.webp), [B02 có dây](../../design/g3/v1.1/B02-day.webp), [B03](../../design/g3/v1.1/B03-thay-bai.webp) |

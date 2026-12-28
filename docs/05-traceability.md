@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.1 |
-| Trạng thái | **Chờ duyệt**, trình cùng [đặc tả màn hình](screens/README.md) |
+| Trạng thái | **Nháp**, trình sau khi G4 được duyệt, cùng [đặc tả màn hình](screens/README.md) |
 | Kiểm tra | `python3 docs/tools/check_trace.py`: mọi mã YC, QT, NT, LS có mặt, mọi mã nghiệm thu, luồng và bản thiết kế dẫn tới đều tồn tại, mọi liên kết mở được |
 
 ## 1. Yêu cầu

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.0 |
-| Trạng thái | **Chờ review** |
+| Trạng thái | **Nháp**, trình sau khi G5 được duyệt |
 | Ngày | 2026-12-28 |
 | Căn cứ | [Kiến trúc](06-architecture.md), [truy vết](05-traceability.md) |
 
