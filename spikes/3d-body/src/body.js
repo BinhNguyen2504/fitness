@@ -1,6 +1,6 @@
 // Tải mô hình, vật liệu và tô vùng cơ. 0 bình thường, 1 cơ chính, 2 cơ hỗ trợ.
 import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-export const COLORS = { prime: '#ff4b33', assist: '#ffb13d', muscle: '#8d8f98', bone: '#d9d5cc' };
+export const COLORS = { prime: '#ff4b33', assist: '#ffb13d', muscle: '#666975', bone: '#d9d5cc' };
 let cache; export const loadBody = (url) => (cache ??= (async () => { const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); return l.loadAsync(url); })().catch((e) => { cache = null; throw e; }));
 export function dress(gltf) {
   let mesh; gltf.scene.traverse((o) => { if (o.isSkinnedMesh) mesh = o; }); mesh.frustumCulled = false;
