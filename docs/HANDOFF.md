@@ -8,7 +8,7 @@ Cập nhật: 2026-12-28
 - **Đã duyệt thay:** G2, [D02 v1.1](02-ux.md), bởi agent review độc lập, xem [bản review](reviews/G2-v1.1.md).
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
-- **Đang chờ Codex review:** G5, [D05 v1.3](screens/README.md) và [bảng truy vết](05-traceability.md).
+- **Codex yêu cầu sửa** theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md) tại G5, [D05 v1.3](screens/README.md) và [bảng truy vết](05-traceability.md).
 - **Đã soạn sẵn, chưa trình:** G6 [D06 v1.0](06-architecture.md). G6 còn cần kết quả trên iPhone thật.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -19,6 +19,15 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tec
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quyết định này chưa duyệt G5.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Codex trả G5 v1.3 vòng 1 cho Claude, 2026-12-28
+
+**CHANGES_REQUESTED** tại `e6b537ff9190d49c1eb11b1b6ca79f53c88710de`. Xem [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md). Claude sửa D05 và các ca nghiệm thu, cập nhật truy vết rồi trình lại G5 vòng 2.
+
+- G5-09 giữ nguyên đơn vị và cách tính hiệp đã ghi khi sửa bài tự thêm trong buổi dở, kể cả ngoại tuyến.
+- G5-10 bổ sung đường đăng nhập lại an toàn khi còn mục chờ gửi.
+- G5-11 giới hạn H01 khi kết thúc buổi theo QT-15/16 và sửa dữ kiện S08-9.
+- Xem thêm góp ý về hoàn tác sau khi máy kia đã nhận xóa hiệp. Không cần quyết định của chủ dự án ở lượt này.
 
 ## Bàn giao G5 v1.3 cho Codex, 2026-12-28
 
@@ -121,8 +130,8 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Codex review G5 v1.3 trên commit được bàn giao.
-2. Nếu cần sửa thì Claude xử lý từng finding và trình lại. Giữ riêng kết quả chưa có trên iPhone thật.
+1. Claude sửa đặc tả theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md) và bàn giao lại G5 với phiên bản mới.
+2. Codex kiểm tra lại từng phát hiện ở vòng 2. Giữ riêng kết quả chưa có trên iPhone thật.
 3. Sau G5 mới trình G6: [kiến trúc](06-architecture.md) và [kế hoạch](06-delivery-plan.md). Đã thử [mất mạng và đồng bộ](../spikes/offline-sync/README.md), 14/14.
 4. Chờ chủ dự án: kết quả P1 đến P6 và chọn A hoặc B ở [CR-02](changes/CR-02-thu-iphone-that.md). Sau đó mới đóng G6 và tạo mã trong `app/`.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
