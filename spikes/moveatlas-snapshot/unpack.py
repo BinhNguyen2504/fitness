@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Giải nén gói ứng dụng (Godot PCK, nén gzip, không mã hóa) từ data/raw vào data/app."""
-import gzip, pathlib, struct, sys
+import gzip, pathlib, shutil, struct, sys
 ROOT = pathlib.Path(__file__).resolve().parent / 'data'
 b = gzip.decompress((ROOT / 'raw/index.pck.bin').read_bytes())
 assert b[:4] == b'GDPC', b[:4]
@@ -8,7 +8,7 @@ ver, ma, mi, pa, flags, base = struct.unpack_from('<IIIIIQ', b, 4); p = 32
 if ver >= 3: p, = struct.unpack_from('<Q', b, p)
 else: p += 64
 if flags & 1: sys.exit('Thư mục gói bị mã hóa, dừng lại')
-n, = struct.unpack_from('<I', b, p); p += 4; out = ROOT / 'app'; rows = []
+n, = struct.unpack_from('<I', b, p); p += 4; out = ROOT / 'app'; shutil.rmtree(out, ignore_errors=True); rows = []
 for _ in range(n):
     l, = struct.unpack_from('<I', b, p); p += 4
     name = b[p:p + l].rstrip(b'\0').decode(); p += l

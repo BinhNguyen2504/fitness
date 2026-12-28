@@ -3,14 +3,14 @@
 | | |
 |---|---|
 | Mã | D-DATA-01 |
-| Phiên bản | v0.2 |
+| Phiên bản | v0.3 |
 | Trạng thái | **Nháp** |
 | Ngày kiểm tra | 2026-12-28 |
 | Liên quan | [D01](../01-product.md), [Thử nghiệm 3D](../../spikes/3d-weighted-pull-up/README.md), [Bàn giao](../HANDOFF.md) |
 
 ## 1. Kết luận
 
-- MoveAtlas có 329 bài. Đã lưu toàn bộ một lần, tra cứu bằng [bản lưu](../../spikes/moveatlas-snapshot/README.md), không tải lại trang.
+- MoveAtlas có 329 bài. Đã lưu toàn bộ một lần, tra cứu bằng [bản lưu](../../spikes/moveatlas-snapshot/README.md), chỉ quay lại trang gốc khi thiếu.
 - Trong 10 bài của Upper 1: **1 khớp chính xác, 5 gần giống, 4 chưa tìm thấy**. Vì vậy không thể chỉ dựa vào MoveAtlas.
 - Mô hình cơ thể có giấy phép rõ, dùng lại được nếu ghi công và chia sẻ cùng giấy phép. **Chuyển động và lời viết không thấy ghi giấy phép**, nên không sao chép.
 - Trang ghi rõ phần lời và chuyển động soạn với hỗ trợ của AI, chưa qua chuyên gia thẩm định. Có thể dùng để đối chiếu, không coi là nguồn thẩm định.
@@ -90,7 +90,7 @@ Viết bằng lời riêng. Cột nguồn: **GC** là ghi chú của chủ dự 
 | Hình thức | Đơn giản, vùng cơ khái quát | Cơ chi tiết, gần MoveAtlas hơn | Như MoveAtlas |
 | Giấy phép | Của dự án | Phần mô hình phải giữ CC BY-SA 4.0 và ghi công | Không sao chép gì |
 | Chi phí | 0 đồng | 0 đồng cho tài nguyên, công chuẩn bị nhiều hơn | 0 đồng |
-| Đã kiểm chứng | Chạy được trên trình duyệt giả lập, chưa đo trên iPhone | Chưa thử. Mô hình trong bản lưu đã có 80 đoạn xương và trọng số để cử động, nên không phải tự gắn khung. Còn phải chuyển định dạng Godot và giản lược 346.455 đỉnh cho iPhone | Rời khỏi ứng dụng, chỉ là dự phòng |
+| Đã kiểm chứng | Chạy được trên trình duyệt giả lập, chưa đo trên iPhone | Đã chuyển mô hình sang GLB 10,4 MB, có khung 80 xương, tô được từng cơ trong trình duyệt giả lập. Còn phải giảm dung lượng, tự làm chuyển động và đo trên iPhone | Rời khỏi ứng dụng, chỉ là dự phòng |
 
 **Đề xuất:** dùng A cho bản đầu. Nếu chủ dự án xem bản thử và thấy hình quá đơn giản thì thử B với một động tác, so sánh rồi mới quyết định. Lựa chọn này chờ chủ dự án.
 
@@ -106,3 +106,4 @@ Viết bằng lời riêng. Cột nguồn: **GC** là ghi chú của chủ dự 
 |---|---|---|
 | v0.1 | 2026-12-28 | Bản đầu |
 | v0.2 | 2026-12-28 | Lưu toàn bộ dữ liệu MoveAtlas. Thêm phân loại cho Upper 2 và Upper 3. Cập nhật phương án B |
+| v0.3 | 2026-12-28 | Chuyển mô hình cơ thể sang GLB. Thêm cơ chế quay lại trang gốc khi cần |
