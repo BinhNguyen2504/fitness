@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | D01 |
-| Phiên bản | v1.1 |
+| Phiên bản | v1.2 |
 | Trạng thái | **Chờ duyệt** |
 | Cập nhật | 2026-12-28 |
 | Liên quan | [Mục lục](README.md), [Nhật ký duyệt](APPROVALS.md), [Bàn giao](HANDOFF.md) |
@@ -41,7 +41,7 @@ Nhãn nguồn dùng trong tài liệu:
 
 ## 3. Kịch bản chính
 
-Tình huống xuyên suốt là buổi **Upper 1** trong [phụ lục A](#phụ-lục-a--buổi-tập-mẫu). **[XN]** Buổi này có đủ bài tính rep, bài đeo tạ, bài đổi bên và bài tính giây. Còn Tricep extension chưa rõ dụng cụ, xem M-01.
+Tình huống xuyên suốt là buổi **Upper 1** trong [phụ lục A](#phụ-lục-a--buổi-tập-mẫu). **[XN]** Buổi này có đủ bài tính rep, bài đeo tạ, bài đổi bên và bài tính giây.
 
 1. **Chuẩn bị:** thường là trên máy tính, tạo một buổi có tên, chọn danh sách bài, rồi đặt số hiệp, rep hoặc thời gian cho từng bài. Làm được cả trên iPhone. Có thể có nhiều buổi. [XN]
 2. **Chọn buổi:** mở ứng dụng, chọn buổi muốn tập hôm nay, thấy ngay danh sách bài. [XN]
@@ -198,7 +198,7 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 
 | Mã | Câu hỏi | Trạng thái |
 |---|---|---|
-| M-01 | Tricep extension trong Upper 1 dùng dụng cụ và tư thế nào? | Còn mở, không chặn G1. Cần rõ trước khi khảo sát 3D cho bài này. Bổ sung số liệu mẫu ở phụ lục A không cần duyệt lại G1 |
+| M-01 | Các bài trong Upper 1 cụ thể là bài nào? | **Đã trả lời.** Tricep extension tập với vòng treo. Bổ sung số liệu mẫu còn thiếu ở phụ lục A không cần duyệt lại G1 |
 | M-02 | Khi xong một hiệp thì ghi những gì? | **Đã trả lời:** B, điền sẵn theo lần trước, chỉ sửa khi khác |
 | M-03 | Soạn buổi và tập trên thiết bị nào? | **Đã trả lời:** B, ưu tiên soạn trên máy tính, iPhone cũng soạn được, tập trên iPhone |
 | M-04 | Với chủ dự án, thế nào là tiến bộ? | Đã có đề xuất QT-13, chờ xác nhận khi duyệt G1 |
@@ -270,7 +270,7 @@ Chép từ ghi chú chủ dự án gửi ngày 2026-12-28. Đây là **dữ li�
 | Warm up | Dumbbell: dang vai, tạ nhẹ | 1 | — | — | Có thể cùng bài với Lateral raise ở Upper 2, chỉ khác thông số |
 | Warm up | Dumbbell: đẩy vai, tạ nhẹ | 1 | — | — | |
 | Push up | Pike Push-ups | 4 | 8–12 rep | 90 giây | |
-| Push up | Tricep extension | — | — | — | Chưa rõ dụng cụ |
+| Push up | Tricep extension, vòng treo | — | — | — | Cùng bài với Tricep Extensions nhóm Rings ở Upper 2, dùng chung hướng dẫn và 3D, thông số đặt riêng |
 | Pull up | Weighted Pull-ups | — | — | — | Có đeo tạ |
 | Pull up | Archer Pull-ups | — | — | — | Bài đổi bên |
 | Core | L-Sit Dips, xà kép | — | — | — | |
@@ -306,7 +306,7 @@ Chép từ ghi chú chủ dự án gửi ngày 2026-12-28. Đây là **dữ li�
 | Core | Ring Ab Rollout | — | — | — | |
 | Core | Treo người thụ động (Passive Hang) | — | — | — | |
 
-Ba buổi có 24 bài khác nhau đã rõ tên, nếu tính dang vai và Lateral raise là một bài, và 1 mục chưa rõ là bài nào (Kéo xô). Ghi chú còn có Diamond push up và Explosive push up, chưa nằm trong buổi nào ở trên.
+Ba buổi có 23 bài khác nhau đã rõ tên, nếu tính dang vai và Lateral raise là một bài, và 1 mục chưa rõ là bài nào (Kéo xô). Ghi chú còn có Diamond push up và Explosive push up, chưa nằm trong buổi nào ở trên.
 
 ### Cấu trúc hướng dẫn chủ dự án đang dùng
 
@@ -322,3 +322,4 @@ Chỉ số, nhóm cơ mục tiêu, chuẩn bị, chuyển động và nhịp th�
 | v0.4 | 2026-12-28 | Thêm câu trả lời lượt 4: “Dumbbell” gồm ba bài, tự thêm bài và sửa hướng dẫn. Thêm YC-32, YC-33, QT-17, NT-17, NT-18. Phạm vi 3D thành 10 bài. Làm rõ M-09 |
 | v1.0 | 2026-12-28 | Bản trình duyệt đầu tiên. Thêm ràng buộc RB-01 đến RB-07, YC-34, NT-19 đến NT-27, R11 và bảng đề xuất cần để ý. Sửa R6, R8. Đóng M-09 |
 | v1.1 | 2026-12-28 | Skin The Cat 3 hiệp. Thêm M-12 và đề xuất thứ tự bài skill. Không đổi yêu cầu, quy tắc hay phạm vi |
+| v1.2 | 2026-12-28 | Tricep extension trong Upper 1 tập với vòng treo, dùng chung bài với Upper 2. Đóng M-01. Không đổi yêu cầu, quy tắc hay phạm vi |
