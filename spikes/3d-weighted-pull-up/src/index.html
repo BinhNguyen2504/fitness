@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thử nghiệm 3D: Weighted Pull-ups</title>
+<meta name="claude:search" content="Bản thử nghiệm kỹ thuật hiển thị động tác hít xà đeo tạ bằng 3D tương tác. Người xem xoay mô hình bằng chạm, phát, tạm dừng, kéo thanh thời gian, bật tắt nhóm cơ và vùng cần cẩn thận, và đo tốc độ khung hình. Nền tối, hình người đơn giản dựng bằng mã.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#101216;--card:#1b1e25;--ink:#f3f5f8;--dim:#a7aebb;--line:#343945;--go:#ff5a36;--aid:#ffc15e;--risk:#8fd3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px}
+h1{font-size:28px;line-height:1.1;margin:0}h2{font-size:17px;margin:0 0 8px}p{margin:0}.dim{color:var(--dim);font-size:14px}
+#stage{position:relative;height:min(62vh,560px);min-height:360px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2b303b,#16181d 75%)}
+#stage canvas{display:block;touch-action:none;outline:none}
+#phase{position:absolute;left:16px;bottom:12px;font-weight:700;font-size:18px;z-index:2;pointer-events:none}
+.risk{position:absolute;left:0;top:0;width:36px;height:36px;border:2.5px dashed var(--risk);border-radius:50%;pointer-events:none;z-index:1}
+.risk::after{content:"!";position:absolute;right:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--risk);color:#0b1a24;font:800 13px/18px system-ui;text-align:center}
+.norisk .risk{display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 16px/1 inherit;font-family:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#play{background:var(--go);border-color:var(--go);color:#190500;min-width:112px}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid var(--risk);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--go);margin:0}
+label{display:flex;gap:10px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--go)}
+section{background:var(--card);border-radius:16px;padding:16px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}li{display:flex;gap:10px;align-items:center}
+i{flex:none;width:20px;height:20px;border-radius:6px}.p{background:var(--go)}.s{background:repeating-linear-gradient(45deg,var(--aid) 0 5px,#c98f2f 5px 8px)}.r{border:2.5px dashed var(--risk);border-radius:50%}
+.info{display:grid;gap:16px}dl{display:grid;grid-template-columns:1fr auto;gap:6px 16px;margin:0 0 12px}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+#fallback{display:none}.no3d #fallback{display:block}.no3d #stage{display:none}
+@media(min-width:900px){.info{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><main>
+<header><h1>Weighted Pull-ups</h1><p class="dim">Thử nghiệm kỹ thuật, chưa phải giao diện sản phẩm. Hình người dựng bằng mã.</p></header>
+<div id="stage" role="img" aria-label="Hình người hít xà đeo tạ, nhìn từ phía sau. Cơ xô được tô đỏ cam, vai và khuỷu có vòng nét đứt.">
+<div class="risk"></div><div class="risk"></div><div class="risk"></div><div class="risk"></div><div id="phase"></div></div>
+<section id="fallback"><h2>Không mở được 3D trên máy này</h2><p>Treo người, ép vai xuống xa tai, kéo khuỷu về phía hông tới khi cằm qua xà, rồi hạ chậm.</p></section>
+<input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Vị trí trong động tác">
+<div class="row"><button id="play">Phát</button><button id="again">Xem lại</button><button id="slow" aria-pressed="false">Chậm 0,5×</button><button id="reset">Về góc mặc định</button></div>
+<div class="row" id="views"><button data-v="back" aria-pressed="true">Sau</button><button data-v="side" aria-pressed="false">Ngang</button><button data-v="front" aria-pressed="false">Trước</button></div>
+<div class="info">
+<section><h2>Chú giải</h2><ul><li><i class="p"></i>Cơ chính: xô</li><li><i class="s"></i>Cơ hỗ trợ: tay trước, cẳng tay, vai, giữa lưng</li><li><i class="r"></i>Cần cẩn thận: vai và khuỷu</li></ul>
+<label><input type="checkbox" id="muscles" checked>Tô nhóm cơ</label><label><input type="checkbox" id="risk" checked>Đánh dấu vùng cần cẩn thận</label></section>
+<section><h2>Đang thử điều gì</h2><p>Xoay bằng một ngón, phóng to bằng hai ngón. Kéo ngoài khung 3D để cuộn trang. Động tác và vùng cần cẩn thận là bản nháp, chưa được người có chuyên môn thẩm định.</p></section>
+<section><h2>Đo trên máy này</h2><dl><dt>Từ lúc chạy mã tới khung hình đầu</dt><dd id="load">…</dd><dt>Khung hình mỗi giây</dt><dd id="fps">…</dd><dt>Mở và đóng 10 lần</dt><dd id="cycles">chưa thử</dd></dl><button id="cycle">Thử mở và đóng 10 lần</button></section>
+</div></main><script>/*__APP__*/</script></body></html>
