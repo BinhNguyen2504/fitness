@@ -9,6 +9,7 @@ Căn cứ phát triển là phiên bản **đã duyệt có hiệu lực**. Bả
 | D03 | [Giao diện](03-ui.md) | G3 | v1.1, Đã duyệt thay | [G3](APPROVALS.md) | [Mockup v1.1](../design/g3/v1.1/), [bản thử](../prototype/) |
 | D04 | [Prototype](04-prototype.md) | G4 | v1.0, Chờ duyệt | Chưa có | [prototype/](../prototype/) |
 | D05 | [Đặc tả màn hình](screens/README.md), [truy vết](05-traceability.md) | G5 | v1.0, Nháp | Chưa có | |
+| D06 | [Kiến trúc](06-architecture.md), [kế hoạch](06-delivery-plan.md) | G6 | v1.0, Nháp | Chưa có | [Thử đồng bộ](../spikes/offline-sync/README.md) |
 | D-DATA-01 | [Nguồn dữ liệu và 3D cho Upper 1](data/exercise-sources.md) | Theo mục 5 | v0.3, Nháp | Chưa có | [Thử nghiệm 3D](../spikes/3d-weighted-pull-up/README.md), [bản lưu MoveAtlas](../spikes/moveatlas-snapshot/README.md) |
 
 Tệp điều phối:
