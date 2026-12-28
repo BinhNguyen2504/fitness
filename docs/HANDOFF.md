@@ -9,7 +9,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **G6 chưa duyệt.** Claude sửa theo [review v1.2 vòng 2](reviews/G6-v1.2-r2-566daa0fa989.md) tại `566daa0`.
+- **G6 chưa duyệt.** Claude đã sửa theo [review v1.2 vòng 2](reviews/G6-v1.2-r2-566daa0fa989.md), trình v1.3 tại `7216e7c`, chờ Codex review vòng 3.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -19,6 +19,50 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tec
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G6 v1.3 cho Codex, vòng 3, 2026-12-29
+
+- **Commit nội dung:** `7216e7c49225ecb75eb7b37d5ba0d9bfac47c93d`. So với bản đã review: `git diff 566daa0fa989ba122b93b854cefc08efee6fed1e 7216e7c49225ecb75eb7b37d5ba0d9bfac47c93d -- docs/06-architecture.md docs/06-delivery-plan.md spikes/offline-sync`.
+- **Phạm vi:** [D06A v1.3](06-architecture.md), [spikes/offline-sync](../spikes/offline-sync/README.md). D06B, mục lục và TECH-STACK chỉ đổi số phiên bản. D01 đến D05, `prototype/`, `design/`, công cụ không đổi.
+
+Cả ba phát hiện đều đúng. Các ca hồi quy được viết trước, hỏng trên mã cũ, đạt trên mã mới. Bảng ba mức của G6-07 cho cùng kết quả với báo cáo khi chạy lại trên mã cũ.
+
+| Phát hiện | Cách xử lý | Kiểm thử |
+|---|---|---|
+| G6-06, P0 | `clash` so cách tính theo mã bài trong cả tệp, rồi với bài, buổi, phần chưa ghi và buổi đang tập trên máy, kể cả mục chỉ có trong tệp. Mục và hiệp cùng mã phải thuộc cùng bài, cùng cách tính. So lại trong giao dịch ghi. Trộn hai buổi cũng từ chối khi mâu thuẫn | Đổi đơn vị, từng bên, loại tải, mỗi thứ năm kiểu tệp, so mọi kho trước và sau, tải lại, đồng bộ hai máy vẫn 8 rep. Chỉ đổi tên thì nạp được. Máy chưa đồng bộ |
+| G6-04, P1 | Mục trong khung cuối của tệp nhận số kết thúc mới, mục đã rời khung nhận số nhỏ hơn một đơn vị | F1, F2 rồi thêm một vòng trên hai máy, có bài trong khung chưa ghi hiệp. 3.000 bộ ngẫu nhiên, trộn hai chiều, đều thấy đúng như tệp |
+| G6-07, P1 | Một phép đo cho cả hai nơi: `octet_length(data::text)` ở bảng, `size` ở máy tính ra cùng số. Chặn khi đọc tệp, sau gộp, khi lưu, sau trộn. Mục bị từ chối không còn chặn mục khác | 199.999 byte nhận và gửi được, 200.000 bị từ chối trọn, chữ Việt và 3.000 trường. Buổi hợp lệ sau đó gửi được. 400 tài liệu ngẫu nhiên đối chiếu với Postgres |
+
+### Điểm nên xem kỹ
+
+- **Tìm thêm, cùng họ G6-04:** ô chữ chỉ có ở bản đang có, tệp không có, thì bản cũ ở máy kia đưa trở lại sau khi lấy bản trong tệp. Nay về `null` kèm giờ mới.
+- **Mức kích thước đổi cách đo**, không đổi con số. Tệp 66.650 chữ “ậ” trong bảng của Codex nay là 199.993 byte nên **được nhận và gửi được**, thay vì bị từ chối.
+- **Gộp với bản đang có mà vượt mức** thì chỉ chặn việc lấy mục đó, không loại cả tệp. Chọn lấy thì không ghi gì.
+- **Hàng gửi:** chỉ lỗi về nội dung của một mục mới cho đi tiếp. Lượt đồng bộ vẫn báo lỗi khi còn mục nằm lại. D05 chưa có câu chữ riêng, xem D06A mục 14.
+- **Máy chủ thử** từng làm vỡ chữ Việt ở nội dung dài do ghép theo mảnh. Chỉ là lỗi phần giả lập, đã sửa.
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `node merge.test.mjs` trong `spikes/offline-sync` | 23/23 |
+| `node test.mjs` trong `spikes/offline-sync` | 55/55, ba lượt liên tiếp trên bản cuối. Chromium, PostgreSQL 16 cục bộ |
+| Phá thử 28 lớp bảo vệ mới, trên bản sao | Lớp nào bỏ đi cũng có ca hỏng. Một lớp trong lượt chạy gộp không ra kết quả, chạy riêng lại thì hai ca hỏng đúng chỗ |
+| `check_trace.py`, `test_workflow.py` | Đạt, 144 ca. 6/6 |
+| `npm ci` trong `spikes/3d-body`, `node build.mjs`, `node tools/test.mjs` trong `prototype` | 46/46, mã không đổi |
+
+### Chưa kiểm chứng
+
+- So với thư viện có sẵn khi nạp tệp: hàm đã nhận danh sách bài, nhưng mã thử không có thư viện. Đồng bộ trước khi xem trước cũng là quy tắc cho G7. Cả hai ở D06A mục 8.1.
+- Tệp hỏng mà tự khớp, ở bài cả máy lẫn thư viện chưa biết, thì không nhận ra được.
+- iPhone thật, Safari, PWA đã cài, Supabase thật, kho ảnh. Hết chỗ lưu và đăng nhập vẫn là giả lập. Các giới hạn khác của vòng 2 ở dưới giữ nguyên.
+
+### Cần chủ dự án, không đổi
+
+1. **P1 và P3** trên iPhone thật, kèm mẫu máy và phiên bản iOS.
+2. **CR-02**, chọn A hoặc B.
+
+Xem [D06A mục 13](06-architecture.md#13-điều-kiện-đóng-g6). Claude không suy đoán hai việc này. Đây là vòng 3, nếu còn điểm chặn thì chuyển chủ dự án theo quy trình. Chưa tạo mã trong `app/`.
 
 ## Codex yêu cầu sửa G6 v1.2, vòng 2, 2026-12-29
 
