@@ -6,18 +6,18 @@ Cập nhật: 2026-12-28
 
 - **Cổng hiện tại:** G1, đang khảo sát.
 - **Đã duyệt:** chưa có cổng nào.
-- **Điểm dừng:** chờ chủ dự án trả lời ba câu hỏi lượt 2 bên dưới. Bản nháp D01 v0.1 chưa đủ để trình duyệt.
+- **Điểm dừng:** chờ chủ dự án trả lời ba câu hỏi lượt 3 bên dưới. Bản nháp D01 v0.2 chưa đủ để trình duyệt.
 
 ## Việc vừa làm
 
-- Nhận câu trả lời cho ba câu khảo sát đầu tiên của G1.
-- Tạo [D01 v0.1](01-product.md), [mục lục](README.md), [nhật ký duyệt](APPROVALS.md), tệp này, `AGENTS.md` và `CLAUDE.md`.
+- Nhận câu trả lời lượt 2: ghi hiệp theo cách điền sẵn, soạn chủ yếu trên máy tính và cả trên iPhone, ba buổi tập mẫu.
+- Nâng [D01](01-product.md) lên v0.2. Thay đổi được ghi ở cuối tài liệu. Tài liệu nằm trên nhánh `claude/vibrant-rubin-ojjnxw`, pull request số 1.
 
-## Câu hỏi đang chờ trả lời (lượt 2)
+## Câu hỏi đang chờ trả lời (lượt 3)
 
-1. **M-01:** Một buổi tập thật gồm những bài nào, theo thứ tự nào, mỗi bài mấy hiệp, bao nhiêu rep hoặc giây, tạ hay dây nào, nghỉ bao lâu?
-2. **M-02:** Khi xong một hiệp, ghi gì? A: chỉ bấm xong. B: bấm xong, rep và mức tạ điền sẵn theo lần trước, chỉ sửa khi khác. C: luôn nhập rep, mức tạ và cảm nhận.
-3. **M-03:** Soạn buổi và tập trên thiết bị nào? A: chỉ iPhone. B: soạn trên máy tính, tập trên iPhone. C: dùng đầy đủ trên cả hai.
+1. **M-01:** Dùng Upper 1 làm tình huống thử được không? Nếu được, bổ sung thông số năm bài còn thiếu (Tricep extension, Weighted Pull-ups, Archer Pull-ups, L-Sit Dips, Passive Hang) và cho biết mục “Dumbbell” là bài nào.
+2. **M-10:** Bản đầu cần 3D cho bài nào? A: đủ các bài của Upper 1. B: đủ các bài của cả ba buổi. C: bốn bài đại diện (Pike Push-ups, Weighted Pull-ups, Archer Pull-ups, Passive Hang), thêm dần sau.
+3. **M-06:** Có đổi bài ngay trong lúc tập không? A: chỉ đổi thứ tự hoặc bỏ qua. B: thêm hoặc thay bài, chỉ áp dụng hôm đó. C: như B, cuối buổi hỏi có lưu vào buổi mẫu không.
 
 ## Việc tiếp theo
 

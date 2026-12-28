@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | D01 |
-| Phiên bản | v0.1 |
+| Phiên bản | v0.2 |
 | Trạng thái | **Nháp**, chưa trình duyệt |
 | Cập nhật | 2026-12-28 |
 | Liên quan | [Mục lục](README.md), [Nhật ký duyệt](APPROVALS.md), [Bàn giao](HANDOFF.md) |
@@ -41,13 +41,13 @@ Nhãn nguồn dùng trong tài liệu:
 
 ## 3. Kịch bản chính
 
-Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. **[MỞ M-01]** Chưa có danh sách bài và số hiệp, nên các bước dưới đây chưa gắn bài cụ thể.
+Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. **[ĐX]** Dùng Upper 1 trong [phụ lục A](#phụ-lục-a--buổi-tập-mẫu), vì buổi này có đủ bài tính rep, bài đeo tạ, bài đổi bên và bài tính giây. Còn thiếu thông số của một số bài, xem M-01.
 
-1. **Chuẩn bị:** tạo một buổi có tên, ví dụ “Buổi tập xô”, rồi chọn danh sách bài. Có thể có nhiều buổi. [XN]
+1. **Chuẩn bị:** thường là trên máy tính, tạo một buổi có tên, chọn danh sách bài, rồi đặt số hiệp, rep hoặc thời gian cho từng bài. Làm được cả trên iPhone. Có thể có nhiều buổi. [XN]
 2. **Chọn buổi:** mở ứng dụng, chọn buổi muốn tập hôm nay, thấy ngay danh sách bài. [XN]
 3. **Xem trước nếu muốn:** mở một bài để đọc hướng dẫn đầy đủ và xem 3D. [XN]
 4. **Tập:** thấy bài hiện tại, hiệp đang làm, hình 3D và vài lưu ý quan trọng. [XN]
-5. **Xong hiệp:** đánh dấu xong. [XN] Có ghi rep và mức tạ hay không là [MỞ M-02].
+5. **Xong hiệp:** bấm xong. Rep hoặc giây và mức tạ đã điền sẵn theo lần trước, chỉ sửa khi khác. [XN]
 6. **Nghỉ:** tự bấm đồng hồ nghỉ. Với bài tính giây, tự bấm đồng hồ bài tập. [XN]
 7. **Đổi bài:** sang bài khác rồi quay lại, số hiệp đã xong vẫn còn. [XN]
 8. **Kết thúc:** buổi được lưu vào lịch sử, kèm phần trăm hoàn thành và thông tin tiến bộ. [XN]
@@ -58,9 +58,14 @@ Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. *
 
 | Mã | Yêu cầu | Nguồn |
 |---|---|---|
-| YC-01 | Tạo, đặt tên và sửa nhiều buổi tập, mỗi buổi là một danh sách bài có thứ tự | [XN], riêng việc sửa và thứ tự là [ĐX] |
+| YC-01 | Tạo, đặt tên và sửa nhiều buổi tập, mỗi buổi là một danh sách bài có thứ tự | [XN], riêng việc sửa là [ĐX] |
 | YC-02 | Tự chọn buổi sẽ tập và thấy ngay danh sách bài của buổi đó | [XN] |
-| YC-03 | Đặt trước số hiệp, rep hoặc giây, và thời gian nghỉ cho từng bài trong buổi. Người dùng tự nhập, ứng dụng không tự đặt | [ĐX], cần cho phần trăm và đồng hồ |
+| YC-03 | Khi soạn buổi, người dùng tự đặt số hiệp và số rep, hoặc thời gian nếu bài tính theo thời gian, cho từng bài | [XN] |
+| YC-21 | Khi soạn buổi, đặt thêm thời gian nghỉ và mức tạ hoặc dây cho từng bài nếu cần | [ĐX], ghi chú của chủ dự án có thời gian nghỉ cho từng bài |
+| YC-22 | Rep, giây và thời gian nghỉ nhận một số hoặc một khoảng, ví dụ 8–12 | [ĐX], ghi chú của chủ dự án dùng khoảng |
+| YC-23 | Chia bài trong buổi thành nhóm có tên, ví dụ Warm up, Push up, Core | [ĐX], cả ba buổi mẫu đều chia nhóm |
+| YC-24 | Soạn được trên máy tính và iPhone. Ưu tiên trải nghiệm soạn trên máy tính | [XN] |
+| YC-25 | Buổi soạn trên máy tính tự có trên iPhone và ngược lại | [XN], suy ra trực tiếp từ YC-24 |
 | YC-04 | Thư viện bài tập để tra cứu đầy đủ, dùng được cả khi không tập | [XN] |
 
 ### Trong buổi
@@ -73,6 +78,8 @@ Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. *
 | YC-08 | Đồng hồ bài tập cho bài tính theo thời gian, chỉ chạy khi người dùng bấm | [XN] |
 | YC-09 | Hướng dẫn rút gọn: 3D là chính, chỉ kèm vài lưu ý và lỗi quan trọng nhất | [XN] |
 | YC-10 | Xem hướng dẫn rồi quay lại đúng chỗ, không mất dữ liệu đang có | [XN] theo MASTER-PROMPT |
+| YC-26 | Khi xong hiệp, rep hoặc giây và mức tạ được điền sẵn theo lần trước, một chạm là ghi xong, chỉ sửa khi khác | [XN] |
+| YC-27 | Bài tính giây có đếm ngược chuẩn bị trước khi bắt đầu tính, vì phải rời điện thoại trên kệ để vào tư thế | [ĐX] |
 | YC-11 | Sửa hoặc hoàn tác khi lỡ bấm xong hiệp | [ĐX] |
 | YC-12 | Mở lại đúng buổi đang dở nếu ứng dụng bị đóng giữa chừng | [ĐX] |
 | YC-13 | Chữ và số chính đọc được khi điện thoại nằm trên kệ | [ĐX], suy ra từ vị trí điện thoại |
@@ -96,15 +103,15 @@ Tình huống xuyên suốt sẽ là một buổi thật của chủ dự án. *
 
 ## 5. Lịch sử có thể cho biết điều gì [ĐX]
 
-Chủ dự án yêu cầu AI gợi ý phần này. Cột “Cần ghi” cho thấy vì sao M-02 ảnh hưởng nhiều đến phần tiến bộ.
+Chủ dự án yêu cầu AI gợi ý phần này. Cách ghi đã chọn ở YC-26 đủ dữ liệu cho mọi mục dưới đây, trừ dữ liệu nhóm cơ của LS-07.
 
 | Mã | Thông tin | Cần ghi | Đề xuất |
 |---|---|---|---|
 | LS-01 | Lần gần nhất tập buổi này là khi nào | Ngày, tên buổi | Bản đầu |
 | LS-02 | Số buổi theo tuần và tháng, xem trên lịch | Ngày | Bản đầu |
 | LS-03 | Phần trăm hoàn thành từng buổi, bài hay bị bỏ | Hiệp đã xong | Bản đầu |
-| LS-04 | Lần trước làm được bao nhiêu ở từng bài | Rep hoặc giây, mức tạ hoặc dây | Bản đầu, nếu M-02 là B hoặc C |
-| LS-05 | Kết quả tốt nhất của từng bài: nhiều rep nhất, giữ lâu nhất, tạ nặng nhất | Như LS-04 | Bản đầu, nếu M-02 là B hoặc C |
+| LS-04 | Lần trước làm được bao nhiêu ở từng bài | Rep hoặc giây, mức tạ hoặc dây | Bản đầu |
+| LS-05 | Kết quả tốt nhất của từng bài: nhiều rep nhất, giữ lâu nhất, tạ nặng nhất | Như LS-04 | Bản đầu |
 | LS-06 | Biểu đồ từng bài theo thời gian | Như LS-04 | Để sau |
 | LS-07 | Số hiệp theo nhóm cơ mỗi tuần, cho biết nhóm nào ít được tập | Hiệp đã xong, dữ liệu nhóm cơ | Để sau |
 | LS-08 | Bài đã nhiều buổi không tăng | Như LS-04 | Để sau |
@@ -123,12 +130,17 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | QT-04 | Hết giờ nghỉ chỉ báo hiệu, không tự sang hiệp hay đánh dấu xong | Đồng hồ về 0: báo hiệu, chờ người dùng |
 | QT-05 | Sửa danh sách bài của một buổi không làm đổi lịch sử đã lưu | Bỏ bài A khỏi buổi: các lần tập trước vẫn có bài A |
 | QT-06 | Kết thúc sớm vẫn được lưu với phần trăm thực tế | Dừng ở 50%: lịch sử ghi 50% |
+| QT-07 | Thông số thuộc về bài **trong một buổi**, nên cùng một bài có thể đặt khác nhau ở các buổi | Passive Hang có ở cả ba buổi mẫu, mỗi buổi đặt thời gian riêng |
+| QT-08 | Điền sẵn theo hiệp cùng số thứ tự ở lần gần nhất tập bài đó trong cùng buổi. Nếu chưa có thì lấy từ buổi khác, chưa từng tập thì lấy cận dưới của mục tiêu | Lần trước hiệp 2 được 9 rep: lần này hiệp 2 điền sẵn 9 |
+| QT-09 | Thời gian nghỉ là một khoảng thì báo hiệu ở cả hai mốc | Nghỉ 90–120 giây: báo ở 90 và ở 120 |
+| QT-10 | Bài tính giây đếm lên và báo khi chạm mốc mục tiêu. Nếu bấm dừng trễ thì sửa được số giây | Mục tiêu 5–10 giây, bấm dừng ở 13, sửa còn 10 |
+| QT-11 | Buổi đang tập giữ nguyên danh sách lúc bắt đầu, dù buổi đó vừa được sửa trên máy tính | Thêm bài trên máy tính khi đang tập: lần tập sau mới có |
 
 ## 7. Phạm vi
 
-**Bản đầu [ĐX]:** YC-01 đến YC-20, LS-01 đến LS-05, phục vụ một người trên iPhone. Danh sách bài có 3D là [MỞ M-01].
+**Bản đầu [ĐX]:** YC-01 đến YC-27, LS-01 đến LS-05, phục vụ một người. Máy tính dùng để soạn buổi, tra cứu bài và xem lịch sử. iPhone làm được mọi việc, gồm cả tập. Số bài cần có 3D là [MỞ M-10].
 
-**Để sau [ĐX]:** LS-06 đến LS-08, nhiều người dùng, chia sẻ buổi tập.
+**Để sau [ĐX]:** LS-06 đến LS-08, chế độ tập trên máy tính, nhiều người dùng, chia sẻ buổi tập.
 
 **Loại trừ:**
 
@@ -148,21 +160,27 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | R3 | Đồng hồ có thể không báo đúng lúc khi khóa màn hình hoặc chuyển sang ứng dụng nhạc | YC-07, YC-08 | Thử trên iPhone thật, trước G6 |
 | R4 | Âm báo có thể làm gián đoạn nhạc đang phát | YC-07, YC-08 | Thử trên iPhone thật, trước G6 |
 | R5 | Màn hình tự tắt khi điện thoại nằm trên kệ | YC-13 | Thử trên iPhone thật, trước G6 |
-| R6 | Dữ liệu chỉ nằm trên điện thoại có thể mất khi xóa ứng dụng hoặc đổi máy | YC-19 | Quyết định sau M-03 |
+| R6 | Đồng bộ cần nơi lưu dữ liệu trên mạng và một cách xác nhận đúng người dùng, kéo theo chi phí và bảo mật | YC-25 | So sánh phương án ở G6, theo giới hạn M-09 |
+| R7 | Mất mạng khi đang tập, hoặc sửa cùng một buổi trên hai thiết bị | YC-12, YC-25 | Thử trước G6 |
+| R8 | Nhiều biến thể trong ba buổi mẫu có thể không có sẵn 3D, phải tự dựng | YC-14, YC-17 | Khảo sát nguồn sau G1 |
+| R9 | Ảnh trong ghi chú là của bên thứ ba, chưa rõ quyền sử dụng. Ảnh của Tuck Front Lever và Tuck Back Lever trông như tư thế duỗi thẳng chân, không đúng biến thể tuck | YC-14, YC-18 | Không dùng các ảnh này. Tìm hoặc dựng tài nguyên khác |
+| R10 | Nội dung kỹ thuật trong ghi chú chưa rõ nguồn, nhất là cảnh báo chấn thương | YC-09, YC-16 | Đối chiếu nguồn, đánh dấu phần cần thẩm định |
 
 ## 9. Quyết định còn mở
 
 | Mã | Câu hỏi | Trạng thái |
 |---|---|---|
-| M-01 | Một buổi thật gồm bài nào, mấy hiệp, rep hoặc giây, mức tạ, thời gian nghỉ? Dùng làm tình huống thử và danh sách 3D đầu tiên | Đang hỏi, lượt 2 |
-| M-02 | Khi xong một hiệp thì ghi những gì? | Đang hỏi, lượt 2 |
-| M-03 | Soạn buổi và tập trên thiết bị nào, có cần đồng bộ không? | Đang hỏi, lượt 2 |
-| M-04 | Với chủ dự án, thế nào là tiến bộ? | Hỏi sau M-02 |
-| M-05 | Có bài nào cần ghi riêng bên trái, bên phải không? | Hỏi sau M-01 |
-| M-06 | Có đổi, thêm hoặc bỏ bài ngay trong lúc tập không? | Chưa hỏi |
+| M-01 | Dùng Upper 1 làm tình huống thử? Thông số các bài còn thiếu, và mục “Dumbbell” là bài nào? | Đã có danh sách bài. Đang hỏi phần còn thiếu, lượt 3 |
+| M-02 | Khi xong một hiệp thì ghi những gì? | **Đã trả lời:** B, điền sẵn theo lần trước, chỉ sửa khi khác |
+| M-03 | Soạn buổi và tập trên thiết bị nào? | **Đã trả lời:** B, ưu tiên soạn trên máy tính, iPhone cũng soạn được, tập trên iPhone |
+| M-04 | Với chủ dự án, thế nào là tiến bộ? | Chưa hỏi |
+| M-05 | Bài đổi bên như Archer Pull-ups đếm rep chung hay riêng trái, phải? | Chưa hỏi |
+| M-06 | Có đổi, thêm hoặc bỏ bài ngay trong lúc tập không? | Đang hỏi, lượt 3 |
 | M-07 | Mẫu iPhone và phiên bản iOS | Chưa hỏi |
 | M-08 | Chỗ tập có mạng ổn định không, có cần xem 3D khi mất mạng không? | Chưa hỏi |
 | M-09 | Giới hạn chi phí vận hành và cho tài nguyên 3D | Chưa hỏi |
+| M-10 | Bản đầu cần có 3D cho những bài nào? | Đang hỏi, lượt 3 |
+| M-11 | Có cần tự thêm bài mới và tự sửa hướng dẫn, ghi chú của bài không? | Chưa hỏi |
 
 ## 10. Tiêu chí nghiệm thu [ĐX]
 
@@ -178,10 +196,65 @@ Bản sơ bộ. Số liệu sẽ được thay bằng buổi thật sau M-01.
 | NT-06 | 3D không tải được | Mở hướng dẫn trong buổi | Có hình tĩnh, lưu ý chữ, nút thử lại, vẫn tập tiếp được | YC-18 |
 | NT-07 | Buổi đang dở | Đóng hẳn ứng dụng rồi mở lại | Tiếp tục được đúng chỗ đang dở | YC-12 |
 | NT-08 | Đã xong 7/14 hiệp | Kết thúc buổi | Lịch sử có buổi đó với 50% | YC-05, YC-19 |
+| NT-10 | Đã soạn một buổi trên máy tính, iPhone có mạng | Mở ứng dụng trên iPhone | Thấy buổi đó với đúng bài, thứ tự và thông số | YC-03, YC-25 |
+| NT-11 | Lần trước hiệp 2 của một bài là 9 rep với 8 kg | Đến hiệp 2 của bài đó và bấm xong, không sửa gì | Ghi 9 rep, 8 kg chỉ với một chạm | YC-26 |
+| NT-12 | Bài tính giây, điện thoại trên kệ | Bấm bắt đầu | Có đếm ngược chuẩn bị rồi mới tính giây | YC-08, YC-27 |
 | NT-09 | Lỡ bấm xong một hiệp | Hoàn tác | Số hiệp và phần trăm trở về trước đó | YC-11 |
+
+## Phụ lục A — Buổi tập mẫu
+
+Chép từ ghi chú chủ dự án gửi ngày 2026-12-28. Đây là **dữ liệu mẫu** để thiết kế và thử, không phải giáo án cài sẵn trong ứng dụng. Lịch chia theo ngày trong tuần không được chép vì ứng dụng không đặt lịch thay người dùng. Dấu “—” là ghi chú chưa có thông số.
+
+### Upper 1 (đề xuất làm tình huống thử)
+
+| Nhóm | Bài | Hiệp | Mục tiêu | Nghỉ | Ghi chú |
+|---|---|---|---|---|---|
+| Warm up | Skin The Cat | 4 | 3–5 rep | 90–120 giây | |
+| Warm up | Dumbbell | — | — | — | Chưa rõ là bài nào |
+| Push up | Pike Push-ups | 4 | 8–12 rep | 90 giây | |
+| Push up | Tricep extension | — | — | — | Chưa rõ dụng cụ |
+| Pull up | Weighted Pull-ups | — | — | — | Có đeo tạ |
+| Pull up | Archer Pull-ups | — | — | — | Bài đổi bên |
+| Core | L-Sit Dips, xà kép | — | — | — | |
+| Core | Treo người thụ động (Passive Hang) | — | — | — | Bài tính giây |
+
+### Upper 2
+
+| Nhóm | Bài | Hiệp | Mục tiêu | Nghỉ | Ghi chú |
+|---|---|---|---|---|---|
+| Warm up | Tuck Front Lever Hold | 4–5 | giữ 5–10 giây | 90–120 giây | |
+| Warm up | Push up normal | — | — | — | Có thể là “Warm-up push up”: 2 hiệp, 10–15 rep, nghỉ 60 giây. Cần xác nhận |
+| Dumbbell | Lateral raise | — | — | — | |
+| Dumbbell | Bench press | — | — | — | |
+| Dumbbell | Frontal raise | — | — | — | |
+| Rings | Tricep Extensions | — | — | — | |
+| Rings | Ring Dips | — | — | — | |
+| Core | Hanging L-sit Flutter Kicks | — | — | — | |
+| Core | Treo người thụ động (Passive Hang) | — | — | — | |
+
+### Upper 3
+
+| Nhóm | Bài | Hiệp | Mục tiêu | Nghỉ | Ghi chú |
+|---|---|---|---|---|---|
+| Warm up | Tuck Back Lever Hold | 4 | giữ 5–10 giây | 90–120 giây | |
+| Warm up | Pull up normal | — | — | — | |
+| Push up: nặng | Pseudo push up | — | — | — | |
+| Xà kép | Weighted Dips | — | — | — | |
+| Xà kép | Tuck Planche Hold | — | — | — | |
+| Xà kép | Dip Bar Leg Raises | — | — | — | |
+| Kéo xô | Chưa ghi tên bài | 3 | — | — | Cần xác nhận |
+| Core | Ring Ab Rollout | — | — | — | |
+| Core | Treo người thụ động (Passive Hang) | — | — | — | |
+
+Ba buổi có 22 bài khác nhau đã rõ tên và 2 mục chưa rõ là bài nào. Ghi chú còn có Diamond push up và Explosive push up, chưa nằm trong buổi nào ở trên.
+
+### Cấu trúc hướng dẫn chủ dự án đang dùng
+
+Chỉ số, nhóm cơ mục tiêu, chuẩn bị, chuyển động và nhịp thở, cảm nhận cơ, lỗi sai và cách sửa, hình minh họa. **[ĐX]** Dùng cấu trúc này cho bản tra cứu đầy đủ. Trong buổi tập chỉ giữ 3D, nhóm cơ, vùng cần cẩn thận và một đến hai lỗi quan trọng nhất.
 
 ## Lịch sử phiên bản
 
 | Phiên bản | Ngày | Thay đổi |
 |---|---|---|
 | v0.1 | 2026-12-28 | Bản nháp đầu từ câu trả lời khảo sát lượt 1 |
+| v0.2 | 2026-12-28 | Thêm câu trả lời lượt 2: M-02, M-03, buổi tập mẫu. Thêm YC-21 đến YC-27, QT-07 đến QT-11, NT-10 đến NT-12, rủi ro R7 đến R10. Sửa R6 |
