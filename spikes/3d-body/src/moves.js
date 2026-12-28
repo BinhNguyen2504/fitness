@@ -1,0 +1,41 @@
+// Tư thế mốc tự soạn. Đơn vị mét và độ, y hướng lên, z hướng trước mặt. Tay và chân ghi cho bên trái, bên phải tự đối xứng.
+// Nhịp chỉ để minh họa. Nội dung kỹ thuật chờ người có chuyên môn xem.
+const overhead = { fingers: [0, 1, .12], palm: [0, 0, 1], curl: 78 };
+export const MOVES = {
+  'weighted-pull-up': {
+    name: 'Weighted Pull-ups', bar: 2.25, belt: true, view: { yaw: 205, pitch: 4, dist: 5.5, y: 1.28 },
+    prime: ['latissimus_dorsi', 'brachialis'], assist: ['long_head_of_biceps_brachii', 'short_head_of_biceps_brachii', 'brachioradialis', 'teres_major', 'rhomboid', 'ascending_part_of_trapezius', 'scapular_spinal_part_of_deltoid'],
+    care: ['arm_L', 'arm_R', 'ulna_L', 'ulna_R'],
+    phases: [['Treo, ép vai xuống', .7], ['Kéo lên', 1.3], ['Cằm qua xà', .5], ['Hạ có kiểm soát', 2]],
+    keys: [
+      { pelvis: [0, .818, -.005], tilt: [4, 0, 0], thoracic: [0, 0, 0], neck: [-6, 0, 0], arms: { hand: [.3, 2.25, 0], pole: [1, 0, .25], shoulder: [26, 4, 30], ...overhead }, legs: { hip: [6, 2, 0], knee: 14, point: 32 } },
+      { pelvis: [0, .85, -.01], tilt: [3, 0, 0], thoracic: [-4, 0, 0], neck: [-8, 0, 0], arms: { hand: [.3, 2.25, 0], pole: [1, -.1, .25], shoulder: [14, 2, 24], ...overhead }, legs: { hip: [7, 2, 0], knee: 16, point: 32 } },
+      { pelvis: [0, 1.23, -.09], tilt: [8, 0, 0], thoracic: [-10, 0, 0], neck: [-6, 0, 0], arms: { hand: [.3, 2.25, 0], pole: [1, -.7, .15], shoulder: [4, -3, 12], ...overhead }, legs: { hip: [9, 3, 0], knee: 24, point: 32 } },
+      { pelvis: [0, 1.565, -.13], tilt: [10, 0, 0], thoracic: [-14, 0, 0], neck: [0, 0, 0], arms: { hand: [.3, 2.25, 0], pole: [.7, -1, -.1], shoulder: [-4, -10, 0], ...overhead }, legs: { hip: [11, 3, 0], knee: 30, point: 32 } },
+    ],
+    // vị trí trên dãy mốc theo từng giai đoạn
+    track: [[0, 1], [1, 3], [3, 3], [3, 0]],
+  },
+  'archer-pull-up': {
+    name: 'Archer Pull-ups', bar: 2.25, view: { yaw: 200, pitch: 4, dist: 5.5, y: 1.28, wide: .8 },
+    prime: ['latissimus_dorsi_muscle_L', 'brachialis_muscle_L'], assist: ['long_head_of_biceps_brachii_L', 'short_head_of_biceps_brachii_L', 'brachioradialis_muscle_L', 'teres_major_muscle_L', 'rhomboid', 'ascending_part_of_trapezius', 'latissimus_dorsi_muscle_R'],
+    care: ['arm_L', 'ulna_L', 'arm_R', 'ulna_R'],
+    phases: [['Treo, hai tay rộng', .8], ['Kéo về một bên', 1.5], ['Cằm qua tay kéo', .5], ['Hạ có kiểm soát', 2.2]],
+    keys: [
+      { pelvis: [0, .9, 0], tilt: [3, 0, 0], thoracic: [0, 0, 0], neck: [-6, 0, 0], arms: { hand: [.5, 2.25, 0], pole: [1, -.2, .2], shoulder: [22, 2, 24], ...overhead }, legs: { hip: [6, 1, 0], knee: 14, point: 32 } },
+      { pelvis: [.17, 1.2, -.06], tilt: [6, 0, -3], thoracic: [-6, 0, -3], neck: [-4, 0, 0], arms: { hand: [.5, 2.25, 0], pole: [1, -.5, .1], shoulder: [8, -2, 14], ...overhead }, armR: { pole: [1, -.6, 0], shoulder: [14, 0, 14] }, legs: { hip: [8, 1, 0], knee: 20, point: 32 } },
+      { pelvis: [.3, 1.5, -.1], tilt: [8, 0, -5], thoracic: [-10, 0, -4], neck: [0, 12, 0], arms: { hand: [.5, 2.25, 0], pole: [.8, -1, -.1], shoulder: [-3, -8, 2], ...overhead }, armR: { pole: [1, -1, 0], shoulder: [6, -4, 4], palm: [0, 0, 1], fingers: [-.7, .7, .1] }, legs: { hip: [10, 1, 0], knee: 26, point: 32 } },
+    ],
+    track: [[0, 0], [0, 2], [2, 2], [2, 0]],
+  },
+  'passive-hang': {
+    name: 'Passive Hang', bar: 2.25, view: { yaw: 200, pitch: 4, dist: 5.5, y: 1.28 },
+    prime: ['flexor_digitorum_profundus', 'humero_ulnar_head_of_flexor', 'radial_head_of_flexor', 'flexor_carpi', 'humeral_head_of_flexor'], assist: ['latissimus_dorsi', 'teres_major'], care: ['arm_L', 'arm_R'],
+    phases: [['Thả lỏng, thở đều', 4]],
+    keys: [
+      { pelvis: [0, .775, 0], tilt: [2, 0, 0], thoracic: [0, 0, 0], neck: [-2, 0, 0], arms: { hand: [.24, 2.25, 0], pole: [1, 0, .2], shoulder: [32, 3, 34], ...overhead }, legs: { hip: [3, 1, 0], knee: 6, point: 34 } },
+      { pelvis: [0, .782, 0], tilt: [2, 0, 0], thoracic: [-2, 0, 0], neck: [-3, 0, 0], arms: { hand: [.24, 2.25, 0], pole: [1, 0, .2], shoulder: [31, 3, 34], ...overhead }, legs: { hip: [4, 1, 0], knee: 8, point: 34 } },
+    ],
+    track: [[0, 1]], swing: true,
+  },
+};

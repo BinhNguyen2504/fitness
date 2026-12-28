@@ -1,0 +1,9 @@
+// node tools/sheet.mjs <mã bài> <ảnh ra> : bảng ảnh các tư thế để soát động tác
+import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { build } from 'esbuild';
+const { chromium } = createRequire(import.meta.url)('playwright'), here = path.resolve(import.meta.dirname, '..'), [id, out, fs_ = '0,.15,.3,.44,.53,.8', ys = '205,90,20'] = process.argv.slice(2);
+const js = (await build({ entryPoints: [here + '/src/sheet.js'], bundle: true, write: false, format: 'iife' })).outputFiles[0].contents;
+const css = 'body{margin:0;display:grid;grid-template-columns:repeat(6,220px);background:#000}.c{position:relative;height:330px;overflow:hidden}.care-mark{position:absolute;left:0;top:0;width:26px;height:26px;border:2px dashed #8fd6ff;border-radius:50%;z-index:2}';
+const srv = http.createServer((q, r) => { if (q.url === '/body-lite.glb') return fs.createReadStream(here + '/body-lite.glb').pipe(r); r.setHeader('content-type', q.url === '/a.js' ? 'text/javascript' : 'text/html'); r.end(q.url === '/a.js' ? js : `<!doctype html><meta charset=utf-8><style>${css}</style><body><script src=/a.js></script>`); }).listen(0, '127.0.0.1');
+await new Promise((r) => srv.once('listening', r)); const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1320, height: 990 } });
+p.on('console', (m) => /ReadPixels/.test(m.text()) || console.log(m.text())); p.on('pageerror', (e) => console.log(String(e)));
+await p.goto(`http://127.0.0.1:${srv.address().port}/`); console.log(JSON.stringify(await p.evaluate(([i, f, y]) => window.go(i, f, y), [id, fs_.split(',').map(Number), ys.split(',').map(Number)]))); await p.screenshot({ path: out }); await b.close(); srv.close();

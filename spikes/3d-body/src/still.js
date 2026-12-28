@@ -1,0 +1,1 @@
+import { MOVES } from './moves.js'; import { createStage } from './stage.js'; window.go = async (id, o) => { const d = document.getElementById('c'), m = MOVES[id]; const s = await createStage(d, { ...m, view: { ...m.view, ...o.view } }, { url: '/body-lite.glb', playing: false }); await new Promise((r) => setTimeout(r, 80)); s.set({ care: o.care !== false }); s.seek(o.f); };
