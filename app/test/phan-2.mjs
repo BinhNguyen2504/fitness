@@ -231,10 +231,19 @@ return d;
     // buổi vừa hết ở cửa sổ khác thì tải lại ở S04 về thẳng S01, không để lại mục thừa
     await begin(d, 'Upper 2'); await d.tap('Hướng dẫn'); const w = await two(d); w.b(); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); w.a(); await refresh(d); await d.has('main', 'Hôm nay tập gì?'); assert.deepEqual(await spot(d), ['home', 0]); return d;
   });
+  t('G7-2-04 L-Sit Dips: S03, S04 và nhãn 3D nói cùng một điều, nhìn ngang thì vai còn cao hơn khuỷu ở cả đầu và đáy', async () => {
+    const d = await on({ docs: BASE, gl3d: true }), depth = /ngang (khớp )?khuỷu/i; await begin(d, 'Upper 1'); await go(d, 'L-Sit'); await d.has('.cue', 'Chân giữ ngang Hạ có kiểm soát'); assert.doesNotMatch(await d.text('.pan'), depth);
+    await d.tap('Hướng dẫn'); await d.see3d(); await d.has('.gdr', 'Hạ quá sâu Dừng khi còn kiểm soát được'); await d.has('.gdr', 'Hạ người có kiểm soát tới điểm dừng, hít vào. Đẩy lên thẳng tay, thở ra.'); await d.has('.gdr', 'Nội dung chưa được người có chuyên môn thẩm định'); assert.doesNotMatch(await d.text('.gd'), depth);
+    const seen = new Set(); for (let k = 0; k < 100; k++) { seen.add(await d.text('.phase')); await d.pass(50); } assert.deepEqual([...seen].sort(), ['Chống thẳng tay', 'Hạ người', 'Điểm dừng', 'Đẩy lên'].sort());
+    // Từ góc đầu 32 độ xoay bốn lần 15 độ là nhìn ngang người. Vòng khoanh theo thứ tự vai trái, vai phải, khuỷu trái, khuỷu phải
+    await d.page.locator('.host').focus(); for (let k = 0; k < 4; k++) await d.page.locator('.host').press('ArrowRight');
+    const up = async (f) => { await freeze(d, f); const p = await spots(d); assert.equal(p.length, 4); const v = [p[2][1] - p[0][1], p[3][1] - p[1][1]]; if (process.env.SHOT) await d.page.screenshot({ path: `${process.env.SHOT}/${f}.png`, clip: await slot(d) }); await d.tap('Phát', 0); return v; };
+    const top = await up('Chống thẳng tay'), low = await up('Điểm dừng'); for (const k of [0, 1]) { assert.ok(low[k] > 25, `đáy: ${low}`); assert.ok(top[k] > low[k] + 15, `đầu ${top}, đáy ${low}`); } return d;
+  });
   t('G7-2 khung 3D: L-Sit Dips thấy trọn người ở đầu và đáy, Pike và Tricep không bị cắt', async () => {
     const d = await on({ docs: BASE, gl3d: true });
     /** Khoảng trống từ mép khung tới thân người. Xương, cơ sáng hơn vòng sàn và cột xà nhiều nên lọc theo độ sáng và bề dày. */
     const gap = async () => { const b = await slot(d), png = (await d.page.screenshot({ clip: b })).toString('base64'); return d.page.evaluate(async (x) => { const i = new Image(); i.src = URL.createObjectURL(new Blob([Uint8Array.from(atob(x), (c) => c.charCodeAt(0))])); await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const p = g.getImageData(0, 0, i.width, i.height).data, on = (x, y) => { const k = (y * i.width + x) * 4; return p[k] + p[k + 1] + p[k + 2] > 210; }; let l = i.width, r = 0; for (let y = 3; y < i.height - 3; y++) for (let x = 3; x < i.width - 3; x++) if (on(x, y) && on(x - 3, y) && on(x + 3, y) && on(x, y - 3) && on(x, y + 3)) { l = Math.min(l, x); r = Math.max(r, x); } return [l, i.width - r]; }, png); };
-    for (const [n, phases] of [['L-Sit', ['Chống thẳng tay', 'Vai ngang khuỷu']], ['Pike', ['Hông cao, tay thẳng', 'Gần chạm sàn']], ['Tricep', ['Người thẳng, tay thẳng', 'Dừng']]]) { await lib(d, n); await d.see3d(); for (const f of phases) { await freeze(d, f); const g = await gap(); assert.ok(g[0] > 8 && g[1] > 8, `${n}, ${f}: ${g}`); await d.tap('Phát', 0); } await d.tap('Quay lại'); } return d;
+    for (const [n, phases] of [['L-Sit', ['Chống thẳng tay', 'Điểm dừng']], ['Pike', ['Hông cao, tay thẳng', 'Gần chạm sàn']], ['Tricep', ['Người thẳng, tay thẳng', 'Dừng']]]) { await lib(d, n); await d.see3d(); for (const f of phases) { await freeze(d, f); const g = await gap(); assert.ok(g[0] > 8 && g[1] > 8, `${n}, ${f}: ${g}`); await d.tap('Phát', 0); } await d.tap('Quay lại'); } return d;
   });
 }

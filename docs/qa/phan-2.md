@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.1, sửa theo [review vòng 1](../reviews/G7-2-v1.0-r1-5172643c9b22.md) |
-| Trạng thái | **Chờ review vòng 2** |
+| Phiên bản | v1.2, sửa theo [review vòng 2](../reviews/G7-2-v1.1-r2-05fc0f133b91.md), [vòng 1](../reviews/G7-2-v1.0-r1-5172643c9b22.md) |
+| Trạng thái | **Chờ review vòng 3** |
 | Ngày | 2026-12-29 |
 | Căn cứ | [D06B mục 2 và 3](../06-delivery-plan.md#2-các-phần), [D06A v1.5](../06-architecture.md), [D05 v1.4](../screens/README.md): [S03](../screens/S03-dang-tap.md), [S04](../screens/S04-huong-dan.md), [S05](../screens/S05-thu-vien.md) |
 | Mã | [app/](../../app/README.md), bản 0.2.0 |
@@ -21,17 +21,43 @@ Linux, Node 22.24, Chromium của Playwright, trên bản dựng thật qua HTTP
 
 | Việc | Lệnh trong `app/` | Kết quả |
 |---|---|---|
-| Quy tắc | `npm test` | 22/22. Hai ca mới đo tư thế trên khung xương thật của mô hình |
+| Quy tắc | `npm test` | 24/24. Bốn ca đo tư thế trên khung xương thật của mô hình |
 | Trộn dữ liệu, tệp sao lưu | `npm test` | 30/30 |
 | **17 ca nghiệm thu của phần 2** | `npm run test:e2e` | 17/17 |
 | Ca bổ sung của phần 2, tên bắt đầu bằng `Thêm P2` | Như trên | 18/18 |
-| Hồi quy của review vòng 1, tên bắt đầu bằng `G7-2` | Như trên | 10/10 |
+| Hồi quy của review vòng 1 và 2, tên bắt đầu bằng `G7-2` | Như trên | 11/11 |
 | Chạy lại phần 1: 36 ca nghiệm thu, 22 bổ sung, 34 hồi quy | Như trên | 92/92 |
 | Thư viện, kiểu dữ liệu, dựng | `npm run build`, `npm run build:thu` | Đạt |
 
-Lượt trọn bộ cuối: **137/137 trên bản cuối**, một lượt. Mã v1.0 chạy lại trên máy này được 126/127: ca Weighted Pull-ups lúc cằm qua xà trôi sang giai đoạn sau trước khi chạm Tạm dừng, đã sửa cách đo.
+Lượt trọn bộ cuối: **138/138 trên mã v1.2**, một lượt, 561 giây. Mã v1.0 chạy lại trên máy này được 126/127: ca Weighted Pull-ups lúc cằm qua xà trôi sang giai đoạn sau trước khi chạm Tạm dừng, đã sửa cách đo.
 
 Phần lớn ca của phần 1 chạy khi tắt WebGL, nên cũng chứng minh cả buổi tập dùng được khi không có 3D. Ca có `gl3d` thì vẽ thật. Góc nhìn đọc từ vị trí vòng khoanh, màu đọc từ ảnh chụp, sản phẩm không có cửa riêng cho kiểm thử.
+
+### Sửa theo review vòng 2
+
+**G7-2-04, P1, L-Sit Dips.** Phát hiện đúng. Ba ca viết trước khi sửa đều hỏng trên mã v1.1. Chỉ đổi lời, tư thế và ảnh dự phòng giữ nguyên.
+
+| Chỗ | v1.1 | v1.2 |
+|---|---|---|
+| Lưu ý ở S03 | Hạ tới vai ngang khuỷu | Hạ có kiểm soát |
+| Cách sửa lỗi “Hạ quá sâu” ở S04 | Dừng khi vai ngang khuỷu | Dừng khi còn kiểm soát được |
+| Chuyển động ở S04 | Hạ người tới khi vai ngang khuỷu | Hạ người có kiểm soát tới điểm dừng |
+| Nhãn giai đoạn 3D | Vai ngang khuỷu | Điểm dừng |
+
+Đo trên khung xương thật. Đây là số đo của hình, không phải chỉ định độ sâu khi tập:
+
+| | Đầu | Đáy |
+|---|---|---|
+| Khớp vai cao hơn khớp khuỷu, bên trái và bên phải | 324 mm, 324 mm | 195 mm, 195 mm |
+| Góc khuỷu, bên trái và bên phải | 176°, 176° | 86°, 86° |
+
+- **Ca mới trong `npm test`:** khóa đúng lời ở ba nơi, đo hai bên ở 101 điểm nên hình bị hạ sâu thêm hoặc nông đi 5 mm là hỏng. Ca thứ hai xét cả sáu bài có 3D: bài nào ghi “ngang khuỷu” thì vai của hình phải ngang khuỷu thật.
+- **Ca mới trên trình duyệt:** đọc lưu ý ở S03, hướng dẫn và đủ bốn nhãn ở S04, xoay sang nhìn ngang rồi đo vòng khoanh vai và khuỷu hai bên ở đầu và đáy.
+- **Phá thử:** trả lại từng câu cũ, hạ sâu 6 cm, nâng 4 cm, nghiêng một bên. Cả bảy chỗ đều có ca hỏng.
+- Cảnh báo “Nội dung chưa được người có chuyên môn thẩm định” (O-03) giữ nguyên.
+- **Ngoài phạm vi, chưa sửa:** Ring Dips và Weighted Dips còn ghi “vai ngang khuỷu”. Hai bài này chưa có 3D nên không mâu thuẫn với hình nào. Nếu sau này có 3D thì ca thứ hai sẽ bắt. Bản thử G4 đã duyệt cũng còn câu cũ.
+
+![L-Sit Dips v1.2: nhìn ngang ở đầu và đáy, S03, S04](phan-2/l-sit-dips-v1.2.webp)
 
 ### Sửa theo review vòng 1
 
@@ -63,7 +89,7 @@ Pike đo trên khung xương, từ đỉnh tới đáy. Đây là số đo của
 - **Khung L-Sit Dips:** đã nới, thấy trọn hai bàn chân ở đầu và đáy. Có ca đo khoảng trống hai mép.
 - **Ca 39 và 40 giây:** đồng hồ đứng yên trong lúc tìm và chạm Dừng. Ca Weighted Pull-ups lúc cằm qua xà cũng sửa cùng cách, vì đã hỏng một lần khi máy bận.
 - **Câu chữ:** bỏ “chịu lực lớn nhất” ở Tricep extension và “dễ gây kẹt khớp” ở Dang vai. Hai câu mới vẫn chưa được thẩm định.
-- **Chưa sửa, Claude đo thấy:** L-Sit Dips ở nhãn “Vai ngang khuỷu” thì khớp vai còn cao hơn khuỷu khoảng 20 cm, khuỷu 86°, tức là hình dừng sớm hơn lời. Hạ sâu thêm hay đổi nhãn là quyết định về độ sâu an toàn, nên Claude không tự chọn. Cần Codex hoặc người có chuyên môn.
+- **L-Sit Dips, Claude đo thấy ở v1.1:** hình dừng sớm hơn lời. Codex xác nhận là G7-2-04, đã sửa ở v1.2, xem trên.
 - **Chưa sửa:** bàn tay phải của Archer hụt khoảng 104 mm ở đỉnh. Cần quyết định tay trượt dọc xà hay xoay cổ tay, nên chờ cùng O-03. Thang xám giữ nguyên theo review.
 
 ### Lỗi tìm thấy khi tự rà ở v1.0, đã sửa
@@ -78,6 +104,8 @@ Pike đo trên khung xương, từ đỉnh tới đáy. Đây là số đo của
 **Ca Passive Hang không ổn định** mà Codex nêu ở [review G7-1 v1.2](../reviews/G7-1-v1.2-r3-fc4020cff281.md): nay tính giờ Dừng từ đúng lúc chạm Bắt đầu, thử riêng 39 và 40 giây, đối chiếu cả thông báo, hiệp của cửa sổ kia và cài đặt sau khi mở lại.
 
 ### Phá thử
+
+**v1.2:** bảy chỗ của G7-2-04, xem trên.
 
 **v1.1:** bỏ hoặc làm sai 14 chỗ vừa sửa, chỗ nào cũng có ca hỏng.
 
@@ -109,6 +137,8 @@ Thang xám, 3D lỗi ở S03 và S04, máy 375×667, chữ 23 px, nằm ngang 84
 ![Các trạng thái và cỡ khác](phan-2/khac.webp)
 
 ## 4. Khác đặc tả hoặc mockup
+
+**Mới ở v1.2:** lời của L-Sit Dips khác bản thử G4 ở bốn chỗ nêu tại mục 2.
 
 **Mới ở v1.1:**
 

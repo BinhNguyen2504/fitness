@@ -15,13 +15,13 @@
   "move": "l-sit-dip",
   "cue": [
     "Chân giữ ngang",
-    "Hạ tới vai ngang khuỷu"
+    "Hạ có kiểm soát"
   ],
   "guide": {
     "errors": [
       [
         "Hạ quá sâu",
-        "Dừng khi vai ngang khuỷu"
+        "Dừng khi còn kiểm soát được"
       ],
       [
         "Chân rơi xuống",
@@ -33,7 +33,7 @@
     "prime": "Ngực, tay sau",
     "assist": "Vai trước, bụng",
     "setup": "Chống thẳng tay trên xà kép, hai chân duỗi ngang trước mặt.",
-    "motion": "Hạ người tới khi vai ngang khuỷu, hít vào. Đẩy lên thẳng tay, thở ra.",
+    "motion": "Hạ người có kiểm soát tới điểm dừng, hít vào. Đẩy lên thẳng tay, thở ra.",
     "feel": "Ngực và tay sau đẩy, bụng gồng giữ chân."
   }
 }

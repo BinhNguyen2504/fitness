@@ -42,7 +42,7 @@ export const MOVES = {
     name: 'L-Sit Dips', bars: 1.15, view: { yaw: 32, pitch: 6, dist: 3.8, y: 1.42, wide: 1.18 }, // bản thử nhìn gần hơn, bàn chân bị cắt
     prime: ['sternocostal_head_of_pectoralis_major', 'long_head_of_triceps_brachii', 'lateral_head_of_triceps_brachii', 'medial_head_of_triceps_brachii'], assist: ['clavicular_part_of_deltoid', 'rectus_abdominis', 'clavicular_head_of_pectoralis_major'],
     care: ['arm_L', 'arm_R', 'ulna_L', 'ulna_R'],
-    phases: [['Chống thẳng tay', .7], ['Hạ người', 1.8], ['Vai ngang khuỷu', .4], ['Đẩy lên', 1.3]],
+    phases: [['Chống thẳng tay', .7], ['Hạ người', 1.8], ['Điểm dừng', .4], ['Đẩy lên', 1.3]],
     keys: [
       { pelvis: [0, 1.262, -.03], tilt: [-4, 0, 0], thoracic: [8, 0, 0], neck: [-6, 0, 0], arms: { hand: [.28, 1.15, .02], pole: [.35, 0, -1], fingers: [.55, -.6, .5], palm: [-.4, -.9, 0], shoulder: [-4, 4, 0], curl: 55 }, legs: { hip: [84, 2, 0], knee: 4, point: 30 } },
       { pelvis: [0, 1.06, -.1], tilt: [12, 0, 0], thoracic: [10, 0, 0], neck: [-18, 0, 0], arms: { hand: [.28, 1.15, .02], pole: [.35, .1, -1], fingers: [.55, -.6, .5], palm: [-.4, -.9, 0], shoulder: [0, 0, 0], curl: 55 }, legs: { hip: [94, 2, 0], knee: 6, point: 30 } },

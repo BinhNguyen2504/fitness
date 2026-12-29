@@ -160,6 +160,8 @@ test('3D: tệp chép từ spikes/3d-body còn nguyên, moves.js chỉ khác đ�
   const mine = (await import('../src/three/moves.js')).MOVES, old = (await import(at('../../spikes/3d-body/src/moves.js').href)).MOVES as typeof mine;
   // Khung nhìn: thấy đủ đầu ở Weighted Pull-ups, đủ bàn chân ở L-Sit Dips và Tricep extension
   old['weighted-pull-up']!.view.y = 1.84; Object.assign(old['l-sit-dip']!.view, { yaw: 32, dist: 3.8, wide: 1.18 }); Object.assign(old['ring-triceps-extension']!.view, { dist: 3.7, wide: 1.24 });
+  // Nhãn: L-Sit Dips không ghi độ sâu mà hình không có (G7-2-04), tư thế giữ nguyên
+  old['l-sit-dip']!.phases[2]![0] = 'Điểm dừng';
   // Tư thế: chân của Tricep extension, và toàn bộ mốc của Pike Push-ups (G7-2-03). Ca dưới đo tư thế thật
   old['ring-triceps-extension']!.keys.forEach((k, n) => { (k.legs as { foot: number[] }).foot = [[.07, .176, -1.025], [.07, .182, -1.003]][n]!; });
   const { keys, track } = mine['pike-push-up']!; Object.assign(old['pike-push-up']!, { keys, track }); assert.deepEqual(mine, old);
@@ -175,7 +177,7 @@ const body = async () => {
   const low = (l: number[]) => { const v = new T.Vector3(); let y = 9, z = 0; for (const i of l) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); if (v.y < y) { y = v.y; z = v.z; } } return { y, z }; };
   return (id: string, x: number) => {
     const { keys } = MOVES[id]!, k = Math.min(keys.length - 2, Math.floor(x)); rig.apply(mix(keys[k]!, keys[k + 1]!, x - k)); g.scene.updateMatrixWorld(true); mesh.skeleton.update();
-    return { elbow: both((s) => angle(`arm${s}`, `ulna${s}`, `hand${s}`)), knee: both((s) => angle(`thigh${s}`, `leg${s}`, `foot${s}`)), hand: both((s) => rig.pos(`hand${s}`).z), palm: both((s) => rig.pos(`hand${s}`).y), tip: both((s) => rig.pos(`d3${s}`).z), toe: both((s) => rig.pos(`hallux${s}`).z), hip: rig.pos('thigh_L').y, shoulder: rig.pos('arm_L').y, skull: low(skull), foot: low(foot).y };
+    return { elbow: both((s) => angle(`arm${s}`, `ulna${s}`, `hand${s}`)), knee: both((s) => angle(`thigh${s}`, `leg${s}`, `foot${s}`)), hand: both((s) => rig.pos(`hand${s}`).z), palm: both((s) => rig.pos(`hand${s}`).y), tip: both((s) => rig.pos(`d3${s}`).z), toe: both((s) => rig.pos(`hallux${s}`).z), hip: rig.pos('thigh_L').y, shoulder: rig.pos('arm_L').y, above: both((s) => rig.pos(`arm${s}`).y - rig.pos(`ulna${s}`).y), skull: low(skull), foot: low(foot).y };
   };
 };
 
@@ -193,4 +195,24 @@ test('G7-2-03: Pike Push-ups trên khung xương thật. Tay thẳng ở đỉnh
 test('G7-2-03: các nhãn “thẳng” khác cũng đúng với khung xương', async () => {
   const at = await body(); for (const [id, x] of [['l-sit-dip', 0], ['ring-triceps-extension', 0]] as const) for (const e of at(id, x).elbow) assert.ok(e > 165, `${id}: khuỷu ${e}`);
   for (const x of [0, 0.5, 1]) { const p = at('ring-triceps-extension', x); for (const k of p.knee) assert.ok(k > 160, `Tricep: gối ${k}`); assert.ok(p.foot > -0.01, `Tricep: chân ${p.foot}`); }
+});
+
+test('G7-2-04: L-Sit Dips. Lưu ý ở S03, hướng dẫn ở S04 và nhãn 3D không ghi độ sâu mà hình không có, hình không bị hạ sâu thêm', async () => {
+  const at = await body(), { MOVES } = await import('../src/three/moves.js'), m = MOVES['l-sit-dip']!, e = JSON.parse(fs.readFileSync(new URL('../src/exercises/lsit.json', import.meta.url), 'utf8')) as Exercise, g = e.guide!;
+  assert.equal(e.move, 'l-sit-dip'); assert.deepEqual(m.phases.map((p, n) => [p[0], ...m.track[n]!]), [['Chống thẳng tay', 0, 0], ['Hạ người', 0, 1], ['Điểm dừng', 1, 1], ['Đẩy lên', 1, 0]]);
+  assert.deepEqual(e.cue, ['Chân giữ ngang', 'Hạ có kiểm soát']); assert.deepEqual(g.errors[0], ['Hạ quá sâu', 'Dừng khi còn kiểm soát được']); assert.match(g.motion, /^Hạ người có kiểm soát tới điểm dừng, /);
+  // Khớp vai cao hơn khớp khuỷu bao nhiêu mét, từng bên, 101 điểm từ đầu tới đáy
+  let was = at('l-sit-dip', 0).above; for (const v of was) assert.ok(Math.abs(v - 0.324) < 0.005, `đầu: ${was}`);
+  for (let n = 1; n <= 100; n++) { const v = at('l-sit-dip', n / 100).above; assert.ok(Math.abs(v[0]! - v[1]!) < 0.005, `điểm ${n}: hai bên lệch ${v}`); for (const k of [0, 1]) assert.ok(v[k]! <= was[k]! + 0.0005, `điểm ${n}: vai phải hạ dần`); was = v; }
+  for (const v of was) assert.ok(Math.abs(v - 0.195) < 0.005, `đáy: ${was}`);
+});
+
+test('G7-2-04: bài có 3D nào ghi “ngang khuỷu” thì ở điểm thấp nhất, vai của hình phải ngang khuỷu thật', async () => {
+  const at = await body(), { MOVES } = await import('../src/three/moves.js'), dir = new URL('../src/exercises/', import.meta.url); let n = 0;
+  for (const f of fs.readdirSync(dir)) {
+    const e = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8')) as Exercise; if (!e.move) continue; n++;
+    const m = MOVES[e.move]!, words = JSON.stringify([e.cue, e.guide, m.phases]).normalize('NFC'); if (!/ngang (khuỷu|khớp khuỷu|cùi chỏ)/i.test(words)) continue;
+    const end = m.keys.length - 1; let low = [9, 9]; for (let k = 0; k <= 100; k++) { const v = at(e.move, (k / 100) * end).above; if (v[0]! < low[0]!) low = v; } for (const v of low) assert.ok(Math.abs(v) < 0.03, `${e.name}: vai cao hơn khuỷu ${low}`);
+  }
+  assert.equal(n, 6);
 });
