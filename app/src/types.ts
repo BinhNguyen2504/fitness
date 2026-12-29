@@ -35,6 +35,10 @@ export interface Exercise {
   cue: string[];
   guide?: Guide;
   own?: boolean;
+  /** Ảnh của bài tự thêm, mã trong kho ảnh. */
+  pics?: string[];
+  /** Bài có sẵn đã được sửa hướng dẫn. */
+  edited?: boolean;
 }
 
 export interface PlanItem {
@@ -55,6 +59,8 @@ export interface Plan {
   name: string;
   /** Máy sửa lần cuối, dùng cho H01. */
   by: string;
+  /** Mã của máy đó, để biết sửa ở máy này hay ở máy khác cùng loại. */
+  dev?: string;
   /** Giờ tạo, để xếp danh sách ở S01. */
   made: number;
   items: PlanItem[];
@@ -82,6 +88,8 @@ export interface Item extends PlanItem {
   calc: Calc;
   /** Số hiệp gốc trong plan. */
   orig: number;
+  /** Số hiệp của mục này trong plan nếu lưu. Chỉ có khi tự đổi số hiệp hôm nay, không có thì là orig (A2). */
+  want?: number;
   fin: number;
   done: SetLog[];
   /** Mã mục trong plan. */
@@ -128,6 +136,13 @@ export interface Live {
   /** Mã các hiệp từng nằm trong lịch sử. Bỏ chúng là xóa có dấu, không phải bỏ hẳn. */
   kept: string[];
 }
+/** Câu hỏi có lưu thay đổi của một buổi vào plan không, giữ trên máy tới khi trả lời (A3). */
+export interface Question { v: number; plan: string; at: number; base: Plan; mine: Plan }
+/** Bản nháp của S06. base là plan lúc mở ra, null là buổi chưa từng lưu. */
+export interface Sketch { v: number; id: string; base: Plan | null; p: Plan; /** Đã bấm Lưu mà gặp H01. */ asked?: boolean }
+/** Ảnh của bài tự thêm trong kho ảnh. */
+export interface Photo { id: string; type: string; bytes: ArrayBuffer }
+
 /** Hiệp tính giây đang chạy. Không lưu: đóng ứng dụng thì hiệp đó chưa ghi. */
 export interface Run { step: 'count' | 'hold'; at: number; rest: Rest | null }
 

@@ -1,19 +1,21 @@
-// B01 — Danh sách bài. B02 — Sửa kết quả. B01b (đổi bài) và B03 (chọn bài) làm ở phần 3.
-import { useState } from 'react';
+// B01 — Danh sách bài. B01b — Đổi bài hôm nay. B02 — Sửa kết quả. B03 — Chọn bài.
+import { useEffect, useState } from 'react';
 import * as A from '../app.ts';
 import { brief, num, result } from '../fmt.ts';
+import { everyone } from '../library.ts';
+import * as P from '../plans.ts';
 import * as R from '../rules.ts';
-import type { Draft, Live } from '../types.ts';
-import { Full, Sheet, Stepper, Thumb } from './parts.tsx';
+import type { Draft, Exercise, Live } from '../types.ts';
+import { Full, Grab, Sheet, Stepper, Thumb, useDrag } from './parts.tsx';
 
 export function ListSheet({ a }: { a: Live }) {
   return <Sheet kind="list" label="Danh sách bài" onClose={A.closeSheet}>
-    <div className="grip"><h2 className="nm">{a.s.name}</h2><button className="txt" onClick={A.closeSheet}>Đóng</button></div>
+    <div className="grip"><h2 className="nm">{a.s.name}</h2><span className="acts"><button className="txt" onClick={() => P.openSwap()}>Đổi bài</button><button className="txt" onClick={A.closeSheet}>Đóng</button></span></div>
     <p className="q">{R.doneSets(a.s)}/{R.allSets(a.s)} hiệp, {R.doneItems(a.s)}/{R.open(a.s).length} bài, {R.percent(a.s)}%</p>
-    <div className="scr"><Full />{R.inOrder(a.s).map((i) => { const l = R.doneOf(i); return i.closed
-      ? <div key={i.id} className="old"><span className="q">{i.name}, đã thay</span><div className="tiles"><div className="row">{l.map((d, k) => <button key={d.id} className="tile" aria-label={`Sửa hiệp ${k + 1}, đang là ${result(i.calc, d)}`} onClick={() => A.openSheet({ k: 'num', item: i.id, set: d.id })}>{brief(i.calc, d)}</button>)}</div></div></div>
+    <div className="scr"><Full />{R.inOrder(a.s).map((i) => { const l = R.doneOf(i); return i.closed && !l.length ? null : i.closed
+      ? <div key={i.id} className="old"><span className="q">{A.title(i)}, đã thay</span><div className="tiles"><div className="row">{l.map((d, k) => <button key={d.id} className="tile" aria-label={`Sửa hiệp ${k + 1}, đang là ${result(i.calc, d)}`} onClick={() => A.openSheet({ k: 'num', item: i.id, set: d.id })}>{brief(i.calc, d)}</button>)}</div></div></div>
       : <button key={i.id} className={`exr ${i.id === a.cur ? 'cur' : ''} ${R.full(i) ? 'ok' : ''}`} aria-current={i.id === a.cur || undefined} onClick={() => A.openItem(i.id)}>
-        <Thumb ex={i.ex} /><span className="tx"><b>{i.name}</b><span className="mini"><i style={{ width: `${(l.length / i.sets) * 100}%` }} /></span></span><b>{i.skip ? 'Bỏ qua' : `${l.length}/${i.sets}`}</b>
+        <Thumb ex={i.ex} /><span className="tx"><b>{A.title(i)}</b><span className="mini"><i style={{ width: `${(l.length / i.sets) * 100}%` }} /></span></span><b>{i.skip ? 'Bỏ qua' : `${l.length}/${i.sets}`}</b>
       </button>; })}</div>
     <button className="btn wide" onClick={A.finish}>Kết thúc buổi</button>
   </Sheet>;
@@ -26,7 +28,7 @@ export function NumSheet({ s, a, item, set }: { s: A.State; a: Live; item: strin
   const kgs = [0, ...g.kgs], [other, setOther] = useState(some && !kgs.includes(d.kg)), bands = [...new Set([0, ...g.bands, d.band])].sort((x, y) => x - y);
   const chip = (t: string, on: boolean, f: () => void) => <button key={t} className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={f}>{t}</button>;
   return <Sheet kind="num-sheet" label="Sửa kết quả" onClose={A.closeSheet}>
-    <div className="grip"><h2 className="nm">{set ? `Sửa hiệp ${k + 1}, ${i.name}` : `Hiệp ${k + 1}, chưa ghi`}</h2><button className="txt" onClick={A.closeSheet}>Hủy</button></div>
+    <div className="grip"><h2 className="nm">{set ? `Sửa hiệp ${k + 1}, ${A.title(i)}` : `Hiệp ${k + 1}, chưa ghi`}</h2><button className="txt" onClick={A.closeSheet}>Hủy</button></div>
     <div className="scr"><Full />
       <p className="q">{p ? `Lần trước: ${result(i.calc, p)}` : 'Chưa có lần trước.'}</p>
       {!set && by === 'giây' ? null : side
@@ -44,4 +46,40 @@ export function NumSheet({ s, a, item, set }: { s: A.State; a: Live; item: strin
     <button className="go" onClick={() => A.saveNum(d)}>Xong</button>
     <div className="away" />
   </Sheet>;
+}
+
+/** B01b. Xong về thẳng S03. */
+export function SwapSheet({ a, open }: { a: Live; open: string | null }) {
+  const l = R.open(a.s), { box, grab, style } = useDrag((from, to) => P.moveToday(l[from]!.id, to));
+  useEffect(() => { if (open) box.current?.querySelector(`[data-row="${CSS.escape(open)}"]`)?.scrollIntoView({ block: 'nearest' }); }, [open]);
+  return <Sheet kind="list" label="Đổi bài hôm nay" onClose={A.closeSheet}>
+    <div className="grip"><h2 className="nm">Đổi bài hôm nay</h2><button className="txt" onClick={A.closeSheet}>Xong</button></div>
+    <p className="q">Chạm một bài để thay, bỏ qua hoặc đổi số hiệp. Cuối buổi mới hỏi có lưu vào plan không.</p>
+    <div className="scr"><Full /><div ref={box}>{l.map((i, k) => { const n = R.doneOf(i).length, on = open === i.id, full = R.full(i); return <div key={i.id} data-row={i.id} className={`ei ${on ? 'op' : ''}`} style={style(k)}>
+      <div className="eh"><Grab {...grab(k)} /><button className="er1" aria-expanded={on} onClick={() => P.openSwap(on ? null : i.id)}><b>{A.title(i)}</b><b>{i.skip ? 'Bỏ qua' : `${n}/${i.sets}`}</b></button></div>
+      {on ? <div className="flds">
+        {full ? null : <div className="duo"><button className="btn" onClick={() => A.openSheet({ k: 'pick', item: i.id })}>Thay bài</button><button className="btn" onClick={() => P.skip(i.id, !i.skip)}>{i.skip ? 'Không bỏ qua' : 'Bỏ qua'}</button></div>}
+        <div className="fld"><span>Số hiệp hôm nay</span><Stepper field="sets" v={i.sets} label={`số hiệp hôm nay, ${A.title(i)}`} onChange={(v) => P.setsToday(i.id, v)} /></div>
+        <div className="acts"><button className="txt" disabled={!k} onClick={() => P.moveToday(i.id, k - 1)}>Lên</button><button className="txt" disabled={k === l.length - 1} onClick={() => P.moveToday(i.id, k + 1)}>Xuống</button></div>
+      </div> : null}
+    </div>; })}</div></div>
+    <button className="btn wide" onClick={() => A.openSheet({ k: 'pick' })}>Thêm bài</button>
+  </Sheet>;
+}
+
+/** B03, dùng cho buổi đang tập và cho S06. */
+export function PickSheet({ s, title, note, group, hide, has, pick, close }: { s: A.State; title: string; note?: string; group?: string; hide?: string; has: Set<string>; pick: (ex: string) => void; close: () => void }) {
+  const [q, setQ] = useState(''), l = everyone(s.docs).filter((e) => e.id !== hide && R.finds(e.name, q)), near = group ? l.filter((e) => e.group === group) : [], rest = l.filter((e) => !near.includes(e));
+  const row = (e: Exercise) => <button key={e.id} className="exr" onClick={() => pick(e.id)}><Thumb ex={e.id} /><span className="tx"><b>{e.name}</b><span className="q">{[e.own ? 'Bài của tôi' : `${e.gear}${e.move ? ', có 3D' : ''}`, has.has(e.id) ? 'Đã có trong buổi' : ''].filter(Boolean).join('. ')}</span></span></button>;
+  return <Sheet kind="pick" label={title} onClose={close}>
+    <div className="grip"><h2 className="nm">{title}</h2><button className="txt" onClick={close}>Hủy</button></div>
+    {note ? <p className="q">{note}</p> : null}
+    <input className="inp" type="search" enterKeyHint="search" autoComplete="off" autoCorrect="off" spellCheck={false} placeholder="Tìm bài tập" aria-label="Tìm bài tập" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+    <div className="sr" role="status">{l.length} bài</div>
+    <div className="scr">{near.length ? <><h3 className="grp">Cùng nhóm {group!.toLowerCase()}</h3>{near.map(row)}</> : null}{near.length && rest.length ? <h3 className="grp">Bài khác</h3> : null}{rest.map(row)}{l.length ? null : <p className="empty">Không có bài nào khớp.</p>}</div>
+  </Sheet>;
+}
+export function PickToday({ s, a, item }: { s: A.State; a: Live; item?: string }) {
+  const i = item ? R.itemOf(a.s, item) : null, n = i ? R.doneOf(i).length : 0;
+  return <PickSheet s={s} title={i ? `Thay ${A.title(i)}` : 'Thêm bài'} note={i && n ? `Đã làm ${n}/${i.sets} hiệp, phần này vẫn giữ. Bài mới nhận ${i.sets - n} hiệp còn lại.` : undefined} group={i ? A.look(i.ex)?.group : undefined} hide={i?.ex} has={new Set(R.open(a.s).map((x) => x.ex))} pick={(ex) => P.pickToday(ex, item)} close={() => P.openSwap(item ?? null)} />;
 }

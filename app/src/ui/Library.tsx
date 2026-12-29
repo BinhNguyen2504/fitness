@@ -1,6 +1,7 @@
-// S05 — Thư viện. Nút Thêm bài mở S07, làm ở phần 3.
+// S05 — Thư viện.
 import * as A from '../app.ts';
 import { GEAR, GROUPS, everyone, uses } from '../library.ts';
+import { openForm } from '../plans.ts';
 import { finds } from '../rules.ts';
 import { Thumb, Top } from './parts.tsx';
 
@@ -8,7 +9,7 @@ export function Library({ s }: { s: A.State }) {
   const f = s.lib, list = everyone(s.docs).filter((e) => (!f.group || e.group === f.group) && (!f.d3 || e.move) && (!f.gear || uses(e, f.gear)) && finds(e.name, f.q));
   const chip = (t: string, on: boolean, tap: () => void) => <button key={t} className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={tap}>{t}</button>;
   return <main className="pg">
-    <Top left={<h1>Thư viện</h1>} />
+    <Top left={<h1>Thư viện</h1>} right={<button className="txt" onClick={() => openForm(null)}>Thêm bài</button>} />
     <input className="inp" type="search" enterKeyHint="search" autoComplete="off" autoCorrect="off" spellCheck={false} placeholder="Tìm bài tập" aria-label="Tìm bài tập" value={f.q} onChange={(e) => A.setFilter({ q: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
     <div className="chips">
       {GROUPS.map((g) => chip(g, f.group === g, () => A.setFilter({ group: f.group === g ? '' : g })))}

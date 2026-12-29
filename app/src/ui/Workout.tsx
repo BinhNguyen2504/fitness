@@ -20,7 +20,7 @@ const Head = ({ a, bare }: { a: Live; bare?: boolean }) => <>
 
 /** Đếm ngược và đang giữ: chỉ còn vạch tiến độ, một số rất lớn và nút chính. */
 function Holding({ s, a, run }: { s: A.State; a: Live; run: Run }) {
-  const now = A.useNow(), i = R.current(a), n = R.doneOf(i).length, side = i.calc[1] ? `, bên ${a.half ? 'phải' : 'trái'}` : '', name = `${i.name}, hiệp ${n + 1}/${i.sets}${side}`;
+  const now = A.useNow(), i = R.current(a), n = R.doneOf(i).length, side = i.calc[1] ? `, bên ${a.half ? 'phải' : 'trái'}` : '', name = `${A.title(i)}, hiệp ${n + 1}/${i.sets}${side}`;
   if (run.step === 'count') return <main className="tap mid">
     <Head a={a} bare />
     <div className="ctr"><h1 className="nm">Vào tư thế</h1><div className="num giant" role="timer" aria-live="off">{Math.min(s.device.count, Math.max(1, Math.ceil(s.device.count - (now - run.at) / 1000)))}</div><p className="q">{name}</p></div>
@@ -45,11 +45,11 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
 
   let line: ReactNode, main: ReactNode;
   if (logged) {
-    line = over ? <p className="line q">Đã xong tất cả các hiệp của hôm nay.</p> : <button className="btn wide" onClick={A.noRest}>{isFull ? `Không nghỉ, sang ${next.name}` : `Không nghỉ, sang hiệp ${n + 1}`}</button>;
+    line = over ? <p className="line q">Đã xong tất cả các hiệp của hôm nay.</p> : <button className="btn wide" onClick={A.noRest}>{isFull ? `Không nghỉ, sang ${A.title(next)}` : `Không nghỉ, sang hiệp ${n + 1}`}</button>;
     main = over ? <button className="go" onClick={A.finish}>Kết thúc buổi</button> : <button className="go" onClick={A.rest}>Bắt đầu nghỉ</button>;
   } else if (idle) {
     line = <p className="line q">{isFull ? 'Bài này đã đủ hiệp.' : 'Hôm nay bỏ qua bài này.'}</p>;
-    main = over ? <button className="go" onClick={A.finish}>Kết thúc buổi</button> : <button className="go" onClick={() => A.openItem(next.id)}>Sang {next.name}</button>;
+    main = over ? <button className="go" onClick={A.finish}>Kết thúc buổi</button> : <button className="go" onClick={() => A.openItem(next.id)}>Sang {A.title(next)}</button>;
   } else if (by === 'giây') {
     const hold = `Giữ ${range(i.lo, i.hi)} giây`, was = a.half ? `Trái đã giữ ${a.half.l}` : p ? `Lần trước ${brief(i.calc, p)}` : 'Chưa có lần trước', lt = load(i.calc, a.draft);
     line = kind === 'không' ? <p className="line"><b>{hold}</b><span className="q end">{was}</span></p>
@@ -60,13 +60,13 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
     main = <button className="go" onClick={A.done}>Xong hiệp {n + 1}</button>;
   }
   const cue = A.look(i.ex)?.cue ?? [], last = l.at(-1);
-  const justRow = just ? <div className="just"><span>Vừa xong {R.doneOf(just).length}/{just.sets}<br /><b>{nowrap(just.name)}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: just.id, set: a.last!.set })}>Sửa</button><button className="txt" onClick={A.undo}>Hoàn tác</button></div> : null;
+  const justRow = just ? <div className="just"><span>Vừa xong {R.doneOf(just).length}/{just.sets}<br /><b>{nowrap(A.title(just))}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: just.id, set: a.last!.set })}>Sửa</button><button className="txt" onClick={A.undo}>Hoàn tác</button></div> : null;
   return <main className="tap">
     <Head a={a} />
-    <Figure ex={i.ex} name={i.name} />
+    <Figure ex={i.ex} name={A.title(i)} />
     {/* Thứ tự đọc: tên bài, số hiệp, nút chính, rồi phần còn lại. Vị trí nhìn thấy do CSS đặt, nút chính luôn ở đáy. */}
     <section className="pan">
-      <div className="nmr"><h1 className="nm">{just && a.adv ? <span className="q">Tiếp theo </span> : null}{nowrap(i.name)}</h1></div>
+      <div className="nmr"><h1 className="nm">{just && a.adv ? <span className="q">Tiếp theo </span> : null}{nowrap(A.title(i))}</h1></div>
       <div className="bigr">
         {logged ? <div className="num big bd">Xong hiệp {n}<s>/{i.sets}</s></div> : <div className="num big"><small>Hiệp</small> {Math.min(n + 1, i.sets)}<s>/{i.sets}</s></div>}
         {a.rest && !logged ? <RestClock rest={a.rest} /> : null}

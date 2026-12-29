@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { look, retry, useApp, useNow } from '../app.ts';
 import { clock, num } from '../fmt.ts';
 import { picture } from '../library.ts';
+import { usePhoto } from '../photo.ts';
+import { setBox, type Box } from '../plan.ts';
 import { clampTo, readNumber, restState, type Field } from '../rules.ts';
-import type { Rest } from '../types.ts';
+import type { PlanItem, Rest } from '../types.ts';
 
 export const Bar = ({ v }: { v: number }) => <div className="bar" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></div>;
-export const Thumb = ({ ex }: { ex: string }) => { const src = picture(look(ex)?.pic); return src ? <img className="th" alt="" src={src} /> : <span className="th blank" />; };
+export const Thumb = ({ ex }: { ex: string }) => { const e = look(ex), own = usePhoto(e?.pics?.[0]), src = picture(e?.pic) ?? own; return src ? <img className="th" alt="" src={src} /> : <span className="th blank" />; };
 export const Top = ({ left, mid, right }: { left?: ReactNode; mid?: ReactNode; right?: ReactNode }) => <header className="top">{left ?? <i />}{mid ? <b>{mid}</b> : null}{right ?? <i />}</header>;
 
 export function RestClock({ rest }: { rest: Rest }) {
@@ -32,7 +34,7 @@ function useTrap(onEsc: () => void) {
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); esc.current(); return; }
       if (e.key !== 'Tab') return;
-      const l = [...el.querySelectorAll<HTMLElement>('button,input')].filter((x) => x.offsetParent), a = document.activeElement;
+      const l = [...el.querySelectorAll<HTMLElement>('button,input,select,textarea')].filter((x) => x.offsetParent), a = document.activeElement;
       if (!l.length) return;
       if (e.shiftKey && (a === l[0] || a === el)) { e.preventDefault(); l.at(-1)!.focus(); } else if (!e.shiftKey && a === l.at(-1)) { e.preventDefault(); l[0]!.focus(); }
     };
@@ -61,8 +63,8 @@ export function Dialog({ title, text, choices }: { title: string; text: string; 
   const box = useTrap(choices[0]![1]);
   return <>
     <div className="veil over" />
-    <div ref={box} className="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-p" tabIndex={-1}>
-      <h2 className="nm" id="dlg-t">{title}</h2><p id="dlg-p">{text}</p><Full />
+    <div ref={box} className="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby={text ? 'dlg-p' : undefined} tabIndex={-1}>
+      <h2 className="nm" id="dlg-t">{title}</h2>{text ? <p id="dlg-p">{text}</p> : null}<Full />
       {choices.map(([t, f], n) => <button key={t} className={`btn wide ${n ? '' : 'pri'}`} onClick={f}>{t}</button>)}
     </div>
   </>;
@@ -85,3 +87,35 @@ export function Stepper({ field, v, label, unit, step = 1, big, onChange }: { fi
     <button className="sq" aria-label={`Tăng ${label}`} onClick={() => by(step)}>+</button>
   </div>;
 }
+
+/** Một ô số của plan (QC-02). Mỗi lần gõ tính lại từ bản trước khi gõ, nên gõ dở “1” của “150” không kéo đầu kia của khoảng nghỉ xuống 1. */
+export function NumBox({ item, f, put, label }: { item: PlanItem; f: Box; put: (i: PlanItem) => void; label: string }) {
+  const [text, setText] = useState<string | null>(null), was = useRef(item), rest = f === 'r1' || f === 'r2', shown = rest && !item[f] ? 'Không' : num(item[f]);
+  const type = (t: string) => { setText(t); const n = readNumber(t), o = was.current; put(n === null ? (f === 'r1' && !t.trim() ? setBox(o, 'r1', 0) : o) : setBox(o, f, n)); };
+  return <input className={`nb ${text === null && shown === 'Không' ? 'none' : ''}`} inputMode="decimal" autoComplete="off" maxLength={6} aria-label={label} value={text ?? shown}
+    onFocus={(e) => { was.current = item; setText(rest && !item[f] ? '' : num(item[f])); const el = e.currentTarget; requestAnimationFrame(() => { if (document.activeElement === el) el.select(); }); }} onChange={(e) => type(e.target.value)} onBlur={() => setText(null)}
+    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); nextBox(e.currentTarget); } }} />;
+}
+/** Enter ghi số rồi sang ô nhập kế tiếp, như Tab nhưng bỏ qua các nút. Hết ô thì rời ô. */
+export function nextBox(el: HTMLElement) { const l = [...document.querySelectorAll<HTMLElement>('.ed :is(.nb,.inp,select.inp,.grpin)')].filter((x) => x.offsetParent), n = l[l.indexOf(el) + 1]; if (n) n.focus(); else el.blur(); }
+const STEP: Partial<Record<Box, number>> = { kg: 0.5, band: 0.5, r1: 15, r2: 15 };
+export const BoxStep = (p: { item: PlanItem; f: Box; put: (i: PlanItem) => void; label: string }) => { const by = (n: number) => p.put(setBox(p.item, p.f, p.item[p.f] + n * (STEP[p.f] ?? 1))); return <div className="step">
+  <button className="sq" aria-label={`Giảm ${p.label}`} onClick={() => by(-1)}>−</button><NumBox {...p} /><button className="sq" aria-label={`Tăng ${p.label}`} onClick={() => by(1)}>+</button></div>; };
+
+/** Kéo để đổi chỗ. Mỗi dòng có data-row, tay kéo nhận grab(k). Lên và Xuống luôn làm được việc tương tự (QC-11). */
+export function useDrag(move: (from: number, to: number) => void) {
+  const box = useRef<HTMLDivElement>(null), at = useRef<{ y: number; top: number; mids: number[]; h: number; to: number } | null>(null), [d, set] = useState<{ from: number; to: number; dy: number } | null>(null);
+  const top = () => { const s = box.current?.closest<HTMLElement>('.scr'); return s ? s.scrollTop : scrollY; };
+  const grab = (k: number) => ({
+    onPointerDown: (e: PointerEvent<HTMLElement>) => { if (e.button) return; e.preventDefault(); const rows = [...box.current!.querySelectorAll<HTMLElement>('[data-row]')].map((x) => x.getBoundingClientRect()); e.currentTarget.setPointerCapture(e.pointerId); at.current = { y: e.clientY, top: top(), mids: rows.map((x) => x.top + x.height / 2), h: rows[k]!.height, to: k }; set({ from: k, to: k, dy: 0 }); },
+    onPointerMove: (e: PointerEvent<HTMLElement>) => {
+      const a = at.current; if (!a) return; const s = box.current?.closest<HTMLElement>('.scr'), r = s?.getBoundingClientRect(), lo = (r?.top ?? 0) + 70, hi = (r?.bottom ?? innerHeight) - 70, by = e.clientY < lo ? -14 : e.clientY > hi ? 14 : 0; if (by) (s ?? window).scrollBy(0, by); // gần mép thì cuộn theo
+      const dy = e.clientY - a.y + top() - a.top, mid = a.mids[k]! + dy, to = a.mids.filter((m, n) => n !== k && m < mid).length; a.to = to; set({ from: k, to, dy });
+    },
+    onPointerUp: () => { const a = at.current; at.current = null; set(null); if (a && a.to !== k) move(k, a.to); },
+    onPointerCancel: () => { at.current = null; set(null); },
+  });
+  const style = (k: number) => { const a = at.current; if (!d || !a) return undefined; const y = k === d.from ? d.dy : k > d.from && k <= d.to ? -a.h : k < d.from && k >= d.to ? a.h : 0; return { transform: `translateY(${y}px)`, ...(k === d.from ? { zIndex: 2, position: 'relative' as const } : {}) }; };
+  return { box, grab, style };
+}
+export const Grab = (p: ReturnType<ReturnType<typeof useDrag>['grab']>) => <span className="grab" aria-hidden="true" {...p}><i /></span>;

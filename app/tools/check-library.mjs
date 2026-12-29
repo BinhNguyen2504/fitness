@@ -2,6 +2,9 @@
 import fs from 'node:fs';
 import { MOVES } from '../src/three/moves.js';
 const dir = new URL('../src/exercises/', import.meta.url), img = new URL('../src/assets/img/', import.meta.url), err = [], ids = new Set();
+const MAP = JSON.parse(fs.readFileSync(new URL('../src/assets/body-muscles.json', import.meta.url), 'utf8'));
+// Chữ ở mục Nhóm cơ phải tô được trên hình gộp ở S01. Cơ trên gai nằm dưới cơ khác nên không thấy từ ngoài. Cách tách chữ như zones() ở library.ts.
+const seen = new Set([...Object.keys(MAP.front), ...Object.keys(MAP.back), 'cơ trên gai', 'ngực', 'vai']), lost = (s) => s.toLowerCase().split(', ').map((x) => x.replace(/ bên (kéo|kia)$/, '').trim()).filter((x) => !seen.has(x));
 const text = (v) => typeof v === 'string' && v.trim().length > 0;
 for (const f of fs.readdirSync(dir)) {
   const e = JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8')), bad = (m) => err.push(`${f}: ${m}`);
@@ -14,6 +17,7 @@ for (const f of fs.readdirSync(dir)) {
   if (e.move && !(MOVES[e.move] && e.still)) bad('3D phải có chuyển động trong moves.js và ảnh tĩnh cùng tư thế');
   for (const g of e.gear?.split(', ') ?? []) if (!['Xà đơn', 'Xà kép', 'Vòng treo', 'Tạ đơn', 'Đai tạ', 'Không dụng cụ'].some((x) => x.toLowerCase() === g.toLowerCase())) bad(`dụng cụ không có trong bộ lọc: ${g}`);
   if (!['Lưng', 'Vai', 'Ngực', 'Tay', 'Bụng'].includes(e.group)) bad('nhóm không có trong bộ lọc');
+  for (const k of ['prime', 'assist']) if (text(e.guide?.[k])) for (const m of lost(e.guide[k])) bad(`nhóm cơ không có trên hình cơ thể: ${m}`);
   // Mọi bài có sẵn phải có đủ hướng dẫn chữ, kể cả bài chưa có 3D (D01 mục 7).
   if (e.cue?.length !== 2) bad('phải có đúng hai lưu ý'); for (const k of ['care', 'why', 'prime', 'assist', 'setup', 'motion', 'feel']) if (!text(e.guide?.[k])) bad(`thiếu hướng dẫn ${k}`); if (!e.guide?.errors?.length || !e.guide.errors.every((x) => x.length === 2 && x.every(text))) bad('thiếu lỗi cần tránh hoặc cách sửa');
 }

@@ -68,7 +68,11 @@ export async function device(browser, url, { docs = [], opt = PHONE, now = NOW, 
   /** Đóng hẳn trang rồi mở lại, kho trên máy còn nguyên. */
   d.reopen = async (plus = 0) => { const t = await d.page.evaluate(() => Date.now()); await d.page.close(); return d.open(t + plus); };
   d.seed = (list) => d.page.evaluate((l) => new Promise((ok, no) => { const r = indexedDB.open('tap', 1); r.onsuccess = () => { const t = r.result.transaction(['docs'], 'readwrite'); for (const x of l) t.objectStore('docs').put({ deleted: false, base: 0, dirty: true, op: x.id, ...x }, `${x.kind}/${x.id}`); t.oncomplete = () => { r.result.close(); ok(); }; t.onabort = no; }; }), list);
-  d.db = () => d.page.evaluate(() => new Promise((ok) => { const r = indexedDB.open('tap', 1); r.onsuccess = () => { const t = r.result.transaction(['docs', 'local', 'meta']), a = t.objectStore('docs').getAll(), l = t.objectStore('local').get('live'), m = t.objectStore('meta').get('device'); t.oncomplete = () => { r.result.close(); ok({ docs: a.result, live: l.result?.data ?? null, device: m.result }); }; }; }));
+  d.db = () => d.page.evaluate(() => new Promise((ok) => { const r = indexedDB.open('tap', 1); r.onsuccess = () => { const t = r.result.transaction(['docs', 'local', 'meta', 'img']), a = t.objectStore('docs').getAll(), l = t.objectStore('local').getAll(), m = t.objectStore('meta').get('device'), g = t.objectStore('img').getAll(); t.oncomplete = () => { r.result.close(); const { live = null, ...locals } = Object.fromEntries(l.result.map((x) => [x.id, x.data])); ok({ docs: a.result, live, locals, device: m.result, img: g.result.map((x) => ({ id: x.id, type: x.type, bytes: [...new Uint8Array(x.bytes)] })) }); }; }; }));
+  /** Plan đang có trong kho, theo mã. Không có hoặc đã xóa thì undefined. */
+  d.plan = async (id) => (await d.db()).docs.find((x) => x.kind === 'plan' && x.id === id && !x.deleted)?.data;
+  /** Đợi một điều kiện bất đồng bộ. waitForFunction coi lời hứa là đúng ngay nên không dùng được cho việc này. */
+  d.wait = async (f, ms = 5000) => { for (const end = Date.now() + ms; ; ) { if (await d.page.evaluate(f)) return; if (Date.now() > end) throw new Error(`đợi quá ${ms} ms: ${f}`); await new Promise((ok) => setTimeout(ok, 50)); } };
   d.sessions = async () => (await d.db()).docs.filter((x) => x.kind === 'session' && !x.deleted);
   d.pass = (ms) => d.page.clock.runFor(ms); // giờ trôi khi ứng dụng đang mở
   d.sleep = (ms) => d.page.clock.fastForward(ms); // giờ trôi khi máy khóa hoặc ứng dụng ở nền

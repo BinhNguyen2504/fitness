@@ -142,7 +142,7 @@ export default function ({ t, on, begin, reps, go, s, ALL, doneOf, total, one, t
   });
   // Lần mở đầu tải hỏng: bộ tải trước không cài được, trình duyệt bỏ luôn đăng ký. b-tricep là ảnh mà trang đầu không tự tải, nên lượt tải nào cũng là của bộ tải trước
   const LATE = 'Chưa tải xong để tập khi mất mạng', first = async (broken) => { s.hits.length = 0; s.broken = broken; const d = await on({ docs: ALL }); await d.has('main', LATE); return d; };
-  const failed = (d, n = 1) => d.page.waitForFunction(async () => !(await navigator.serviceWorker.getRegistration())).then(() => { assert.ok(s.hits.filter((u) => u.includes('sw.js')).length >= n); });
+  const failed = (d, n = 1) => d.wait(async () => !(await navigator.serviceWorker.getRegistration())).then(() => { assert.ok(s.hits.filter((u) => u.includes('sw.js')).length >= n); });
   const cured = async (d) => { await d.page.waitForFunction((x) => !document.body.innerText.includes(x), LATE); await d.page.waitForFunction(() => navigator.serviceWorker.controller); s.down = true; try { await d.reopen(); await d.has('main', 'Upper 3 9 bài, 26 hiệp'); assert.ok(!(await d.text()).includes(LATE)); } finally { s.down = false; } };
   t('G7-2-07 Lần mở đầu một tệp hỏng một lần: tự tải lại, dòng báo mất, không cần tải lại trang, rồi mất mạng vẫn mở được', async () => {
     try { const d = await first((u) => u.includes('b-tricep')); await failed(d); await d.page.evaluate(() => { window.same = 1; }); s.broken = null; s.hits.length = 0; await d.pass(7000); await d.page.waitForFunction((x) => window.same === 1 && !document.body.innerText.includes(x), LATE);

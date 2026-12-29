@@ -4,29 +4,48 @@ import { useSyncExternalStore } from 'react';
 import { same } from './data/merge.js';
 import { beep, keepAwake, wakeSound } from './device.ts';
 import { clock, result } from './fmt.ts';
-import { exercise } from './library.ts';
+import { exercise, type Word } from './library.ts';
 import { warm } from './model.ts';
+import { samePlan } from './plan.ts';
 import * as R from './rules.ts';
 import { SAMPLE_ID, upper1 } from './sample.ts';
 import * as store from './store.ts';
 import type { Write } from './store.ts';
+import { toPlan } from './today.ts';
 import { DATA_V } from './types.ts';
-import type { Device, Doc, Draft, Live, Past, Plan, Run, Session } from './types.ts';
+import type { Device, Doc, Draft, Item, Live, Past, Plan, Question, Run, Session, Sketch, Load } from './types.ts';
 import * as update from './update.ts';
 
 export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' } | { s: 'lib' }
+  /** S06 và S07. Nội dung đang nhập nằm ở edit và form, không nằm trong lịch sử của trình duyệt. */
+  | { s: 'edit' } | { s: 'form' }
   /** tap: mở từ S03, buổi tập vẫn nằm ngay bên dưới. Giá trị là mã buổi, để mục cũ trong lịch sử không mở nhầm sang buổi khác. */
   | { s: 'guide'; ex: string; tap?: string };
 /** Ô tìm và bộ lọc của S05. Rỗng là không lọc. */
 export interface Filter { q: string; group: string; gear: string; d3: boolean }
 export const NO_FILTER: Filter = { q: '', group: '', gear: '', d3: false };
-export type Sheet = { k: 'list' } | { k: 'num'; item: string; set: string | null };
+/** swap là B01b, open là mục đang mở ra. pick là B03: thay mục item, không có item thì thêm bài. into plan là chọn bài cho S06. */
+export type Sheet = { k: 'list' } | { k: 'num'; item: string; set: string | null } | { k: 'swap'; open: string | null } | { k: 'pick'; item?: string } | { k: 'pick'; into: 'plan' };
+/** S06 đang mở. key là khóa của bản nháp trên máy, base là plan lúc mở, null là buổi mới. */
+export interface Edit { key: string; id: string; base: Plan | null; p: Plan; open: string | null; err: 'name' | 'items' | null }
+/** S07 đang mở. ex là null khi thêm bài mới. */
+export interface Form { ex: string | null; own: boolean; was: FormData; d: FormData; err: { name?: string; pics?: string } }
+export interface FormData { name: string; by: 'rep' | 'giây'; side: boolean; load: Load; group: string; words: Record<Word, string>; pics: string[] }
+/** Hộp thoại về plan và bài tập. h01 lấy hai bản từ bản nháp hoặc câu hỏi có khóa key. */
+export type Dlg = { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; id: string } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
 /** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
 export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
 export interface State {
   boot: 'loading' | 'ok' | 'fail';
   docs: Doc[];
   live: Live | null;
+  /** Bản nháp của S06 và câu hỏi lưu plan, theo khóa trong kho. */
+  locals: Record<string, unknown>;
+  /** Mã của máy này. */
+  me: string;
+  edit: Edit | null;
+  form: Form | null;
+  dlg: Dlg | null;
   run: Run | null;
   device: Device;
   route: Route;
@@ -49,7 +68,7 @@ export interface State {
 }
 export const SAMPLE = import.meta.env.MODE === 'thu';
 
-let S: State = { boot: 'loading', docs: [], live: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, lib: NO_FILTER, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null };
+let S: State = { boot: 'loading', docs: [], live: null, locals: {}, me: '', edit: null, form: null, dlg: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, lib: NO_FILTER, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null };
 const subs = new Set<() => void>();
 const set = (p: Partial<State>) => { S = { ...S, ...p }; for (const f of subs) f(); };
 export const useApp = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => S);
@@ -57,11 +76,13 @@ export const useApp = () => useSyncExternalStore((f) => { subs.add(f); return ()
 // ---------- đọc
 export const look = (ex: string) => exercise(ex, S.docs);
 export const plansOf = (s: State) => s.docs.filter((d): d is Doc<Plan> => d.kind === 'plan' && !d.deleted && (d.data as Plan).v <= DATA_V).sort((a, b) => a.data.made - b.data.made);
+/** Tên hiện theo bài trong thư viện. Bài đã bị xóa thì dùng tên đã chép vào buổi. */
+export const title = (i: Pick<Item, 'ex' | 'name'>) => look(i.ex)?.name ?? i.name;
 export const planOf = (s: State, id: string) => plansOf(s).find((d) => d.id === id)?.data ?? null;
 /** Lịch sử, mới nhất trước. Buổi được mở lại để tập tiếp thì không nằm trong lịch sử. */
 export const pastOf = (s: State): Past[] => s.docs.filter((d): d is Doc<Session> => d.kind === 'session' && !d.deleted && d.id !== s.live?.id && (d.data as Session).v <= DATA_V).map((d) => ({ id: d.id, s: d.data })).sort((a, b) => b.s.start - a.s.start);
 const levels = (k: 'kgs' | 'bands', s: State, none: number[]) => { const v = (s.docs.find((d) => d.kind === 'settings' && !d.deleted)?.data as { f?: Record<string, { v: unknown }> } | undefined)?.f?.[k]?.v; return Array.isArray(v) ? (v as number[]) : none; };
-/** Tạ và dây đang có. Màn hình sửa hai danh sách này làm ở phần 3, trước đó dùng mức mặc định của S12. */
+/** Tạ và dây đang có, sửa ở S12. */
 export const gear = (s: State) => ({ kgs: levels('kgs', s, [3, 8]), bands: levels('bands', s, [10, 30]) });
 
 // ---------- khóa chạm lặp (QC-01) và hàng việc
@@ -76,11 +97,15 @@ const guarded = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => {
 };
 const queued = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => { void later(() => f(...a)); };
 
+/** Câu hỏi lưu plan còn chờ, buổi cũ trước. Plan đã bị xóa thì không hỏi. */
+export const questions = (s: State) => Object.entries(s.locals).filter((x): x is [string, Question] => x[0].startsWith('ask:') && !!planOf(s, (x[1] as Question).plan)).sort((a, b) => a[1].at - b[1].at);
+
+const applyLocals = (l: State['locals'], w: Write[]) => { const ch = w.filter((x) => x.store === 'local' && x.k !== 'live') as { k: string; v?: { data: unknown } }[]; if (!ch.length) return l; const n = { ...l }; for (const { k, v } of ch) if (v) n[k] = v.data; else delete n[k]; return n; };
 const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted }]), docs);
 async function commit(w: Write[], next: Partial<State> = {}) {
   const r = await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
-  if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null }); throw new Clash(); }
-  set({ docs: apply(S.docs, w), unsaved: store.pending() > 0, ...next }); if (r === 'ok') mark();
+  if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null, dlg: null }); throw new Clash(); }
+  set({ docs: apply(S.docs, w), locals: applyLocals(S.locals, w), unsaved: store.pending() > 0, ...next }); if (r === 'ok') mark();
 }
 /** Mã các hiệp cửa sổ này biết chắc đã nằm trong kho. */
 const kept = new Set<string>();
@@ -90,8 +115,8 @@ function unkept() {
   const out = new Map<string, string>();
   for (const v of store.held() as (Live | Session | undefined)[]) {
     const s = v && ('s' in v ? v.s : v); if (!s) continue;
-    for (const i of R.inOrder(s)) for (const x of R.doneOf(i)) if (!kept.has(x.id)) out.set(x.id, `${i.name} ${result(i.calc, x)}`);
-    if ('s' in v! && v.half && (S.unsaved || v.half.l !== S.live?.half?.l)) out.set('half', `${R.current(v).name} trái ${v.half.l} giây`);
+    for (const i of R.inOrder(s)) for (const x of R.doneOf(i)) if (!kept.has(x.id)) out.set(x.id, `${title(i)} ${result(i.calc, x)}`);
+    if ('s' in v! && v.half && (S.unsaved || v.half.l !== S.live?.half?.l)) out.set('half', `${title(R.current(v))} trái ${v.half.l} giây`);
   }
   return [...out.values()];
 }
@@ -111,9 +136,10 @@ const scrolls = new Map<number, number>();
 history.scrollRestoration = 'manual';
 function show(r: Route, y = 0) {
   if (S.route.s === 'tap' && r.s !== 'tap') S = { ...S, run: null }; // hiệp giây đang chạy thì không ghi
-  lock(); set({ route: r, sheet: null, ask: null, ...(r.s === 'done' ? {} : { ended: null }) });
+  lock(); set({ route: r, sheet: null, ask: null, dlg: null, ...(r.s === 'edit' ? {} : { edit: null }), ...(r.s === 'form' ? {} : { form: null }), ...(r.s === 'done' ? {} : { ended: null }) });
   keepAwake((r.s === 'tap' || (r.s === 'guide' && !!r.tap)) && S.device.awake); requestAnimationFrame(() => scrollTo(0, y));
   if (r.s === 'tap') checkOld(); else idle();
+  if (r.s === 'home') checkDraft();
   if (r.s === 'plan' || r.s === 'lib') warm(); // từ hai màn hình này thường sang bài có 3D
 }
 const stamp = (r: Route) => history.replaceState({ r, d: here } satisfies Spot, '');
@@ -125,7 +151,7 @@ const fits = (r: Route) => r.s === 'guide' && !!r.tap && r.tap === S.live?.id &&
 /** Màn hình cần dữ liệu không còn nữa thì về S01, riêng hướng dẫn mở từ S03 thì về S03 nếu còn buổi dở. */
 const valid = (r: Route | undefined): Route => {
   if (r?.s === 'guide' && r.tap && !fits(r)) r = { s: 'tap' };
-  return !r || (r.s === 'tap' && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) ? { s: 'home' } : r;
+  return !r || (r.s === 'tap' && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) || (r.s === 'edit' && !S.edit) || (r.s === 'form' && !S.form) ? { s: 'home' } : r;
 };
 /** Màn hình đang hiện không còn đúng với dữ liệu vừa đọc thì rời đi. Trả về true nếu có rời. */
 const leaveStale = () => { const r = valid(S.route); if (r === S.route) return false; if (r.s === 'tap') history.back(); else home(); return true; };
@@ -136,11 +162,16 @@ const leaveStale = () => { const r = valid(S.route); if (r === S.route) return f
 addEventListener('popstate', (e) => {
   const st = e.state as Spot | null, d = st?.d ?? 0; if (S.boot !== 'ok') { here = d; return; }
   if (d === here) return stamp(S.route); // vừa được đưa về đúng mục của màn hình đang hiện
+  if (d < here && dirty(S)) { history.go(here - d); return set({ dlg: { k: 'discard' }, sheet: null }); } // giống nút Hủy (QC-16)
   const r = valid(st?.r);
   if (d > here && (r !== st?.r || (S.route.s === 'tap' && (!!S.run || !fits(r))))) return history.go(here - d);
   here = d; if (r !== st?.r) stamp(r); show(r, scrolls.get(d));
 });
 
+/** S06 hoặc S07 có thay đổi chưa lưu. */
+export const dirty = (s: State) => (s.route.s === 'edit' && !!s.edit && !samePlan(s.edit.p, s.edit.base ?? { v: 1, name: '', by: '', made: 0, items: [] })) || (s.route.s === 'form' && !!s.form && !same(s.form.d, s.form.was));
+/** Đã bấm Lưu ở S06, gặp H01 mà đóng ứng dụng, hoặc plan của bản nháp đã bị xóa ở nơi khác: hỏi khi về S01. */
+function checkDraft() { const d = Object.entries(S.locals).find(([k, v]) => k.startsWith('draft:') && ((v as Sketch).asked || !planOf(S, (v as Sketch).id))); if (d && !S.dlg) set({ dlg: { k: planOf(S, (d[1] as Sketch).id) ? 'h01' : 'gone', key: d[0] } }); }
 export const back = () => (here > 0 ? history.back() : show({ s: 'home' }));
 export const openPlan = (id: string) => push({ s: 'plan', id });
 /** Thẻ và thanh trái: đổi thẻ không làm dài thêm đường quay lại. */
@@ -164,7 +195,10 @@ const begin = async (id: string) => {
 /** Đưa buổi đang tập vào lịch sử. Chưa ghi hiệp nào thì buổi mất hẳn, kể cả bản đã lưu trước khi mở lại (CR-01). */
 function leave(a: Live, late: boolean): Write[] {
   const data = R.finish(a, Date.now(), late), none = !R.doneSets(a.s);
-  return none && !S.docs.some((d) => d.kind === 'session' && d.id === a.id) ? [] : [{ store: 'docs', kind: 'session', id: a.id, data, deleted: none }];
+  if (none) return S.docs.some((d) => d.kind === 'session' && d.id === a.id) ? [{ store: 'docs', kind: 'session', id: a.id, data, deleted: true }] : [];
+  // Buổi có thay đổi so với lúc bắt đầu thì để lại câu hỏi cùng lúc với lịch sử, đóng ứng dụng ở S08 vẫn còn thẻ hỏi (A3).
+  const mine = toPlan(a), q: Question | undefined = planOf(S, a.s.plan) && !samePlan(mine, a.base) ? { v: DATA_V, plan: a.s.plan, at: a.s.start, base: a.base, mine } : undefined;
+  return [{ store: 'docs', kind: 'session', id: a.id, data }, ...(q ? [store.localRow(`ask:${a.id}`, q)] : [])];
 }
 /** Đọc lại kho trước khi mở một buổi khác, để thấy buổi mà cửa sổ kia vừa bắt đầu và hỏi H04. Đọc lỗi thì đi tiếp, lúc ghi vẫn có kiểm tra. */
 const fresh = async () => { if (store.pending()) return; try { take(await read()); } catch (e) { console.warn('Chưa đọc lại được kho', e); } };
@@ -188,7 +222,7 @@ export const finishOld = queued(async (id: string) => { if (asked('old', id)) aw
 const saved = (docs: Doc[], e: { a: Live; s: Session }) => docs.some((d) => d.kind === 'session' && d.id === e.a.id && !d.deleted && same(d.data, e.s));
 const reopen = async () => {
   const e = S.ended, a = S.live; if (!e) return; const live = R.reopen(e.a, e.s);
-  await commit([...(a ? leave(a, true) : []), store.liveRow(live)], { live }); swap({ s: 'tap' });
+  await commit([...(a ? leave(a, true) : []), store.liveRow(live), store.localRow(`ask:${live.id}`)], { live }); swap({ s: 'tap' });
 };
 export const again = queued(async () => {
   if (!S.ended) return; await fresh();
@@ -207,7 +241,7 @@ export const done = guarded(() => S.live && log(R.record(S.live, S.live.draft, D
 export const rest = guarded(async () => { if (!S.live) return; await keep(R.goOn(S.live, pastOf(S), Date.now()), { say: 'Bắt đầu nghỉ.' }); lock(); });
 export const noRest = guarded(async () => { if (!S.live) return; await keep(R.goOn(S.live, pastOf(S), null)); lock(); });
 let dropped = 0; // nút Hoàn tác hiện đúng chỗ nút Bỏ bên trái: chạm đúp không được bỏ luôn hiệp đã ghi
-export const undo = queued(async () => { if (!S.live || Date.now() - dropped < 1000) return; if (S.live.half) dropped = Date.now(); await keep(R.undo(S.live), { say: S.live.half ? 'Đã bỏ bên trái.' : 'Đã bỏ hiệp vừa ghi.' }); lock(); });
+export const undo = queued(async () => { if (!S.live || Date.now() - dropped < 1000) return; if (S.live.half) dropped = Date.now(); await keep(R.undo(S.live, pastOf(S)), { say: S.live.half ? 'Đã bỏ bên trái.' : 'Đã bỏ hiệp vừa ghi.' }); lock(); });
 export const openItem = guarded(async (id: string) => { if (!S.live) return; await keep(R.openItem(S.live, id, pastOf(S)), { sheet: null }); lock(); });
 
 // ---------- bài tính giây
@@ -263,7 +297,8 @@ function beat() {
 const DEVICE: Device = { count: 5, sound: true, awake: true };
 async function read() {
   const l = await store.load(), live = l.live as Live | undefined, newer = !!live && live.v > DATA_V;
-  return { docs: l.docs.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })) as Doc[], live: newer ? null : live ?? null, newer, device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev };
+  return { docs: l.docs.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })) as Doc[], live: newer ? null : live ?? null, newer, me: (l.me as string | undefined) ?? '',
+    locals: Object.fromEntries(l.locals.filter((x) => (x.data as { v: number }).v <= DATA_V).map((x) => [x.id, x.data])) as State['locals'], device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev };
 }
 type Got = Awaited<ReturnType<typeof read>>;
 /** Câu hỏi còn đúng với buổi vừa đọc từ kho không. Không còn thì bỏ, checkOld và lần bấm sau sẽ hỏi lại đúng buổi. */
@@ -272,7 +307,7 @@ const take = ({ seeded: _, rev, ...l }: Got, more: Partial<State> = {}) => { sto
 export async function boot() {
   set({ boot: 'loading' });
   try {
-    const l = await read(), { seeded } = l; take(l);
+    const l = await read(), { seeded } = l; take(l); if (!l.me) { const me = crypto.randomUUID(); await commit([{ store: 'meta', k: 'me', v: me }], { me }); }
     if (SAMPLE && !seeded && !plansOf(S).length) await commit([{ store: 'docs', kind: 'plan', id: SAMPLE_ID, data: upper1 }, { store: 'meta', k: 'seeded', v: 1 }]);
   } catch (e) { console.error(e); return set({ boot: 'fail' }); }
   const r: Route = S.live ? { s: 'tap' } : valid((history.state as Spot | null)?.r); set({ boot: 'ok' });
@@ -283,14 +318,14 @@ export async function boot() {
 /** Cửa sổ khác của cùng ứng dụng có thể vừa ghi. Đang có việc dở trên màn hình này thì giữ bản này. */
 const reread = async () => {
   if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (S.run || S.sheet || (S.ended && !S.ask)) return; // S08 đang hỏi H04 thì vẫn phải xét lại câu hỏi
-  const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.device, S.device)) return store.trust(l.rev);
+  const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.locals, S.locals) && same(l.device, S.device)) return store.trust(l.rev);
   take(l, { sheet: null }); leaveStale();
 };
 /** Sau khi báo cửa sổ khác đã ghi: bỏ phần chưa ghi của buổi tập ở đây, dùng bản trong kho. S08 chỉ ở lại khi buổi đó thật sự đã lưu. */
 export const reload = queued(async () => {
   if (!S.clash) return; const l = await read(), e = S.ended; store.drop();
   take(l, { clash: null, ended: e && saved(l.docs as Doc[], e) ? e : null, unsaved: store.pending() > 0, ...(store.pending() ? { device: S.device } : {}) }); lock();
-  if (store.pending()) await commit([]); // cài đặt đang chờ ghi không liên quan tới buổi tập, ghi luôn
+  if (store.pending()) { await commit([]); if (!store.pending()) take(await read()); } // cài đặt, plan đang chờ ghi không liên quan tới buổi tập, ghi luôn
   if (!leaveStale()) checkOld();
 });
 document.addEventListener('visibilitychange', () => {
@@ -299,8 +334,10 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---------- bản ứng dụng mới (QC-17): chỉ thay khi đứng ở S01, không có buổi dở, không có gì chưa ghi
-const free = () => S.boot === 'ok' && S.route.s === 'home' && !S.live && !S.unsaved && !S.clash && !S.sheet && !S.ask && !busy;
+const free = () => S.boot === 'ok' && S.route.s === 'home' && !S.live && !S.unsaved && !S.clash && !S.sheet && !S.ask && !S.dlg && !busy;
 const idle = () => { if (free()) update.take(free); };
+/** Cho plans.ts: phần soạn buổi, đổi bài và bài tự thêm nằm riêng ở đó. */
+export const kit = { get s() { return S; }, set, commit, keep, queued, guarded, push, swap, home, toast, lock, fresh, /** Lùi n màn hình. */ up: (n: number) => (here >= n ? history.go(-n) : home()) };
 export function run() {
   document.addEventListener('click', () => { if (S.device.sound) wakeSound(); }, true);
   setInterval(beat, 200);

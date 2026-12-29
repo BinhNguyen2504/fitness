@@ -4,11 +4,12 @@ import * as A from '../app.ts';
 import { lower } from '../fmt.ts';
 import { picture } from '../library.ts';
 import { mount, retry, turn, useModel } from '../model.ts';
+import { usePhoto } from '../photo.ts';
 
 const KEYS: Record<string, [number, number]> = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -15], ArrowDown: [0, 15] };
 /** guide: khung cao ở S04, có tiêu điểm để xoay bằng bàn phím. */
 export function Figure({ ex, name, guide }: { ex: string; name: string; guide?: boolean }) {
-  const e = A.look(ex), move = e?.move, { status } = useModel(), { unsaved } = A.useApp(), box = useRef<HTMLDivElement>(null), src = picture(e?.still ?? e?.pic), on = !!move && status === 'on', fail = !!move && status === 'fail';
+  const e = A.look(ex), move = e?.move, { status } = useModel(), { unsaved } = A.useApp(), box = useRef<HTMLDivElement>(null), own = usePhoto(e?.pics?.[0]), src = picture(e?.still ?? e?.pic) ?? own, on = !!move && status === 'on', fail = !!move && status === 'fail';
   useLayoutEffect(() => (move ? mount(box.current!, move) : undefined), [move]);
   const g = e?.guide, label = `Mô hình ${name}.${g ? ` Cơ chính: ${lower(g.prime)}. Cẩn thận: ${lower(g.care)}.` : ''}`;
   const key = (k: KeyboardEvent) => { const d = KEYS[k.key]; if (d && on) { k.preventDefault(); turn(...d); } };

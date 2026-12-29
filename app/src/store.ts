@@ -1,9 +1,10 @@
 // Kho trên máy (D06A mục 3.3). Cấu trúc giữ đúng bản thử đồng bộ đã duyệt ở G6, để phần 5 thêm gửi và kéo mà không phải chuyển đổi.
 import { fits } from './data/check.js';
+import type { Photo } from './types.ts';
 
 export type Write =
   | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean }
-  | { store: 'local' | 'meta'; k: string; v: unknown }; // v là undefined thì xóa
+  | { store: 'local' | 'meta' | 'img'; k: string; v: unknown }; // v là undefined thì xóa
 interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown }
 
 const STORES = ['docs', 'meta', 'local', 'img'];
@@ -70,8 +71,8 @@ function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k:
 /** Phần chưa ghi được của buổi tập: buổi đang tập và các buổi vừa kết thúc. */
 const ours = (n: string) => n === LIVE || n.startsWith('docs|session/');
 export const held = () => [...wait].filter(([n]) => ours(n)).map(([, w]) => (w.v as { data: unknown } | undefined)?.data);
-/** Bỏ phần đó để dùng bản trong kho. Cài đặt đang chờ ghi thì giữ. */
-export const drop = () => { for (const n of [...wait.keys()]) if (ours(n)) wait.delete(n); };
+/** Bỏ phần đó, và câu hỏi lưu plan sinh ra cùng nó, để dùng bản trong kho. Cài đặt, plan và bản nháp đang chờ ghi thì giữ. */
+export const drop = () => { for (const n of [...wait.keys()]) if (ours(n) || n.startsWith('local|ask:')) wait.delete(n); };
 
 /** Ghi trọn cùng một giao dịch, gồm cả phần còn thiếu từ trước. 'wait' là chưa ghi được, 'clash' là cửa sổ khác đã ghi buổi đang tập: cả hai đều để phần đó trong bộ nhớ tạm. */
 export async function write(list: Write[]): Promise<'ok' | 'wait' | 'clash'> {
@@ -84,12 +85,17 @@ export async function write(list: Write[]): Promise<'ok' | 'wait' | 'clash'> {
   try { await late(p); return wait.size ? 'wait' : 'ok'; } catch (e) { console.warn('Chưa ghi được xuống máy', e); return e instanceof Clash ? 'clash' : 'wait'; }
 }
 
-export interface Loaded { docs: Row[]; live: unknown; device: unknown; seeded: unknown; rev: unknown }
+/** locals: bản nháp và câu hỏi lưu plan, mỗi mục là { id, data } như trong tệp sao lưu. */
+export interface Loaded { docs: Row[]; live: unknown; locals: { id: string; data: unknown }[]; device: unknown; seeded: unknown; me: unknown; rev: unknown }
 export const load = () => late(tx<Loaded>('readonly', (s, out) => {
-  const r: Loaded = { docs: [], live: undefined, device: undefined, seeded: undefined, rev: undefined }; out(r);
+  const r: Loaded = { docs: [], live: undefined, locals: [], device: undefined, seeded: undefined, me: undefined, rev: undefined }; out(r);
   s('docs').getAll().onsuccess = (e) => { r.docs = (e.target as IDBRequest).result; };
-  s('local').get('live').onsuccess = (e) => { r.live = (e.target as IDBRequest).result?.data; };
+  s('local').getAll().onsuccess = (e) => { for (const x of (e.target as IDBRequest<Loaded['locals']>).result) if (x.id === 'live') r.live = x.data; else r.locals.push(x); };
   s('meta').get(REV).onsuccess = (e) => { r.rev = (e.target as IDBRequest).result; };
-  for (const k of ['device', 'seeded'] as const) s('meta').get(k).onsuccess = (e) => { r[k] = (e.target as IDBRequest).result; };
+  for (const k of ['device', 'seeded', 'me'] as const) s('meta').get(k).onsuccess = (e) => { r[k] = (e.target as IDBRequest).result; };
 }));
+/** Ảnh chỉ đọc khi cần, không nạp cả kho lúc mở. Ảnh còn chờ ghi thì lấy từ bộ nhớ tạm. */
+export const image = (id: string) => { const w = wait.get(`img|${id}`); return w ? Promise.resolve(w.v as Photo | undefined) : late(tx<Photo | undefined>('readonly', (s, out) => { s('img').get(id).onsuccess = (e) => out((e.target as IDBRequest).result); })); };
 export const liveRow = (data: unknown): Write => ({ store: 'local', k: 'live', v: data === undefined ? undefined : { id: 'live', data } });
+/** Bản nháp hoặc câu hỏi trên máy. data là undefined thì xóa. */
+export const localRow = (k: string, data?: unknown): Write => ({ store: 'local', k, v: data === undefined ? undefined : { id: k, data } });

@@ -8,7 +8,7 @@ const uid = () => crypto.randomUUID();
 const byPlace = (a: { n: number }, b: { n: number }) => a.n - b.n;
 
 // ---------- giới hạn số (QC-02)
-export const LIMIT = { r: [0, 999], l: [0, 999], kg: [0, 300], band: [0, 300], count: [0, 15] } as const;
+export const LIMIT = { r: [0, 999], l: [0, 999], kg: [0, 300], band: [0, 300], count: [0, 15], sets: [1, 20], lo: [1, 999], hi: [1, 999], r1: [0, 900], r2: [0, 900] } as const;
 export type Field = keyof typeof LIMIT;
 export const clampTo = (f: Field, v: number) => {
   const [lo, hi] = LIMIT[f], w = f === 'kg' || f === 'band' ? Math.round(v * 100) / 100 : Math.round(v);
@@ -23,7 +23,8 @@ export const inOrder = (s: Session): Item[] => [...s.items].sort(byPlace);
 export const open = (s: Session) => inOrder(s).filter((i) => !i.closed);
 export const full = (i: Item) => doneOf(i).length >= i.sets;
 export const doneSets = (s: Session) => s.items.reduce((n, i) => n + doneOf(i).length, 0);
-export const allSets = (s: Session) => s.items.reduce((n, i) => n + i.sets, 0);
+/** Mục đã đóng chỉ góp đúng số hiệp đã ghi, phần còn lại đã chuyển sang bài thay. */
+export const allSets = (s: Session) => s.items.reduce((n, i) => n + (i.closed ? doneOf(i).length : i.sets), 0);
 export const percent = (s: Session) => Math.round((doneSets(s) / Math.max(1, allSets(s))) * 100);
 export const doneItems = (s: Session) => open(s).filter(full).length;
 /** Bài kế tiếp: chưa đủ hiệp, không bị bỏ qua, gần nhất phía sau, hết thì quay lại từ đầu. */
@@ -105,13 +106,27 @@ export function openItem(a: Live, id: string, past: Past[]): Live {
   return { ...a, s, cur: id, phase: 'work', half: null, adv: false, draft: draftFor(past, s, itemOf(s, id)) };
 }
 
+/** Mục đang nhận phần còn lại của một mục đã đóng. */
+export function heirOf(s: Session, id: string): Item | null { for (let i = s.items.find((x) => x.from === id); i; i = s.items.find((x) => x.from === i!.id)) if (!i.closed) return i; return null; }
+/** Bài thay chưa có hiệp nào mà trùng bài của mục đóng ngay trước nó thì mục đóng mở lại, khỏi có hai dòng cùng một bài (QC-06). */
+export function rejoin(s: Session, id: string): { s: Session; id: string } {
+  const i = itemOf(s, id), p = s.items.find((x) => x.id === i.from); if (!p?.closed || p.ex !== i.ex || i.done.length) return { s, id };
+  const { closed: _, ...back } = p; return { s: { ...s, items: s.items.filter((x) => x !== i).map((x) => (x === p ? { ...back, sets: doneOf(p).length + i.sets, want: i.want } : x)) }, id: p.id };
+}
+
 /** Bỏ số tạm của bên trái nếu có, không thì bỏ hiệp vừa ghi. */
-export function undo(a: Live): Live {
+export function undo(a: Live, past: Past[]): Live {
   if (a.half) return { ...a, half: null };
   const l = a.last; if (!l) return a;
   // Hiệp từng nằm trong lịch sử có thể đã tới máy khác, nên phải để lại dấu xóa (QC-10).
   const drop = (done: SetLog[]) => (a.kept.includes(l.set) ? done.map((s) => (s.id === l.set ? { ...s, x: s.x + 1 } : s)) : done.filter((s) => s.id !== l.set));
-  return { ...a, s: patch(a.s, l.item, (i) => ({ ...i, done: drop(i.done) })), cur: l.item, phase: 'work', rest: l.rest, draft: l.draft, last: null, adv: false };
+  let s = patch(a.s, l.item, ({ skip: _, ...i }) => ({ ...i, done: drop(i.done) }));
+  const back = { phase: 'work' as const, rest: l.rest, last: null, adv: false }, was = itemOf(s, l.item), heir = was.closed ? heirOf(s, was.id) : null;
+  if (!heir) return { ...a, ...back, s, cur: l.item, draft: l.draft };
+  // Bài của hiệp đó đã bị thay: hiệp trả cho bài thay. Mục cũ không còn gì thì mất, còn dấu xóa thì ở lại nhưng không hiện.
+  s = patch(s, heir.id, ({ skip: _, ...i }) => ({ ...i, sets: i.sets + 1 }));
+  if (!was.done.length) s = { ...s, items: s.items.filter((i) => i.id !== was.id).map((i) => (i.from === was.id && was.from ? { ...i, from: was.from } : i)) };
+  const to = rejoin(s, heir.id); return { ...a, ...back, s: to.s, cur: to.id, draft: draftFor(past, to.s, itemOf(to.s, to.id)) };
 }
 
 export function editSet(a: Live, item: string, set: string, d: Draft, now: number): Live {

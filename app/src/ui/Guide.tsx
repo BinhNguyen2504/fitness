@@ -1,8 +1,10 @@
-// S04 — Hướng dẫn bài. Nút Sửa và Thêm hướng dẫn mở S07, làm ở phần 3.
+// S04 — Hướng dẫn bài.
 import { Fragment, useState, type ReactNode } from 'react';
 import * as A from '../app.ts';
 import { brief, date, exact, first, load, result } from '../fmt.ts';
 import { change, home, useModel } from '../model.ts';
+import { usePhoto } from '../photo.ts';
+import { openForm } from '../plans.ts';
 import * as R from '../rules.ts';
 import type { Exercise } from '../types.ts';
 import { Figure } from './Figure.tsx';
@@ -25,8 +27,8 @@ function Controls() {
 }
 
 const Part = ({ title, children }: { title: string; children: ReactNode }) => (children ? <><h2>{title}</h2><p>{children}</p></> : null);
-function How({ e }: { e: Exercise | null }) {
-  const g = e?.guide; if (!g) return <p className="q">Chưa có hướng dẫn cho bài này.</p>;
+function How({ e, edit }: { e: Exercise | null; edit: boolean }) {
+  const g = e?.guide; if (!g) return <><p className="q">Chưa có hướng dẫn cho bài này.</p>{e && edit ? <button className="btn wide" onClick={() => openForm(e.id)}>Thêm hướng dẫn</button> : null}</>;
   return <>
     {g.errors.length ? <><h2>Lỗi cần tránh</h2>{g.errors.map(([bad, fix]) => <div key={bad} className="er"><b>{bad}</b><span>{fix}</span></div>)}</> : null}
     <Part title="Vùng cần cẩn thận">{g.care || g.why ? <>{g.care ? <b>{g.care}. </b> : null}{g.why}</> : null}</Part>
@@ -34,7 +36,7 @@ function How({ e }: { e: Exercise | null }) {
     <Part title="Chuẩn bị">{g.setup}</Part>
     <Part title="Chuyển động và nhịp thở">{g.motion}</Part>
     <Part title="Cảm nhận cơ">{g.feel}</Part>
-    <p className="src q">Nội dung chưa được người có chuyên môn thẩm định. Mô hình: Z-Anatomy và BodyParts3D, CC BY-SA 4.0, đã giản lược.</p>
+    {e.own ? null : <p className="src q">{e.edited ? 'Hướng dẫn này đã được bạn sửa. ' : ''}Nội dung chưa được người có chuyên môn thẩm định. Mô hình: Z-Anatomy và BodyParts3D, CC BY-SA 4.0, đã giản lược.</p>}
   </>;
 }
 
@@ -50,17 +52,19 @@ function Results({ s, ex }: { s: A.State; ex: string }) {
   </>;
 }
 
+const More = ({ id, n }: { id: string; n: number }) => { const src = usePhoto(id); return src ? <img alt={`Ảnh ${n}`} src={src} /> : null; };
+
 export function Guide({ s, ex, tap }: { s: A.State; ex: string; tap: boolean }) {
   const [tab, setTab] = useState<'how' | 'log'>('how'), a = tap ? s.live : null, e = A.look(ex);
   const name = e?.name ?? [...(a ? [a.s] : []), ...A.pastOf(s).map((p) => p.s)].flatMap((x) => x.items).find((i) => i.ex === ex)?.name ?? 'Bài đã xóa'; // bài không còn trong thư viện thì dùng tên đã chép
   const set = a ? Math.min(R.doneOf(R.current(a)).length + (a.phase === 'logged' ? 0 : 1), R.current(a).sets) : 0;
   return <main className="pg gd">
-    <Top left={<button className="txt" onClick={A.back}>{a ? `Về hiệp ${set}` : 'Quay lại'}</button>} right={a?.rest ? <RestClock rest={a.rest} /> : null} />
-    <div className="gdl"><Figure ex={ex} name={name} guide />{e?.move ? <Controls /> : null}</div>
+    <Top left={<button className="txt" onClick={A.back}>{a ? `Về hiệp ${set}` : 'Quay lại'}</button>} right={a?.rest ? <RestClock rest={a.rest} /> : e && !tap ? <button className="txt" onClick={() => openForm(ex)}>Sửa</button> : null} />
+    <div className="gdl"><Figure ex={ex} name={name} guide />{e?.move ? <Controls /> : null}{e?.pics && e.pics.length > 1 ? <div className="more">{e.pics.slice(1).map((id, n) => <More key={id} id={id} n={n + 2} />)}</div> : null}</div>
     <div className="gdr">
       <h1 className="nm">{name}</h1>
       <Seg label="Nội dung" list={[['Hướng dẫn', 'how'], ['Kết quả', 'log']]} on={tab} set={setTab} />
-      {tab === 'how' ? <How e={e} /> : <Results s={s} ex={ex} />}
+      {tab === 'how' ? <How e={e} edit={!tap} /> : <Results s={s} ex={ex} />}
     </div>
   </main>;
 }

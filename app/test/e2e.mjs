@@ -1,10 +1,11 @@
-// Ca nghiệm thu của phần 1 (D06B mục 3) và ca bổ sung. Ca của phần 2 ở phan-2.mjs. Bấm trên bản dựng thật trong trình duyệt.
+// Ca nghiệm thu của phần 1 (D06B mục 3) và ca bổ sung. Ca của phần 2, phần 3 ở phan-2.mjs, phan-3.mjs. Bấm trên bản dựng thật trong trình duyệt.
 // node test/e2e.mjs [chuỗi lọc tên ca]. Đặt JOBS=4 thì dựng một lần rồi chia ca cho 4 tiến trình, đủ mọi ca như khi chạy một tiến trình. Đọc kho trên máy trực tiếp để đối chiếu, không chỉ nhìn màn hình.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { GL, HISTORY, OWN, PHONE, UPPER, chromium, day, device, plan, serve, session, upper } from './lib.mjs';
 import phan2 from './phan-2.mjs';
+import phan3 from './phan-3.mjs';
 
 const root = new URL('..', import.meta.url).pathname, only = process.argv[2] ?? '', cases = [], jobs = Number(process.env.JOBS ?? 1), [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
 const build = (out, env = {}, mode = 'production') => execFileSync('npx', ['vite', 'build', '--mode', mode, '--outDir', out, '--logLevel', 'error', '--emptyOutDir'], { cwd: root, env: { ...process.env, ...env }, stdio: 'inherit' });
@@ -186,7 +187,7 @@ t('S12-1 Đếm ngược đổi thành 10: Passive Hang đếm từ 10', async (
 t('S12-10 Có bản mới khi đang tập: không tải lại giữa buổi, sau đó S12 ghi bản mới, đủ hiệp', async () => {
   const d = await on({ docs: [one('pike', 3)] }); await d.page.waitForFunction(() => navigator.serviceWorker.controller); await begin(d, 'Buổi thử'); await reps(d, 1); await d.page.evaluate(() => { window.sameLife = true; });
   try {
-    s.dir = `${root}dist-test2`; await d.page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); }); await d.page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration()).waiting);
+    s.dir = `${root}dist-test2`; await d.page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); }); await d.wait(async () => !!(await navigator.serviceWorker.getRegistration()).waiting);
     await d.tap(/^Không nghỉ/); await reps(d, 2); assert.equal(await d.page.evaluate(() => window.sameLife), true); await d.tap('Kết thúc buổi'); await d.has('main', '100%'); assert.equal(await d.page.evaluate(() => window.sameLife), true);
     await d.tap('Xong'); await d.page.waitForFunction(() => !window.sameLife); await d.page.waitForSelector('.plan'); await d.reopen(); await d.tap('Cài đặt'); await d.has('main', 'Phiên bản 9.9.9'); assert.equal(total((await d.sessions())[0].data), 3);
     assert.equal(await d.page.evaluate(async () => (await caches.keys()).length), 1);
@@ -368,7 +369,7 @@ t('G7-1-04 gõ từng ký tự ra chuỗi sai: Enter, rời ô, hoặc Xong khi 
   await open(); await d.tap('Khác', 0); const kg = d.page.getByLabel('số kg', { exact: true }); await kg.click(); await d.pass(50); await kg.fill(''); await kg.pressSequentially('12,5'); await d.pass(1100); await hit('Xong'); await d.has('.ln', '12 rep, 12,5 kg'); await reps(d, 1); const k = doneOf((await d.db()).live.s, 'wpu')[0]; assert.deepEqual([k.r, k.kg], [12, 12.5]); await d.reopen(); await d.has('.pan', 'Đã ghi 12 rep, 12,5 kg'); return d;
 });
 t('G7-1-04 ô ở Cài đặt cũng trả về số trước khi sửa', async () => {
-  const d = await on(); await d.tap('Cài đặt'); const c = d.page.getByRole('textbox'); await c.click(); await d.pass(50); await c.fill(''); await c.pressSequentially('12z'); await c.press('Enter'); await new Promise((ok) => setTimeout(ok, 500)); /* giờ thật: ba lần ghi cài đặt xếp hàng xong */ assert.equal(await c.inputValue(), '5'); await d.reopen(); await d.tap('Cài đặt'); assert.equal(await d.page.getByRole('textbox').inputValue(), '5'); assert.equal((await d.db()).device.count, 5); return d;
+  const d = await on(); await d.tap('Cài đặt'); const at = () => d.page.getByLabel('đếm ngược chuẩn bị, giây', { exact: true }), c = at(); await c.click(); await d.pass(50); await c.fill(''); await c.pressSequentially('12z'); await c.press('Enter'); await new Promise((ok) => setTimeout(ok, 500)); /* giờ thật: ba lần ghi cài đặt xếp hàng xong */ assert.equal(await c.inputValue(), '5'); await d.reopen(); await d.tap('Cài đặt'); assert.equal(await at().inputValue(), '5'); assert.equal((await d.db()).device.count, 5); return d;
 });
 
 // ---------- G7-1-05: câu hỏi H03, H04 chỉ có giá trị với đúng buổi đã hỏi. Mã buổi lấy từ kho, không dựa vào tên hay số hiệp
@@ -448,6 +449,7 @@ t('G7-1-06 chỉ hết chỗ: H03, H04, B01, B02 vẫn có cảnh báo và Thử
 });
 
 phan2({ t, on, begin, reps, go, s, ALL, doneOf, total, one, two, wake });
+phan3({ t, on, begin, reps, go, until, s, ALL, doneOf, total, one, two, fill });
 
 for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) if (parts === 1) build(out, env, mode);
 const clean = () => { for (const x of ['dist-test', 'dist-test2', 'dist-test-thu']) fs.rmSync(`${root}${x}`, { recursive: true, force: true }); };
