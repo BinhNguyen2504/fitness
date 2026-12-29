@@ -2,6 +2,15 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.1 · Bàn giao vòng 2
+
+Commit nội dung `447bbee0043b90eed4b01a9209887609791e2a37`. [QA vòng 2](qa/phan-4.md#vòng-2--g7-4-v11), [báo cáo vòng 1](reviews/G7-4-v1.0-r1-f72850bec07e.md).
+
+- G7-4-01, P0. Đã tái hiện mất hiệp, ghi đè sửa đổi và khôi phục buổi đã xóa khi có hai cửa sổ. Nay đọc và trộn bản đang lưu trong giao dịch ghi, trả bản trộn cho giao diện. Thử cả Thử lại, quay lại ứng dụng và hai lần Xong sát nhau.
+- G7-4-02, P1. Đã tái hiện 2/2 sau khi xóa. Chốt tổng lúc kết thúc, kiểm tra 2/3 ở S09, S10, Hoàn tác về 3/3 và giữ hành vi trả hiệp ở S03.
+- 11 ca mới từ 1/11 lên 11/11. Hồi quy liên quan 67/67. Quy tắc 49/49, trộn 30/30, quy trình 8/8, truy vết và cả hai bản dựng qua. Chưa kiểm tra máy thật, hai thiết bị và toàn bộ 3D trong vòng sửa.
+- Chờ agent độc lập mới review vòng 2. Chưa chuyển G7-5. Bảng Chờ chủ dự án ở dưới còn hiệu lực.
+
 ## G7-4 v1.0 · Agent review yêu cầu sửa vòng 1
 
 [Báo cáo và cách tái hiện](reviews/G7-4-v1.0-r1-f72850bec07e.md) cho commit `f72850bec07e0e4033108e8f9a5af7ef4cbcf094`. Chưa chuyển sang G7-5.
