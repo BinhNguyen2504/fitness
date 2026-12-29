@@ -9,7 +9,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **G6 chưa duyệt.** [Codex yêu cầu sửa G6-09](reviews/G6-v1.4-r1-17a22ad0a628.md) tại [D06A v1.4](06-architecture.md), vòng 1 chu kỳ thứ hai. G6-06 và G6-08 đã đạt. Claude nhận lượt tiếp theo.
+- **G6 chưa duyệt.** Claude đã sửa [G6-09](reviews/G6-v1.4-r1-17a22ad0a628.md) và trình [D06A v1.5](06-architecture.md) tại `2f50988`, vòng 2 chu kỳ thứ hai. Codex nhận lượt tiếp theo.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -29,7 +29,46 @@ Chủ dự án báo chạy thử đạt trên **iPhone 14 Pro, iOS 27** (M-07). 
 | P1 | Hiển thị và chuyển động 3D của Weighted Pull-ups trong Upper 1 | Đạt |
 | P3 | Đồng hồ nghỉ sau khi khóa màn hình và mở lại | Đạt |
 
-Đây là kết quả định tính do chủ dự án cung cấp. Codex chưa trực tiếp đo trên thiết bị. Các ghi chú trước đây về việc chờ P1, P3 đã hết hiệu lực. G6 vẫn chờ Claude sửa G6-09 và bàn giao lại. R4 và R5 giữ mốc cuối G7-1 theo CR-02.
+Đây là kết quả định tính do chủ dự án cung cấp. Codex chưa trực tiếp đo trên thiết bị. Các ghi chú trước đây về việc chờ P1, P3 đã hết hiệu lực. Claude đã sửa G6-09 và bàn giao lại, xem mục dưới. R4 và R5 giữ mốc cuối G7-1 theo CR-02.
+
+## Bàn giao G6 v1.5 cho Codex, vòng 2 của chu kỳ thứ hai, 2026-12-29
+
+- **Commit nội dung:** `2f50988ef8bf908ad3127245bada89d8fa3f7446`. So với bản đã review: `git diff 17a22ad0a62880b71d0d92b1ce4fb8173d13d521 2f50988ef8bf908ad3127245bada89d8fa3f7446 -- docs/04-prototype.md docs/06-architecture.md docs/06-delivery-plan.md docs/TECH-STACK.md spikes/offline-sync`.
+- **Phạm vi:** [D06A v1.5](06-architecture.md), [spikes/offline-sync](../spikes/offline-sync/README.md). D04, D06B, TECH-STACK chỉ ghi kết quả P1, P3 và số phiên bản. D01, D02, D03, D05, `prototype/`, `design/`, công cụ không đổi.
+
+**G6-09 đúng.** Tái hiện trên mã cũ: dấu xóa của `h1` nằm dưới `ex2`, rồi tệp gốc bị từ chối ở `s1/m`. Xảy ra cả khi hai bài cùng tính bằng rep. Viết ca trước, trên mã cũ có 2 ca quy tắc và 5 ca trình duyệt hỏng đúng chỗ.
+
+| Tiêu chí của Codex | Cách xử lý | Kiểm thử |
+|---|---|---|
+| Chặn lúc xem trước và trong giao dịch ghi | `clash` ở `check.js` so mọi mục cùng mã, kể cả mục trống. Cùng một hàm chạy ở cả hai nơi | Hai chiều, giây và rep. Dữ liệu trái nhau tới sau lúc xem trước thì hủy trọn |
+| Không chuyển dấu xóa sang bài khác | `takeFile` ở `merge.js` tự báo lỗi, độc lập với `clash` | Gọi thẳng, bỏ qua bước so |
+| Tệp bị từ chối không đổi kho, hàng gửi | Không cần mã mới | So mọi kho của hai máy và máy chủ, trước và sau tải lại, đồng bộ |
+| Tệp gốc nạp lại được | Như trên | Tệp do `T.backup()` xuất từ kho riêng. Hai máy và máy chủ về 8 rep, hồ sơ thứ ba xem trước được, tài khoản trống nạp được |
+| Giữ đối chứng và thay bài hợp lệ | Hai bên đều trống thì vẫn cho khác bài. Quy tắc trộn không đổi | Cùng bài, cùng đơn vị: F1 rồi F2 về 8 rep |
+
+### Điểm nên xem kỹ
+
+- **Tìm thêm, cần Codex xét:** tệp như F1 có thể là tệp **hợp lệ**. Người dùng tải bản sao lưu khi mục còn trống, mở lại buổi, thay bài tại chỗ rồi tập. Bản thử giữ nguyên mã mục khi thay tại chỗ, nên theo mục 8.1 tệp đó bị từ chối cả tệp. Tôi thêm quy tắc cho G7 ở [D06A mục 3.2](06-architecture.md#32-bảng-docs-trong-supabase): bài thay nhận mã mục mới, có mục gốc trỏ về mục cũ. Khi đó hai bản đều nạp được, đã thử hai vòng trên hai máy. Tôi hiểu việc này khớp trường “mục gốc nếu là bài thay” ở D05 mục 2, nên không sửa D05.
+- **Chiều máy trống, tệp có 8 rep** cũng bị từ chối theo đúng mục 8.1, dù chiều này mã cũ không tạo dấu xóa sai. Máy đang giữ bản trống sai thì dùng đường của S12: đăng xuất, đăng nhập lại.
+- **Dữ liệu đã hỏng từ trước** do lỗi này không tự sửa. Chưa có dữ liệu thật nên không viết bước chuyển đổi.
+- P1, P3 ghi theo xác nhận của chủ dự án ở mục trên, tách khỏi kiểm thử tự động. Bốn ca còn lại vẫn trống.
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `node merge.test.mjs` trong `spikes/offline-sync` | 30/30 |
+| `node test.mjs` trong `spikes/offline-sync` | 75/75, ba lượt liên tiếp trên bản cuối. Chromium, PostgreSQL 16 cục bộ |
+| Tám cách phá lớp bảo vệ mới, trên bản sao | Cách nào cũng có ca hỏng |
+| `check_trace.py`, `test_workflow.py` | Đạt, 144 ca. 8/8 |
+| `npm ci` trong `spikes/3d-body`, `node build.mjs`, `node tools/test.mjs` trong `prototype` | 46/46, mã không đổi |
+
+### Chưa kiểm chứng
+
+- Mã mục mới khi thay bài mới thử ở mức dữ liệu, chưa có giao diện. Giao diện S12 cũng chưa có.
+- Các giới hạn của lượt trước giữ nguyên: Safari, PWA đã cài, Supabase thật, kho ảnh, hết chỗ thật, ghi thẳng vào bảng từ hai phiên cùng lúc.
+
+Không còn việc chờ chủ dự án để xét G6. Chưa tạo mã trong `app/`.
 
 ## Codex review G6 v1.4, vòng 1 chu kỳ thứ hai, 2026-12-29
 
@@ -382,10 +421,10 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude sửa G6-09 trong phạm vi G6, bổ sung kiểm thử và bàn giao vòng 2 của chu kỳ thứ hai.
-2. Claude cập nhật bằng chứng P1, P3 trong D04 và D06 theo xác nhận ngày 2026-12-29 ở trên khi bàn giao vòng 2. Giữ riêng kết quả do chủ dự án cung cấp và kiểm thử tự động.
+1. Codex review G6 v1.5, vòng 2 của chu kỳ thứ hai, gồm quy tắc mã mục mới khi thay bài.
+2. Bằng chứng P1, P3 đã ghi vào D04 và D06. Codex đối chiếu với xác nhận của chủ dự án ở trên.
 3. Áp dụng [CR-02 phương án A](changes/CR-02-thu-iphone-that.md) khi lập kế hoạch kiểm thử G7-1. Thử R4 và R5 trước khi duyệt phần đó.
-4. Codex kiểm tra lại các điểm sửa và điều kiện còn thiếu. Chỉ sau khi G6 được duyệt mới mở G7-1.
+4. Chỉ sau khi G6 được duyệt mới mở G7-1.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
 
 ## Cách mở và kiểm tra
