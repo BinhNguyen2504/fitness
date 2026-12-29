@@ -2,6 +2,15 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.0 · Agent review yêu cầu sửa vòng 1
+
+[Báo cáo và cách tái hiện](reviews/G7-4-v1.0-r1-f72850bec07e.md) cho commit `f72850bec07e0e4033108e8f9a5af7ef4cbcf094`. Chưa chuyển sang G7-5.
+
+- **G7-4-01, P0.** Thử lại sau lỗi ghi ở S10 có thể làm mất hiệp đã lưu ở cửa sổ khác trên cùng máy, ghi đè sửa đổi độc lập hoặc làm hiện lại buổi đã xóa.
+- **G7-4-02, P1.** Xóa hiệp ở mục đã thay làm giảm mẫu số. Ghi đủ 1 hiệp L-Sit Dips và 2 hiệp Ring Dips, xóa hiệp đầu thì báo 2/2 thay vì 2/3.
+- Đã kiểm tra lại G7-3-05 qua giao diện, cả ba bài đều ở Push up sau khi lưu và mở lại.
+- Developer tái hiện, sửa, thêm ca hồi quy và bàn giao G7-4 vòng 2. Hạn thử iPhone và các việc chờ chủ dự án giữ nguyên.
+
 ## G7-4 v1.0 · Bàn giao vòng 1
 
 Phiên thủ công, Codex làm Developer theo yêu cầu chủ dự án. Mục này thay tiến độ ở bản bàn giao G7-3 bên dưới. G7-3 v1.1 đã được agent độc lập duyệt.
