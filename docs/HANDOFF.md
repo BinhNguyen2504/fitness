@@ -20,6 +20,17 @@ Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đ�
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
 
+## Xác nhận thử trên iPhone thật, 2026-12-29
+
+Chủ dự án báo chạy thử đạt trên **iPhone 14 Pro, iOS 27** (M-07). Phạm vi là hai ca của [D04 mục 4](04-prototype.md#4-việc-cần-thử-trên-iphone-thật) được hỏi để [đóng G6](06-architecture.md#13-điều-kiện-đóng-g6).
+
+| Ca | Nội dung trên bản thử | Kết quả do chủ dự án xác nhận |
+|---|---|---|
+| P1 | Hiển thị và chuyển động 3D của Weighted Pull-ups trong Upper 1 | Đạt |
+| P3 | Đồng hồ nghỉ sau khi khóa màn hình và mở lại | Đạt |
+
+Đây là kết quả định tính do chủ dự án cung cấp. Codex chưa trực tiếp đo trên thiết bị. Các ghi chú trước đây về việc chờ P1, P3 đã hết hiệu lực. G6 vẫn chờ Claude sửa G6-09 và bàn giao lại. R4 và R5 giữ mốc cuối G7-1 theo CR-02.
+
 ## Codex review G6 v1.4, vòng 1 chu kỳ thứ hai, 2026-12-29
 
 - **CHANGES_REQUESTED** tại `17a22ad0a62880b71d0d92b1ce4fb8173d13d521`. [Báo cáo, cách tái hiện và tiêu chí sửa](reviews/G6-v1.4-r1-17a22ad0a628.md).
@@ -365,14 +376,14 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 1. Codex giữ quy ước UX-09 của G2 cho G5. Bài hai tạ ghi kg mỗi tay, bài đeo tạ ghi tổng kg đeo thêm. Chủ dự án có thể đổi.
 2. Thử bản bấm được trên iPhone theo [danh sách ngắn](04-prototype.md#4-việc-cần-thử-trên-iphone-thật). Nhìn hình giải phẫu lộ cơ, xương cả buổi có dễ chịu không, cần trả lời trước khi dựng 3D bốn bài còn lại.
-3. M-07: cần mẫu iPhone và phiên bản iOS khi thử trên máy thật theo D01.
+3. M-07 đã có thông tin thiết bị cho P1 và P3 theo xác nhận ngày 2026-12-29.
 4. Tư thế xoay vai và đẩy vai, dụng cụ cho Skin The Cat, cần trước khi dựng ba bài này.
 5. M-12: chủ dự án duyệt G1 mà không chọn đổi thứ tự, nên giữ thứ tự gốc của Upper 1.
 
 ## Việc tiếp theo
 
 1. Claude sửa G6-09 trong phạm vi G6, bổ sung kiểm thử và bàn giao vòng 2 của chu kỳ thứ hai.
-2. Bổ sung mẫu iPhone, phiên bản iOS và kết quả P1, P3 vào D04 và D06 khi đã xác nhận. Các ca máy thật khác ghi riêng theo D04.
+2. Claude cập nhật bằng chứng P1, P3 trong D04 và D06 theo xác nhận ngày 2026-12-29 ở trên khi bàn giao vòng 2. Giữ riêng kết quả do chủ dự án cung cấp và kiểm thử tự động.
 3. Áp dụng [CR-02 phương án A](changes/CR-02-thu-iphone-that.md) khi lập kế hoạch kiểm thử G7-1. Thử R4 và R5 trước khi duyệt phần đó.
 4. Codex kiểm tra lại các điểm sửa và điều kiện còn thiếu. Chỉ sau khi G6 được duyệt mới mở G7-1.
 5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
@@ -385,7 +396,7 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Chưa xác minh
 
-- Chưa có gì chạy trên iPhone thật: độ mượt 3D, âm báo, khóa màn hình, chuyển ứng dụng.
+- Chưa có kết quả riêng cho P2, P4, P5, P6, chuyển ứng dụng, âm báo cùng nhạc và giữ màn hình sáng trên iPhone.
 - Nội dung kỹ thuật và vùng cần cẩn thận chưa được người có chuyên môn thẩm định.
 - Chưa đọc trực tiếp kho nguồn Z-Anatomy và BodyParts3D.
 - Giới hạn gói miễn phí của Supabase và Vercel đã đọc từ trang gốc ngày 2026-12-29. Xem lại ngay trước khi tạo tài khoản.
