@@ -1,6 +1,6 @@
 # G7-4 · Lịch sử và tiến bộ
 
-v1.0 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
+v1.1 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
 
 - YC-05, YC-19, YC-20 và phần trên máy của YC-11. S08, S09, S10, B02 và H05.
 - 19 ca gồm S03-17, S07-9, S08-2/3/4/14/15, S09-1/3/4/5/6/7 và S10-1 đến 6.
@@ -43,7 +43,7 @@ Dựng `npm run build`, chạy `node test/shots.mjs ../anh-thu 4`. So với [moc
 
 Axe trên Chromium 390×844, dữ liệu mẫu. Đã bỏ nhãn trùng nội dung nút buổi ở S01, thêm tiêu đề S06, đưa cả số trái/phải nhìn thấy vào tên đọc của ô S10, tăng vùng chạm nút Hủy. Quét lại S01, S06, S09, S10, H05, B02 không có cảnh báo. Kiểm tra cây trợ năng, dùng Esc ở H05, B02. Chưa thử VoiceOver.
 
-## Kết quả chạy trước khi bàn giao
+## Kết quả v1.0 trước khi bàn giao
 
 Linux, Node 24.22.3, Chromium headless 161 qua Playwright. HTTP cục bộ, không gọi dịch vụ dữ liệu thật.
 
@@ -59,3 +59,31 @@ Linux, Node 24.22.3, Chromium headless 161 qua Playwright. HTTP cục bộ, khô
 2. Chạy riêng `phan-4.mjs` bằng cùng bộ chạy, gồm 18 ca nghiệm thu và 2 ca thêm. Lần đầu 18/20, hai thao tác tìm thấy cả nút nền và nút trong lớp phủ. Giới hạn bộ chọn vào bảng và hộp thoại. Chạy lại trên `dist` cuối, 20/20 qua. Nay lệnh chung chạy cả hai đợt.
 3. Chạy lại riêng các ca lỗi của đợt đầu. Tại thời điểm ghi báo cáo, 5 ca đồng hồ (S03-4, 8, 19, Hủy đếm ngược và G7-1-03), S04-6, trang mở lại để tải trước và G7-2-07 khi có mạng lại đã qua. S07-6 qua khi tăng thời gian chờ Playwright từ 5 lên 120 giây trong bản thử riêng. Tệp ảnh và điều kiện đạt giữ nguyên.
 4. Còn 15 ca liên quan WebGL chưa xác minh trọn vẹn. Gồm S03-14, S04-1/3/5/10 và các ca bổ sung về 3D ngoại tuyến, thu hồi bộ nhớ, tạm dừng, khung nhìn, vòng đánh dấu, góc xoay, bố cục S04/S05, máy tính và L-Sit Dips. Phần lớn hết 5 giây khi đợi nút ổn định hoặc chụp ảnh. Với S03-14, dựng riêng mã trước phần 4 (`89b5a26`) rồi chạy `node test/e2e.mjs 'S03-14 '` cũng hết thời gian ở Xong hiệp 1. Tăng chờ và tạm dừng đồng hồ giả trong bản thử riêng giúp S04-3 qua, S03-14 và S04-1 vẫn chưa qua. Không sửa bộ dựng 3D hoặc nới điều kiện trong repo. Cần chạy lại trên máy có thể dựng 3D ổn định. Không suy kết quả các ca này từ ca đối chứng.
+
+## Vòng 2 · G7-4 v1.1
+
+Theo [review vòng 1](../reviews/G7-4-v1.0-r1-f72850bec07e.md), chạy cùng 11 ca bổ sung của `test/phan-4.mjs` bằng `JOBS=2 node test/e2e.mjs G7-4-`. Trước khi sửa, chỉ ca hai lần Xong sát nhau qua. Sau sửa, 11/11 qua. Dữ liệu giả lập trên Chromium, hai trang chung hồ sơ, đọc IndexedDB trước và sau thao tác.
+
+### G7-4-01 · P0
+
+Ở cửa sổ B, gây lỗi giao dịch khi sửa hiệp đầu thành 9 rep. Trong lúc B báo chưa lưu, A thay đổi buổi. Mỗi dòng chạy hai lần, một lần cho B bấm Thử lại, một lần phát sự kiện quay lại ứng dụng. Kiểm tra cả kho, màn hình hiện hành và khi mở lại.
+
+| A đã lưu | B ghi lại trên v1.0 | Sau sửa |
+|---|---|---|
+| Tập tiếp và kết thúc với 2 hiệp | Mất mã hiệp 2, lùi về lần kết thúc 1 | Đúng hai mã, 9 và 6 rep, lần kết thúc 2 |
+| Đổi hiệp 2 từ 11 lên 15 | 9 và 11 | 9 và 15 |
+| Xóa buổi | Buổi xuất hiện lại | Vẫn xóa, về S09 |
+| Xóa hiệp 1 | 9 và 11 | Chỉ hiệp 2 còn hiệu lực, 1/2 |
+
+`store.ts` đọc bản hiện hành và gọi quy tắc trộn đã duyệt của `merge.js` ngay trong giao dịch ghi. Nếu bản ghi tạm đã bị thay bằng bản khác trong lúc chờ thì kết quả cũ không xóa bản mới khỏi hàng đợi. `app.ts` cập nhật màn hình từ bản trộn đã ghi, kể cả khi giao dịch hoàn tất muộn. Thêm một ca hai trang cùng bấm Xong trên hai hiệp khác nhau, kho giữ cả hai số.
+
+### G7-4-02 · P1
+
+Thay L-Sit Dips sau 1 hoặc 2 hiệp, tập nốt Ring Dips rồi xóa 1 hiệp L-Sit Dips. Cả hai đường trước sửa đều hiện 100%, 2/2. Sau sửa, S10 hiện 67%, 2/3. Hoàn tác trả đúng mã hiệp và 3/3. Xóa lại rồi đóng và mở ứng dụng, S09, nhãn ngày và S10 giữ 67%. `rules.ts` chốt số hiệp của mục đóng vào trường số hiệp đã có khi kết thúc. Mục cũ chỉ còn dấu xóa sau Hoàn tác ở S03 không tăng tổng. Có ca quy tắc riêng cho mở lại và kết thúc lần hai.
+
+### Kiểm tra lại
+
+- `npm test` qua 49/49 quy tắc và 30/30 ca trộn. `npm run build` và `npm run build:thu` đều thành công.
+- `python3 docs/tools/test_workflow.py` qua 8/8. `python3 docs/tools/check_trace.py` kiểm tra 144 ca và 17 quy tắc, vẫn liệt kê các ca chưa được dẫn trong bảng.
+- Phạm vi chạy lại của vòng sửa là lưu lịch sử và các luồng dùng chung kho. Chưa đo trên iPhone thật, chưa thử hai thiết bị qua máy chủ. Không thay phần dựng hình, giữ giới hạn hồi quy WebGL đã ghi ở v1.0.
+- Hồi quy bổ sung qua 67/67 trên `dist`, hai tiến trình chạy 34 và 33 ca. Dùng tệp chạy tạm bên ngoài repo lọc tên ca, giữ nguyên các bước và điều kiện của bộ thử. Chọn S01-3/8, S02-3/5, S03-15/16/17/20/29/30, S07-1/9, các ca S08, S09, S10, G7-1-01 và G7-1-05. Tính cả 11 ca mới là 78/78 trên trình duyệt ở vòng này.

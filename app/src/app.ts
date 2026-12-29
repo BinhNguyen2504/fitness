@@ -104,9 +104,13 @@ export const questions = (s: State) => Object.entries(s.locals).filter((x): x is
 const applyLocals = (l: State['locals'], w: Write[]) => { const ch = w.filter((x) => x.store === 'local' && x.k !== 'live') as { k: string; v?: { data: unknown } }[]; if (!ch.length) return l; const n = { ...l }; for (const { k, v } of ch) if (v) n[k] = v.data; else delete n[k]; return n; };
 const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted, dirty: true }]), docs);
 async function commit(w: Write[], next: Partial<State> = {}) {
-  const r = await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
+  const { status: r, merged } = await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
   if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null, dlg: null }); throw new Clash(); }
-  set({ docs: apply(S.docs, w), locals: applyLocals(S.locals, w), unsaved: store.pending() > 0, ...next }); if (r === 'ok') mark();
+  const docs = apply(apply(S.docs, w), merged);
+  set({ docs, locals: applyLocals(S.locals, w), unsaved: store.pending() > 0, ...next });
+  if (r === 'ok') mark();
+  // Xóa từ H05 tự điều hướng. Khi Thử lại gặp dấu xóa từ nơi khác, rời S10 ngay.
+  if (merged.length && S.route.s === 'record' && !w.some(x => x.store === 'docs' && x.kind === 'session' && x.deleted)) leaveStale();
 }
 /** Mã các hiệp cửa sổ này biết chắc đã nằm trong kho. */
 const kept = new Set<string>();
@@ -122,7 +126,12 @@ function unkept() {
   return [...out.values()];
 }
 const keep = (live: Live, next: Partial<State> = {}) => commit([store.liveRow(live)], { live, ...next });
-store.onSettle(() => { if (S.unsaved && !store.pending()) { mark(); set({ unsaved: false }); } });
+store.onSettle(merged => {
+  if (!S.unsaved) return;
+  set({ docs: apply(S.docs, merged), unsaved: store.pending() > 0 });
+  if (!S.unsaved) mark();
+  if (S.route.s === 'record') leaveStale();
+});
 export const retry = queued(() => commit([]));
 
 let toastT: ReturnType<typeof setTimeout> | undefined;

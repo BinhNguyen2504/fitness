@@ -410,3 +410,19 @@ test('QC-07: cộng giây của các hiệp tăng. Hay bỏ chỉ xét mười b
   assert.deepEqual(progress(s,[p]).rows[0]!.lines, ['Lâu hơn 6 giây ở 2 hiệp']);
   assert.deepEqual(missed(Array(13).fill(p)).map(x => x.skipped), [10,10,10]);
 });
+
+test('G7-4-02: S03 trả hiệp cho bài thay trước khi chốt, S10 chỉ sửa kết quả', () => {
+  for (const n of [1,2]) {
+    const a = T.swapItem(live(n), 'b', DIP, GOAL, []);
+    const ended = R.finish(a, T0);
+    const back = R.undo(R.reopen(a, ended), []);
+    assert.equal(R.allSets(back.s),7);
+    const again = R.finish(back,T0+1);
+    assert.equal(R.allSets(again),7);
+    assert.equal(R.allSets({ ...again, items: again.items.filter(i => i.fin === again.fin) }),7);
+    const closed = ended.items.find(i=>i.closed)!;
+    closed.done[0]!.x++;
+    assert.equal(R.allSets(ended),7);
+    assert.equal(R.doneSets(ended),n-1);
+  }
+});

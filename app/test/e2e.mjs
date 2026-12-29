@@ -459,7 +459,7 @@ t('G7-1-06 chỉ hết chỗ: H03, H04, B01, B02 vẫn có cảnh báo và Thử
 
 phan2({ t, on, begin, reps, go, s, ALL, doneOf, total, one, two, wake });
 phan3({ t, on, begin, reps, go, until, s, ALL, doneOf, total, one, two, fill });
-phan4({ t, on, begin, reps, one, ALL, fill });
+phan4({ t, on, begin, reps, one, ALL, fill, two, wake });
 
 for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) if (parts === 1) build(out, env, mode);
 const clean = () => { for (const x of ['dist-test', 'dist-test2', 'dist-test-thu']) fs.rmSync(`${root}${x}`, { recursive: true, force: true }); };

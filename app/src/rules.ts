@@ -24,7 +24,7 @@ export const open = (s: Session) => inOrder(s).filter((i) => !i.closed);
 export const full = (i: Item) => doneOf(i).length >= i.sets;
 export const doneSets = (s: Session) => s.items.reduce((n, i) => n + doneOf(i).length, 0);
 /** Mục đã đóng chỉ góp đúng số hiệp đã ghi, phần còn lại đã chuyển sang bài thay. */
-export const allSets = (s: Session) => s.items.reduce((n, i) => n + (i.closed ? doneOf(i).length : i.sets), 0);
+export const allSets = (s: Session) => s.items.reduce((n, i) => n + (i.closed && (s.end === null || i.fin !== s.fin) ? doneOf(i).length : i.sets), 0);
 export const percent = (s: Session) => Math.round((doneSets(s) / Math.max(1, allSets(s))) * 100);
 export const doneItems = (s: Session) => open(s).filter(full).length;
 /** Bài kế tiếp: chưa đủ hiệp, không bị bỏ qua, gần nhất phía sau, hết thì quay lại từ đầu. */
@@ -146,7 +146,13 @@ export const lastSetAt = (s: Session) => Math.max(...s.items.flatMap((i) => done
 /** late: buổi bỏ quên (H03, H04), lấy giờ của hiệp cuối làm giờ kết thúc. */
 export function finish(a: Live, now: number, late = false): Session {
   const fin = a.s.fin + 1;
-  return { ...a.s, fin, end: late && doneSets(a.s) ? lastSetAt(a.s) : now, items: a.s.items.map((i) => ({ ...i, fin })) };
+  return { ...a.s, fin, end: late && doneSets(a.s) ? lastSetAt(a.s) : now, items: a.s.items.map(i => {
+    if (!i.closed) return { ...i, fin };
+    // S03 có thể trả hiệp cho bài thay. Chốt số còn lại lúc kết thúc.
+    // Mục chỉ còn dấu xóa thuộc khung cũ, không góp vào tổng của buổi.
+    const sets = doneOf(i).length;
+    return sets ? { ...i, fin, sets } : { ...i, fin: fin - 1 };
+  }) };
 }
 /** Mở lại buổi vừa kết thúc, đúng chỗ đang đứng lúc bấm Kết thúc. */
 export const reopen = (a: Live, s: Session): Live => ({ ...a, s: { ...s, end: null }, kept: s.items.flatMap((i) => i.done.map((x) => x.id)) });

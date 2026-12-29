@@ -8,7 +8,7 @@ const wpu = (...pairs) => ['wpu', pairs.map(([r, kg]) => ({ r, kg }))];
 const no = async (d, text) => assert.ok(!(await d.text()).includes(text), text);
 const entry = (d, title) => d.page.locator('.entry').filter({ hasText: title });
 
-export default function ({ t, on, begin, reps, one, ALL, fill }) {
+export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
   const stop = async d => { await d.tap('Danh sách'); await d.tap(d.page.locator('.sheet').getByRole('button',{name:'Kết thúc buổi'})); await d.page.waitForSelector('.fin'); };
   const history = async (docs, n) => {
     const d = await on({ docs }); await d.tap('Lịch sử');
@@ -117,5 +117,62 @@ export default function ({ t, on, begin, reps, one, ALL, fill }) {
     await d.tap('Lịch sử'); await d.tap(/^23 tháng/); await d.tap(/^Sửa hiệp/); await fill(d,true); await d.tap('Tăng rep'); await d.tap('Xong');
     await d.has('.full','Máy không còn chỗ lưu'); await fill(d,false); await d.tap('Thử lại'); await d.tap('Lịch sử'); await d.tap('Tập'); await d.tap('Tập tiếp');
     await d.has('.line','9 rep, 8 kg'); assert.equal((await d.sessions())[0].data.items[0].done[0].r,10); return d;
+  });
+
+  // G7-4-01. Hai trang cùng hồ sơ, lỗi ghi chỉ ở B. A đã ghi thành công trước khi B gửi lại.
+  const edit = async (d, n, r) => {
+    await d.tap(d.page.locator('.cells button').nth(n));
+    await d.page.getByRole('textbox', { name: 'rep' }).fill(String(r));
+    await d.tap('Xong');
+  };
+  const openLatest = async d => { await d.tap('Lịch sử'); await d.tap(d.page.locator('.past').first()); };
+  for (const auto of [false,true]) for (const task of ['thêm hiệp','sửa hiệp khác','xóa buổi','xóa hiệp']) {
+    t(`G7-4-01 ${task} ở A trong khi B chờ ${auto ? 'quay lại' : 'Thử lại'}`, async () => {
+      const more = task === 'thêm hiệp', gone = task === 'xóa buổi', drop = task === 'xóa hiệp';
+      const d = await on({ docs: more ? [one('wpu',2,{kg:8})] : [make(23,[wpu([7,8],[11,3])])] });
+      if (more) { await begin(d,'Buổi thử'); await reps(d,1); await stop(d); } else await openLatest(d);
+      const w = await two(d);
+      await openLatest(d); await fill(d,true); await edit(d,0,9); await d.has('.full','Máy không còn chỗ lưu');
+      w.a();
+      if (more) { await d.tap('Quay lại tập tiếp'); await d.tap(/^Không nghỉ/); await reps(d,1); await stop(d); }
+      else if (gone) { await d.tap('Xóa buổi'); await d.tap(d.page.locator('.dlg button').last()); await d.has('main','Chưa có buổi'); }
+      else if (drop) { await d.tap(d.page.locator('.cells button').first()); await d.tap('Xóa hiệp này'); await d.has('.fin','1/2'); }
+      else await edit(d,1,15);
+      const row = async () => (await d.db()).docs.find(x=>x.kind==='session');
+      const before = await row();
+      w.b(); await fill(d,false); if (auto) await wake(d); else await d.tap('Thử lại');
+      await d.page.waitForSelector('.full',{state:'detached'});
+      const after = await row();
+      assert.equal(after.deleted,gone);
+      assert.equal(after.data.fin,more ? 2 : 1);
+      const logs = after.data.items[0].done;
+      assert.deepEqual(logs.map(x=>x.id),before.data.items[0].done.map(x=>x.id));
+      if (!gone) assert.deepEqual(logs.filter(x=>!(x.x%2)).map(x=>x.r),drop ? [11] : [9,more ? 6 : 15]);
+      const check = () => gone ? d.has('main','Chưa có buổi') : d.has('.fin',drop ? '50% 1/2' : '100% 2/2');
+      await check(); await d.reopen(); if (gone) await d.tap('Lịch sử'); else await openLatest(d); await check(); return d;
+    });
+  }
+  t('G7-4-01 hai lần Xong sát nhau, hai mã hiệp', async () => {
+    const d = await history([make(23,[wpu([7,8],[11,3])])],23), w = await two(d);
+    await openLatest(d);
+    for (const [page,n,r] of [[w.A,0,'9'],[w.B,1,'15']]) {
+      await page.locator('.cells button').nth(n).click();
+      await page.getByRole('textbox',{name:'rep'}).fill(r); await page.clock.runFor(1200);
+    }
+    await Promise.all([w.A,w.B].map(async page => {
+      await page.locator('.sheet .go').click(); await page.waitForSelector('.sheet',{state:'detached'});
+    }));
+    assert.deepEqual((await d.sessions())[0].data.items[0].done.map(x=>x.r),[9,15]); return d;
+  });
+  for (const n of [1,2]) t(`G7-4-02 thay sau ${n} hiệp, xóa ở S10 giữ tổng 3`, async () => {
+    const d = await on({docs:[one('lsit',3,{lo:5})]}); await begin(d,'Buổi thử'); await reps(d,n);
+    await d.tap('Danh sách'); await d.tap('Đổi bài'); await d.tap(d.page.locator('.ei .er1').first());
+    await d.tap('Thay bài'); await d.tap(/^Ring Dips/); await d.tap('Xong'); await reps(d,3-n);
+    await stop(d); await d.tap('Xong, chỉ hôm nay'); await openLatest(d);
+    const remove = async () => { await d.tap(d.page.locator('.cells button').first()); await d.tap('Xóa hiệp này'); };
+    const first = async () => (await d.sessions())[0].data.items[0].done[0];
+    const old = await first(); await remove(); assert.match(await d.text('.fin'), /^67% 2\/3 hiệp/);
+    await d.tap('Hoàn tác'); await d.has('.fin','100% 3/3'); assert.equal((await first()).id,old.id);
+    await remove(); await d.reopen(); await d.tap('Lịch sử'); await d.has('.past','2/3 hiệp'); await d.tap(/tháng 12, Buổi thử, 67 phần trăm/); await d.has('.fin','67% 2/3'); return d;
   });
 }
