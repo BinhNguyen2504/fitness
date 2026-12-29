@@ -131,7 +131,7 @@ button.line > b:first-child { font-stretch: 88%; }
 .exr.ok :is(.tx, img) { opacity: .6; }
 .old { padding: 8px 0 10px; }
 .old .tiles { margin-top: 6px; }
-.dlg { position: fixed; left: 20px; right: 20px; top: 50%; transform: translateY(-50%); max-width: 420px; max-height: 96dvh; overflow-y: auto; margin: 0 auto; background: var(--khung); border-radius: 28px; padding: 24px 20px 20px; z-index: 8; }
+.dlg { position: fixed; left: max(20px, env(safe-area-inset-left, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); top: calc(50% + (var(--t) - var(--d)) / 2); transform: translateY(-50%); max-width: 420px; max-height: calc(100dvh - var(--t) - var(--d) - 16px); overflow-y: auto; margin: 0 auto; background: var(--khung); border-radius: 28px; padding: 24px 20px 20px; z-index: 8; }
 .dlg p { margin: 10px 0 8px; }
 .dlg .btn { background: #3a3d47; min-height: 52px; padding: 12px 16px; }
 .dlg .btn.pri { background: var(--phan); }
@@ -141,6 +141,7 @@ button.line > b:first-child { font-stretch: 88%; }
 .full .btn { background: #000; color: var(--phan); }
 .short .pg > .top { margin-bottom: 200px; } /* trang cuộn thì chừa chỗ cho thanh này */
 .desk .full { top: 92px; }
+:is(.sheet, .dlg) .full { position: static; width: auto; margin: 10px 0; }
 
 /* ô nhập */
 .nb { display: block; margin: 0 auto; font: inherit; font-weight: 650; color: inherit; background: #000; border: 1.5px solid var(--vien); border-radius: 12px; width: 64px; min-height: 48px; text-align: center; padding: 0 4px; font-size: max(16px, 1.1rem); }

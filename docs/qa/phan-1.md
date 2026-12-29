@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.1, sửa theo [review vòng 1](../reviews/G7-1-v1.0-r1-3bfd455a7a5b.md) |
-| Trạng thái | **Chờ review vòng 2**. R4, R5 trên iPhone thật hoãn đến trước lần tập thật đầu tiên, muộn nhất trong G7-7, theo [CR-02 v1.3](../changes/CR-02-thu-iphone-that.md), xem [mục 5](#5-thử-trên-iphone-trước-lần-tập-thật-đầu-tiên) |
+| Phiên bản | v1.2, sửa theo [review vòng 2](../reviews/G7-1-v1.1-r2-df0c2c605557.md). Trước đó v1.1 sửa theo [vòng 1](../reviews/G7-1-v1.0-r1-3bfd455a7a5b.md) |
+| Trạng thái | **Chờ review vòng 3**. R4, R5 trên iPhone thật hoãn đến trước lần tập thật đầu tiên, muộn nhất trong G7-7, theo [CR-02 v1.3](../changes/CR-02-thu-iphone-that.md), xem [mục 5](#5-thử-trên-iphone-trước-lần-tập-thật-đầu-tiên) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [D06B mục 2 và 3](../06-delivery-plan.md#2-các-phần), [D06A v1.5](../06-architecture.md), [D05 v1.4](../screens/README.md), [CR-02](../changes/CR-02-thu-iphone-that.md) |
 | Mã | [app/](../../app/README.md) |
@@ -28,13 +28,34 @@ Chạy trên Linux, Node 22.24, Chromium của Playwright, trên **bản dựng 
 | Trộn dữ liệu, kiểm tra tệp sao lưu, chép từ G6 | `npm test` | 30/30. Hai tệp mã giống hệt bản ở `spikes/offline-sync` |
 | **36 ca nghiệm thu của phần 1** | `npm run test:e2e` | 36/36 |
 | 22 ca bổ sung | Như trên | 22/22 |
-| 18 ca hồi quy cho bốn phát hiện của vòng 1, tên bắt đầu bằng `G7-1-0` | Như trên | 18/18. Cộng lại 76/76, hai lượt liên tiếp. Riêng 18 ca này chạy thêm 12 lượt, bốn lượt cùng lúc, đều đạt |
+| 18 ca hồi quy của vòng 1, tên bắt đầu bằng `G7-1-01` đến `G7-1-04` | Như trên | 18/18 |
+| 15 ca hồi quy của vòng 2, tên bắt đầu bằng `G7-1-05`, `G7-1-06` | Như trên | 15/15. Lượt trọn bộ cuối 91/91. Lượt trước đó 88/88, khi chưa có ba ca chạm đúng lúc quay lại. Sau lượt cuối chỉ thêm bước kiểm tra cuộn tay ở ca G7-1-06, chạy lại 33 ca hồi quy đều đạt |
 | Kiểu dữ liệu, thư viện bài, dựng | `npm run build`, `npm run build:thu` | Đạt |
 | Đường dẫn con, mất mạng, giờ thật | Chạy tay một lần ở v1.0, không đo lại | Đạt. Từ lúc chạm tới lúc nút đổi 2 đến 9 ms trên máy này, gồm cả ghi xuống máy |
 
 36 ca: S01-1, 2, 3, 5. S02-1, 3, 4, 5. S03-1 đến 9, 11, 13, 15, 18, 19, 21, 26, 27, 31, 32, 33, 35. S08-1, 7, 8, 10, 16. S12-1, 10. Tên ca trong [e2e.mjs](../../app/test/e2e.mjs) dùng đúng mã.
 
 Các ca có chữ “lịch sử” được kiểm tra trong kho trên máy, theo D06B mục 3. Phần 4 chạy lại trên S09, S10.
+
+### Sửa theo review vòng 2
+
+Cả hai phát hiện đều đúng. Viết ca trước, trên mã v1.1 thì hỏng đúng chỗ báo cáo nêu.
+
+| Phát hiện | Cách sửa | Kiểm thử |
+|---|---|---|
+| G7-1-05, P1 | Câu hỏi H03, H04 mang **mã của buổi được hỏi**. Mỗi lần nhận dữ liệu từ kho đều xét lại: khác mã buổi, buổi đã hết, hoặc H03 không còn quá 12 giờ thì bỏ câu hỏi. Buổi mới cũng quá 12 giờ thì hỏi lại đúng buổi đó. Lúc chạy lựa chọn thì so mã lần nữa, vì lần đọc kho có thể xong giữa lúc chạm và lúc xử lý. Nội dung chỉ bị khóa khi thật sự có lớp phủ được vẽ. Kiểm tra dấu trong giao dịch giữ nguyên | H03 với buổi mới trùng tên và số hiệp, và khác tên. Không có sự kiện quay lại. Chạm đúng lúc vừa quay lại, ba lựa chọn. H03 vẫn hỏi đúng buổi cũ, cửa sổ kia chọn Tập tiếp thì thôi hỏi. H04 ở S02 khi buổi dở đã hết, khi là buổi khác, khi vẫn là buổi đó và đủ ba lựa chọn. H04 mở từ S08. So mã buổi và số hiệp trong kho, có ca đóng cửa sổ rồi mở lại |
+| G7-1-06, P2 | Có hộp thoại hoặc bảng trượt thì thanh báo nằm **trong** lớp đó, không đè lên. Khi xung đột, cảnh báo không có nút Thử lại vì ghi lại vẫn bị từ chối. H03, H04, B01, B02 cũng từng bị che, nay còn đủ cảnh báo và Thử lại. Hộp thoại dài thì cuộn được và tránh vùng khuất của máy | Tám cỡ: 390×844, 375×667, 320×568, 844×390, 667×375, và chữ 23 px ở ba cỡ. Từng đoạn chữ và từng nút phải nhìn thấy được tại đúng điểm của nó, cuộn nếu cần. Thử với hai và chín hiệp chưa lưu. Tải bản mới xong kho còn nguyên hiệp của cửa sổ kia |
+
+![Xung đột khi hết chỗ ở 320×568 và 667×375, H04 và B02 khi hết chỗ ở 320×568](phan-1/sua-v1.2.webp)
+
+**Claude tự tìm thêm, đã sửa, có ca hỏng trên mã cũ:**
+
+| Lỗi | Sửa |
+|---|---|
+| **Có thể mất hiệp.** Hết chỗ lúc Kết thúc ở cửa sổ A, cửa sổ B ghi thêm rồi cũng kết thúc. A Thử lại, Tải bản mới nhất thì vẫn ở S08 với bản cũ 1/3 và ghi “Đã lưu”. Quay lại tập tiếp rồi Kết thúc sẽ đè lịch sử 3/3. Nguyên nhân: chỉ so số lần kết thúc, hai cửa sổ đều là 1 | So cả nội dung buổi. Khác thì về S01. Quay lại tập tiếp cũng so trước, khác thì báo “Buổi này vừa đổi ở cửa sổ khác.” |
+| Ở B02, lệnh bôi đen số của ô trước chạy trễ một khung hình có thể giành lại tiêu điểm, số rep vừa gõ rơi vào ô kg. Gặp một lần khi chạy bộ thử trên v1.1 | Chỉ bôi đen khi ô vẫn còn tiêu điểm |
+
+**S03-1 hết giờ chờ mà Codex gặp một lần:** chưa tái hiện được, kể cả ba lượt khi máy bận. Bộ thử xét “bài rep hay bài giây” ngay sau khi chạm, nên máy chậm có thể còn thấy màn hình trước. Nay bộ thử đợi nút của việc kế. Đây là nguyên nhân khả dĩ, chưa chứng minh.
 
 ### Sửa theo review vòng 1
 
@@ -61,6 +82,8 @@ Cả hai có ca thử hỏng trước khi sửa.
 | Chạm đúp “Bỏ bên trái” thì cú thứ hai rơi vào “Hoàn tác” cùng chỗ, mất luôn hiệp trước | Hoàn tác bỏ qua chạm trong 1 giây sau Bỏ bên trái |
 
 ### Phá thử
+
+**v1.2:** bỏ hoặc làm sai 14 chỗ mới trên bản sao. Lượt đầu sót một chỗ (hộp thoại dài không cuộn tay được), đã siết ca thử và nay cả 14 chỗ đều có ca hỏng.
 
 **v1.1:** bỏ hoặc làm sai 20 lớp mới của bốn phần sửa trên bản sao. Lượt đầu sót hai lớp (giữ cài đặt đang chờ ghi, nhớ số khi vào lại ô), đã thêm ca và nay lớp nào bỏ đi cũng có ca hỏng.
 
@@ -105,6 +128,12 @@ Máy 375×667, chữ lớn 23 px, nằm ngang 844×390 và 667×375, máy tính 
 - **Không tự trộn hai cửa sổ.** Kết quả chưa ghi được liệt kê để người tập ghi lại, ví dụ “Chưa lưu: Pike Push-ups 9 rep”. Tự trộn có thể tính một hiệp thành hai. Sửa số của hiệp đã ghi thì chỉ báo chung là chưa được ghi, không liệt kê số.
 - **Khi có dòng Vừa xong ở bài đã tập dở,** hai lưu ý ngắn tạm ẩn, giống S03b, để không đẩy nút chính ở máy nhỏ.
 - **Cài đặt của máy** (đếm ngược, âm báo, giữ sáng) vẫn theo lần lưu sau cùng khi hai cửa sổ cùng đổi.
+
+**Thêm ở v1.2, cần Codex xem:**
+
+- **Buổi dở đã đổi thì H04 đóng lại,** không tự hỏi tiếp về buổi mới. Chạm Bắt đầu tập lần nữa thì hỏi lại, để lựa chọn luôn theo đúng câu vừa đọc.
+- **Câu chữ mới, D05 chưa có:** “Buổi này vừa đổi ở cửa sổ khác.” Khi xung đột, câu báo hết chỗ bỏ phần “Giải phóng bộ nhớ rồi thử lại.”
+- **Ở B01, B02 khi hết chỗ,** cảnh báo nằm đầu phần cuộn của bảng, nên cuộn xuống thì cảnh báo trôi theo. Đóng bảng thì thanh báo lại cố định.
 
 **Cho phần 5:** dấu phiên bản nằm ở kho `meta`, riêng của máy, không gửi lên và không vào tệp sao lưu. Cách này mới bảo vệ buổi đang tập, chưa thay cho R14 ở [D06A](../06-architecture.md). Upper 1 của bản chạy thử có mã `mau-upper-1`. Không được gửi mục này lên tài khoản thật.
 

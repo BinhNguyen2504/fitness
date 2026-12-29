@@ -4,13 +4,13 @@ import * as A from '../app.ts';
 import { brief, num, result } from '../fmt.ts';
 import * as R from '../rules.ts';
 import type { Draft, Live } from '../types.ts';
-import { Sheet, Stepper, Thumb } from './parts.tsx';
+import { Full, Sheet, Stepper, Thumb } from './parts.tsx';
 
 export function ListSheet({ a }: { a: Live }) {
   return <Sheet kind="list" label="Danh sách bài" onClose={A.closeSheet}>
     <div className="grip"><h2 className="nm">{a.s.name}</h2><button className="txt" onClick={A.closeSheet}>Đóng</button></div>
     <p className="q">{R.doneSets(a.s)}/{R.allSets(a.s)} hiệp, {R.doneItems(a.s)}/{R.open(a.s).length} bài, {R.percent(a.s)}%</p>
-    <div className="scr">{R.inOrder(a.s).map((i) => { const l = R.doneOf(i); return i.closed
+    <div className="scr"><Full />{R.inOrder(a.s).map((i) => { const l = R.doneOf(i); return i.closed
       ? <div key={i.id} className="old"><span className="q">{i.name}, đã thay</span><div className="tiles"><div className="row">{l.map((d, k) => <button key={d.id} className="tile" aria-label={`Sửa hiệp ${k + 1}, đang là ${result(i.calc, d)}`} onClick={() => A.openSheet({ k: 'num', item: i.id, set: d.id })}>{brief(i.calc, d)}</button>)}</div></div></div>
       : <button key={i.id} className={`exr ${i.id === a.cur ? 'cur' : ''} ${R.full(i) ? 'ok' : ''}`} aria-current={i.id === a.cur || undefined} onClick={() => A.openItem(i.id)}>
         <Thumb ex={i.ex} /><span className="tx"><b>{i.name}</b><span className="mini"><i style={{ width: `${(l.length / i.sets) * 100}%` }} /></span></span><b>{i.skip ? 'Bỏ qua' : `${l.length}/${i.sets}`}</b>
@@ -27,7 +27,7 @@ export function NumSheet({ s, a, item, set }: { s: A.State; a: Live; item: strin
   const chip = (t: string, on: boolean, f: () => void) => <button key={t} className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={f}>{t}</button>;
   return <Sheet kind="num-sheet" label="Sửa kết quả" onClose={A.closeSheet}>
     <div className="grip"><h2 className="nm">{set ? `Sửa hiệp ${k + 1}, ${i.name}` : `Hiệp ${k + 1}, chưa ghi`}</h2><button className="txt" onClick={A.closeSheet}>Hủy</button></div>
-    <div className="scr">
+    <div className="scr"><Full />
       <p className="q">{p ? `Lần trước: ${result(i.calc, p)}` : 'Chưa có lần trước.'}</p>
       {!set && by === 'giây' ? null : side
         ? <div className="pair">{(['l', 'r'] as const).map((f) => <div key={f} className="sd"><b>{f === 'l' ? 'Trái' : 'Phải'}</b><Stepper big field={f} v={d[f] ?? d.r} unit={by} label={`${by} bên ${f === 'l' ? 'trái' : 'phải'}`} onChange={(v) => put((o) => ({ ...o, [f]: v }))} /></div>)}</div>

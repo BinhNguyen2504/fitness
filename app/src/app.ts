@@ -15,7 +15,8 @@ import * as update from './update.ts';
 
 export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' };
 export type Sheet = { k: 'list' } | { k: 'num'; item: string; set: string | null };
-export type Ask = { k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' };
+/** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
+export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
 export interface State {
   boot: 'loading' | 'ok' | 'fail';
   docs: Doc[];
@@ -138,17 +139,21 @@ const fresh = async () => { if (store.pending()) return; try { take(await read()
 export const start = guarded(async (id: string) => {
   await fresh();
   if (S.newer) return toast('Cần cập nhật ứng dụng.');
-  if (S.live) return set({ ask: { k: 'busy', plan: id } });
+  if (S.live) return set({ ask: { k: 'busy', plan: id, id: S.live.id } });
   await begin(id);
 });
-export const startOver = guarded((id: string) => begin(id));
+/** Hành động đang chờ trong hàng có thể chạy sau khi câu hỏi đã đổi, nên xét lại ngay lúc chạy. */
+const asked = (k: Ask['k'], id: string) => S.ask?.k === k && S.ask.id === id && S.live?.id === id;
+export const startOver = guarded(async (plan: string, id: string) => { if (asked('busy', id)) await begin(plan); });
 const end = async (late: boolean) => {
   const a = S.live; if (!a) return; const w = leave(a, late), none = !R.doneSets(a.s);
   await commit([...w, store.liveRow(undefined)], { live: null, run: null, sheet: null, ask: null, ended: none ? null : { a, s: w[0]!.store === 'docs' ? (w[0]!.data as Session) : a.s } });
   if (none) { home(); toast('Buổi chưa ghi hiệp nào nên không lưu.'); } else swap({ s: 'done' });
 };
 export const finish = guarded(() => end(false));
-export const finishOld = queued(() => end(true));
+export const finishOld = queued(async (id: string) => { if (asked('old', id)) await end(true); });
+/** Lịch sử có đúng bản đang hiện ở S08. So cả nội dung: hai cửa sổ cùng kết thúc một buổi thì số lần kết thúc bằng nhau mà số hiệp có thể khác. */
+const saved = (docs: Doc[], e: { a: Live; s: Session }) => docs.some((d) => d.kind === 'session' && d.id === e.a.id && !d.deleted && same(d.data, e.s));
 const reopen = async () => {
   const e = S.ended, a = S.live; if (!e) return; const live = R.reopen(e.a, e.s);
   await commit([...(a ? leave(a, true) : []), store.liveRow(live)], { live }); swap({ s: 'tap' });
@@ -156,10 +161,11 @@ const reopen = async () => {
 export const again = queued(async () => {
   if (!S.ended) return; await fresh();
   if (S.newer) return toast('Cần cập nhật ứng dụng.');
-  if (S.live) return set({ ask: { k: 'again' } });
+  if (!store.pending() && !saved(S.docs, S.ended)) { home(); return toast('Buổi này vừa đổi ở cửa sổ khác.'); }
+  if (S.live) return set({ ask: { k: 'again', id: S.live.id } });
   await reopen();
 });
-export const againOver = guarded(reopen);
+export const againOver = guarded(async (id: string) => { if (asked('again', id)) await reopen(); });
 export const close = guarded(home);
 
 // ---------- ghi hiệp
@@ -195,8 +201,8 @@ export const saveNum = guarded(async (d: Draft) => {
   await keep(n.set ? R.editSet(a, n.item, n.set, d, Date.now()) : { ...a, draft: d }, { sheet: null }); lock();
 });
 export const closeAsk = () => { set({ ask: null }); lock(); };
-export const calmOld = queued(async () => { if (S.live) await keep({ ...S.live, calm: Date.now() }, { ask: null }); lock(); });
-function checkOld() { if (S.route.s === 'tap' && S.live && !S.ask && R.isOld(S.live, Date.now())) set({ ask: { k: 'old' }, sheet: null }); }
+export const calmOld = queued(async (id: string) => { if (S.live && asked('old', id)) await keep({ ...S.live, calm: Date.now() }, { ask: null }); lock(); });
+function checkOld() { if (S.route.s === 'tap' && S.live && !S.ask && R.isOld(S.live, Date.now())) set({ ask: { k: 'old', id: S.live.id }, sheet: null }); }
 
 // ---------- cài đặt của máy
 export const setDevice = queued(async (p: Partial<Device>) => { const device = { ...S.device, ...p }; await commit([{ store: 'meta', k: 'device', v: device }], { device }); });
@@ -228,7 +234,9 @@ async function read() {
   return { docs: l.docs.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })) as Doc[], live: newer ? null : live ?? null, newer, device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev };
 }
 type Got = Awaited<ReturnType<typeof read>>;
-const take = ({ seeded: _, rev, ...l }: Got, more: Partial<State> = {}) => { store.trust(rev); set({ ...l, ...more }); mark(); };
+/** Câu hỏi còn đúng với buổi vừa đọc từ kho không. Không còn thì bỏ, checkOld và lần bấm sau sẽ hỏi lại đúng buổi. */
+const still = (live: Live | null) => { const q = S.ask; return q && live?.id === q.id && (q.k !== 'old' || R.isOld(live, Date.now())) ? q : null; };
+const take = ({ seeded: _, rev, ...l }: Got, more: Partial<State> = {}) => { store.trust(rev); set({ ...l, ask: still(l.live), ...more }); mark(); };
 export async function boot() {
   set({ boot: 'loading' });
   try {
@@ -240,15 +248,14 @@ export async function boot() {
 }
 /** Cửa sổ khác của cùng ứng dụng có thể vừa ghi. Đang có việc dở trên màn hình này thì giữ bản này. */
 const reread = async () => {
-  if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (S.run || S.sheet || S.ended) return;
+  if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (S.run || S.sheet || (S.ended && !S.ask)) return; // S08 đang hỏi H04 thì vẫn phải xét lại câu hỏi
   const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.device, S.device)) return store.trust(l.rev);
   take(l, { sheet: null }); const r = valid(S.route); if (r !== S.route) home();
 };
 /** Sau khi báo cửa sổ khác đã ghi: bỏ phần chưa ghi của buổi tập ở đây, dùng bản trong kho. S08 chỉ ở lại khi buổi đó thật sự đã lưu. */
 export const reload = queued(async () => {
   if (!S.clash) return; const l = await read(), e = S.ended; store.drop();
-  const saved = e && l.docs.some((d) => d.kind === 'session' && d.id === e.a.id && !d.deleted && (d.data as Session).fin === e.s.fin);
-  take(l, { clash: null, ended: saved ? e : null, unsaved: store.pending() > 0, ...(store.pending() ? { device: S.device } : {}) }); lock();
+  take(l, { clash: null, ended: e && saved(l.docs as Doc[], e) ? e : null, unsaved: store.pending() > 0, ...(store.pending() ? { device: S.device } : {}) }); lock();
   if (store.pending()) await commit([]); // cài đặt đang chờ ghi không liên quan tới buổi tập, ghi luôn
   if (valid(S.route) !== S.route) home(); else checkOld();
 });

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { look } from '../app.ts';
+import { look, retry, useApp } from '../app.ts';
 import { num } from '../fmt.ts';
 import { picture } from '../library.ts';
 import { clampTo, readNumber, type Field } from '../rules.ts';
@@ -7,6 +7,12 @@ import { clampTo, readNumber, type Field } from '../rules.ts';
 export const Bar = ({ v }: { v: number }) => <div className="bar" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></div>;
 export const Thumb = ({ ex }: { ex: string }) => { const src = picture(look(ex)?.pic); return src ? <img className="th" alt="" src={src} /> : <span className="th blank" />; };
 export const Top = ({ left, mid, right }: { left?: ReactNode; mid?: ReactNode; right?: ReactNode }) => <header className="top">{left ?? <i />}{mid ? <b>{mid}</b> : null}{right ?? <i />}</header>;
+
+/** Thanh báo hết chỗ (QC-10). Đang xung đột thì không có Thử lại: ghi lại lần nữa vẫn bị từ chối, phải tải bản mới nhất. */
+export function Full() {
+  const { unsaved, clash } = useApp(); if (!unsaved) return null;
+  return <div className="full" role="alert"><b>Máy không còn chỗ lưu.{clash ? '' : ' Giải phóng bộ nhớ rồi thử lại.'}</b><span>Đóng ứng dụng lúc này sẽ mất phần chưa lưu.</span>{clash ? null : <button className="btn" onClick={retry}>Thử lại</button>}</div>;
+}
 
 /** Bẫy tiêu điểm cho bảng trượt và hộp thoại (QC-12): vào trong khi mở, không ra ngoài, đóng thì về nút đã mở nó. */
 function useTrap(onEsc: () => void) {
@@ -46,7 +52,7 @@ export function Dialog({ title, text, choices }: { title: string; text: string; 
   return <>
     <div className="veil over" />
     <div ref={box} className="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-p" tabIndex={-1}>
-      <h2 className="nm" id="dlg-t">{title}</h2><p id="dlg-p">{text}</p>
+      <h2 className="nm" id="dlg-t">{title}</h2><p id="dlg-p">{text}</p><Full />
       {choices.map(([t, f], n) => <button key={t} className={`btn wide ${n ? '' : 'pri'}`} onClick={f}>{t}</button>)}
     </div>
   </>;
@@ -62,7 +68,7 @@ export function Stepper({ field, v, label, unit, step = 1, big, onChange }: { fi
     <button className="sq" aria-label={`Giảm ${label}`} onClick={() => by(-step)}>−</button>
     <div>
       <input className="nb" inputMode="decimal" autoComplete="off" maxLength={6} aria-label={label} value={text ?? num(v)}
-        onFocus={(e) => { was.current = v; setText(num(v)); const el = e.currentTarget; requestAnimationFrame(() => el.select()); }} onChange={(e) => type(e.target.value)} onBlur={() => setText(null)}
+        onFocus={(e) => { was.current = v; setText(num(v)); const el = e.currentTarget; requestAnimationFrame(() => { if (document.activeElement === el) el.select(); }); }} onChange={(e) => type(e.target.value)} onBlur={() => setText(null)}
         onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
       {unit ? <span>{unit}</span> : null}
     </div>
