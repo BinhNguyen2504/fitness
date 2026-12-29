@@ -32,7 +32,7 @@ export interface Edit { key: string; id: string; base: Plan | null; p: Plan; ope
 export interface Form { ex: string | null; own: boolean; was: FormData; d: FormData; err: { name?: string; pics?: string } }
 export interface FormData { name: string; by: 'rep' | 'giây'; side: boolean; load: Load; group: string; words: Record<Word, string>; pics: string[] }
 /** Hộp thoại về plan và bài tập. h01 lấy hai bản từ bản nháp hoặc câu hỏi có khóa key. */
-export type Dlg = { k: 'deleteSession'; id: string } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; id: string } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
+export type Dlg = { k: 'deleteSession'; id: string; seen: Session; changed?: boolean } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; id: string } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
 /** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
 export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
 export interface State {
@@ -103,14 +103,38 @@ export const questions = (s: State) => Object.entries(s.locals).filter((x): x is
 
 const applyLocals = (l: State['locals'], w: Write[]) => { const ch = w.filter((x) => x.store === 'local' && x.k !== 'live') as { k: string; v?: { data: unknown } }[]; if (!ch.length) return l; const n = { ...l }; for (const { k, v } of ch) if (v) n[k] = v.data; else delete n[k]; return n; };
 const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted, dirty: true }]), docs);
+// S08 so với bản đầy đủ đã ghi, gồm cả mục ẩn còn cần khi trộn.
+function settled(ended: State['ended'], merged: store.Resolution[]) {
+  if (!ended) return null;
+  const row = merged.find(x => x.id === ended.a.id);
+  return row && !row.deleted ? { ...ended, s: row.data as Session } : ended;
+}
+function handleDeletes(merged: store.Resolution[]) {
+  for (const row of merged) {
+    if (row.deleted) set({ locals: applyLocals(S.locals, [store.localRow('ask:' + row.id)]) });
+    if (!row.blocked) continue;
+    toast('');
+    if (row.blocked === 'active') {
+      set({ dlg: null, sheet: null });
+      if (S.route.s === 'record' && S.route.id === row.id) back();
+      toast('Buổi này đang được tập tiếp ở cửa sổ khác. Chưa xóa.');
+      void later(reread);
+    } else {
+      set({ sheet: null, dlg: { k: 'deleteSession', id: row.id, seen: row.data as Session, changed: row.blocked === 'changed' } });
+    }
+  }
+}
 async function commit(w: Write[], next: Partial<State> = {}) {
   const { status: r, merged } = await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
   if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null, dlg: null }); throw new Clash(); }
   const docs = apply(apply(S.docs, w), merged);
-  set({ docs, locals: applyLocals(S.locals, w), unsaved: store.pending() > 0, ...next });
+  set({ docs, locals: applyLocals(S.locals, w), unsaved: store.pending() > 0, ...next,
+    ended: settled(next.ended === undefined ? S.ended : next.ended, merged) });
+  handleDeletes(merged);
   if (r === 'ok') mark();
   // Xóa từ H05 tự điều hướng. Khi Thử lại gặp dấu xóa từ nơi khác, rời S10 ngay.
   if (merged.length && S.route.s === 'record' && !w.some(x => x.store === 'docs' && x.kind === 'session' && x.deleted)) leaveStale();
+  return merged.some(x => x.blocked);
 }
 /** Mã các hiệp cửa sổ này biết chắc đã nằm trong kho. */
 const kept = new Set<string>();
@@ -128,7 +152,8 @@ function unkept() {
 const keep = (live: Live, next: Partial<State> = {}) => commit([store.liveRow(live)], { live, ...next });
 store.onSettle(merged => {
   if (!S.unsaved) return;
-  set({ docs: apply(S.docs, merged), unsaved: store.pending() > 0 });
+  set({ docs: apply(S.docs, merged), unsaved: store.pending() > 0, ended: settled(S.ended, merged) });
+  handleDeletes(merged);
   if (!S.unsaved) mark();
   if (S.route.s === 'record') leaveStale();
 });

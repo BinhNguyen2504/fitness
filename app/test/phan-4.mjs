@@ -175,4 +175,81 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     await d.tap('Hoàn tác'); await d.has('.fin','100% 3/3'); assert.equal((await first()).id,old.id);
     await remove(); await d.reopen(); await d.tap('Lịch sử'); await d.has('.past','2/3 hiệp'); await d.tap(/tháng 12, Buổi thử, 67 phần trăm/); await d.has('.fin','67% 2/3'); return d;
   });
+
+  const confirmDelete = d => d.tap(d.page.locator('.dlg button').last());
+  const retry = async (d, auto) => {
+    await fill(d,false);
+    if (auto) await wake(d); else await d.tap('Thử lại');
+    await d.page.waitForSelector('.full',{state:'detached'});
+  };
+  for (const ended of [false,true]) t(`G7-4-03 vòng 3, H05 cũ thử lại ${ended ? 'sau' : 'trước'} khi kết thúc lại`, async () => {
+    const d = await on({docs:[one('wpu',2,{kg:8})]}); await begin(d,'Buổi thử'); await reps(d,1); await stop(d);
+    const w = await two(d); await openLatest(d); await fill(d,true);
+    await d.tap('Xóa buổi'); await confirmDelete(d); await d.has('.full','Máy không còn chỗ lưu');
+    w.a(); await d.tap('Quay lại tập tiếp'); await d.tap(/^Không nghỉ/); await reps(d,1);
+    const live = (await d.db()).live;
+    if (ended) await stop(d);
+    w.b(); await retry(d,false);
+    if (!ended) { w.a(); await stop(d); }
+    const check = async () => {
+      const z = await d.db(), row = z.docs.find(x=>x.id===live.id);
+      assert.equal(z.live,null); assert.equal(row.deleted,false);
+      assert.deepEqual(row.data.items[0].done,live.s.items[0].done); assert.equal(row.data.fin,2);
+    };
+    await check();
+    if (ended) { await d.has('.dlg','Xóa buổi tập này?'); await d.tap('Giữ lại'); }
+    else { w.b(); await d.see('Buổi này đang được tập tiếp'); }
+    w.a(); await d.has('.fin','100% 2/2'); await d.has('main','Đã lưu vào lịch sử.');
+    await d.tap('Xong'); await d.reopen(); await openLatest(d); await d.has('.fin','100% 2/2'); await check(); return d;
+  });
+  t('G7-4-04 vòng 3, tập tiếp lần hai sau khi thay mục trống', async () => {
+    const p = plan('p','Buổi thử',[{ex:'wpu',lo:6,hi:8,sets:2,kg:8},{ex:'lsit',lo:5,hi:8,sets:3}]);
+    const d = await on({docs:[p]}); await begin(d,'Buổi thử'); await reps(d,1); await stop(d);
+    const [row] = await d.sessions();
+    await d.tap('Quay lại tập tiếp'); await d.tap('Danh sách'); await d.tap('Đổi bài');
+    await d.tap(d.page.locator('.ei .er1').last()); await d.tap('Thay bài'); await d.tap(/^Ring Dips/); await d.tap('Xong');
+    await stop(d); await d.has('.fin','1/5'); await d.tap('Quay lại tập tiếp');
+    const a = (await d.db()).live;
+    assert.equal(a?.id,row.id); assert.equal(a.s.start,row.data.start);
+    assert.deepEqual(a.s.items.map(i=>i.ex),['wpu','ring-dips']);
+    assert.deepEqual(a.s.items[0].done,row.data.items[0].done);
+    await d.has('.prog','1/5'); await d.tap(/^Không nghỉ/); await reps(d,1); await stop(d);
+    await d.has('.fin','2/5'); await d.reopen(); await openLatest(d); await d.has('.fin','2/5');
+    assert.equal((await d.sessions()).length,1); return d;
+  });
+  t('G7-4-04 vòng 3, từ chối mở lại khi có sửa thật', async () => {
+    const d = await on({docs:[one('wpu',2,{kg:8})]}); await begin(d,'Buổi thử'); await reps(d,1); await stop(d);
+    const w = await two(d); await openLatest(d); await edit(d,0,13);
+    w.a(); await d.tap('Quay lại tập tiếp'); await d.see('Buổi này vừa đổi ở cửa sổ khác.');
+    assert.equal((await d.db()).live,null); assert.equal((await d.sessions())[0].data.items[0].done[0].r,13); return d;
+  });
+  for (const auto of [false,true]) for (const keep of [false,true])
+    t(`G7-4-05 vòng 3, xóa hiệp cuối, ${auto ? 'quay lại' : 'Thử lại'}, ${keep ? 'Giữ lại' : 'Xóa buổi'}`,async () => {
+      const d = await history([make(23,[wpu([7,8],[11,3])])],23), w = await two(d);
+      const drop = async n => { await d.tap(d.page.locator('.cells button').nth(n)); await d.tap('Xóa hiệp này'); await d.has('.fin','1/2'); };
+      await openLatest(d); await fill(d,true); await drop(0); await d.has('.full','Máy không còn chỗ lưu');
+      w.a(); await drop(1); w.b(); await retry(d,auto);
+      const check = async () => assert.deepEqual((await d.sessions())[0].data.items[0].done.map(x=>x.x),[0,1]);
+      await check(); await d.has('.dlg','Xóa buổi tập này?');
+      if (keep) await d.tap('Giữ lại'); else await confirmDelete(d);
+      await d.reopen();
+      if (keep) { await check(); await openLatest(d); await d.has('.fin','50% 1/2'); await d.has('.cells','7'); }
+      else { await d.tap('Lịch sử'); await d.has('main','Chưa có buổi'); assert.equal((await d.sessions()).length,0); }
+      return d;
+    });
+
+  t('G7-4-03 vòng 3, H05 được ghi trước khi mở lại vẫn có hiệu lực', async () => {
+    const d = await on({docs:[one('wpu',2,{kg:8})]}); await begin(d,'Buổi thử'); await reps(d,1); await stop(d);
+    const w = await two(d); await openLatest(d); await d.tap('Xóa buổi'); await confirmDelete(d);
+    await d.has('main','Chưa có buổi'); w.a(); await d.tap('Quay lại tập tiếp');
+    await d.see('Buổi này vừa đổi ở cửa sổ khác.');
+    const z = await d.db(); assert.equal(z.live,null); assert.equal(z.docs.find(x=>x.kind==='session').deleted,true);
+    await d.reopen(); await d.tap('Lịch sử'); await d.has('main','Chưa có buổi'); return d;
+  });
+  t('G7-4-03 vòng 3, H05 xác nhận lại khi hiệp vừa thay đổi', async () => {
+    const d = await history([make(23,[wpu([7,8],[11,3])])],23), w = await two(d);
+    await openLatest(d); await d.tap('Xóa buổi'); w.a(); await edit(d,0,13); w.b(); await confirmDelete(d);
+    await d.has('.dlg','Buổi này vừa thay đổi.'); assert.equal((await d.sessions())[0].data.items[0].done[0].r,13);
+    await confirmDelete(d); await d.has('main','Chưa có buổi'); assert.equal((await d.sessions()).length,0); return d;
+  });
 }

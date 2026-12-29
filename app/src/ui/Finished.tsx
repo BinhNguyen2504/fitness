@@ -2,13 +2,13 @@
 import { useEffect, useRef, useState } from 'react';
 import * as A from '../app.ts';
 import { allSets, doneSets, minutes, percent } from '../rules.ts';
-import { progress } from '../history.ts';
+import { progress, visible } from '../history.ts';
 import { changesOf, finishWith } from '../plans.ts';
 import type { Live, Session } from '../types.ts';
 import { Seg, Top } from './parts.tsx';
 
 export function Finished({ s, e }: { s: A.State; e: { a: Live; s: Session } }) {
-  const x = e.s, h = useRef<HTMLHeadingElement>(null), past = A.pastOf(s).filter((p) => p.id !== e.a.id);
+  const x = visible(e.s), h = useRef<HTMLHeadingElement>(null), past = A.pastOf(s).filter((p) => p.id !== e.a.id);
   const { first, rows } = progress(x, past);
   const q = A.questions(s).find(([k]) => k === `ask:${e.a.id}`)?.[1], [save, setSave] = useState(false);
   useEffect(() => { h.current?.focus({ preventScroll: true }); }, []);

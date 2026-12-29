@@ -87,3 +87,23 @@ Thay L-Sit Dips sau 1 hoặc 2 hiệp, tập nốt Ring Dips rồi xóa 1 hiệp
 - `python3 docs/tools/test_workflow.py` qua 8/8. `python3 docs/tools/check_trace.py` kiểm tra 144 ca và 17 quy tắc, vẫn liệt kê các ca chưa được dẫn trong bảng.
 - Phạm vi chạy lại của vòng sửa là lưu lịch sử và các luồng dùng chung kho. Chưa đo trên iPhone thật, chưa thử hai thiết bị qua máy chủ. Không thay phần dựng hình, giữ giới hạn hồi quy WebGL đã ghi ở v1.0.
 - Hồi quy bổ sung qua 67/67 trên `dist`, hai tiến trình chạy 34 và 33 ca. Dùng tệp chạy tạm bên ngoài repo lọc tên ca, giữ nguyên các bước và điều kiện của bộ thử. Chọn S01-3/8, S02-3/5, S03-15/16/17/20/29/30, S07-1/9, các ca S08, S09, S10, G7-1-01 và G7-1-05. Tính cả 11 ca mới là 78/78 trên trình duyệt ở vòng này.
+
+## Vòng 3 · G7-4 v1.2
+
+Phạm vi trước khi sửa theo [review vòng 2](../reviews/G7-4-v1.1-r2-447bbee0043b.md). YC-05, YC-19, YC-20 và phần trên máy của YC-11. S03, S08, S09, S10, H05, QC-10 và CR-01. Thử hai thứ tự ghi của G7-4-03, mở lại sau thay bài chưa ghi hiệp và đối chứng thay đổi thật G7-4-04, xóa đồng thời ở S10-4 với cả hai lựa chọn H05 và hai cách thử lại G7-4-05.
+
+### Tái hiện và kết quả
+
+Dùng Chromium với hai cửa sổ chung IndexedDB, hủy giao dịch ở một cửa sổ bằng `fill`. Ở v1.1, `JOBS=3 node test/e2e.mjs 'vòng 3'` chỉ đạt 1/8 ca đầu tiên. Ca qua là đối chứng khi cửa sổ kia đã thực sự sửa hiệp. Bổ sung hai đối chứng H05. Sau sửa, `JOBS=3 node test/e2e.mjs G7-4-` đạt 21/21, gồm 10 ca vòng này và 11 ca vòng trước.
+
+| Lỗi | Trước sửa | Sau sửa |
+|---|---|---|
+| G7-4-03, P0 | B xác nhận xóa trong khi máy báo hết chỗ. Thử lại cả trước và sau khi A kết thúc lại đều xóa cả hiệp mới | Đọc buổi dở và so bản đã xác nhận trong giao dịch. Nếu đang tập tiếp, báo cho B là chưa xóa. Nếu đã kết thúc lại, yêu cầu xác nhận lại bản mới. Chọn Giữ lại thì kho còn đúng hai mã hiệp, S08 và lịch sử sau khi mở lại đều 2/2. Nếu đã ghi xóa thành công trước khi mở lại, A không thể làm buổi hiện lại. Thử thêm H05 khi cửa sổ kia sửa thành 13 rep, xác nhận lần nữa xóa được |
+| G7-4-04, P1 | S08 chặn lần mở lại thứ hai sau thay mục trống | S08 giữ bản đã trộn để đối chiếu. Chỉ hiện khung hiện hành ở S08 và khi quay lại S03. Kiểm tra đúng mã buổi, giờ bắt đầu, hiệp đầu, hai bài và 1/5. Tập thêm, lịch sử còn đúng một buổi 2/5. Đổi thành 13 rep ở cửa sổ khác vẫn bị chặn mở lại |
+| G7-4-05, P1 | Hai cửa sổ xóa hai hiệp, số lần xóa thành [1,1] và còn buổi 0/2 | Khi trộn làm mất hiệp cuối, giữ [0,1] trong kho và hỏi H05. Cả Thử lại và quay về ứng dụng đều thử Giữ lại và Xóa buổi. Mở lại còn đúng hiệp 7 rep hoặc lịch sử trống theo lựa chọn |
+
+### Kiểm tra lại
+
+- `npm test` qua 49/49 quy tắc, 30/30 ca trộn. Hai bản dựng `npm run build`, `npm run build:thu` thành công. Thư viện 23 bài.
+- `python3 docs/tools/test_workflow.py` qua 8/8. `python3 docs/tools/check_trace.py` qua 144 ca và 17 quy tắc, vẫn liệt kê các ca chưa được dẫn trong bảng.
+- Chạy lại đúng nhóm 67 ca của vòng 2 trên bản dựng `dist`, hai tiến trình qua 34/34 và 33/33. Tổng 88/88 ca trình duyệt đã chọn. Chưa chạy lại toàn bộ 3D, chưa thử Safari, iPhone, VoiceOver hoặc đồng bộ giữa hai thiết bị. Giới hạn WebGL ở v1.0 giữ nguyên.

@@ -1,11 +1,14 @@
 // Kho trên máy (D06A mục 3.3). Cấu trúc giữ đúng bản thử đồng bộ đã duyệt ở G6, để phần 5 thêm gửi và kéo mà không phải chuyển đổi.
-import { settle } from './data/merge.js';
+import { same, settle } from './data/merge.js';
 import { fits } from './data/check.js';
-import type { Photo } from './types.ts';
+import { doneSets } from './rules.ts';
+import type { Live, Photo, Session } from './types.ts';
 
 export type Write =
   | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean }
   | { store: 'local' | 'meta' | 'img'; k: string; v: unknown }; // v là undefined thì xóa
+// Kết quả của giao dịch, không ghi cờ hỏi lại vào tài liệu.
+export type Resolution = Extract<Write, { store: 'docs' }> & { blocked?: 'active' | 'changed' | 'last' };
 interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown }
 
 const STORES = ['docs', 'meta', 'local', 'img'];
@@ -37,7 +40,7 @@ async function tx<T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectSt
 
 // Mọi lệnh ghi đều đi qua một bộ nhớ tạm (QC-10). Mỗi khóa giữ bản mới nhất, và chỉ rời đi khi giao dịch chứa nó đã xong.
 const wait = new Map<string, { store: string; k: string; v: unknown }>();
-let heard: (merged: Write[]) => void = () => {};
+let heard: (merged: Resolution[]) => void = () => {};
 export const onSettle = (f: typeof heard) => { heard = f; };
 export const pending = () => wait.size;
 
@@ -50,9 +53,9 @@ class Clash extends Error {}
 export const trust = (rev: unknown) => { known = new Set([rev]); };
 
 async function flush() {
-  const now = [...wait], merged = new Map<string, Write>();
+  const now = [...wait], merged = new Map<string, Resolution>();
   if (!now.length) return [];
-  const changes: Write[] = [];
+  const changes: Resolution[] = [];
   await tx<void>('readwrite', (s, _, stop) => {
     if (!now.some(([n]) => n === LIVE)) return put(s, now, merged, stop);
     // So và ghi nằm trong cùng giao dịch, nên hai cửa sổ ghi sát nhau thì chỉ một bên qua được.
@@ -70,7 +73,9 @@ async function flush() {
   }
   return changes;
 }
-function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k: string; v: unknown }][], merged: Map<string, Write>, stop: (e: unknown) => void) {
+function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k: string; v: unknown }][], merged: Map<string, Resolution>, stop: (e: unknown) => void) {
+  // Đặt lệnh đọc trước các lệnh ghi, để thấy buổi đang tập ngay trước giao dịch.
+  const live = now.some(([n]) => n.startsWith('docs|session/')) ? s('local').get('live') : null;
   for (const [, { store, k, v }] of now) {
     const o = s(store);
     if (store === 'docs') o.get(k).onsuccess = (e) => {
@@ -80,7 +85,31 @@ function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k:
         // kia sửa hoặc kết thúc lại. Đọc, trộn và ghi trong cùng giao dịch.
         let value = row;
         if (c && row.kind === 'session') {
+          const active = (live?.result?.data as Live | undefined)?.id === row.id;
+          const data = row.data as Session;
+          const ending = now.some(([n]) => n === LIVE) && data.fin > (c.data as Session).fin;
+          const refuse = (blocked: Resolution['blocked']) => {
+            merged.set(k, { store: 'docs', kind: 'session', id: row.id, data: c.data, deleted: c.deleted, blocked });
+          };
+          // H05 chỉ xác nhận bản đã xem. Khi tập tiếp, buổi đã rời lịch sử.
+          // CR-01 (kết thúc lại khi không còn hiệp) là lệnh riêng từ S03.
+          const h05 = row.deleted && doneSets(data) > 0;
+          if (h05 && !c.deleted) {
+            if (active) return refuse('active');
+            if (!same(data, c.data)) return refuse('changed');
+          }
+          // Bản S10 cũ không được xóa một hiệp mà S03 đang dùng để tiếp tục tập.
+          if (active && !ending && !c.deleted && data.items.some(i => i.done.some(x =>
+            x.x % 2 && (c.data as Session).items.find(j => j.id === i.id)?.done.some(y => y.id === x.id && y.x < x.x)
+          ))) return refuse('active');
+          if (ending && c.deleted && !row.deleted) return stop(new Clash('buổi đã bị xóa'));
           const joint = settle('session', row, c);
+          // Hai lần xóa hiệp khác nhau có thể cùng nhắm vào hiệp cuối.
+          if (!joint.deleted && !doneSets(joint.data)) {
+            if (ending) return stop(new Clash('các hiệp đã đổi'));
+            return refuse(active ? 'active' : 'last');
+          }
+          if (h05) s('local').delete('ask:' + row.id);
           // Khi chính máy này kết thúc lại với 0 hiệp, giữ dấu xóa hiệp của CR-01.
           if (!row.deleted || c.deleted) value = { ...row, ...joint };
           if (!fits(value.data)) throw new Error('Buổi sau khi trộn quá lớn');
@@ -89,7 +118,17 @@ function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k:
         o.put({ ...value, base: c?.base || 0, dirty: true, old: c?.dirty ? c.old : c?.data }, k);
       } catch (error) { stop(error); }
     };
-    else if (v === undefined) o.delete(k); else o.put(v, k);
+    else if (v === undefined) o.delete(k);
+    else {
+      if (store === 'local' && k === 'live') {
+        // H05 có thể vừa ghi giữa lúc S08 đọc lại và lúc S03 mở lại.
+        const a = (v as { data: Live }).data;
+        if (a.s.fin) s('docs').get('session/' + a.id).onsuccess = e => {
+          if ((e.target as IDBRequest<Row | undefined>).result?.deleted) stop(new Clash('buổi đã bị xóa'));
+        };
+      }
+      o.put(v, k);
+    }
   }
 }
 /** Phần chưa ghi được của buổi tập: buổi đang tập và các buổi vừa kết thúc. */
@@ -99,7 +138,7 @@ export const held = () => [...wait].filter(([n]) => ours(n)).map(([, w]) => (w.v
 export const drop = () => { for (const n of [...wait.keys()]) if (ours(n) || n.startsWith('local|ask:')) wait.delete(n); };
 
 /** Ghi trọn cùng một giao dịch, gồm cả phần còn thiếu từ trước. 'wait' là chưa ghi được, 'clash' là cửa sổ khác đã ghi buổi đang tập: cả hai đều để phần đó trong bộ nhớ tạm. */
-export async function write(list: Write[]): Promise<{ status: 'ok' | 'wait' | 'clash'; merged: Write[] }> {
+export async function write(list: Write[]): Promise<{ status: 'ok' | 'wait' | 'clash'; merged: Resolution[] }> {
   for (const w of list) if (w.store === 'docs' && !fits(w.data)) throw new Error('quá lớn');
   for (const w of list) {
     const [k, v] = w.store === 'docs' ? [`${w.kind}/${w.id}`, { kind: w.kind, id: w.id, data: w.data, deleted: !!w.deleted, op: crypto.randomUUID() }] : [w.k, w.v];

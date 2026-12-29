@@ -2,21 +2,22 @@
 import { back, kit as K, pastOf } from './app.ts';
 import { stamp } from './data/merge.js';
 import { doneSets } from './rules.ts';
-import { localRow } from './store.ts';
 import type { Draft, Session, SetLog } from './types.ts';
 
 const find = (id: string) => pastOf(K.s).find(p => p.id === id)?.s;
 const close = () => { K.set({ sheet: null, dlg: null }); K.lock(); };
 const gone = () => { close(); back(); K.toast('Buổi này đã được xóa trên thiết bị khác.'); };
-export const askDelete = (id: string) => K.set({ sheet: null, dlg: { k: 'deleteSession', id } });
+export const askDelete = (id: string) => {
+  const seen = find(id);
+  if (seen) K.set({ sheet: null, dlg: { k: 'deleteSession', id, seen } });
+};
 export const deleteSession = K.queued(async (id: string) => {
   if (K.s.dlg?.k !== 'deleteSession' || K.s.dlg.id !== id) return;
-  await K.fresh();
-  const data = find(id);
-  if (!data) return gone();
-  await K.commit([{ store: 'docs', kind: 'session', id, data, deleted: true }, localRow('ask:' + id)], { dlg: null });
+  const data = K.s.dlg.seen;
+  const blocked = await K.commit([{ store: 'docs', kind: 'session', id, data, deleted: true }], { dlg: null });
+  if (blocked) return;
   K.toast('');
-  back();
+  if (K.s.route.s === 'record' && K.s.route.id === id) back();
 });
 
 const restore = K.queued((id: string, old: SetLog) => change(id, old.id, { restore: old }));
@@ -36,7 +37,7 @@ async function change(id: string, set: string, action: { edit: Draft } | { resto
     next = action === 'delete' ? { ...old, x: old.x + 1 } : { ...old, ...action.edit, ed: stamp(Date.now(), old.ed) };
   }
   const data: Session = { ...s, items: s.items.map(i => ({ ...i, done: i.done.map(d => d === old ? next : d) })) };
-  await K.commit([{ store: 'docs', kind: 'session', id, data }], { sheet: null });
+  if (await K.commit([{ store: 'docs', kind: 'session', id, data }], { sheet: null })) return;
   K.lock();
   if (action === 'delete') K.toast('Đã xóa hiệp.', () => restore(id, old));
   else K.toast('');

@@ -33,7 +33,7 @@ function choicesOf(s: A.State, d: A.Dlg): { title: string; text: string; choices
       const x = A.pastOf(s).find(p => p.id === d.id)?.s;
       if (!x) return null;
       const when = date(x.day, dayOf(Date.now()));
-      return { title: 'Xóa buổi tập này?', text: `Các hiệp của ${x.name} ${when === 'hôm nay' ? when : 'ngày ' + when} sẽ mất khỏi lịch sử và kết quả từng bài. Plan không đổi.`, choices: [['Giữ lại', P.closeDlg], ['Xóa buổi', () => deleteSession(d.id)]] };
+      return { title: 'Xóa buổi tập này?', text: `${d.changed ? 'Buổi này vừa thay đổi. ' : ''}Các hiệp của ${x.name} ${when === 'hôm nay' ? when : 'ngày ' + when} sẽ mất khỏi lịch sử và kết quả từng bài. Plan không đổi.`, choices: [['Giữ lại', P.closeDlg], ['Xóa buổi', () => deleteSession(d.id)]] };
     }
     case 'draft': return { title: d.id ? 'Có bản đang soạn dở' : 'Có buổi mới đang soạn dở', text: '', choices: [['Soạn tiếp', () => P.resumeDraft(d.id)], ['Bỏ bản dở', () => P.dropDraft(d.id, true)]] };
     case 'discard': return { title: 'Bỏ các thay đổi?', text: '', choices: [['Sửa tiếp', P.closeDlg], ['Bỏ thay đổi', P.discard]] };
