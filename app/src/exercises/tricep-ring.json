@@ -1,0 +1,38 @@
+{
+  "id": "tricep-ring",
+  "name": "Tricep extension",
+  "calc": [
+    "rep",
+    false,
+    "không"
+  ],
+  "lo": 8,
+  "hi": 10,
+  "group": "Tay",
+  "gear": "Vòng treo",
+  "pic": "t-tricep",
+  "still": "b-tricep",
+  "cue": [
+    "Khuỷu không loe ra",
+    "Người thẳng một đường"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Khuỷu loe ra hai bên",
+        "Hướng khuỷu về trước, đứng cao hơn cho nhẹ"
+      ],
+      [
+        "Võng lưng",
+        "Siết bụng và mông"
+      ]
+    ],
+    "care": "Khuỷu",
+    "why": "Khuỷu chịu lực lớn nhất khi trán gần chạm tay.",
+    "prime": "Tay sau",
+    "assist": "Bụng",
+    "setup": "Nắm hai vòng, thân nghiêng thẳng từ gót tới vai, tay thẳng.",
+    "motion": "Gập khuỷu đưa trán về phía hai tay, hít vào. Duỗi thẳng khuỷu, thở ra.",
+    "feel": "Mặt sau bắp tay căng rồi siết."
+  }
+}

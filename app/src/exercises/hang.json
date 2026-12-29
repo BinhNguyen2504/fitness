@@ -1,0 +1,38 @@
+{
+  "id": "hang",
+  "name": "Passive Hang",
+  "calc": [
+    "giây",
+    false,
+    "không"
+  ],
+  "lo": 30,
+  "hi": 30,
+  "group": "Lưng",
+  "gear": "Xà đơn",
+  "pic": "t-ph",
+  "still": "b-ph",
+  "cue": [
+    "Thả lỏng, thở đều",
+    "Bước xuống, không nhảy"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Nín thở",
+        "Thở chậm bằng mũi"
+      ],
+      [
+        "Nhảy buông xà",
+        "Bước xuống ghế hoặc sàn"
+      ]
+    ],
+    "care": "Vai",
+    "why": "Người mới có thể thấy vai căng khi thả lỏng hoàn toàn.",
+    "prime": "Cẳng tay",
+    "assist": "Xô",
+    "setup": "Nắm xà rộng bằng vai, treo thẳng tay.",
+    "motion": "Thả lỏng vai và lưng, giữ nguyên, thở đều.",
+    "feel": "Lưng và vai được kéo giãn, cẳng tay mỏi dần."
+  }
+}

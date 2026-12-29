@@ -1,0 +1,38 @@
+{
+  "id": "pike",
+  "name": "Pike Push-ups",
+  "calc": [
+    "rep",
+    false,
+    "không"
+  ],
+  "lo": 8,
+  "hi": 12,
+  "group": "Vai",
+  "gear": "Không dụng cụ",
+  "pic": "t-pike",
+  "still": "b-pike",
+  "cue": [
+    "Đầu xuống trước hai tay",
+    "Khuỷu chếch về phía chân"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Hạ đầu giữa hai tay",
+        "Đưa đầu ra trước, tạo hình tam giác"
+      ],
+      [
+        "Hông tụt xuống",
+        "Đi chân gần tay hơn, giữ hông cao"
+      ]
+    ],
+    "care": "Vai, cổ",
+    "why": "Đầu chịu lực khi hạ quá nhanh, vai chịu lực lớn ở đáy.",
+    "prime": "Vai trước, vai giữa",
+    "assist": "Tay sau, ngực trên",
+    "setup": "Chống tay rộng hơn vai một chút, đẩy hông lên cao.",
+    "motion": "Gập khuỷu, hạ đỉnh đầu ra trước hai tay, hít vào. Đẩy lên, thở ra.",
+    "feel": "Vai trước nóng dần, tay sau hỗ trợ."
+  }
+}

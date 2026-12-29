@@ -1,0 +1,38 @@
+{
+  "id": "lsit",
+  "name": "L-Sit Dips",
+  "calc": [
+    "rep",
+    false,
+    "dây"
+  ],
+  "lo": 5,
+  "hi": 8,
+  "group": "Ngực",
+  "gear": "Xà kép",
+  "pic": "t-dips",
+  "still": "b-dips",
+  "cue": [
+    "Chân giữ ngang",
+    "Hạ tới vai ngang khuỷu"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Hạ quá sâu",
+        "Dừng khi vai ngang khuỷu"
+      ],
+      [
+        "Chân rơi xuống",
+        "Co gối lại nếu chưa giữ được"
+      ]
+    ],
+    "care": "Vai, khuỷu",
+    "why": "Hạ quá sâu kéo căng mặt trước vai.",
+    "prime": "Ngực, tay sau",
+    "assist": "Vai trước, bụng",
+    "setup": "Chống thẳng tay trên xà kép, hai chân duỗi ngang trước mặt.",
+    "motion": "Hạ người tới khi vai ngang khuỷu, hít vào. Đẩy lên thẳng tay, thở ra.",
+    "feel": "Ngực và tay sau đẩy, bụng gồng giữ chân."
+  }
+}

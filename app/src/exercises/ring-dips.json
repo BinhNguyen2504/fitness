@@ -1,0 +1,19 @@
+{
+  "id": "ring-dips",
+  "name": "Ring Dips",
+  "calc": [
+    "rep",
+    false,
+    "dây"
+  ],
+  "lo": 5,
+  "hi": 8,
+  "group": "Ngực",
+  "gear": "Vòng treo",
+  "pic": "t-nguc",
+  "cue": [
+    "Vòng sát thân",
+    "Hạ chậm"
+  ],
+  "draft": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "bench",
+  "name": "Bench press",
+  "calc": [
+    "rep",
+    false,
+    "mỗi tay"
+  ],
+  "lo": 8,
+  "hi": 12,
+  "group": "Ngực",
+  "gear": "Tạ đơn",
+  "pic": "t-nguc",
+  "draft": true
+}

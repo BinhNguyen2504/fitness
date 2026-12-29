@@ -1,0 +1,15 @@
+{
+  "id": "flutter",
+  "name": "Hanging L-sit Flutter Kicks",
+  "calc": [
+    "giây",
+    false,
+    "không"
+  ],
+  "lo": 20,
+  "hi": 20,
+  "group": "Bụng",
+  "gear": "Xà đơn",
+  "pic": "t-bung",
+  "draft": true
+}

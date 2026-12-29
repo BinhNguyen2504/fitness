@@ -1,0 +1,227 @@
+// Trạng thái của ứng dụng và mọi hành động. Màn hình chỉ đọc trạng thái và gọi hành động.
+// Thứ tự bắt buộc của mỗi thay đổi (QC-10): tính bằng quy tắc, ghi xuống máy, rồi mới đổi màn hình.
+import { useSyncExternalStore } from 'react';
+import { same } from './data/merge.js';
+import { beep, keepAwake, wakeSound } from './device.ts';
+import { clock, result } from './fmt.ts';
+import { exercise } from './library.ts';
+import * as R from './rules.ts';
+import { SAMPLE_ID, upper1 } from './sample.ts';
+import * as store from './store.ts';
+import type { Write } from './store.ts';
+import { DATA_V } from './types.ts';
+import type { Device, Doc, Draft, Live, Past, Plan, Run, Session } from './types.ts';
+import * as update from './update.ts';
+
+export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' };
+export type Sheet = { k: 'list' } | { k: 'num'; item: string; set: string | null };
+export type Ask = { k: 'old' } | { k: 'busy'; plan: string };
+export interface State {
+  boot: 'loading' | 'ok' | 'fail';
+  docs: Doc[];
+  live: Live | null;
+  run: Run | null;
+  device: Device;
+  route: Route;
+  sheet: Sheet | null;
+  ask: Ask | null;
+  /** Buổi vừa kết thúc đang hiện ở S08. */
+  ended: { a: Live; s: Session } | null;
+  toast: string;
+  /** Câu cho trình đọc màn hình. */
+  say: string;
+  /** Còn phần chưa ghi được xuống máy. */
+  unsaved: boolean;
+  /** Buổi đang dở do bản ứng dụng mới hơn tạo (QC-17). */
+  newer: boolean;
+  /** Đã tải đủ để tập khi mất mạng. */
+  ready: boolean | null;
+}
+export const SAMPLE = import.meta.env.MODE === 'thu';
+
+let S: State = { boot: 'loading', docs: [], live: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, newer: false, ready: null };
+const subs = new Set<() => void>();
+const set = (p: Partial<State>) => { S = { ...S, ...p }; for (const f of subs) f(); };
+export const useApp = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => S);
+
+// ---------- đọc
+export const look = (ex: string) => exercise(ex, S.docs);
+export const plansOf = (s: State) => s.docs.filter((d): d is Doc<Plan> => d.kind === 'plan' && !d.deleted && (d.data as Plan).v <= DATA_V).sort((a, b) => a.data.made - b.data.made);
+export const planOf = (s: State, id: string) => plansOf(s).find((d) => d.id === id)?.data ?? null;
+/** Lịch sử, mới nhất trước. Buổi được mở lại để tập tiếp thì không nằm trong lịch sử. */
+export const pastOf = (s: State): Past[] => s.docs.filter((d): d is Doc<Session> => d.kind === 'session' && !d.deleted && d.id !== s.live?.id && (d.data as Session).v <= DATA_V).map((d) => ({ id: d.id, s: d.data })).sort((a, b) => b.s.start - a.s.start);
+const levels = (k: 'kgs' | 'bands', s: State, none: number[]) => { const v = (s.docs.find((d) => d.kind === 'settings' && !d.deleted)?.data as { f?: Record<string, { v: unknown }> } | undefined)?.f?.[k]?.v; return Array.isArray(v) ? (v as number[]) : none; };
+/** Tạ và dây đang có. Màn hình sửa hai danh sách này làm ở phần 3, trước đó dùng mức mặc định của S12. */
+export const gear = (s: State) => ({ kgs: levels('kgs', s, [3, 8]), bands: levels('bands', s, [10, 30]) });
+
+// ---------- khóa chạm lặp (QC-01) và hàng việc
+let lockTo = 0, busy = false, queue: Promise<unknown> = Promise.resolve();
+const lock = () => { lockTo = Date.now() + 1000; };
+const later = (f: () => unknown) => (queue = queue.then(f).catch((e) => { console.error(e); toast('Không làm được việc này. Thử lại.'); }));
+/** Hành động nằm trong danh sách khóa của QC-01. */
+const guarded = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => {
+  if (busy || Date.now() < lockTo) return;
+  busy = true; void later(() => f(...a)).finally(() => { busy = false; });
+};
+const queued = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => { void later(() => f(...a)); };
+
+const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted }]), docs);
+async function commit(w: Write[], next: Partial<State> = {}) {
+  await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
+  set({ docs: apply(S.docs, w), unsaved: store.pending() > 0, ...next });
+}
+const keep = (live: Live, next: Partial<State> = {}) => commit([store.liveRow(live)], { live, ...next });
+store.onSettle(() => { if (S.unsaved && !store.pending()) set({ unsaved: false }); });
+export const retry = queued(() => commit([]));
+
+let toastT: ReturnType<typeof setTimeout> | undefined;
+function toast(t: string) { clearTimeout(toastT); set({ toast: t }); toastT = setTimeout(() => set({ toast: '' }), 4000); }
+const sound = (k: Parameters<typeof beep>[0]) => { if (S.device.sound) beep(k); };
+
+// ---------- điều hướng (QC-16). Mỗi mục lịch sử của trình duyệt nhớ màn hình và độ sâu tính từ S01.
+interface Spot { r: Route; d: number }
+const depth = () => (history.state as Spot | null)?.d ?? 0;
+const scrolls = new Map<number, number>();
+history.scrollRestoration = 'manual';
+function show(r: Route, y = 0) {
+  if (S.route.s === 'tap' && r.s !== 'tap') S = { ...S, run: null }; // hiệp giây đang chạy thì không ghi
+  lock(); set({ route: r, sheet: null, ask: null, ...(r.s === 'done' ? {} : { ended: null }) });
+  keepAwake(r.s === 'tap' && S.device.awake); requestAnimationFrame(() => scrollTo(0, y));
+  if (r.s === 'tap') checkOld(); else idle();
+}
+function push(r: Route) { scrolls.set(depth(), scrollY); history.pushState({ r, d: depth() + 1 } satisfies Spot, ''); show(r); }
+function swap(r: Route) { history.replaceState({ r, d: depth() } satisfies Spot, ''); show(r); }
+const home = () => { if (depth() > 0) history.go(-depth()); else show({ s: 'home' }, scrolls.get(0)); };
+/** Màn hình cần dữ liệu không còn nữa thì về S01. */
+const valid = (r: Route | undefined): Route => (!r || (r.s === 'tap' && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) ? { s: 'home' } : r);
+addEventListener('popstate', (e) => { const st = e.state as Spot | null, r = valid(st?.r); if (r !== st?.r) history.replaceState({ r, d: st?.d ?? 0 } satisfies Spot, ''); show(r, scrolls.get(st?.d ?? 0)); });
+
+export const back = () => (depth() > 0 ? history.back() : show({ s: 'home' }));
+export const openPlan = (id: string) => push({ s: 'plan', id });
+export const openSettings = () => { if (S.route.s !== 'set') push({ s: 'set' }); };
+export const goHome = home;
+export const resume = () => (S.route.s === 'home' ? push({ s: 'tap' }) : swap({ s: 'tap' }));
+
+// ---------- bắt đầu và kết thúc
+const begin = async (id: string) => {
+  const p = planOf(S, id), a = S.live; if (!p?.items.length) return;
+  const w = a ? leave(a, true) : [], past = pastOf({ ...S, docs: apply(S.docs, w), live: null });
+  const lost = p.items.find((i) => !look(i.ex)); if (lost) return toast('Buổi này có bài chưa tải về máy.');
+  const live = R.startSession(id, p, (ex) => look(ex)!, past, Date.now());
+  await commit([...w, store.liveRow(live)], { live, run: null }); swap({ s: 'tap' });
+  void navigator.storage?.persist?.().catch(() => {});
+};
+/** Đưa buổi đang tập vào lịch sử. Chưa ghi hiệp nào thì buổi mất hẳn, kể cả bản đã lưu trước khi mở lại (CR-01). */
+function leave(a: Live, late: boolean): Write[] {
+  const data = R.finish(a, Date.now(), late), none = !R.doneSets(a.s);
+  return none && !S.docs.some((d) => d.kind === 'session' && d.id === a.id) ? [] : [{ store: 'docs', kind: 'session', id: a.id, data, deleted: none }];
+}
+export const start = guarded(async (id: string) => {
+  if (S.newer) return toast('Cần cập nhật ứng dụng.');
+  if (S.live) return set({ ask: { k: 'busy', plan: id } });
+  await begin(id);
+});
+export const startOver = guarded((id: string) => begin(id));
+const end = async (late: boolean) => {
+  const a = S.live; if (!a) return; const w = leave(a, late), none = !R.doneSets(a.s);
+  await commit([...w, store.liveRow(undefined)], { live: null, run: null, sheet: null, ask: null, ended: none ? null : { a, s: w[0]!.store === 'docs' ? (w[0]!.data as Session) : a.s } });
+  if (none) { home(); toast('Buổi chưa ghi hiệp nào nên không lưu.'); } else swap({ s: 'done' });
+};
+export const finish = guarded(() => end(false));
+export const finishOld = queued(() => end(true));
+export const again = queued(async () => { const e = S.ended; if (!e) return; const live = R.reopen(e.a, e.s); await keep(live); swap({ s: 'tap' }); });
+export const close = guarded(home);
+
+// ---------- ghi hiệp
+const spoken = (a: Live) => { const i = R.current(a), l = R.doneOf(i), d = l.at(-1)!; return `Xong hiệp ${l.length} trên ${i.sets}. Đã ghi ${result(i.calc, d)}.`; };
+const log = async (live: Live) => { await keep(live, { run: null, say: spoken(live) }); lock(); sound('log'); };
+export const done = guarded(() => S.live && log(R.record(S.live, S.live.draft, Date.now())));
+export const rest = guarded(async () => { if (!S.live) return; await keep(R.goOn(S.live, pastOf(S), Date.now()), { say: 'Bắt đầu nghỉ.' }); lock(); });
+export const noRest = guarded(async () => { if (!S.live) return; await keep(R.goOn(S.live, pastOf(S), null)); lock(); });
+let dropped = 0; // nút Hoàn tác hiện đúng chỗ nút Bỏ bên trái: chạm đúp không được bỏ luôn hiệp đã ghi
+export const undo = queued(async () => { if (!S.live || Date.now() - dropped < 1000) return; if (S.live.half) dropped = Date.now(); await keep(R.undo(S.live), { say: S.live.half ? 'Đã bỏ bên trái.' : 'Đã bỏ hiệp vừa ghi.' }); lock(); });
+export const openItem = guarded(async (id: string) => { if (!S.live) return; await keep(R.openItem(S.live, id, pastOf(S)), { sheet: null }); lock(); });
+
+// ---------- bài tính giây
+const holdFrom = async (at: number, rest: Run['rest']) => { set({ run: { step: 'hold', at, rest } }); lock(); if (S.live?.rest) await keep({ ...S.live, rest: null }); };
+export const hold = guarded(async () => {
+  const a = S.live; if (!a) return;
+  if (!S.device.count) { await holdFrom(Date.now(), a.rest); return sound('go'); }
+  set({ run: { step: 'count', at: Date.now(), rest: a.rest }, say: 'Vào tư thế.' }); lock(); sound('tick');
+});
+export const cancelCount = guarded(() => { if (S.run?.step === 'count') { set({ run: null }); lock(); } });
+export const stop = guarded(async () => {
+  const a = S.live, u = S.run; if (!a || u?.step !== 'hold') return;
+  const now = Date.now(), t = R.clampTo('r', Math.max(1, Math.floor((now - u.at) / 1000)));
+  if (R.current(a).calc[1] && !a.half) { await keep({ ...a, half: { l: t, rest: u.rest } }, { run: null, say: `Trái đã giữ ${t} giây.` }); return lock(); }
+  await log(R.record(a, { ...a.draft, r: t, ...(a.half ? { l: a.half.l } : {}) }, now, a.half ? a.half.rest : u.rest));
+});
+
+// ---------- bảng trượt và hộp thoại
+export const openSheet = (sheet: Sheet) => set({ sheet });
+export const closeSheet = () => { set({ sheet: null }); lock(); };
+export const saveNum = guarded(async (d: Draft) => {
+  const a = S.live, n = S.sheet; if (!a || n?.k !== 'num') return;
+  await keep(n.set ? R.editSet(a, n.item, n.set, d, Date.now()) : { ...a, draft: d }, { sheet: null }); lock();
+});
+export const closeAsk = () => { set({ ask: null }); lock(); };
+export const calmOld = queued(async () => { if (S.live) await keep({ ...S.live, calm: Date.now() }, { ask: null }); lock(); });
+function checkOld() { if (S.route.s === 'tap' && S.live && !S.ask && R.isOld(S.live, Date.now())) set({ ask: { k: 'old' }, sheet: null }); }
+
+// ---------- cài đặt của máy
+export const setDevice = queued(async (p: Partial<Device>) => { const device = { ...S.device, ...p }; await commit([{ store: 'meta', k: 'device', v: device }], { device }); });
+export const tryBeep = () => beep('mark');
+
+// ---------- nhịp đồng hồ. Mọi số đều tính từ giờ đã lưu, nhịp chỉ để vẽ lại và phát âm.
+let prev = Date.now();
+const beats = new Set<() => void>();
+/** Giờ hiện tại, chỉ vẽ lại đúng thành phần đang dùng nó. */
+export const useNow = () => useSyncExternalStore((f) => { beats.add(f); return () => beats.delete(f); }, () => prev);
+function beat() {
+  const from = document.hidden ? 0 : prev, now = Date.now(), a = S.live, u = S.run; prev = now;
+  if (u?.step === 'count') {
+    const left = (t: number) => Math.ceil(S.device.count - (t - u.at) / 1000);
+    if (left(now) <= 0) { if (now - from < 1500) sound('go'); void later(() => S.run === u && holdFrom(u.at + S.device.count * 1000, u.rest)); }
+    else if (left(from) !== left(now) && now - from < 1500) sound('tick');
+  } else if (u && a) {
+    const i = R.current(a); if (R.crossed(u.at, [i.lo], from, now).length) { sound('mark'); set({ say: 'Đã đủ mục tiêu.' }); }
+  } else if (a?.rest) {
+    for (const m of R.crossed(a.rest.at, R.marks(a.rest), from, now)) { sound('mark'); set({ say: `Đã nghỉ đủ ${clock(m)}.` }); }
+  }
+  for (const f of beats) f();
+}
+
+// ---------- mở ứng dụng và quay lại từ nền
+const DEVICE: Device = { count: 5, sound: true, awake: true };
+async function read() {
+  const l = await store.load(), live = l.live as Live | undefined, newer = !!live && live.v > DATA_V;
+  return { docs: l.docs.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })) as Doc[], live: newer ? null : live ?? null, newer, device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded };
+}
+export async function boot() {
+  set({ boot: 'loading' });
+  try {
+    const { seeded, ...l } = await read(); set(l);
+    if (SAMPLE && !seeded && !plansOf(S).length) await commit([{ store: 'docs', kind: 'plan', id: SAMPLE_ID, data: upper1 }, { store: 'meta', k: 'seeded', v: 1 }]);
+  } catch (e) { console.error(e); return set({ boot: 'fail' }); }
+  const d = depth(), r = valid((history.state as Spot | null)?.r); set({ boot: 'ok' });
+  if (S.live && !d) { history.replaceState({ r: { s: 'home' }, d: 0 } satisfies Spot, ''); push({ s: 'tap' }); } else swap(S.live ? { s: 'tap' } : r);
+}
+/** Cửa sổ khác của cùng ứng dụng có thể vừa ghi. Đang có việc dở trên màn hình này thì giữ bản này. */
+const reread = async () => {
+  if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (S.run || S.sheet || S.ended) return;
+  const { seeded: _, ...l } = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.device, S.device)) return;
+  set(l); const r = valid(S.route); if (r !== S.route) home();
+};
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) return;
+  beat(); void later(reread).then(checkOld); void update.look();
+});
+
+// ---------- bản ứng dụng mới (QC-17): chỉ thay khi đứng ở S01, không có buổi dở, không có gì chưa ghi
+const free = () => S.boot === 'ok' && S.route.s === 'home' && !S.live && !S.unsaved && !S.sheet && !S.ask && !busy;
+const idle = () => { if (free()) update.take(free); };
+export function run() {
+  document.addEventListener('click', () => { if (S.device.sound) wakeSound(); }, true);
+  setInterval(beat, 200);
+  void boot(); void update.begin((ready) => set({ ready }), idle);
+}

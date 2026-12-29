@@ -1,0 +1,15 @@
+{
+  "id": "push-up",
+  "name": "Push up normal",
+  "calc": [
+    "rep",
+    false,
+    "dây"
+  ],
+  "lo": 10,
+  "hi": 15,
+  "group": "Ngực",
+  "gear": "Không dụng cụ",
+  "pic": "t-nguc",
+  "draft": true
+}

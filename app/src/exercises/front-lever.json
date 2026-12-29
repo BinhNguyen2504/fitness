@@ -1,0 +1,15 @@
+{
+  "id": "front-lever",
+  "name": "Tuck Front Lever Hold",
+  "calc": [
+    "giây",
+    false,
+    "dây"
+  ],
+  "lo": 5,
+  "hi": 10,
+  "group": "Lưng",
+  "gear": "Xà đơn",
+  "pic": "t-skin-the-cat",
+  "draft": true
+}

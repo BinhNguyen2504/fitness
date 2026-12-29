@@ -1,0 +1,38 @@
+{
+  "id": "apu",
+  "name": "Archer Pull-ups",
+  "calc": [
+    "rep",
+    true,
+    "dây"
+  ],
+  "lo": 3,
+  "hi": 5,
+  "group": "Lưng",
+  "gear": "Xà đơn",
+  "pic": "t-apu",
+  "still": "b-apu",
+  "cue": [
+    "Tay kia duỗi thẳng",
+    "Không xoay người"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Tay duỗi bị gập",
+        "Trượt tay ra xa hơn, giảm biên độ"
+      ],
+      [
+        "Xoay thân về bên kéo",
+        "Siết bụng, ngực hướng thẳng"
+      ]
+    ],
+    "care": "Vai, khuỷu",
+    "why": "Tay kéo chịu gần hết trọng lượng cơ thể.",
+    "prime": "Xô bên kéo, cơ cánh tay",
+    "assist": "Tay trước, giữa lưng, xô bên kia",
+    "setup": "Nắm xà rộng gấp rưỡi vai.",
+    "motion": "Kéo cằm về một tay, tay kia duỗi thẳng theo xà. Hạ chậm. Đủ số rep thì đổi bên.",
+    "feel": "Xô bên kéo làm việc rõ rệt."
+  }
+}

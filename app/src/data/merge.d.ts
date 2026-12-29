@@ -1,0 +1,6 @@
+// Kiểu cho merge.js. Tệp .js chép nguyên từ spikes/offline-sync/public, đã duyệt ở G6 v1.5. Không sửa riêng ở đây.
+import type { SetLog } from '../types.ts';
+export function same(a: unknown, b: unknown): boolean;
+export function stamp(now: number, seen?: number): number;
+export function alive(s: Pick<SetLog, 'x'>): boolean;
+export function shown<I>(s: { fin: number; items: I[] }): I[];

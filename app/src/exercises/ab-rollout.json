@@ -1,0 +1,15 @@
+{
+  "id": "ab-rollout",
+  "name": "Ring Ab Rollout",
+  "calc": [
+    "rep",
+    false,
+    "không"
+  ],
+  "lo": 6,
+  "hi": 10,
+  "group": "Bụng",
+  "gear": "Vòng treo",
+  "pic": "t-bung",
+  "draft": true
+}

@@ -1,0 +1,15 @@
+{
+  "id": "back-lever",
+  "name": "Tuck Back Lever Hold",
+  "calc": [
+    "giây",
+    false,
+    "dây"
+  ],
+  "lo": 5,
+  "hi": 10,
+  "group": "Lưng",
+  "gear": "Xà đơn",
+  "pic": "t-skin-the-cat",
+  "draft": true
+}

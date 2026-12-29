@@ -1,0 +1,15 @@
+{
+  "id": "pull-up",
+  "name": "Pull up normal",
+  "calc": [
+    "rep",
+    false,
+    "dây"
+  ],
+  "lo": 6,
+  "hi": 10,
+  "group": "Lưng",
+  "gear": "Xà đơn",
+  "pic": "t-wpu",
+  "draft": true
+}

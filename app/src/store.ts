@@ -1,0 +1,71 @@
+// Kho trên máy (D06A mục 3.3). Cấu trúc giữ đúng bản thử đồng bộ đã duyệt ở G6, để phần 5 thêm gửi và kéo mà không phải chuyển đổi.
+import { fits } from './data/check.js';
+
+export type Write =
+  | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean }
+  | { store: 'local' | 'meta'; k: string; v: unknown }; // v là undefined thì xóa
+interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown }
+
+const STORES = ['docs', 'meta', 'local', 'img'];
+const WAIT = 4000; // iOS có lúc treo IndexedDB sau khi ở nền, không để nút bấm chờ mãi
+const late = <T>(p: Promise<T>) => { let t: ReturnType<typeof setTimeout>; return Promise.race([p, new Promise<never>((_, no) => { t = setTimeout(() => no(new Error('kho trên máy không trả lời')), WAIT); })]).finally(() => clearTimeout(t)); };
+
+let db: Promise<IDBDatabase> | null = null;
+const connect = () => (db ??= late(new Promise<IDBDatabase>((ok, no) => {
+  const r = indexedDB.open('tap', 1);
+  r.onupgradeneeded = () => STORES.forEach((s) => r.result.createObjectStore(s));
+  r.onsuccess = () => { r.result.onclose = () => { db = null; }; r.result.onversionchange = () => { r.result.close(); db = null; }; ok(r.result); };
+  r.onerror = () => no(r.error);
+})).catch((e) => { db = null; throw e; }));
+
+/** Chỉ xong khi giao dịch đã ghi xong. Lỗi ở bất cứ bước nào, kể cả lỗi trong mã, đều hủy trọn giao dịch. */
+async function tx<T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectStore, out: (v: T) => void) => void): Promise<T> {
+  const go = async () => {
+    const d = await connect();
+    return new Promise<T>((ok, no) => {
+      const t = d.transaction(STORES, mode, { durability: 'strict' }); let r: T, why: unknown;
+      t.oncomplete = () => ok(r); t.onabort = () => no(why ?? t.error ?? new Error('không ghi được'));
+      try { f((n) => t.objectStore(n), (v) => { r = v; }); } catch (e) { why = e; t.abort(); }
+    });
+  };
+  // Kết nối bị hệ thống đóng lúc ở nền: mở lại một lần.
+  try { return await go(); } catch (e) { if ((e as DOMException)?.name !== 'InvalidStateError') throw e; db = null; return go(); }
+}
+
+// Mọi lệnh ghi đều đi qua một bộ nhớ tạm (QC-10). Mỗi khóa giữ bản mới nhất, và chỉ rời đi khi giao dịch chứa nó đã xong.
+const wait = new Map<string, { store: string; k: string; v: unknown }>();
+let heard: () => void = () => {};
+export const onSettle = (f: () => void) => { heard = f; };
+export const pending = () => wait.size;
+
+async function flush() {
+  const now = [...wait]; if (!now.length) return;
+  await tx<void>('readwrite', (s) => {
+    for (const [, { store, k, v }] of now) {
+      const o = s(store);
+      if (store === 'docs') o.get(k).onsuccess = (e) => { const c = (e.target as IDBRequest<Row | undefined>).result; o.put({ ...(v as Row), base: c?.base || 0, dirty: true, old: c?.dirty ? c.old : c?.data }, k); };
+      else if (v === undefined) o.delete(k); else o.put(v, k);
+    }
+  });
+  for (const [n, w] of now) if (wait.get(n) === w) wait.delete(n);
+}
+
+/** Ghi trọn cùng một giao dịch, gồm cả phần còn thiếu từ trước. Trả về false khi chưa ghi được: phần đó vẫn nằm trong bộ nhớ tạm. */
+export async function write(list: Write[]): Promise<boolean> {
+  for (const w of list) if (w.store === 'docs' && !fits(w.data)) throw new Error('quá lớn');
+  for (const w of list) {
+    const [k, v] = w.store === 'docs' ? [`${w.kind}/${w.id}`, { kind: w.kind, id: w.id, data: w.data, deleted: !!w.deleted, op: crypto.randomUUID() }] : [w.k, w.v];
+    wait.set(`${w.store}|${k}`, { store: w.store, k, v });
+  }
+  const p = flush(); p.then(() => heard(), () => {}); // ghi xong sau khi đã hết giờ chờ thì thanh báo vẫn phải tự mất
+  try { await late(p); return wait.size === 0; } catch (e) { console.warn('Chưa ghi được xuống máy', e); return false; }
+}
+
+export interface Loaded { docs: Row[]; live: unknown; device: unknown; seeded: unknown }
+export const load = () => late(tx<Loaded>('readonly', (s, out) => {
+  const r: Loaded = { docs: [], live: undefined, device: undefined, seeded: undefined }; out(r);
+  s('docs').getAll().onsuccess = (e) => { r.docs = (e.target as IDBRequest).result; };
+  s('local').get('live').onsuccess = (e) => { r.live = (e.target as IDBRequest).result?.data; };
+  for (const k of ['device', 'seeded'] as const) s('meta').get(k).onsuccess = (e) => { r[k] = (e.target as IDBRequest).result; };
+}));
+export const liveRow = (data: unknown): Write => ({ store: 'local', k: 'live', v: data === undefined ? undefined : { id: 'live', data } });

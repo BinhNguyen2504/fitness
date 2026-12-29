@@ -1,0 +1,15 @@
+{
+  "id": "planche",
+  "name": "Tuck Planche Hold",
+  "calc": [
+    "giây",
+    false,
+    "dây"
+  ],
+  "lo": 5,
+  "hi": 10,
+  "group": "Vai",
+  "gear": "Xà kép",
+  "pic": "t-vai-truoc",
+  "draft": true
+}

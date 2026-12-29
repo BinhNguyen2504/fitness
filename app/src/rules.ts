@@ -1,0 +1,117 @@
+// Quy tắc của buổi tập. Hàm thuần: không đọc giờ, kho hay màn hình, nên chạy được trong Node.
+import { alive, shown, stamp } from './data/merge.js';
+import { DATA_V } from './types.ts';
+import type { Calc, Draft, Exercise, Item, Live, Past, Plan, Rest, Session, SetLog } from './types.ts';
+
+export const HOUR = 3_600_000;
+const uid = () => crypto.randomUUID();
+const byPlace = (a: { n: number }, b: { n: number }) => a.n - b.n;
+
+// ---------- giới hạn số (QC-02)
+export const LIMIT = { r: [0, 999], l: [0, 999], kg: [0, 300], band: [0, 300], count: [0, 15] } as const;
+export type Field = keyof typeof LIMIT;
+export const clampTo = (f: Field, v: number) => {
+  const [lo, hi] = LIMIT[f], w = f === 'kg' || f === 'band' ? Math.round(v * 100) / 100 : Math.round(v);
+  return Math.min(hi, Math.max(lo, w));
+};
+/** Đọc số gõ tay, nhận cả dấu phẩy và dấu chấm. Không đọc được thì trả null để giữ số cũ. */
+export const readNumber = (t: string): number | null => (/^\s*-?\d+([.,]\d*)?\s*$|^\s*[.,]\d+\s*$/.test(t) ? parseFloat(t.replace(',', '.')) : null);
+
+// ---------- đếm (QC-06)
+export const doneOf = (i: Item): SetLog[] => i.done.filter(alive).sort(byPlace);
+export const inOrder = (s: Session): Item[] => [...s.items].sort(byPlace);
+export const open = (s: Session) => inOrder(s).filter((i) => !i.closed);
+export const full = (i: Item) => doneOf(i).length >= i.sets;
+export const doneSets = (s: Session) => s.items.reduce((n, i) => n + doneOf(i).length, 0);
+export const allSets = (s: Session) => s.items.reduce((n, i) => n + i.sets, 0);
+export const percent = (s: Session) => Math.round((doneSets(s) / Math.max(1, allSets(s))) * 100);
+export const doneItems = (s: Session) => open(s).filter(full).length;
+/** Bài kế tiếp: chưa đủ hiệp, không bị bỏ qua, gần nhất phía sau, hết thì quay lại từ đầu. */
+export function nextItem(s: Session, cur: string, from: 'here' | 'after' = 'here'): Item | null {
+  const l = inOrder(s), k = l.findIndex((i) => i.id === cur) + (from === 'after' ? 1 : 0);
+  return [...l.slice(k), ...l.slice(0, k)].find((i) => !i.closed && !i.skip && !full(i)) ?? null;
+}
+export const itemOf = (s: Session, id: string) => s.items.find((i) => i.id === id)!;
+export const current = (a: Live) => itemOf(a.s, a.cur);
+
+// ---------- lần trước và số điền sẵn (QC-05)
+/** Mọi hiệp của một bài trong một buổi, nối các mục theo thứ tự. */
+const chain = (items: Item[], ex: string) => items.filter((i) => i.ex === ex).flatMap(doneOf);
+/** past xếp mới nhất trước, không gồm buổi đang tập. */
+export function lastTime(past: Past[], ex: string, plan: string): SetLog[] | null {
+  const had = past.map((p) => ({ plan: p.s.plan, l: chain((shown(p.s) as Item[]).sort(byPlace), ex) })).filter((x) => x.l.length);
+  return (had.find((x) => x.plan === plan) ?? had[0])?.l ?? null;
+}
+/** Hiệp tương ứng ở lần trước, cho hiệp thứ k (từ 0) của mục này. */
+export function before(past: Past[], s: Session, i: Item, k: number): SetLog | null {
+  const l = lastTime(past, i.ex, s.plan); if (!l) return null;
+  const at = chain(inOrder(s).filter((x) => x.n < i.n), i.ex).length + k;
+  return l[Math.min(at, l.length - 1)]!;
+}
+export function draftFor(past: Past[], s: Session, i: Item): Draft {
+  const p = before(past, s, i, doneOf(i).length), d: Draft = p ? { r: p.r, kg: p.kg || 0, band: p.band || 0 } : { r: i.lo, kg: i.kg, band: i.band };
+  return i.calc[1] ? { ...d, l: p?.l ?? d.r } : d;
+}
+
+// ---------- vòng đời của buổi
+export const dayOf = (t: number) => { const d = new Date(t), p = (n: number) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+
+/** Chép nguyên danh sách từ plan (QT-11), kèm tên và cách tính của từng bài. */
+export function startSession(planId: string, plan: Plan, look: (ex: string) => Exercise, past: Past[], now: number): Live {
+  const items: Item[] = plan.items.map((p, n) => { const e = look(p.ex); return { ...p, plan: p.id, n, name: e.name, calc: [...e.calc] as Calc, orig: p.sets, fin: 1, done: [] }; });
+  const s: Session = { v: DATA_V, plan: planId, name: plan.name, start: now, day: dayOf(now), end: null, fin: 0, items };
+  return { v: DATA_V, id: uid(), s, base: structuredClone(plan), cur: items[0]!.id, phase: 'work', draft: draftFor(past, s, items[0]!), rest: null, last: null, half: null, adv: false, calm: now, kept: [] };
+}
+
+const patch = (s: Session, id: string, f: (i: Item) => Item): Session => ({ ...s, items: s.items.map((i) => (i.id === id ? f(i) : i)) });
+
+/** Ghi một hiệp. rest là đồng hồ nghỉ ngay trước đó, để Hoàn tác trả lại được. */
+export function record(a: Live, d: Draft, now: number, rest: Rest | null = a.rest): Live {
+  const i = current(a), set: SetLog = { id: uid(), n: i.done.reduce((m, s) => Math.max(m, s.n + 1), 0), r: d.r, ...(i.calc[1] ? { l: d.l ?? d.r } : {}), kg: d.kg, band: d.band, at: now, ed: now, x: 0 };
+  return { ...a, s: patch(a.s, i.id, (x) => ({ ...x, done: [...x.done, set] })), last: { item: i.id, set: set.id, rest, draft: a.draft }, rest: null, half: null, phase: 'logged', adv: false };
+}
+
+/** Bấm Bắt đầu nghỉ (now là giờ bấm) hoặc Không nghỉ (now là null). Đủ hiệp thì sang bài kế. */
+export function goOn(a: Live, past: Past[], now: number | null): Live {
+  const i = current(a), next = full(i) ? nextItem(a.s, i.id, 'after') : i, to = next ?? i;
+  return { ...a, cur: to.id, adv: to.id !== i.id, phase: 'work', half: null, draft: draftFor(past, a.s, to), rest: now === null ? null : { at: now, lo: i.r1, hi: i.r2 } };
+}
+
+export function openItem(a: Live, id: string, past: Past[]): Live {
+  const s = patch(a.s, id, ({ skip: _, ...i }) => i);
+  return { ...a, s, cur: id, phase: 'work', half: null, adv: false, draft: draftFor(past, s, itemOf(s, id)) };
+}
+
+/** Bỏ số tạm của bên trái nếu có, không thì bỏ hiệp vừa ghi. */
+export function undo(a: Live): Live {
+  if (a.half) return { ...a, half: null };
+  const l = a.last; if (!l) return a;
+  // Hiệp từng nằm trong lịch sử có thể đã tới máy khác, nên phải để lại dấu xóa (QC-10).
+  const drop = (done: SetLog[]) => (a.kept.includes(l.set) ? done.map((s) => (s.id === l.set ? { ...s, x: s.x + 1 } : s)) : done.filter((s) => s.id !== l.set));
+  return { ...a, s: patch(a.s, l.item, (i) => ({ ...i, done: drop(i.done) })), cur: l.item, phase: 'work', rest: l.rest, draft: l.draft, last: null, adv: false };
+}
+
+export function editSet(a: Live, item: string, set: string, d: Draft, now: number): Live {
+  return { ...a, s: patch(a.s, item, (i) => ({ ...i, done: i.done.map((s) => (s.id === set ? { ...s, ...d, ed: stamp(now, s.ed) } : s)) })) };
+}
+
+export const lastSetAt = (s: Session) => Math.max(...s.items.flatMap((i) => doneOf(i).map((x) => x.at)));
+/** late: buổi bỏ quên (H03, H04), lấy giờ của hiệp cuối làm giờ kết thúc. */
+export function finish(a: Live, now: number, late = false): Session {
+  const fin = a.s.fin + 1;
+  return { ...a.s, fin, end: late && doneSets(a.s) ? lastSetAt(a.s) : now, items: a.s.items.map((i) => ({ ...i, fin })) };
+}
+/** Mở lại buổi vừa kết thúc, đúng chỗ đang đứng lúc bấm Kết thúc. */
+export const reopen = (a: Live, s: Session): Live => ({ ...a, s: { ...s, end: null }, kept: s.items.flatMap((i) => i.done.map((x) => x.id)) });
+export const minutes = (s: Session) => Math.max(1, Math.round(((s.end ?? s.start) - s.start) / 60_000));
+/** H03: bắt đầu quá 12 giờ, và chưa chọn Tập tiếp trong 12 giờ gần đây. */
+export const isOld = (a: Live, now: number) => now - a.s.start > 12 * HOUR && now - a.calm > 12 * HOUR;
+
+// ---------- đồng hồ (QC-08)
+export const marks = (r: Rest) => [...new Set([r.lo, r.hi])].filter((m) => m > 0);
+export function restState(r: Rest, now: number) {
+  const t = Math.max(0, (now - r.at) / 1000), hit = marks(r).filter((m) => t >= m);
+  return { sec: Math.floor(t), mark: hit.length ? Math.max(...hit) : null };
+}
+/** Mốc vừa qua giữa hai lần xem giờ. Cách nhau quá lâu là ứng dụng vừa ở nền: chỉ đổi màu, không phát bù âm. */
+export const crossed = (at: number, secs: number[], prev: number, now: number, gap = 1500) => (now - prev > gap ? [] : secs.filter((s) => prev < at + s * 1000 && now >= at + s * 1000));

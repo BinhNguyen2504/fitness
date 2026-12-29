@@ -1,0 +1,15 @@
+{
+  "id": "pseudo",
+  "name": "Pseudo push up",
+  "calc": [
+    "rep",
+    false,
+    "dây"
+  ],
+  "lo": 6,
+  "hi": 10,
+  "group": "Vai",
+  "gear": "Không dụng cụ",
+  "pic": "t-vai-truoc",
+  "draft": true
+}

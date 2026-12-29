@@ -1,0 +1,33 @@
+{
+  "id": "xoay-vai",
+  "name": "Xoay vai",
+  "calc": [
+    "rep",
+    false,
+    "mỗi tay"
+  ],
+  "lo": 12,
+  "hi": 15,
+  "group": "Vai",
+  "gear": "Tạ đơn",
+  "pic": "t-xoay-vai",
+  "cue": [
+    "Khuỷu sát thân",
+    "Xoay chậm, tạ nhẹ"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Vung tạ",
+        "Giảm tạ, xoay chậm"
+      ]
+    ],
+    "care": "Vai",
+    "why": "Cơ xoay vai nhỏ, dễ quá tải khi tạ nặng.",
+    "prime": "Cơ xoay vai",
+    "assist": "Vai sau",
+    "setup": "Tư thế đang chờ chủ dự án chốt.",
+    "motion": "Giữ khuỷu gập vuông góc, xoay cẳng tay ra ngoài rồi về chậm.",
+    "feel": "Nóng nhẹ ở mặt sau vai."
+  }
+}

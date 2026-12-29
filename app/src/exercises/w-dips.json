@@ -1,0 +1,15 @@
+{
+  "id": "w-dips",
+  "name": "Weighted Dips",
+  "calc": [
+    "rep",
+    false,
+    "đeo"
+  ],
+  "lo": 6,
+  "hi": 8,
+  "group": "Ngực",
+  "gear": "Xà kép, đai tạ",
+  "pic": "t-nguc",
+  "draft": true
+}

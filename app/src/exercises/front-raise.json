@@ -1,0 +1,15 @@
+{
+  "id": "front-raise",
+  "name": "Frontal raise",
+  "calc": [
+    "rep",
+    false,
+    "mỗi tay"
+  ],
+  "lo": 10,
+  "hi": 12,
+  "group": "Vai",
+  "gear": "Tạ đơn",
+  "pic": "t-vai-truoc",
+  "draft": true
+}

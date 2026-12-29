@@ -1,0 +1,15 @@
+{
+  "id": "leg-raise",
+  "name": "Dip Bar Leg Raises",
+  "calc": [
+    "rep",
+    false,
+    "dây"
+  ],
+  "lo": 8,
+  "hi": 12,
+  "group": "Bụng",
+  "gear": "Xà kép",
+  "pic": "t-bung",
+  "draft": true
+}

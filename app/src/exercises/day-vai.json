@@ -1,0 +1,33 @@
+{
+  "id": "day-vai",
+  "name": "Đẩy vai",
+  "calc": [
+    "rep",
+    false,
+    "mỗi tay"
+  ],
+  "lo": 10,
+  "hi": 12,
+  "group": "Vai",
+  "gear": "Tạ đơn",
+  "pic": "t-day-vai",
+  "cue": [
+    "Siết bụng, không ưỡn",
+    "Đẩy thẳng lên"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Ưỡn lưng",
+        "Siết bụng và mông, giảm tạ"
+      ]
+    ],
+    "care": "Vai, lưng dưới",
+    "why": "Ưỡn lưng khi đẩy dồn lực vào lưng dưới.",
+    "prime": "Vai trước, vai giữa",
+    "assist": "Tay sau",
+    "setup": "Tư thế đang chờ chủ dự án chốt.",
+    "motion": "Đẩy tạ từ ngang vai lên thẳng tay, thở ra. Hạ chậm.",
+    "feel": "Vai trước và tay sau."
+  }
+}

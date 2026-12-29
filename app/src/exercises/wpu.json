@@ -1,0 +1,42 @@
+{
+  "id": "wpu",
+  "name": "Weighted Pull-ups",
+  "calc": [
+    "rep",
+    false,
+    "đeo"
+  ],
+  "lo": 6,
+  "hi": 8,
+  "group": "Lưng",
+  "gear": "Xà đơn, đai tạ",
+  "pic": "t-wpu",
+  "still": "b-wpu",
+  "cue": [
+    "Ép vai xuống xa tai",
+    "Hạ chậm, không thả rơi"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Rụt vai gần tai",
+        "Ép bả vai xuống trước khi kéo"
+      ],
+      [
+        "Thả rơi khi hạ",
+        "Hạ chậm, vẫn gồng tới đáy"
+      ],
+      [
+        "Đung đưa lấy đà",
+        "Siết bụng, giữ chân yên"
+      ]
+    ],
+    "care": "Vai, khuỷu",
+    "why": "Tạ đeo làm vai và khuỷu chịu tải lớn hơn ở đáy.",
+    "prime": "Xô, cơ cánh tay",
+    "assist": "Tay trước, giữa lưng, vai sau",
+    "setup": "Đeo đai, tạ treo giữa hai chân. Nắm xà rộng hơn vai, lòng bàn tay hướng trước.",
+    "motion": "Ép vai xuống, kéo tới khi cằm qua xà, thở ra. Hạ chậm tới thẳng tay, hít vào.",
+    "feel": "Xô làm việc nhiều hơn bắp tay."
+  }
+}

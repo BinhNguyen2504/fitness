@@ -12,6 +12,10 @@ Căn cứ phát triển là phiên bản **đã duyệt có hiệu lực**. Bả
 | D06 | [Kiến trúc](06-architecture.md), [kế hoạch](06-delivery-plan.md) | G6 | Không có | [v1.5, Codex duyệt thay](reviews/G6-v1.5-r2-2f50988ef8bf.md) | [Thử đồng bộ](../spikes/offline-sync/README.md) |
 | D-DATA-01 | [Nguồn dữ liệu và 3D cho Upper 1](data/exercise-sources.md) | Theo mục 5 | v0.3, Nháp | Chưa có | [Thử nghiệm 3D](../spikes/3d-weighted-pull-up/README.md), [bản lưu MoveAtlas](../spikes/moveatlas-snapshot/README.md) |
 
+Báo cáo QA theo phần:
+
+- [Phần 1, G7-1 v1.0](qa/phan-1.md), chờ review. Mã ở [app/](../app/README.md)
+
 Tệp điều phối:
 
 - [Tech stack và trạng thái duyệt](TECH-STACK.md)

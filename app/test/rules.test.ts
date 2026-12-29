@@ -1,0 +1,116 @@
+// Quy tắc của buổi tập. Số mong đợi viết tay theo D05, không gọi lại hàm của sản phẩm để tính.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import * as R from '../src/rules.ts';
+import * as F from '../src/fmt.ts';
+import { readBackup } from '../src/data/check.js';
+import type { Calc, Exercise, Live, Past, Plan, PlanItem, SetLog } from '../src/types.ts';
+
+const T0 = new Date(2026, 11, 28, 18, 0).getTime(), S = 1000;
+const LIB: Record<string, Calc> = { wpu: ['rep', false, 'đeo'], apu: ['rep', true, 'dây'], hang: ['giây', false, 'không'], plank: ['giây', true, 'không'], lsit: ['rep', false, 'dây'] };
+const look = (id: string): Exercise => ({ id, name: id.toUpperCase(), calc: LIB[id]!, lo: 1, hi: 2, group: '', gear: '', cue: [] });
+const I = (id: string, ex: string, sets: number, lo: number, hi: number, o: Partial<PlanItem> = {}): PlanItem => ({ id, ex, sec: 'A', sets, lo, hi, kg: 0, band: 0, r1: 90, r2: 120, ...o });
+const plan = (...items: PlanItem[]): Plan => ({ v: 1, name: 'Upper 1', by: 'iPhone', made: 1, items });
+const set = (n: number, r: number, o: Partial<SetLog> = {}): SetLog => ({ id: `s${n}-${r}-${Math.random()}`, n, r, kg: 0, band: 0, at: 1, ed: 1, x: 0, ...o });
+const past = (id: string, planId: string, items: [string, SetLog[]][]): Past => ({ id, s: { v: 1, plan: planId, name: planId, start: 1, day: '2026-12-23', end: 2, fin: 1, items: items.map(([ex, done], n) => ({ ...I(`${id}-${n}`, ex, done.length, 1, 2), n, name: ex, calc: LIB[ex]!, orig: done.length, fin: 1, done })) } });
+const rep = (a: Live, r: number, now: number) => R.record(a, { ...a.draft, r }, now);
+
+test('QC-05: hiệp cùng số thứ tự ở lần trước, cùng plan trước, lần ít hiệp hơn thì lấy hiệp cuối', () => {
+  const H = [past('b', 'khac', [['wpu', [set(0, 11, { kg: 3 })]]]), past('a', 'u1', [['wpu', [set(0, 7, { kg: 8 }), set(1, 6, { kg: 8 })]]])];
+  let a = R.startSession('u1', plan(I('m', 'wpu', 4, 6, 8, { kg: 5 })), look, H, T0);
+  assert.deepEqual(a.draft, { r: 7, kg: 8, band: 0 });
+  a = R.goOn(rep(a, 9, T0 + S), H, null); assert.equal(a.draft.r, 6);
+  a = R.goOn(rep(a, 9, T0 + 2 * S), H, null); assert.equal(a.draft.r, 6);
+  const other = R.startSession('u2', plan(I('m', 'wpu', 4, 6, 8, { kg: 5 })), look, [H[1]!], T0); assert.deepEqual(other.draft, { r: 7, kg: 8, band: 0 });
+  const none = R.startSession('u1', plan(I('m', 'wpu', 4, 6, 8, { kg: 5 })), look, [], T0); assert.deepEqual(none.draft, { r: 6, kg: 5, band: 0 });
+});
+
+test('QC-05: một bài hai mục trong buổi, đúng bảng ví dụ', () => {
+  const H = [past('a', 'u1', [['wpu', [set(0, 7, { kg: 8 }), set(1, 6, { kg: 8 })]], ['wpu', [set(0, 11, { kg: 3 })]]])];
+  const start = R.startSession('u1', plan(I('m1', 'wpu', 2, 6, 8), I('m2', 'wpu', 2, 6, 8)), look, H, T0);
+  assert.deepEqual(R.openItem(start, 'm2', H).draft, { r: 7, kg: 8, band: 0 });
+  let a = R.goOn(rep(start, 7, T0), H, null); assert.equal(a.draft.r, 6);
+  a = R.goOn(rep(a, 6, T0), H, null); assert.equal(a.cur, 'm2'); assert.deepEqual(a.draft, { r: 11, kg: 3, band: 0 });
+  a = R.goOn(rep(a, 11, T0), H, null); assert.deepEqual(a.draft, { r: 11, kg: 3, band: 0 });
+});
+
+test('QC-05: hiệp đã xóa và mục đã rời khung không được tính', () => {
+  const h = past('a', 'u1', [['wpu', [set(0, 20, { x: 1 }), set(1, 6)]]]); h.s.fin = 3; h.s.items[0]!.fin = 3;
+  const a = R.startSession('u1', plan(I('m', 'wpu', 4, 6, 8)), look, [h], T0); assert.equal(a.draft.r, 6);
+});
+
+test('S03-11: bài đổi bên ghi trái trước, một hiệp', () => {
+  const H = [past('a', 'u1', [['apu', [set(0, 4, { l: 5 })]]])]; let a = R.startSession('u1', plan(I('m', 'apu', 3, 3, 5)), look, H, T0);
+  a = R.record(a, a.draft, T0); const d = R.doneOf(R.current(a));
+  assert.equal(d.length, 1); assert.equal(F.brief(['rep', true, 'dây'], d[0]!), '5/4'); assert.equal(F.result(['rep', true, 'dây'], d[0]!), 'Trái 5, phải 4');
+});
+
+test('Bài kế tiếp: phía sau trước, rồi vòng lại, không lấy bài bỏ qua, đã đóng hay đủ hiệp', () => {
+  const a = R.startSession('u1', plan(I('a', 'wpu', 1, 1, 1), I('b', 'apu', 1, 1, 1), I('c', 'lsit', 1, 1, 1), I('d', 'hang', 1, 1, 1)), look, [], T0);
+  a.s.items[1]!.skip = true; let b = R.openItem(a, 'd', []); b = R.goOn(rep(b, 1, T0), [], null); assert.equal(b.cur, 'a');
+  b = R.goOn(rep(b, 1, T0), [], null); assert.equal(b.cur, 'c'); assert.equal(b.adv, true);
+  b = rep(b, 1, T0); assert.equal(R.nextItem(b.s, b.cur), null); assert.equal(R.percent(b.s), 75);
+  assert.equal(R.openItem(b, 'b', []).s.items[1]!.skip, undefined);
+});
+
+test('S03-5, S03-21: Hoàn tác trả lại bài, số điền sẵn, đồng hồ và đúng mốc của bài đã nghỉ', () => {
+  let a = R.startSession('u1', plan(I('a', 'wpu', 1, 6, 8), I('b', 'apu', 2, 3, 5, { r1: 60, r2: 60 })), look, [], T0);
+  const before = structuredClone(a); a = rep(a, 7, T0);
+  assert.deepEqual(R.undo(R.goOn(a, [], null)), before);
+  a = R.goOn(a, [], T0 + S); assert.deepEqual(a.rest, { at: T0 + S, lo: 90, hi: 120 });
+  const resting = structuredClone({ ...a, draft: { ...a.draft, r: 9 } }), b = R.undo(rep(resting, 9, T0 + 71 * S));
+  assert.deepEqual(b.rest, { at: T0 + S, lo: 90, hi: 120 }); assert.equal(b.draft.r, 9); assert.equal(b.cur, 'b'); assert.equal(R.doneSets(b.s), 1);
+  assert.equal(R.undo(b), b);
+});
+
+test('S03-18: bỏ bên trái không đụng hiệp đã ghi', () => {
+  let a = R.startSession('u1', plan(I('a', 'plank', 2, 20, 30)), look, [], T0); a = R.goOn(R.record(a, { r: 31, l: 25, kg: 0, band: 0 }, T0), [], null);
+  a = R.undo({ ...a, half: { l: 40, rest: null } }); assert.equal(a.half, null); assert.equal(F.brief(['giây', true, 'không'], R.doneOf(R.current(a))[0]!), '25/31');
+});
+
+test('Hoàn tác hiệp từng nằm trong lịch sử thì để lại dấu xóa, hiệp mới thì bỏ hẳn', () => {
+  let a = rep(R.startSession('u1', plan(I('a', 'wpu', 2, 6, 8)), look, [], T0), 7, T0); a = R.reopen(a, R.finish(a, T0 + S));
+  const gone = R.undo(a); assert.equal(R.doneSets(gone.s), 0); assert.equal(gone.s.items[0]!.done[0]!.x, 1);
+  const again = rep(gone, 8, T0 + 2 * S); assert.deepEqual(again.s.items[0]!.done.map((s) => [s.n, s.r, s.x]), [[0, 7, 1], [1, 8, 0]]);
+  assert.equal(R.undo(again).s.items[0]!.done.length, 1);
+});
+
+test('S08-1, QC-06: 7/14 là 50%, mục đã đóng nằm trong tổng nhưng không đếm là bài', () => {
+  let a = R.startSession('u1', plan(I('a', 'wpu', 7, 6, 8), I('b', 'lsit', 7, 6, 8)), look, [], T0); for (let k = 0; k < 7; k++) a = rep(a, 6, T0);
+  assert.equal(R.percent(a.s), 50); assert.equal(R.doneItems(a.s), 1); a.s.items[0]!.closed = true; assert.equal(R.doneItems(a.s), 0); assert.equal(R.open(a.s).length, 1); assert.equal(R.allSets(a.s), 14);
+});
+
+test('S01-3: buổi bỏ quên lấy giờ hiệp cuối, buổi thường lấy giờ bấm, ít nhất 1 phút', () => {
+  let a = R.startSession('u1', plan(I('a', 'wpu', 4, 6, 8)), look, [], T0); a = rep(a, 7, T0 + 60 * S);
+  assert.equal(R.minutes(R.finish(a, T0 + 5 * S)), 1);
+  a = rep(a, 7, T0 + 40 * 60 * S); const now = T0 + 13 * R.HOUR;
+  assert.equal(R.minutes(R.finish(a, now, true)), 40); assert.equal(R.minutes(R.finish(a, now)), 780);
+  assert.equal(R.isOld(a, now), true); assert.equal(R.isOld({ ...a, calm: now }, now + 11 * R.HOUR), false); assert.equal(R.isOld({ ...a, calm: now }, now + 13 * R.HOUR), true);
+  assert.equal(R.isOld(a, T0 + 11.9 * R.HOUR), false);
+});
+
+test('Buổi kết thúc đọc được bằng bộ kiểm tra tệp sao lưu của G6', () => {
+  let a = R.startSession('u1', plan(I('a', 'wpu', 2, 6, 8), I('b', 'plank', 1, 20, 30)), look, [], T0); a = rep(a, 7, T0); a = R.reopen(a, R.finish(a, T0)); a = R.undo(a); a = R.record(R.openItem(a, 'b', []), { r: 18, l: 20, kg: 0, band: 0 }, T0);
+  const file = JSON.stringify({ app: 'tap', v: 1, docs: [{ kind: 'session', id: a.id, data: R.finish(a, T0 + S), deleted: false }, { kind: 'plan', id: 'u1', data: a.base, deleted: false }], local: [], img: [] });
+  assert.equal(readBackup(file, 1).docs.length, 2);
+});
+
+test('QC-08: đồng hồ theo giờ bắt đầu, mốc báo đúng một lần, ở nền thì không phát bù', () => {
+  const r = { at: T0, lo: 90, hi: 120 };
+  assert.deepEqual(R.restState(r, T0 + 89_999), { sec: 89, mark: null }); assert.deepEqual(R.restState(r, T0 + 90_000), { sec: 90, mark: 90 }); assert.deepEqual(R.restState(r, T0 + 300_000), { sec: 300, mark: 120 });
+  assert.deepEqual(R.marks({ at: 0, lo: 90, hi: 90 }), [90]); assert.deepEqual(R.marks({ at: 0, lo: 0, hi: 0 }), []);
+  const heard: number[] = []; for (let t = 0; t < 130_000; t += 200) heard.push(...R.crossed(T0, R.marks(r), T0 + t, T0 + t + 200)); assert.deepEqual(heard, [90, 120]);
+  assert.deepEqual(R.crossed(T0, R.marks(r), T0 + 30_000, T0 + 91_000), []);
+});
+
+test('QC-02: đọc và giới hạn số', () => {
+  assert.equal(R.readNumber('12,5'), 12.5); assert.equal(R.readNumber('12.5'), 12.5); assert.equal(R.readNumber(' 7 '), 7);
+  for (const t of ['', 'abc', '1,2,3', '7kg']) assert.equal(R.readNumber(t), null, t);
+  assert.equal(R.clampTo('r', 1200), 999); assert.equal(R.clampTo('r', -3), 0); assert.equal(R.clampTo('kg', 12.345), 12.35); assert.equal(R.clampTo('kg', 400), 300); assert.equal(R.clampTo('count', 99), 15);
+});
+
+test('QC-03, QC-04: cách viết', () => {
+  assert.equal(F.spec(['rep', false, 'mỗi tay'], I('a', 'x', 1, 12, 15, { kg: 3 })), '1 hiệp, 12–15 rep, 3 kg mỗi tay'); assert.equal(F.spec(['rep', true, 'dây'], I('a', 'x', 3, 3, 5, { band: 12.5 })), '3 hiệp, 3–5 rep mỗi bên, dây 12,5 kg');
+  assert.equal(F.spec(['giây', false, 'không'], I('a', 'x', 2, 30, 30)), '2 hiệp, 30 giây'); assert.equal(F.result(['giây', true, 'không'], { r: 18, l: 20, kg: 0, band: 0 }), 'Trái 20, phải 18 giây');
+  assert.equal(F.date('2026-12-23', '2026-12-28'), '23/12'); assert.equal(F.date('2026-12-28', '2026-12-28'), 'hôm nay'); assert.equal(F.date('2026-12-28', '2027-01-02'), '28/12/2026'); assert.equal(F.clock(65), '1:05'); assert.equal(R.dayOf(new Date(2026, 11, 28, 23, 59).getTime()), '2026-12-28');
+});

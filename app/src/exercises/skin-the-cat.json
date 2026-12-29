@@ -1,0 +1,37 @@
+{
+  "id": "skin-the-cat",
+  "name": "Skin The Cat",
+  "calc": [
+    "rep",
+    false,
+    "dây"
+  ],
+  "lo": 3,
+  "hi": 5,
+  "group": "Lưng",
+  "gear": "Xà đơn",
+  "pic": "t-skin-the-cat",
+  "cue": [
+    "Đi chậm cả vòng",
+    "Dừng khi vai căng quá"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Thả rơi ở cuối vòng",
+        "Hạ chậm, dừng ở biên độ còn kiểm soát được"
+      ],
+      [
+        "Tập khi vai còn nguội",
+        "Làm nóng vai trước"
+      ]
+    ],
+    "care": "Vai",
+    "why": "Vai bị kéo ra sau rất sâu khi lộn hết vòng.",
+    "prime": "Xô",
+    "assist": "Vai sau, giữa lưng, bụng",
+    "setup": "Treo người trên xà, tay rộng bằng vai, khuỷu thẳng.",
+    "motion": "Co gối, lộn người ra sau qua giữa hai tay. Hạ chân tới khi vai căng vừa, rồi lộn ngược về. Thở đều, không nín thở.",
+    "feel": "Xô và bụng gồng suốt vòng, vai căng nhưng không nhói."
+  }
+}
