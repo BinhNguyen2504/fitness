@@ -79,6 +79,8 @@ export function goOn(a: Live, past: Past[], now: number | null): Live {
 
 export function openItem(a: Live, id: string, past: Past[]): Live {
   const s = patch(a.s, id, ({ skip: _, ...i }) => i);
+  // Chọn lại đúng bài đang mở thì không có gì đổi: giữ bên trái đã xong, số đã chỉnh và dòng Vừa xong.
+  if (id === a.cur && a.phase === 'work') return { ...a, s };
   return { ...a, s, cur: id, phase: 'work', half: null, adv: false, draft: draftFor(past, s, itemOf(s, id)) };
 }
 

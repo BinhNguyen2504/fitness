@@ -52,7 +52,7 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
   if (s.run) return <Holding s={s} a={a} run={s.run} />;
   const [by, side, kind] = i.calc, past = A.pastOf(s), logged = a.phase === 'logged', isFull = R.full(i), idle = !logged && (isFull || !!i.skip);
   const next = R.nextItem(a.s, i.id, isFull || i.skip ? 'after' : 'here'), over = !next, p = R.before(past, a.s, i, n), target = `Mục tiêu ${range(i.lo, i.hi)}`;
-  const from = a.last && a.last.item !== i.id && !logged ? R.itemOf(a.s, a.last.item) : null, just = !a.half && !n ? from : null; // S03d: bài mới chưa có hiệp nào
+  const from = a.last && a.last.item !== i.id && !logged ? R.itemOf(a.s, a.last.item) : null, just = !a.half && (!n || a.adv) ? from : null; // S03d. Tự sang bài đã tập dở thì hiện cả dòng này lẫn hàng ô
   const edit = () => A.openSheet({ k: 'num', item: i.id, set: null });
 
   let line: ReactNode, main: ReactNode;
@@ -72,6 +72,7 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
     main = <button className="go" onClick={A.done}>Xong hiệp {n + 1}</button>;
   }
   const cue = A.look(i.ex)?.cue ?? [], last = l.at(-1);
+  const justRow = just ? <div className="just"><span>Vừa xong {R.doneOf(just).length}/{just.sets}<br /><b>{nowrap(just.name)}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: just.id, set: a.last!.set })}>Sửa</button><button className="txt" onClick={A.undo}>Hoàn tác</button></div> : null;
   return <main className="tap">
     <Head a={a} />
     <Figure i={i} />
@@ -84,8 +85,8 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
       </div>
       <div className="act">{main}</div>
       {logged && last ? <div className="just rec"><span>Đã ghi<br /><b>{result(i.calc, last)}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: i.id, set: last.id })}>Sửa</button>{a.last ? <button className="txt" onClick={A.undo}>Hoàn tác</button> : null}</div>
-        : cue.length ? <div className="cue">{cue.slice(0, 2).map((c) => <span key={c}>{c}</span>)}</div> : null}
-      {just ? <div className="just"><span>Vừa xong {R.doneOf(just).length}/{just.sets}<br /><b>{nowrap(just.name)}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: just.id, set: a.last!.set })}>Sửa</button><button className="txt" onClick={A.undo}>Hoàn tác</button></div>
+        : justRow && n ? justRow : cue.length ? <div className="cue">{cue.slice(0, 2).map((c) => <span key={c}>{c}</span>)}</div> : null}
+      {justRow && !n ? justRow
         : <div className="tiles"><div className="row" ref={tiles}>{Array.from({ length: Math.max(i.sets, n) }, (_, k) => { const d = l[k]; return d
           ? <button key={k} className="tile" aria-label={`Sửa hiệp ${k + 1}, đang là ${result(i.calc, d)}`} onClick={() => A.openSheet({ k: 'num', item: i.id, set: d.id })}>{brief(i.calc, d)}</button>
           : <span key={k} className={`tile ${k === n && !logged ? 'now' : 'to'}`} role="img" aria-label={`Hiệp ${k + 1}, ${k === n && !logged ? 'đang tới' : 'chưa làm'}`} />; })}</div>

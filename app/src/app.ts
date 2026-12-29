@@ -15,7 +15,7 @@ import * as update from './update.ts';
 
 export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' };
 export type Sheet = { k: 'list' } | { k: 'num'; item: string; set: string | null };
-export type Ask = { k: 'old' } | { k: 'busy'; plan: string };
+export type Ask = { k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' };
 export interface State {
   boot: 'loading' | 'ok' | 'fail';
   docs: Doc[];
@@ -32,6 +32,8 @@ export interface State {
   say: string;
   /** Còn phần chưa ghi được xuống máy. */
   unsaved: boolean;
+  /** Cửa sổ khác đã ghi buổi đang tập, thao tác vừa rồi không được ghi. Chứa các kết quả chưa lưu, để người tập ghi lại được. */
+  clash: string[] | null;
   /** Buổi đang dở do bản ứng dụng mới hơn tạo (QC-17). */
   newer: boolean;
   /** Đã tải đủ để tập khi mất mạng. */
@@ -39,7 +41,7 @@ export interface State {
 }
 export const SAMPLE = import.meta.env.MODE === 'thu';
 
-let S: State = { boot: 'loading', docs: [], live: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, newer: false, ready: null };
+let S: State = { boot: 'loading', docs: [], live: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null };
 const subs = new Set<() => void>();
 const set = (p: Partial<State>) => { S = { ...S, ...p }; for (const f of subs) f(); };
 export const useApp = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => S);
@@ -57,7 +59,8 @@ export const gear = (s: State) => ({ kgs: levels('kgs', s, [3, 8]), bands: level
 // ---------- khóa chạm lặp (QC-01) và hàng việc
 let lockTo = 0, busy = false, queue: Promise<unknown> = Promise.resolve();
 const lock = () => { lockTo = Date.now() + 1000; };
-const later = (f: () => unknown) => (queue = queue.then(f).catch((e) => { console.error(e); toast('Không làm được việc này. Thử lại.'); }));
+class Clash extends Error {} // hộp thoại đã báo, chỉ cần dừng hành động
+const later = (f: () => unknown) => (queue = queue.then(f).catch((e) => { if (e instanceof Clash) return; console.error(e); toast('Không làm được việc này. Thử lại.'); }));
 /** Hành động nằm trong danh sách khóa của QC-01. */
 const guarded = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => {
   if (busy || Date.now() < lockTo) return;
@@ -67,11 +70,25 @@ const queued = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => { 
 
 const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted }]), docs);
 async function commit(w: Write[], next: Partial<State> = {}) {
-  await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
-  set({ docs: apply(S.docs, w), unsaved: store.pending() > 0, ...next });
+  const r = await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
+  if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null }); throw new Clash(); }
+  set({ docs: apply(S.docs, w), unsaved: store.pending() > 0, ...next }); if (r === 'ok') mark();
+}
+/** Mã các hiệp cửa sổ này biết chắc đã nằm trong kho. */
+const kept = new Set<string>();
+const mark = () => { for (const s of [S.live?.s, S.ended?.s]) for (const i of s?.items ?? []) for (const x of i.done) kept.add(x.id); };
+/** Kết quả đã làm ở cửa sổ này mà chưa vào kho, viết cho người đọc. */
+function unkept() {
+  const out = new Map<string, string>();
+  for (const v of store.held() as (Live | Session | undefined)[]) {
+    const s = v && ('s' in v ? v.s : v); if (!s) continue;
+    for (const i of R.inOrder(s)) for (const x of R.doneOf(i)) if (!kept.has(x.id)) out.set(x.id, `${i.name} ${result(i.calc, x)}`);
+    if ('s' in v! && v.half && (S.unsaved || v.half.l !== S.live?.half?.l)) out.set('half', `${R.current(v).name} trái ${v.half.l} giây`);
+  }
+  return [...out.values()];
 }
 const keep = (live: Live, next: Partial<State> = {}) => commit([store.liveRow(live)], { live, ...next });
-store.onSettle(() => { if (S.unsaved && !store.pending()) set({ unsaved: false }); });
+store.onSettle(() => { if (S.unsaved && !store.pending()) { mark(); set({ unsaved: false }); } });
 export const retry = queued(() => commit([]));
 
 let toastT: ReturnType<typeof setTimeout> | undefined;
@@ -116,7 +133,10 @@ function leave(a: Live, late: boolean): Write[] {
   const data = R.finish(a, Date.now(), late), none = !R.doneSets(a.s);
   return none && !S.docs.some((d) => d.kind === 'session' && d.id === a.id) ? [] : [{ store: 'docs', kind: 'session', id: a.id, data, deleted: none }];
 }
+/** Đọc lại kho trước khi mở một buổi khác, để thấy buổi mà cửa sổ kia vừa bắt đầu và hỏi H04. Đọc lỗi thì đi tiếp, lúc ghi vẫn có kiểm tra. */
+const fresh = async () => { if (store.pending()) return; try { take(await read()); } catch (e) { console.warn('Chưa đọc lại được kho', e); } };
 export const start = guarded(async (id: string) => {
+  await fresh();
   if (S.newer) return toast('Cần cập nhật ứng dụng.');
   if (S.live) return set({ ask: { k: 'busy', plan: id } });
   await begin(id);
@@ -129,7 +149,17 @@ const end = async (late: boolean) => {
 };
 export const finish = guarded(() => end(false));
 export const finishOld = queued(() => end(true));
-export const again = queued(async () => { const e = S.ended; if (!e) return; const live = R.reopen(e.a, e.s); await keep(live); swap({ s: 'tap' }); });
+const reopen = async () => {
+  const e = S.ended, a = S.live; if (!e) return; const live = R.reopen(e.a, e.s);
+  await commit([...(a ? leave(a, true) : []), store.liveRow(live)], { live }); swap({ s: 'tap' });
+};
+export const again = queued(async () => {
+  if (!S.ended) return; await fresh();
+  if (S.newer) return toast('Cần cập nhật ứng dụng.');
+  if (S.live) return set({ ask: { k: 'again' } });
+  await reopen();
+});
+export const againOver = guarded(reopen);
 export const close = guarded(home);
 
 // ---------- ghi hiệp
@@ -195,12 +225,14 @@ function beat() {
 const DEVICE: Device = { count: 5, sound: true, awake: true };
 async function read() {
   const l = await store.load(), live = l.live as Live | undefined, newer = !!live && live.v > DATA_V;
-  return { docs: l.docs.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })) as Doc[], live: newer ? null : live ?? null, newer, device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded };
+  return { docs: l.docs.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })) as Doc[], live: newer ? null : live ?? null, newer, device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev };
 }
+type Got = Awaited<ReturnType<typeof read>>;
+const take = ({ seeded: _, rev, ...l }: Got, more: Partial<State> = {}) => { store.trust(rev); set({ ...l, ...more }); mark(); };
 export async function boot() {
   set({ boot: 'loading' });
   try {
-    const { seeded, ...l } = await read(); set(l);
+    const l = await read(), { seeded } = l; take(l);
     if (SAMPLE && !seeded && !plansOf(S).length) await commit([{ store: 'docs', kind: 'plan', id: SAMPLE_ID, data: upper1 }, { store: 'meta', k: 'seeded', v: 1 }]);
   } catch (e) { console.error(e); return set({ boot: 'fail' }); }
   const d = depth(), r = valid((history.state as Spot | null)?.r); set({ boot: 'ok' });
@@ -209,16 +241,24 @@ export async function boot() {
 /** Cửa sổ khác của cùng ứng dụng có thể vừa ghi. Đang có việc dở trên màn hình này thì giữ bản này. */
 const reread = async () => {
   if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (S.run || S.sheet || S.ended) return;
-  const { seeded: _, ...l } = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.device, S.device)) return;
-  set(l); const r = valid(S.route); if (r !== S.route) home();
+  const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.device, S.device)) return store.trust(l.rev);
+  take(l, { sheet: null }); const r = valid(S.route); if (r !== S.route) home();
 };
+/** Sau khi báo cửa sổ khác đã ghi: bỏ phần chưa ghi của buổi tập ở đây, dùng bản trong kho. S08 chỉ ở lại khi buổi đó thật sự đã lưu. */
+export const reload = queued(async () => {
+  if (!S.clash) return; const l = await read(), e = S.ended; store.drop();
+  const saved = e && l.docs.some((d) => d.kind === 'session' && d.id === e.a.id && !d.deleted && (d.data as Session).fin === e.s.fin);
+  take(l, { clash: null, ended: saved ? e : null, unsaved: store.pending() > 0, ...(store.pending() ? { device: S.device } : {}) }); lock();
+  if (store.pending()) await commit([]); // cài đặt đang chờ ghi không liên quan tới buổi tập, ghi luôn
+  if (valid(S.route) !== S.route) home(); else checkOld();
+});
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;
   beat(); void later(reread).then(checkOld); void update.look();
 });
 
 // ---------- bản ứng dụng mới (QC-17): chỉ thay khi đứng ở S01, không có buổi dở, không có gì chưa ghi
-const free = () => S.boot === 'ok' && S.route.s === 'home' && !S.live && !S.unsaved && !S.sheet && !S.ask && !busy;
+const free = () => S.boot === 'ok' && S.route.s === 'home' && !S.live && !S.unsaved && !S.clash && !S.sheet && !S.ask && !busy;
 const idle = () => { if (free()) update.take(free); };
 export function run() {
   document.addEventListener('click', () => { if (S.device.sound) wakeSound(); }, true);

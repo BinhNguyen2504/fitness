@@ -14,7 +14,7 @@ Căn cứ phát triển là phiên bản **đã duyệt có hiệu lực**. Bả
 
 Báo cáo QA theo phần:
 
-- [Phần 1, G7-1 v1.0](qa/phan-1.md), [vòng 1 cần sửa](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md). Mã ở [app/](../app/README.md)
+- [Phần 1, G7-1 v1.1](qa/phan-1.md), chờ review vòng 2, [vòng 1](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md). Mã ở [app/](../app/README.md)
 
 Tệp điều phối:
 

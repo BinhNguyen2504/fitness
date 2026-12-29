@@ -68,6 +68,14 @@ test('S03-18: bỏ bên trái không đụng hiệp đã ghi', () => {
   a = R.undo({ ...a, half: { l: 40, rest: null } }); assert.equal(a.half, null); assert.equal(F.brief(['giây', true, 'không'], R.doneOf(R.current(a))[0]!), '25/31');
 });
 
+test('G7-1-03: chọn lại đúng bài đang mở giữ bên trái, số đã chỉnh, dòng Vừa xong. Vừa ghi xong hoặc bài khác thì sang hiệp kế', () => {
+  const s0 = R.startSession('u1', plan(I('a', 'plank', 3, 20, 30), I('b', 'wpu', 2, 6, 8)), look, [], T0), a: Live = { ...s0, draft: { ...s0.draft, r: 27 }, half: { l: 20, rest: null }, adv: true };
+  assert.deepEqual(R.openItem(a, 'a', []), a);
+  const b = R.openItem(a, 'b', []); assert.equal(b.half, null); assert.equal(b.cur, 'b'); assert.equal(b.draft.r, 6);
+  const c = R.openItem(R.record(a, { r: 18, l: 20, kg: 0, band: 0 }, T0), 'a', []); assert.equal(c.phase, 'work'); assert.equal(c.draft.r, 20); assert.equal(R.doneSets(c.s), 1);
+  const z = structuredClone(a); z.s.items[0]!.skip = true; const y = R.openItem(z, 'a', []); assert.equal(y.s.items[0]!.skip, undefined); assert.equal(y.half!.l, 20);
+});
+
 test('Hoàn tác hiệp từng nằm trong lịch sử thì để lại dấu xóa, hiệp mới thì bỏ hẳn', () => {
   let a = rep(R.startSession('u1', plan(I('a', 'wpu', 2, 6, 8)), look, [], T0), 7, T0); a = R.reopen(a, R.finish(a, T0 + S));
   const gone = R.undo(a); assert.equal(R.doneSets(gone.s), 0); assert.equal(gone.s.items[0]!.done[0]!.x, 1);

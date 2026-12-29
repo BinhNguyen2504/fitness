@@ -194,6 +194,13 @@ t('Thêm: hết chỗ đúng lúc Kết thúc buổi, không ghi “Đã lưu”
   const d = await on({ docs: [one('pike', 1)] }); await begin(d, 'Buổi thử'); await reps(d, 1); await fill(d, true); await d.tap('Kết thúc buổi'); await d.has('.full', 'Máy không còn chỗ lưu'); assert.ok(!(await d.text()).includes('Đã lưu')); const z = await d.db(); assert.equal(total(z.live.s), 1); assert.equal((await d.sessions()).length, 0);
   await fill(d, false); await d.tap('Thử lại'); await d.has('main', 'Đã lưu vào lịch sử.'); assert.equal((await d.sessions()).length, 1); assert.equal((await d.db()).live, null); return d;
 });
+t('Thêm: hết chỗ thì thanh báo không che nút nào ở S03, vẫn mở danh sách và kết thúc được', async () => {
+  const d = await on({ docs: [one('pike', 3)] }); await begin(d, 'Buổi thử'); await fill(d, true); await reps(d, 1); await d.page.waitForSelector('.full');
+  for (const [w, h] of [[320, 568], [375, 667], [844, 390], [667, 375], [390, 844]]) { await d.page.setViewportSize({ width: w, height: h }); await d.pass(300); assert.deepEqual(await d.page.evaluate(() => [...document.querySelectorAll('.tap button, .full button')].filter((e) => { const r = e.getBoundingClientRect(); return r.height < 43.5 || document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('button') !== e; }).map((e) => e.textContent)), [], `${w}×${h}`); }
+  const free = async (n) => assert.deepEqual(await d.page.evaluate(() => { const f = document.querySelector('.full').getBoundingClientRect(); return [...document.querySelectorAll('main button, main input')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.top < f.bottom && r.bottom > f.top && r.left < f.right && r.right > f.left; }).map((e) => e.textContent || e.ariaLabel); }), [], n);
+  await d.tap('Ra ngoài'); await d.has('main', 'Đang tập dở'); await free('S01'); await d.tap('Cài đặt'); await free('S12'); await d.tap('Quay lại'); await d.tap(/^Buổi thử/); await free('S02'); await d.tap('Buổi khác'); await d.tap('Tập tiếp');
+  await end(d); await d.has('main', '33% 1/3 hiệp'); await free('S08'); await fill(d, false); await d.tap('Thử lại'); await d.has('main', 'Đã lưu vào lịch sử.'); assert.equal(total((await d.sessions())[0].data), 1); return d;
+});
 t('Thêm: B02 đổi tạ, mức Khác, gõ dấu phẩy, số sai thì trả lại, sửa hiệp cũ không đổi đồng hồ nghỉ', async () => {
   const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.pass(20_000); await d.tap(/^Sửa hiệp 1/); await d.has('.sheet', 'Sửa hiệp 1, Weighted Pull-ups'); await d.has('.sheet', 'Lần trước: 7 rep, 8 kg'); await d.tap('Khác', 0);
   const kg = d.page.getByLabel('số kg', { exact: true }); await kg.fill('12,5'); await kg.press('Enter'); const r = d.page.getByRole('textbox', { name: 'rep', exact: true }); await r.fill('abc'); await r.press('Enter'); assert.equal(await r.inputValue(), '7'); await r.fill('1200'); await d.tap('Xong');
@@ -261,6 +268,100 @@ t('Thêm: không tràn ngang, vùng chạm từ 44 px ở mọi trạng thái, b
     await look('S01'); await d.tap(/^Upper 1/); await look('S02'); await d.tap('Bắt đầu tập'); await look('S03a'); await go(d, 'Weighted'); await reps(d, 4); await look('S03b'); await d.tap('Bắt đầu nghỉ'); await d.pass(95_000); await look('S03d'); await d.tap(/Mục tiêu.*Sửa$/); await look('B02'); await d.tap('Hủy'); await d.tap('Danh sách'); await look('B01'); await d.tap(/^Passive/); await d.tap('Bắt đầu'); await look('S03e'); await d.pass(6000); await d.tap('Dừng'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await look('S08'); await d.tap('Xong'); await d.tap('Cài đặt'); await look('S12'); if (h !== 568) await d.ctx.close().then(() => { d.closed = true; });
     else await d.ctx.close().then(() => { d.closed = true; });
   } return d;
+});
+
+// ---------- G7-1-01: hai cửa sổ trên cùng một máy. Cửa sổ cũ không được đè lên bản mới hơn trong kho
+/** Mở thêm cửa sổ B cùng kho. a(), b() chọn cửa sổ đang bấm. Cửa sổ kia không nhận được sự kiện gì, như khi đặt cạnh nhau. */
+const two = async (d) => { const A = d.page, B = (await d.open(await d.page.evaluate(() => Date.now()))).page; return { a: () => { d.page = A; }, b: () => { d.page = B; }, A, B }; };
+const wake = (d) => d.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+const shut = async (d, w) => { await w.A.close(); d.page = w.B; await d.reopen(); };
+const CLASH = 'Buổi tập vừa đổi ở cửa sổ khác', end = async (d) => { await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); };
+for (const back of [false, true]) t(`G7-1-01 B02 mở từ trước ở cửa sổ cũ, cửa sổ kia ghi hiệp 1${back ? ', có sự kiện quay lại' : ''}: Xong không xóa hiệp`, async () => {
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await d.tap(/Mục tiêu.*Sửa$/); await d.page.getByRole('textbox', { name: 'rep', exact: true }).fill('9'); await d.has('.sheet', 'Hiệp 1, chưa ghi');
+  const w = await two(d); await reps(d, 1); const was = (await d.db()).live; assert.equal(total(was.s), 1); w.a(); if (back) await wake(d);
+  await d.tap('Xong'); await d.has('.dlg', CLASH); assert.deepEqual((await d.db()).live, was); await d.tap('Tải bản mới nhất'); await d.has('.big', 'Xong hiệp 1/3'); await d.has('.prog', '1/25'); assert.deepEqual((await d.db()).live, was);
+  await d.tap(/^Không nghỉ/); await reps(d, 1); assert.equal(total((await d.db()).live.s), 2); await shut(d, w); await d.has('.prog', '2/25'); return d;
+});
+t('G7-1-01 S08 ở cửa sổ cũ, cửa sổ kia đã bắt đầu buổi mới: Quay lại tập tiếp hỏi H04, không mất buổi nào', async () => {
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await reps(d, 1); await end(d); await d.has('main', 'Đã lưu vào lịch sử.'); const old = (await d.sessions()).find((x) => x.data.day === day(28)).id;
+  const w = await two(d); await begin(d, 'Upper 2'); await d.tap('Bắt đầu'); await d.pass(12_000); await d.tap('Dừng'); const now = (await d.db()).live; assert.notEqual(now.id, old); assert.equal(total(now.s), 1);
+  w.a(); await wake(d); await d.tap('Quay lại tập tiếp'); await d.has('.dlg', 'Bạn đang tập dở Upper 2 Đã xong 1/25 hiệp.'); await d.tap('Hủy'); await d.has('main', 'Đã lưu vào lịch sử.'); assert.deepEqual((await d.db()).live, now);
+  await d.tap('Quay lại tập tiếp'); await d.tap('Lưu Upper 2 ở 4%, tập tiếp Upper 1'); await d.has('.big', 'Xong hiệp 1/3'); const z = await d.db(); assert.equal(z.live.id, old); assert.equal(total(z.docs.find((x) => x.id === now.id).data), 1);
+  w.b(); await d.tap(/^Không nghỉ/); await d.has('.dlg', CLASH); assert.equal((await d.db()).live.id, old); await shut(d, w); await d.has('.pan', 'Skin The Cat'); await d.has('.prog', '1/25'); assert.equal((await d.sessions()).length, 14); return d;
+});
+t('G7-1-01 S08 ở cửa sổ cũ, chọn Tiếp tục buổi mới ở H04', async () => {
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await reps(d, 1); await end(d); const w = await two(d); await begin(d, 'Upper 1'); await reps(d, 1); const now = (await d.db()).live; w.a(); await d.tap('Quay lại tập tiếp'); await d.tap('Tiếp tục Upper 1'); await d.has('.big', 'Xong hiệp 1/3'); assert.deepEqual((await d.db()).live, now); await d.tap(/^Không nghỉ/); await reps(d, 1); await shut(d, w); const z = await d.db(); assert.equal(z.live.id, now.id); assert.equal(total(z.live.s), 2); assert.equal((await d.sessions()).length, 13); return d;
+});
+t('G7-1-01 hai cửa sổ bấm Xong hiệp cùng lúc, tám lượt: mỗi lượt kho nhận đúng một hiệp', async () => {
+  const d = await on({ docs: [one('pike', 14)] }); await begin(d, 'Buổi thử'); const w = await two(d); await w.A.bringToFront();
+  for (let k = 1; k <= 8; k++) {
+    await d.pass(1100); await Promise.all([w.A, w.B].map((p) => p.evaluate(() => document.querySelector('.go').click())));
+    await Promise.all([w.A, w.B].map((p) => p.waitForFunction((n) => document.querySelector('.dlg') || document.querySelector('.big')?.innerText.replace(/\s+/g, ' ').includes(`Xong hiệp ${n}`), k)));
+    const l = (await d.db()).live; assert.equal(total(l.s), k); const lost = (await w.A.locator('.dlg').count()) + (await w.B.locator('.dlg').count()); assert.equal(lost, 1, `lượt ${k}`);
+    d.page = (await w.A.locator('.dlg').count()) ? w.A : w.B; await d.has('.dlg', 'Chưa lưu: Pike Push-ups 6 rep.'); await d.tap('Tải bản mới nhất'); await d.has('.big', `Xong hiệp ${k}/14`); assert.deepEqual((await d.db()).live, l);
+    // một bên sang hiệp kế, bên kia đọc lại khi quay về
+    await d.tap(/^Không nghỉ/); d.page = d.page === w.A ? w.B : w.A; await wake(d); await d.has('.big', `Hiệp ${k + 1}/14`);
+  }
+  w.b(); await shut(d, w); await d.has('.prog', '8/14'); return d;
+});
+t('G7-1-01 cửa sổ cũ Kết thúc buổi, hoặc ghi tiếp buổi đã kết thúc ở cửa sổ kia: không xóa, không dựng lại', async () => {
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await reps(d, 1); const w = await two(d); await d.tap(/^Không nghỉ/); await reps(d, 1); w.a(); await end(d); await d.has('.dlg', CLASH); let z = await d.db(); assert.equal(total(z.live.s), 2); assert.equal((await d.sessions()).length, 12);
+  await d.tap('Tải bản mới nhất'); await d.has('.prog', '2/25'); w.b(); await end(d); await d.has('main', 'Đã lưu vào lịch sử.'); w.a(); await d.tap(/^Không nghỉ/); await d.has('.dlg', CLASH); z = await d.db(); assert.equal(z.live, null); assert.equal(total(z.docs.find((x) => x.data.day === day(28)).data), 2);
+  await d.tap('Tải bản mới nhất'); await d.has('main', 'Hôm nay tập gì?'); await d.has('main', 'Lần gần nhất hôm nay'); assert.equal(await d.b('Tập tiếp').count(), 0); w.b(); await shut(d, w); assert.equal((await d.sessions()).length, 13); return d;
+});
+t('G7-1-01 cửa sổ cũ còn hiệp chưa lưu vì hết chỗ, Thử lại sau khi cửa sổ kia đã ghi: báo hiệp nào chưa lưu, không đè', async () => {
+  const d = await on({ docs: [plan('p', 'Buổi thử', [{ ex: 'pike', sets: 4, lo: 9, hi: 12 }])] }); await begin(d, 'Buổi thử'); await reps(d, 1); const w = await two(d); w.a(); await fill(d, true); await d.tap(/^Không nghỉ/); await reps(d, 2); await d.has('.full', 'Máy không còn chỗ lưu');
+  w.b(); await d.tap(/^Không nghỉ/); await reps(d, 1); const was = (await d.db()).live; assert.equal(total(was.s), 2); w.a(); await fill(d, false); await d.tap('Thử lại'); await d.has('.dlg', 'Chưa lưu: Pike Push-ups 9 rep; Pike Push-ups 9 rep.'); assert.deepEqual((await d.db()).live, was);
+  await d.tap('Tải bản mới nhất'); await d.has('.prog', '2/4'); await d.page.waitForSelector('.full', { state: 'detached' }); await d.tap('Hoàn tác'); await reps(d, 1); await shut(d, w); await d.has('.prog', '2/4'); return d;
+});
+t('G7-1-01 hết chỗ lúc Kết thúc buổi, cửa sổ kia ghi thêm rồi mới Thử lại: không báo đã lưu, giữ hiệp mới', async () => {
+  const d = await on({ docs: [one('pike', 3)] }); await begin(d, 'Buổi thử'); await reps(d, 1); const w = await two(d); w.a(); await fill(d, true); await end(d); await d.has('main', '33%'); w.b(); await d.tap(/^Không nghỉ/); await reps(d, 1); w.a(); await fill(d, false); await d.tap('Thử lại'); await d.has('.dlg', CLASH); await d.tap('Tải bản mới nhất');
+  await d.has('main', 'Đang tập dở Buổi thử 2/3 hiệp'); const z = await d.db(); assert.equal(total(z.live.s), 2); assert.equal((await d.sessions()).length, 0); await shut(d, w); await d.has('.prog', '2/3'); return d;
+});
+t('G7-1-01 hết chỗ, còn cài đặt và hiệp chưa lưu: tải bản mới thì cài đặt vẫn được giữ và ghi', async () => {
+  const d = await on({ docs: [one('pike', 4)] }); await begin(d, 'Buổi thử'); await reps(d, 1); const w = await two(d); w.a(); await fill(d, true); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); await d.tap('Tăng đếm ngược chuẩn bị, giây'); await d.tap('Quay lại'); await d.tap('Tập tiếp'); await d.tap(/^Không nghỉ/); w.b(); await d.tap(/^Không nghỉ/); await reps(d, 1);
+  w.a(); await fill(d, false); await d.tap('Thử lại'); await d.has('.dlg', CLASH); assert.equal((await d.db()).device, undefined); await d.tap('Tải bản mới nhất'); await d.has('.prog', '2/4'); await d.page.waitForSelector('.full', { state: 'detached' }); const z = await d.db(); assert.equal(z.device.count, 6); assert.equal(total(z.live.s), 2); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); assert.equal(await d.page.locator('.nb').inputValue(), '6'); return d;
+});
+t('G7-1-01 S02 ở cửa sổ cũ, cửa sổ kia vừa bắt đầu buổi: Bắt đầu tập hỏi H04', async () => {
+  const d = await on({ docs: ALL }); await d.tap(/^Upper 2/); const w = await two(d); await begin(d, 'Upper 1'); await reps(d, 1); const now = (await d.db()).live; w.a(); await d.tap('Bắt đầu tập'); await d.has('.dlg', 'Bạn đang tập dở Upper 1 Đã xong 1/25 hiệp.'); await d.tap('Tiếp tục Upper 1'); await d.has('.prog', '1/25'); assert.deepEqual((await d.db()).live, now); return d;
+});
+t('G7-1-01 cửa sổ cũ đang giữ tư thế: Dừng báo số giây chưa lưu, đổi cài đặt lúc đó vẫn lưu', async () => {
+  const d = await on({ docs: [one('hang', 3, { lo: 30, hi: 30 })] }); await begin(d, 'Buổi thử'); const w = await two(d); w.a(); await d.tap('Bắt đầu'); await d.pass(27_000); w.b(); await d.tap('Bắt đầu'); await d.pass(12_000); await d.tap('Dừng'); w.a(); await wake(d); await d.has('.mid', 'Dừng'); await d.tap('Dừng'); await d.has('.dlg', 'Chưa lưu: Passive Hang 3'); await d.tap('Tải bản mới nhất'); await d.has('.prog', '1/3'); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); await d.tap('Tăng đếm ngược chuẩn bị, giây'); const z = await d.db(); assert.equal(z.device.count, 6); assert.equal(total(z.live.s), 1); return d;
+});
+t('G7-1-01 lần đọc kho quá hạn chờ rồi mới xong: cửa sổ cũ vẫn không được ghi đè', async () => {
+  const d = await on({ docs: ALL }); await d.tap(/^Upper 2/); const w = await two(d); await begin(d, 'Upper 1'); await reps(d, 1); const now = (await d.db()).live; w.a();
+  // giữ mọi trả lời đọc của lần kế tiếp quá 4 giây, như khi iOS vừa đưa ứng dụng về từ nền
+  await d.page.evaluate(() => { const P = IDBDatabase.prototype, r = P.transaction; P.transaction = function (...a) { const x = r.apply(this, a); if (a[1] === 'readonly') { P.transaction = r; let f; Object.defineProperty(x, 'oncomplete', { set(g) { f = g; } }); x.addEventListener('complete', () => { window.lateDone = () => f?.(); }); } return x; }; });
+  await d.tap('Bắt đầu tập'); await d.page.waitForFunction(() => window.lateDone); await d.pass(4100); await d.page.evaluate(() => window.lateDone()); await d.has('.dlg', CLASH); assert.deepEqual((await d.db()).live, now); await d.tap('Tải bản mới nhất'); await d.has('main', 'Upper 2'); await d.tap('Bắt đầu tập'); await d.has('.dlg', 'Bạn đang tập dở Upper 1'); return d;
+});
+// ---------- G7-1-02, 03, 04
+const PAIR = () => plan('p', 'Buổi thử', [{ ex: 'xoay-vai', sets: 1, lo: 12, hi: 15, r1: 60, r2: 60 }, { ex: 'pike', sets: 4, lo: 8, hi: 12, r1: 90, r2: 90 }]);
+for (const way of ['Không nghỉ, sang Pike Push-ups', 'Bắt đầu nghỉ']) t(`G7-1-02 tự sang bài đã tập dở bằng ${way.split(',')[0]}: vẫn thấy và Hoàn tác được hiệp vừa xong`, async () => {
+  const d = await on({ docs: [PAIR()] }); await begin(d, 'Buổi thử'); await go(d, 'Pike'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await go(d, 'Xoay'); await d.tap(/Mục tiêu.*Sửa$/); await d.tap('Tăng rep', 0); await d.tap('Xong'); await d.pass(20_000); await reps(d, 1); await d.pass(5000); await d.tap(way);
+  await d.has('.pan', 'Tiếp theo Pike Push-ups'); await d.has('.big', 'Hiệp 2/4'); await d.has('.pan', 'Vừa xong 1/1 Xoay vai Sửa Hoàn tác'); assert.deepEqual(await d.page.locator('button.tile').allInnerTexts(), ['8']); assert.equal(await d.b('Hoàn tác').count(), 1);
+  await d.reopen(); await go(d, 'Pike'); await d.has('.pan', 'Vừa xong 1/1 Xoay vai Sửa Hoàn tác'); await d.tap('Hoàn tác'); await d.has('.pan', 'Xoay vai'); await d.has('.big', 'Hiệp 1/1'); await d.has('.ln', '13 rep'); assert.match(await d.text('.rest'), /0:[2-4]\d/); const z = (await d.db()).live; assert.equal(total(z.s), 1); assert.equal(doneOf(z.s, 'pike').length, 1);
+  await reps(d, 1); await d.tap(way); await reps(d, 1); await d.has('.big', 'Xong hiệp 2/4'); assert.equal(await d.b('Hoàn tác').count(), 1); await d.tap('Hoàn tác'); const y = (await d.db()).live; assert.equal(doneOf(y.s, 'xoay-vai').length, 1); assert.equal(doneOf(y.s, 'pike').length, 1); assert.equal(await d.b('Hoàn tác').count(), 0); return d;
+});
+t('G7-1-02 dòng Vừa xong cùng hàng ô: không tràn, đủ 44 px ở mọi cỡ và nằm ngang', async () => {
+  const d = await on({ docs: [PAIR()] }); await begin(d, 'Buổi thử'); await go(d, 'Pike'); await reps(d, 1); await go(d, 'Xoay'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.has('.pan', 'Vừa xong 1/1 Xoay vai'); assert.equal(await d.page.locator('button.tile').count(), 1);
+  for (const [w, h, f] of [[390, 844], [375, 667], [320, 568], [844, 390], [667, 375], [390, 844, 23]]) { await d.page.setViewportSize({ width: w, height: h }); if (f) await d.page.evaluate((z) => { document.documentElement.style.setProperty('font-size', `${z}px`, 'important'); dispatchEvent(new Event('resize')); }, f); await d.pass(300);
+    const bad = await d.page.evaluate(() => [...document.querySelectorAll('.tap button, .pan > *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1 || r.bottom > innerHeight + 1 || r.top < -1 || (e.tagName === 'BUTTON' && r.height < 43.5); }).map((e) => e.className || e.textContent)); assert.deepEqual(bad, [], `${w}×${h} ${f ?? ''}`); } return d;
+});
+t('G7-1-03 chọn lại đúng bài đang giữ dở: còn bên trái, ghi 20/18, Bỏ bên trái vẫn đúng', async () => {
+  const d = await on({ docs: [...OWN, one('my-plank', 3, { lo: 20, hi: 30 })] }); await begin(d, 'Buổi thử'); const hold = async (n) => { await d.tap(/^Bắt đầu bên/); await d.pass(5000 + n * 1000 - 950); await d.tap('Dừng'); };
+  await hold(20); await d.reopen(); await d.has('.ln', 'Trái đã giữ 20'); await go(d, 'Side plank'); await d.has('.ln', 'Trái đã giữ 20'); await d.reopen(); await d.has('.ln', 'Trái đã giữ 20'); await hold(18); await d.has('.pan', 'Trái 20, phải 18 giây'); assert.deepEqual(doneOf((await d.db()).live.s, 'my-plank').map((k) => [k.l, k.r]), [[20, 18]]);
+  await go(d, 'Side plank'); await d.has('.big', 'Hiệp 2/3'); await hold(25); await go(d, 'Side plank'); await d.tap('Bỏ bên trái'); await d.b('Bắt đầu bên trái').waitFor(); const z = (await d.db()).live; assert.equal(z.half, null); assert.equal(total(z.s), 1); return d;
+});
+t('G7-1-04 gõ từng ký tự ra chuỗi sai: Enter, rời ô, hoặc Xong khi còn tiêu điểm đều trả về số trước khi sửa', async () => {
+  const d = await on({ docs: [one('wpu', 4, { kg: 8 })] }); await begin(d, 'Buổi thử'); const r = d.page.getByRole('textbox', { name: 'rep', exact: true }), type = async (x) => { await r.click(); await d.pass(50); await r.fill(''); await r.pressSequentially(x); };
+  const hit = (n) => d.page.evaluate((x) => [...document.querySelectorAll('.sheet button')].find((e) => (e.ariaLabel ?? e.textContent) === x).click(), n), open = () => d.tap(/Mục tiêu.*Sửa$/);
+  await open(); await type('19z'); await r.press('Enter'); assert.equal(await r.inputValue(), '6'); await d.tap('Xong'); await d.has('.ln', '6 rep, 8 kg');
+  await open(); await type('19z'); await r.blur(); assert.equal(await r.inputValue(), '6'); await type('1,2,3'); await d.pass(1100); await hit('Xong'); await d.has('.ln', '6 rep, 8 kg');
+  await open(); await type(''); await hit('Tăng rep'); assert.equal(await r.inputValue(), '7'); await r.pressSequentially('z'); await hit('Tăng rep'); assert.equal(await r.inputValue(), '8'); await type('15'); await r.press('Enter'); await type('9z'); await r.press('Enter'); assert.equal(await r.inputValue(), '15'); await type('12'); await d.pass(1100); await hit('Xong'); await d.has('.ln', '12 rep, 8 kg');
+  await open(); await d.tap('Khác', 0); const kg = d.page.getByLabel('số kg', { exact: true }); await kg.click(); await d.pass(50); await kg.fill(''); await kg.pressSequentially('12,5'); await d.pass(1100); await hit('Xong'); await d.has('.ln', '12 rep, 12,5 kg'); await reps(d, 1); const k = doneOf((await d.db()).live.s, 'wpu')[0]; assert.deepEqual([k.r, k.kg], [12, 12.5]); await d.reopen(); await d.has('.pan', 'Đã ghi 12 rep, 12,5 kg'); return d;
+});
+t('G7-1-04 ô ở Cài đặt cũng trả về số trước khi sửa', async () => {
+  const d = await on(); await d.tap('Cài đặt'); const c = d.page.getByRole('textbox'); await c.click(); await d.pass(50); await c.fill(''); await c.pressSequentially('12z'); await c.press('Enter'); await new Promise((ok) => setTimeout(ok, 500)); /* giờ thật: ba lần ghi cài đặt xếp hàng xong */ assert.equal(await c.inputValue(), '5'); await d.reopen(); await d.tap('Cài đặt'); assert.equal(await d.page.getByRole('textbox').inputValue(), '5'); assert.equal((await d.db()).device.count, 5); return d;
 });
 
 for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) build(out, env, mode);

@@ -54,14 +54,15 @@ export function Dialog({ title, text, choices }: { title: string; text: string; 
 
 /** Ô số có − và +, chạm vào số để gõ (QC-02). Rời ô hoặc nhấn Enter thì hiện lại số đã nhận, số gõ sai thì trả về số cũ. */
 export function Stepper({ field, v, label, unit, step = 1, big, onChange }: { field: Field; v: number; label: string; unit?: string; step?: number; big?: boolean; onChange: (v: number) => void }) {
-  const [text, setText] = useState<string | null>(null);
+  const [text, setText] = useState<string | null>(null), was = useRef(v); // số trước khi gõ
   // Ghi ngay khi đọc được số, không chờ rời ô: trên iOS chạm vào nút không làm ô mất tiêu điểm, nên chờ thì số vừa gõ bị mất.
-  const type = (t: string) => { setText(t); const n = readNumber(t); if (n !== null) onChange(clampTo(field, n)); }, by = (n: number) => { setText(null); onChange(clampTo(field, v + n)); };
+  // Chuỗi đang gõ mà không đọc được thì về ngay số trước khi gõ, không giữ phần đầu đã đọc được.
+  const type = (t: string) => { setText(t); const n = readNumber(t); onChange(n === null ? was.current : clampTo(field, n)); }, by = (n: number) => { const x = clampTo(field, v + n); was.current = x; setText(null); onChange(x); };
   return <div className={`step ${big ? 'big' : ''}`}>
     <button className="sq" aria-label={`Giảm ${label}`} onClick={() => by(-step)}>−</button>
     <div>
       <input className="nb" inputMode="decimal" autoComplete="off" maxLength={6} aria-label={label} value={text ?? num(v)}
-        onFocus={(e) => { setText(num(v)); const el = e.currentTarget; requestAnimationFrame(() => el.select()); }} onChange={(e) => type(e.target.value)} onBlur={() => setText(null)}
+        onFocus={(e) => { was.current = v; setText(num(v)); const el = e.currentTarget; requestAnimationFrame(() => el.select()); }} onChange={(e) => type(e.target.value)} onBlur={() => setText(null)}
         onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
       {unit ? <span>{unit}</span> : null}
     </div>

@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.0 |
-| Trạng thái | **Chờ review**. Còn thiếu kết quả R4, R5 trên iPhone thật, xem [mục 5](#5-cần-chủ-dự-án-trước-khi-duyệt) |
+| Phiên bản | v1.1, sửa theo [review vòng 1](../reviews/G7-1-v1.0-r1-3bfd455a7a5b.md) |
+| Trạng thái | **Chờ review vòng 2**. R4, R5 trên iPhone thật hoãn đến trước lần tập thật đầu tiên, muộn nhất trong G7-7, theo [CR-02 v1.3](../changes/CR-02-thu-iphone-that.md), xem [mục 5](#5-thử-trên-iphone-trước-lần-tập-thật-đầu-tiên) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [D06B mục 2 và 3](../06-delivery-plan.md#2-các-phần), [D06A v1.5](../06-architecture.md), [D05 v1.4](../screens/README.md), [CR-02](../changes/CR-02-thu-iphone-that.md) |
 | Mã | [app/](../../app/README.md) |
@@ -24,18 +24,34 @@ Chạy trên Linux, Node 22.24, Chromium của Playwright, trên **bản dựng 
 
 | Việc | Lệnh trong `app/` | Kết quả |
 |---|---|---|
-| Quy tắc của buổi tập | `npm test` | 14/14 |
+| Quy tắc của buổi tập | `npm test` | 15/15 |
 | Trộn dữ liệu, kiểm tra tệp sao lưu, chép từ G6 | `npm test` | 30/30. Hai tệp mã giống hệt bản ở `spikes/offline-sync` |
 | **36 ca nghiệm thu của phần 1** | `npm run test:e2e` | 36/36 |
-| 21 ca bổ sung | Như trên | 21/21 |
+| 22 ca bổ sung | Như trên | 22/22 |
+| 18 ca hồi quy cho bốn phát hiện của vòng 1, tên bắt đầu bằng `G7-1-0` | Như trên | 18/18. Cộng lại 76/76, hai lượt liên tiếp. Riêng 18 ca này chạy thêm 12 lượt, bốn lượt cùng lúc, đều đạt |
 | Kiểu dữ liệu, thư viện bài, dựng | `npm run build`, `npm run build:thu` | Đạt |
-| Đường dẫn con, mất mạng, giờ thật | Chạy tay một lần | Đạt. Từ lúc chạm tới lúc nút đổi 2 đến 9 ms trên máy này, gồm cả ghi xuống máy |
+| Đường dẫn con, mất mạng, giờ thật | Chạy tay một lần ở v1.0, không đo lại | Đạt. Từ lúc chạm tới lúc nút đổi 2 đến 9 ms trên máy này, gồm cả ghi xuống máy |
 
 36 ca: S01-1, 2, 3, 5. S02-1, 3, 4, 5. S03-1 đến 9, 11, 13, 15, 18, 19, 21, 26, 27, 31, 32, 33, 35. S08-1, 7, 8, 10, 16. S12-1, 10. Tên ca trong [e2e.mjs](../../app/test/e2e.mjs) dùng đúng mã.
 
 Các ca có chữ “lịch sử” được kiểm tra trong kho trên máy, theo D06B mục 3. Phần 4 chạy lại trên S09, S10.
 
-### Lỗi tìm thấy khi tự rà, đã sửa
+### Sửa theo review vòng 1
+
+Cả bốn phát hiện đều đúng, đã tái hiện trên mã cũ trước khi sửa. Trong 16 ca viết lúc đó, 15 ca hỏng. Ca còn lại đo bố cục, khi ấy chưa kiểm tra có dòng Vừa xong hay không, sau đã bổ sung.
+
+| Phát hiện | Cách sửa | Kiểm thử |
+|---|---|---|
+| G7-1-01, P0 | Mỗi lần ghi hoặc bỏ buổi đang tập đều đổi một dấu trong kho (`meta/live-rev`). Lệnh ghi so dấu **trong cùng giao dịch**. Dấu do cửa sổ khác đặt thì hủy trọn giao dịch, kể cả khi kết thúc, xóa và Thử lại. Màn hình báo “Buổi tập vừa đổi ở cửa sổ khác”, nêu kết quả chưa lưu và có nút Tải bản mới nhất. Bắt đầu tập và Quay lại tập tiếp đọc lại kho trước, gặp buổi khác thì hỏi H04 | Hai tình huống của Codex, có và không có sự kiện quay lại. Hai cửa sổ bấm cùng lúc tám lượt. Kết thúc từ bản cũ. Ghi tiếp buổi đã kết thúc. Thử lại sau khi hết chỗ. Đang giữ tư thế. Lần đọc kho quá hạn chờ. So nguyên buổi trong kho trước và sau. Tám ca đóng cả hai cửa sổ rồi mở lại |
+| G7-1-02, P2 | Tự sang bài đã tập dở thì hiện dòng “Vừa xong 1/1 Xoay vai, Sửa, Hoàn tác” phía trên hàng ô của Pike | Cả hai nút chuyển, mở lại ứng dụng, trả đúng bài, số, đồng hồ, giữ hiệp Pike. Ghi hiệp kế rồi chỉ hoàn tác hiệp mới nhất. Sáu cỡ màn hình |
+| G7-1-03, P2 | Chọn lại đúng bài đang mở thì giữ nguyên bên trái và số đã chỉnh | 20 rồi 18 giây thành một hiệp 20/18 sau khi mở lại. Bỏ bên trái không xóa hiệp trước |
+| G7-1-04, P2 | Chuỗi đang gõ không đọc được thì về ngay số trước khi gõ | Gõ từng ký tự rồi Enter, rời ô, chạm Xong khi còn tiêu điểm, chạm +. Dấu phẩy thập phân. Ô ở S12 |
+
+![Tự sang bài đã tập dở, báo cửa sổ khác, nằm ngang](phan-1/sua-v1.1.webp)
+
+**Tìm thêm khi viết ca, đã sửa:** thanh báo hết chỗ lưu che “Ra ngoài”, “Danh sách” ở S03 và “Quay lại” ở S12, nên khi máy hết chỗ không đổi bài hay kết thúc sớm được. Nay thanh nằm dưới hàng nút đó, trang cuộn chừa sẵn chỗ.
+
+### Lỗi tìm thấy khi tự rà ở v1.0, đã sửa
 
 Cả hai có ca thử hỏng trước khi sửa.
 
@@ -46,7 +62,9 @@ Cả hai có ca thử hỏng trước khi sửa.
 
 ### Phá thử
 
-Bỏ hoặc làm sai 19 chỗ trên bản sao, chỗ nào cũng có ca hỏng: ghi xong mới đổi màn hình, bộ nhớ tạm, khóa 1 giây, cờ bận khi đang ghi, bỏ buổi đang tập khi kết thúc, không phát bù âm, đồng hồ theo giờ đã lưu, giờ giữ sau khi khóa máy, Hoàn tác trả đồng hồ, dấu xóa của hiệp đã lưu, mã buổi khi mở lại, thay bản mới, danh sách tải trước, giờ kết thúc ở H03, đọc lại khi có cửa sổ khác, nhận số khi gõ, chặn chạm đúp, mở lại kết nối kho, xin lại giữ sáng.
+**v1.1:** bỏ hoặc làm sai 20 lớp mới của bốn phần sửa trên bản sao. Lượt đầu sót hai lớp (giữ cài đặt đang chờ ghi, nhớ số khi vào lại ô), đã thêm ca và nay lớp nào bỏ đi cũng có ca hỏng.
+
+**v1.0:** bỏ hoặc làm sai 19 chỗ trên bản sao, chỗ nào cũng có ca hỏng: ghi xong mới đổi màn hình, bộ nhớ tạm, khóa 1 giây, cờ bận khi đang ghi, bỏ buổi đang tập khi kết thúc, không phát bù âm, đồng hồ theo giờ đã lưu, giờ giữ sau khi khóa máy, Hoàn tác trả đồng hồ, dấu xóa của hiệp đã lưu, mã buổi khi mở lại, thay bản mới, danh sách tải trước, giờ kết thúc ở H03, đọc lại khi có cửa sổ khác, nhận số khi gõ, chặn chạm đúp, mở lại kết nối kho, xin lại giữ sáng.
 
 ## 3. Hình
 
@@ -81,13 +99,20 @@ Máy 375×667, chữ lớn 23 px, nằm ngang 844×390 và 667×375, máy tính 
 - **Sau khi sang bài khác bằng B01** mà bài đó đã có hiệp, nút Hoàn tác không hiện vì sẽ bỏ hiệp của bài khác. Quay lại bài vừa ghi thì có lại.
 - **Buổi dở do bản ứng dụng mới hơn tạo** thì S01 báo “Cần cập nhật ứng dụng” và chưa cho bắt đầu buổi mới, để không đè lên. QC-17 chưa nói riêng trường hợp này.
 
-**Cho phần 5:** Upper 1 của bản chạy thử có mã `mau-upper-1`. Không được gửi mục này lên tài khoản thật.
+**Thêm ở v1.1, cần Codex xem:**
 
-## 5. Cần chủ dự án trước khi duyệt
+- **Câu chữ mới, D05 chưa có:** hộp thoại “Buổi tập vừa đổi ở cửa sổ khác”, và lựa chọn “Lưu Upper 2 ở 4%, tập tiếp Upper 1” của H04 khi mở từ S08.
+- **Không tự trộn hai cửa sổ.** Kết quả chưa ghi được liệt kê để người tập ghi lại, ví dụ “Chưa lưu: Pike Push-ups 9 rep”. Tự trộn có thể tính một hiệp thành hai. Sửa số của hiệp đã ghi thì chỉ báo chung là chưa được ghi, không liệt kê số.
+- **Khi có dòng Vừa xong ở bài đã tập dở,** hai lưu ý ngắn tạm ẩn, giống S03b, để không đẩy nút chính ở máy nhỏ.
+- **Cài đặt của máy** (đếm ngược, âm báo, giữ sáng) vẫn theo lần lưu sau cùng khi hai cửa sổ cùng đổi.
 
-Theo [CR-02](../changes/CR-02-thu-iphone-that.md), R4 và R5 phải có kết quả trên iPhone đã cài PWA. Claude không tự đưa ứng dụng lên địa chỉ nào.
+**Cho phần 5:** dấu phiên bản nằm ở kho `meta`, riêng của máy, không gửi lên và không vào tệp sao lưu. Cách này mới bảo vệ buổi đang tập, chưa thay cho R14 ở [D06A](../06-architecture.md). Upper 1 của bản chạy thử có mã `mau-upper-1`. Không được gửi mục này lên tài khoản thật.
 
-### 5.1 Cho phép một địa chỉ thử
+## 5. Thử trên iPhone trước lần tập thật đầu tiên
+
+Theo [CR-02 v1.3](../changes/CR-02-thu-iphone-that.md), R4 và R5 phải có kết quả trên iPhone đã cài PWA trước lần tập thật đầu tiên, muộn nhất trong G7-7. **Chưa cần làm để duyệt phần 1.** Claude không tự đưa ứng dụng lên địa chỉ nào.
+
+### 5.1 Khi tới lúc: cho phép một địa chỉ thử
 
 Cần HTTPS thì iPhone mới cài và chạy khi mất mạng được. Bản đưa lên là `dist-thu/`: mã, hình và Upper 1 mẫu, không có dữ liệu cá nhân. Ai có địa chỉ cũng mở được, nhưng dữ liệu tập chỉ nằm trên máy của người mở.
 
@@ -121,6 +146,7 @@ Gửi kèm kiểu máy và phiên bản iOS.
 ## 6. Chưa kiểm chứng
 
 - **iPhone, Safari và PWA đã cài.** WebKit của Playwright không có trong môi trường này. Kết quả âm báo và giữ sáng ở trên chỉ chứng minh ứng dụng gọi đúng lúc trên Chromium, không chứng minh iPhone phát được.
+- **Hai cửa sổ** thử bằng hai trang Chromium cùng hồ sơ. Chưa thử PWA đã cài cạnh một thẻ Safari. Trên iOS hai nơi này có thể dùng kho riêng, khi đó không thấy dữ liệu của nhau.
 - **Hết chỗ lưu** được giả lập bằng cách hủy lệnh ghi, chưa làm đầy máy thật.
 - **Đọc màn hình** mới kiểm tra nhãn, thứ tự và tiêu điểm, chưa nghe bằng VoiceOver.
 - Đọc được từ trên kệ (P2) và các con số tạm của D05 mục 3.

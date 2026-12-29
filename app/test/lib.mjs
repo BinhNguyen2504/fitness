@@ -70,7 +70,7 @@ export async function device(browser, url, { docs = [], opt = PHONE, now = NOW }
   d.sleep = (ms) => d.page.clock.fastForward(ms); // giờ trôi khi máy khóa hoặc ứng dụng ở nền
   d.b = (name, exact = true) => d.page.getByRole('button', { name, exact });
   /** Chạm như người dùng, đợi hết 1 giây khóa của QC-01 trừ khi wait là 0. */
-  d.tap = async (name, wait = 1050) => { if (wait) await d.pass(wait); const b = typeof name === 'string' ? d.b(name) : name instanceof RegExp ? d.b(name, false) : name; await b.click(); d.taps++; await d.page.evaluate(() => new Promise((ok) => setTimeout(ok, 0))).catch(() => {}); };
+  d.tap = async (name, wait = 1050) => { if (wait) await d.pass(wait); const b = typeof name === 'string' ? d.b(name) : name instanceof RegExp ? d.b(name, false) : name; await b.click(); d.taps++; await d.page.evaluate(() => new Promise((ok) => setTimeout(ok, 0))).catch(() => {}); if (wait) await new Promise((ok) => setTimeout(ok, 25)); /* giờ thật: đợi lệnh ghi xong rồi giờ giả lập mới trôi tiếp */ };
   d.see = (t) => d.page.getByText(t, { exact: false }).first().waitFor();
   d.text = async (sel = 'main') => (await d.page.locator(sel).first().innerText()).replace(/\s+/g, ' ');
   d.has = async (sel, t) => { await d.page.waitForFunction(([s, x]) => (document.querySelector(s)?.innerText ?? '').replace(/\s+/g, ' ').includes(x), [sel, t]).catch(async () => { throw new Error(`cần “${t}” trong ${sel}, đang là “${await d.text(sel).catch(() => 'không có')}”`); }); };

@@ -19,13 +19,14 @@ const connect = () => (db ??= late(new Promise<IDBDatabase>((ok, no) => {
 })).catch((e) => { db = null; throw e; }));
 
 /** Chỉ xong khi giao dịch đã ghi xong. Lỗi ở bất cứ bước nào, kể cả lỗi trong mã, đều hủy trọn giao dịch. */
-async function tx<T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectStore, out: (v: T) => void) => void): Promise<T> {
+async function tx<T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectStore, out: (v: T) => void, stop: (e: unknown) => void) => void): Promise<T> {
   const go = async () => {
     const d = await connect();
     return new Promise<T>((ok, no) => {
       const t = d.transaction(STORES, mode, { durability: 'strict' }); let r: T, why: unknown;
       t.oncomplete = () => ok(r); t.onabort = () => no(why ?? t.error ?? new Error('không ghi được'));
-      try { f((n) => t.objectStore(n), (v) => { r = v; }); } catch (e) { why = e; t.abort(); }
+      const stop = (e: unknown) => { why ??= e; try { t.abort(); } catch { /* đã hủy rồi */ } };
+      try { f((n) => t.objectStore(n), (v) => { r = v; }, stop); } catch (e) { stop(e); }
     });
   };
   // Kết nối bị hệ thống đóng lúc ở nền: mở lại một lần.
@@ -38,34 +39,57 @@ let heard: () => void = () => {};
 export const onSettle = (f: () => void) => { heard = f; };
 export const pending = () => wait.size;
 
+// Hai cửa sổ của cùng ứng dụng dùng chung một kho. Mỗi lần ghi hoặc bỏ buổi đang tập đều đổi dấu ở meta/live-rev.
+// Dấu trong kho không phải do cửa sổ này đọc hay đặt nghĩa là cửa sổ khác đã ghi sau đó: hủy trọn giao dịch, không đè lên.
+const LIVE = 'local|live', REV = 'live-rev';
+let known = new Set<unknown>([undefined]);
+class Clash extends Error {}
+/** Màn hình đã nhận bản đọc được kèm dấu này. Không tự nhận lúc đọc: lần đọc quá hạn chờ vẫn có thể xong sau, khi màn hình còn giữ bản cũ. */
+export const trust = (rev: unknown) => { known = new Set([rev]); };
+
 async function flush() {
   const now = [...wait]; if (!now.length) return;
-  await tx<void>('readwrite', (s) => {
-    for (const [, { store, k, v }] of now) {
-      const o = s(store);
-      if (store === 'docs') o.get(k).onsuccess = (e) => { const c = (e.target as IDBRequest<Row | undefined>).result; o.put({ ...(v as Row), base: c?.base || 0, dirty: true, old: c?.dirty ? c.old : c?.data }, k); };
-      else if (v === undefined) o.delete(k); else o.put(v, k);
-    }
+  await tx<void>('readwrite', (s, _, stop) => {
+    if (!now.some(([n]) => n === LIVE)) return put(s, now);
+    // So và ghi nằm trong cùng giao dịch, nên hai cửa sổ ghi sát nhau thì chỉ một bên qua được.
+    s('meta').get(REV).onsuccess = (e) => {
+      if (!known.has((e.target as IDBRequest).result)) return stop(new Clash('cửa sổ khác đã ghi buổi đang tập'));
+      const rev = crypto.randomUUID(); known.add(rev);
+      try { s('meta').put(rev, REV); put(s, now); } catch (x) { stop(x); }
+    };
   });
   for (const [n, w] of now) if (wait.get(n) === w) wait.delete(n);
 }
+function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k: string; v: unknown }][]) {
+  for (const [, { store, k, v }] of now) {
+    const o = s(store);
+    if (store === 'docs') o.get(k).onsuccess = (e) => { const c = (e.target as IDBRequest<Row | undefined>).result; o.put({ ...(v as Row), base: c?.base || 0, dirty: true, old: c?.dirty ? c.old : c?.data }, k); };
+    else if (v === undefined) o.delete(k); else o.put(v, k);
+  }
+}
+/** Phần chưa ghi được của buổi tập: buổi đang tập và các buổi vừa kết thúc. */
+const ours = (n: string) => n === LIVE || n.startsWith('docs|session/');
+export const held = () => [...wait].filter(([n]) => ours(n)).map(([, w]) => (w.v as { data: unknown } | undefined)?.data);
+/** Bỏ phần đó để dùng bản trong kho. Cài đặt đang chờ ghi thì giữ. */
+export const drop = () => { for (const n of [...wait.keys()]) if (ours(n)) wait.delete(n); };
 
-/** Ghi trọn cùng một giao dịch, gồm cả phần còn thiếu từ trước. Trả về false khi chưa ghi được: phần đó vẫn nằm trong bộ nhớ tạm. */
-export async function write(list: Write[]): Promise<boolean> {
+/** Ghi trọn cùng một giao dịch, gồm cả phần còn thiếu từ trước. 'wait' là chưa ghi được, 'clash' là cửa sổ khác đã ghi buổi đang tập: cả hai đều để phần đó trong bộ nhớ tạm. */
+export async function write(list: Write[]): Promise<'ok' | 'wait' | 'clash'> {
   for (const w of list) if (w.store === 'docs' && !fits(w.data)) throw new Error('quá lớn');
   for (const w of list) {
     const [k, v] = w.store === 'docs' ? [`${w.kind}/${w.id}`, { kind: w.kind, id: w.id, data: w.data, deleted: !!w.deleted, op: crypto.randomUUID() }] : [w.k, w.v];
     wait.set(`${w.store}|${k}`, { store: w.store, k, v });
   }
   const p = flush(); p.then(() => heard(), () => {}); // ghi xong sau khi đã hết giờ chờ thì thanh báo vẫn phải tự mất
-  try { await late(p); return wait.size === 0; } catch (e) { console.warn('Chưa ghi được xuống máy', e); return false; }
+  try { await late(p); return wait.size ? 'wait' : 'ok'; } catch (e) { console.warn('Chưa ghi được xuống máy', e); return e instanceof Clash ? 'clash' : 'wait'; }
 }
 
-export interface Loaded { docs: Row[]; live: unknown; device: unknown; seeded: unknown }
+export interface Loaded { docs: Row[]; live: unknown; device: unknown; seeded: unknown; rev: unknown }
 export const load = () => late(tx<Loaded>('readonly', (s, out) => {
-  const r: Loaded = { docs: [], live: undefined, device: undefined, seeded: undefined }; out(r);
+  const r: Loaded = { docs: [], live: undefined, device: undefined, seeded: undefined, rev: undefined }; out(r);
   s('docs').getAll().onsuccess = (e) => { r.docs = (e.target as IDBRequest).result; };
   s('local').get('live').onsuccess = (e) => { r.live = (e.target as IDBRequest).result?.data; };
+  s('meta').get(REV).onsuccess = (e) => { r.rev = (e.target as IDBRequest).result; };
   for (const k of ['device', 'seeded'] as const) s('meta').get(k).onsuccess = (e) => { r[k] = (e.target as IDBRequest).result; };
 }));
 export const liveRow = (data: unknown): Write => ({ store: 'local', k: 'live', v: data === undefined ? undefined : { id: 'live', data } });

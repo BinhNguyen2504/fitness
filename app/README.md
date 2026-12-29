@@ -18,7 +18,7 @@ Kiểm thử trình duyệt cần Playwright và Chromium. Không cài chung th�
 |---|---|
 | `src/rules.ts` | Quy tắc của buổi tập. Hàm thuần, không đọc giờ hay kho |
 | `src/app.ts` | Trạng thái, hành động, khóa chạm, điều hướng. Mọi thay đổi ghi xuống máy xong mới đổi màn hình |
-| `src/store.ts` | IndexedDB và bộ nhớ tạm khi không ghi được |
+| `src/store.ts` | IndexedDB, bộ nhớ tạm khi không ghi được, chặn cửa sổ cũ ghi đè buổi đang tập |
 | `src/data/merge.js`, `check.js` | Chép nguyên từ [spikes/offline-sync](../spikes/offline-sync/), đã duyệt ở G6. Không sửa riêng |
 | `src/update.ts`, `src/sw.js` | Tải trước, chạy khi mất mạng, thay bản mới |
 | `src/device.ts` | Âm báo, giữ màn hình sáng |
