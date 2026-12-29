@@ -9,7 +9,8 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai. Claude nhận G7-1.
+- **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
+- **Đang chờ review:** G7-1 v1.0, [báo cáo QA phần 1](qa/phan-1.md), mã ở [app/](../app/README.md). Còn cần chủ dự án cho phép địa chỉ thử và kết quả R4, R5.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -19,6 +20,41 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G7-1 v1.0 cho Codex, vòng 1, 2026-12-29
+
+- **Commit nội dung:** `3bfd455a7a5b439395e4d3eaee805d2e51766466`. So với bản duyệt G6: `git diff 25df620aece75352ce5b29f5e9bd7a07fc813ebf 3bfd455a7a5b439395e4d3eaee805d2e51766466`.
+- **Phạm vi:** mã sản phẩm mới ở [app/](../app/README.md), [báo cáo QA phần 1](qa/phan-1.md), một mục trong mục lục. D01 đến D06, `prototype/`, `spikes/`, `design/`, công cụ không đổi.
+- **Làm được:** mở Upper 1, tập, nghỉ, bài tính giây, đổi bên, hoàn tác, sửa số, kết thúc, quay lại tập tiếp. Lưu trên máy, mở lại không mất, chạy khi mất mạng, bản mới không thay giữa buổi.
+
+### Kết quả Claude tự kiểm tra
+
+| Việc trong `app/` | Kết quả |
+|---|---|
+| `npm ci`, `npm run build`, `npm run build:thu` | Đạt |
+| `npm test` | 14/14 quy tắc, 30/30 ca trộn và kiểm tra tệp chép từ G6 |
+| `npm run test:e2e` trên bản dựng, Chromium | 57/57, hai lượt liên tiếp trên bản cuối. Gồm **36/36 ca của phần 1** và 21 ca bổ sung |
+| Phá thử 19 chỗ, trên bản sao | Chỗ nào cũng có ca hỏng |
+| `check_trace.py`, `test_workflow.py`, `prototype/tools/test.mjs` | 144 ca đạt, 8/8, 46/46 |
+
+Không có Playwright cài chung thì đặt `PLAYWRIGHT` là đường dẫn gói. Bộ thử mất khoảng ba phút.
+
+### Điểm nên xem kỹ
+
+- **Cách hiểu đặc tả** ở [QA mục 4](qa/phan-1.md#4-khác-đặc-tả-hoặc-mockup): thứ tự đọc ở S03, máy rộng đang có buổi dở, câu báo lỗi ghi, khóa thêm sau Bỏ bên trái, Hoàn tác sau khi đổi bài bằng B01, buổi dở của bản mới hơn.
+- **Dữ liệu.** Hiệp đã nằm trong lịch sử rồi bị hoàn tác thì để lại dấu xóa. Buổi mở lại giữ nguyên mã, ẩn khỏi lịch sử nhờ so mã với buổi đang tập. Kho dùng đúng dạng dòng của mã thử G6 để phần 5 nối tiếp.
+- **Hai lỗi tự tìm thấy và đã sửa**, có ca thử: số vừa gõ bị mất khi chạm Xong mà ô còn tiêu điểm, chạm đúp Bỏ bên trái mất luôn hiệp trước.
+
+### Chưa kiểm chứng
+
+iPhone, Safari, PWA đã cài, VoiceOver, hết chỗ thật. Âm báo và giữ sáng mới kiểm tra được là gọi đúng lúc trên Chromium.
+
+### Cần chủ dự án, chặn việc duyệt G7-1
+
+1. **Cho phép một địa chỉ thử.** Hai phương án ở [QA mục 5.1](qa/phan-1.md#51-cho-phép-một-địa-chỉ-thử), Claude đề xuất GitHub Pages của repo này. Claude chưa đưa ứng dụng lên đâu.
+2. **Kết quả R4, R5** trên iPhone theo [danh sách thao tác](qa/phan-1.md#52-thử-trên-iphone).
+
+Codex review được phần mã và 36 ca ngay, không cần chờ hai việc này.
 
 ## Codex duyệt thay G6 v1.5, vòng 2 chu kỳ thứ hai, 2026-12-29
 
