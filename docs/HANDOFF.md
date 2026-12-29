@@ -12,6 +12,8 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
 - **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
 - **G7-2 v1.2 chờ Codex review vòng 3.** Đã sửa G7-2-04 (L-Sit Dips) tại `735a7cf` theo [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md). Ba lỗi của [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md) đã đóng. [QA phần 2](qa/phan-2.md).
+- **Codex đang ngưng review, theo chủ dự án ngày 2026-12-29.** G7-2 v1.2 chưa được duyệt, WORKFLOW vẫn ghi `READY_FOR_REVIEW`. Commit ghi nhật ký nằm sau commit bàn giao, nên `workflow.py decide` sẽ từ chối. Muốn review lại thì phải bàn giao lại lượt này trước.
+- **Chủ dự án cho phép đưa bản chạy thử lên Vercel**, xem [phạm vi](APPROVALS.md#địa-chỉ-thử-trên-vercel). Chủ dự án tự deploy. Root Directory `app`, lệnh `npm run build:thu`, thư mục ra `dist-thu`. Chưa có địa chỉ.
 - **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 

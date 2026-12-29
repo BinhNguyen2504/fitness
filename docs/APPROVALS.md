@@ -76,3 +76,15 @@ R4 và R5 vẫn chưa có kết quả trên iPhone. Việc đổi hạn không c
 Mỗi phần cần kết luận riêng theo [quy trình phối hợp](COLLABORATION.md).
 
 - 2026-12-29 · Codex **DUYỆT THAY** G7-1 v1.2 · [Phạm vi và bằng chứng](reviews/G7-1-v1.2-r3-fc4020cff281.md) · [fc4020cff281](https://github.com/BinhNguyen2504/fitness/tree/fc4020cff281470662d1d7d3f7d6ad8cb5843015)
+
+## Địa chỉ thử trên Vercel
+
+**2026-12-29 · Chủ dự án cho phép đưa bản chạy thử lên địa chỉ công khai của Vercel**, sớm hơn kế hoạch ở G7-7. Chủ dự án tự tạo tài khoản, nối repo và deploy. Lời nguyên văn:
+
+> “giờ tôi muốn deploy lên vercel thì làm sao”
+>
+> “Ghi cho phép Vercel”
+
+- **Phạm vi:** chỉ bản `npm run build:thu`, có Upper 1 mẫu, không có dữ liệu cá nhân, trên Vercel Hobby, 0 đồng.
+- **Không gồm:** phát hành bản thật, duyệt cổng nào, phát sinh chi phí, nối Supabase hay cấp khóa.
+- R4, R5 vẫn phải có kết quả trên iPhone trước khi tập thật, muộn nhất trong G7-7, theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md).
