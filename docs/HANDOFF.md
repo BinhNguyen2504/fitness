@@ -11,7 +11,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
 - **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
-- **G7-2 v1.2 dừng chờ chủ dự án chọn.** [Agent review vòng 3: NEED_OWNER](reviews/G7-2-v1.2-r3-cbb916cd58e0.md). G7-2-01 đến G7-2-04 đã sửa xong. Còn hai lỗi P1 mới tìm thấy ở hình Tricep extension và Archer Pull-ups. [QA phần 2](qa/phan-2.md).
+- **G7-2 đang sửa cho v1.3, chu kỳ review thứ hai.** [Vòng 3: NEED_OWNER](reviews/G7-2-v1.2-r3-cbb916cd58e0.md), [chủ dự án đã cho mở lại](#chủ-dự-án-mở-lại-g7-2-ngày-2026-12-29). [QA phần 2](qa/phan-2.md).
 - **Agent review độc lập thay Codex** từ 2026-12-29, xem [ủy quyền](APPROVALS.md#agent-review-thay-codex) và [cách chạy](COLLABORATION.md#agent-review-độc-lập-từ-2026-12-29).
 - **Đã rút lượt bàn giao G7-2 v1.2 gửi Codex** vì Codex dừng trước khi kết luận. WORKFLOW trở lại đúng trạng thái sau vòng 2 (`1ac8a31`) để bàn giao lại cho vòng 3. Số vòng không đổi.
 - **Chủ dự án cho phép đưa bản chạy thử lên Vercel**, xem [phạm vi](APPROVALS.md#địa-chỉ-thử-trên-vercel). Chủ dự án tự deploy. Root Directory `app`, lệnh dựng bản thử nằm trong [app/vercel.json](../app/vercel.json), tới G7-7 thì đổi sang bản thật. **Đã deploy ngày 2026-12-29**, chủ dự án giữ địa chỉ. 35 tệp tải trước trùng bản dựng ở máy. Trên Chromium: vào tập và mở lại khi mất mạng đạt. Tải trước xong ở 11/12 lần mở đầu, một lần báo “Chưa tải xong để tập khi mất mạng”, chưa rõ nguyên nhân. Mỗi lần push lên main đều tự deploy lại. **Chưa thử iPhone.**
@@ -27,6 +27,13 @@ Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đ�
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
 
+## Chủ dự án mở lại G7-2 ngày 2026-12-29
+
+Phiên triển khai hỏi: “Bạn muốn sửa phần 2 trước, hay nhận lỗi và sang phần 3?”, trong đó sửa trước nghĩa là mở chu kỳ review mới, tối đa 3 vòng. Chủ dự án trả lời: “Sửa phần 2 trước”.
+
+- Đây là cách A trong [báo cáo vòng 3](reviews/G7-2-v1.2-r3-cbb916cd58e0.md). Số vòng đặt lại từ 0, lượt bàn giao kế tiếp là vòng 1.
+- Sửa G7-2-05, G7-2-06, kèm G7-2-07 và hai điểm P3 nếu làm được mà không đổi lời. Yêu cầu và đặc tả không đổi.
+
 ## Agent review G7-2 v1.2, vòng 3, 2026-12-29
 
 [NEED_OWNER · báo cáo và cách tái hiện](reviews/G7-2-v1.2-r3-cbb916cd58e0.md) cho `cbb916cd58e0a18871f4a54fe2aa3a678d91455c`. Hết ba vòng mà vẫn còn lỗi chặn. Bộ thử 138/138, `npm test` 24/24 và 30/30, 16/16 ca riêng.
@@ -35,7 +42,7 @@ Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính th
 - **G7-2-06, P1.** Archer Pull-ups: lưu ý ghi “Tay kia duỗi thẳng”, tay đó của hình gập tới 126° rồi giật thẳng trong một khung hình, hai lần mỗi vòng.
 - **G7-2-07, P2, không chặn.** Lần mở đầu tải hỏng một tệp thì dòng “Chưa tải xong để tập khi mất mạng” còn tới khi tải lại trang.
 
-**Chủ dự án chọn:** A, mở chu kỳ review mới để sửa hai tư thế (agent review đề nghị). B, nhận v1.2 với hai lỗi đã biết, sang G7-3, hẹn sửa ở G7-6 và trước lần tập thật đầu tiên. Chưa chọn thì chưa chuyển G7-3.
+**Các lựa chọn đã đưa chủ dự án:** A, mở chu kỳ review mới để sửa hai tư thế (agent review đề nghị). B, nhận v1.2 với hai lỗi đã biết, sang G7-3, hẹn sửa ở G7-6 và trước lần tập thật đầu tiên. Chưa chọn thì chưa chuyển G7-3.
 
 ## Bàn giao lại G7-2 v1.2 cho agent review, vòng 3, 2026-12-29
 
