@@ -2,6 +2,15 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.2 · Bàn giao vòng 3
+
+Commit nội dung `bc20832580302ad4499e28525ba058f24d5fa6da`. [QA vòng 3](qa/phan-4.md#vòng-3--g7-4-v12), [báo cáo vòng 2](reviews/G7-4-v1.1-r2-447bbee0043b.md).
+
+- G7-4-03. Kiểm tra H05 trong giao dịch. Khi đang tập tiếp, bỏ lệnh xóa chưa ghi và báo rõ. Khi buổi đã thay đổi, hỏi lại. Dấu xóa đã ghi vẫn có hiệu lực.
+- G7-4-04. S08 đối chiếu đúng bản đã lưu và mở lại theo khung hiện hành. G7-4-05. Nếu sau trộn sẽ mất hiệp cuối, giữ hiệp trong kho và hỏi H05.
+- Trước sửa đạt 1/8 ca tái hiện và đối chứng. Sau sửa thêm hai ca, đạt 21/21 ca lỗi G7-4 và 67/67 hồi quy liên quan. Quy tắc 49/49, trộn 30/30, quy trình 8/8, truy vết và hai bản dựng qua. Chưa thử máy thật, đồng bộ hai thiết bị hay toàn bộ 3D trong vòng này.
+- Phiên thủ công dừng sau khi có kết quả review độc lập vòng 3 theo yêu cầu chủ dự án. Chưa triển khai G7-5. Bảng Chờ chủ dự án bên dưới còn hiệu lực.
+
 ## G7-4 v1.1 · Agent review yêu cầu sửa vòng 2
 
 [Báo cáo và cách tái hiện](reviews/G7-4-v1.1-r2-447bbee0043b.md) cho commit `447bbee0043b90eed4b01a9209887609791e2a37`. Chưa chuyển G7-5.
