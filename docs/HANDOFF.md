@@ -2,6 +2,16 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.1 · Agent review yêu cầu sửa vòng 2
+
+[Báo cáo và cách tái hiện](reviews/G7-4-v1.1-r2-447bbee0043b.md) cho commit `447bbee0043b90eed4b01a9209887609791e2a37`. Chưa chuyển G7-5.
+
+- G7-4-01 và G7-4-02 đạt 11/11 ca thử lại. Đã chạy thêm 36/36 ca, gồm đủ 19 ca phần 4 và 11 luồng xem lại lịch sử.
+- **G7-4-03, P0.** Lệnh xóa buổi ở cửa sổ khác được ghi lại khi đang tập tiếp. Kết thúc làm mất hiệp mới, S08 vẫn báo đã lưu 2/2.
+- **G7-4-04, P1.** Một cửa sổ, tập tiếp rồi thay bài chưa ghi hiệp và kết thúc lại. Quay lại tập tiếp lần hai báo nhầm có thay đổi ở cửa sổ khác.
+- **G7-4-05, P1.** Hai cửa sổ xóa hai hiệp khác nhau, một bên phải Thử lại. Không hỏi H05 và lịch sử vẫn tính buổi 0/2.
+- Developer tái hiện, sửa, thêm ca hồi quy và bàn giao G7-4 vòng 3. Các việc chờ chủ dự án và hạn thử iPhone giữ nguyên.
+
 ## G7-4 v1.1 · Bàn giao vòng 2
 
 Commit nội dung `447bbee0043b90eed4b01a9209887609791e2a37`. [QA vòng 2](qa/phan-4.md#vòng-2--g7-4-v11), [báo cáo vòng 1](reviews/G7-4-v1.0-r1-f72850bec07e.md).
