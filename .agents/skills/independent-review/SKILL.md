@@ -7,7 +7,7 @@ description: "Điều phối review độc lập repo fitness khi Claude bàn gi
 
 Đọc từ gốc Git. Với lịch tự động, kiểm tra giờ dừng thử nghiệm trong AGENTS.md trước cả khi nhận việc và trước khi công bố. Đọc docs/COLLABORATION.md, docs/HANDOFF.md, docs/APPROVALS.md, docs/README.md và phần cổng tương ứng trong MASTER-PROMPT.md. Xác nhận phạm vi ủy quyền mới nhất.
 
-1. Lấy main mới nhất, ghi BASE và chạy `python3 docs/tools/workflow.py status`. Chỉ ghi quyết định khi actor là CODEX, READY_FOR_REVIEW, HEAD = state_commit = BASE và HEAD^ = target_commit. Diff bàn giao chỉ được có HANDOFF và WORKFLOW. Khi được hỏi tư vấn riêng, chỉ trả nhận xét.
+1. Lấy main mới nhất, ghi BASE và chạy `python3 docs/tools/workflow.py status`. Chỉ ghi quyết định khi actor là REVIEWER, READY_FOR_REVIEW, HEAD = state_commit = BASE và HEAD^ = target_commit. Diff bàn giao chỉ được có HANDOFF và WORKFLOW. Khi được hỏi tư vấn riêng, chỉ trả nhận xét.
 2. Xem bản review trước và toàn bộ diff từ SHA đã review tới target. Lần đầu đối chiếu toàn bộ cổng. Ghép từng mã lỗi cũ với ca xác minh và kết quả mới. Phân biệt bản duyệt và nháp. Giữ nguyên mã Claude để bảo đảm độc lập.
 3. Mở SKILL.md của từng kỹ năng liên quan trong thư mục cùng cấp. Dùng bảng dưới cùng docs/REVIEW-CHECKLIST.md. Đọc các tệp trực tiếp, không cần tạo agent con.
 

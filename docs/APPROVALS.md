@@ -88,3 +88,14 @@ Mỗi phần cần kết luận riêng theo [quy trình phối hợp](COLLABORAT
 - **Phạm vi:** chỉ bản `npm run build:thu`, có Upper 1 mẫu, không có dữ liệu cá nhân, trên Vercel Hobby, 0 đồng.
 - **Không gồm:** phát hành bản thật, duyệt cổng nào, phát sinh chi phí, nối Supabase hay cấp khóa.
 - R4, R5 vẫn phải có kết quả trên iPhone trước khi tập thật, muộn nhất trong G7-7, theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md).
+
+## Agent review thay Codex
+
+**2026-12-29 · Chủ dự án giao việc review và duyệt thay cho agent độc lập do Claude tạo**, thay quyền đã giao Codex. Lời nguyên văn:
+
+> “tôi chưa cần dùng ngay, hãy tiếp tục làm các bước theo đúng như quy trình. Tạm thời sẽ không collapse với codex để review nữa mà bạn sẽ tạo agent độc lập để review, sử dụng những quan điểm và skill của codex đã tạo. giúp tôi duyệt các gate đến khi không thể tự quyết được nữa mới dừng lại chờ tôi”
+
+- Thay câu “Không sử dụng agent nội bộ để thay thế kết luận review độc lập của Codex” ở trên. Các bản Codex đã duyệt vẫn có hiệu lực.
+- Agent làm không tự duyệt. Cách chạy ở [quy trình](COLLABORATION.md#agent-review-độc-lập-từ-2026-12-29).
+- Làm đúng thứ tự trong [kế hoạch](06-delivery-plan.md). Không đưa phần 5 lên trước.
+- **Vẫn chờ chủ dự án:** kết quả trên iPhone thật, thẩm định chuyên môn, thay đổi điều đã chốt ở G1, phát sinh chi phí, tạo tài khoản hoặc cấp khóa, thao tác có thể mất dữ liệu, phát hành bản thật.

@@ -52,7 +52,7 @@ class WorkflowTest(unittest.TestCase):
         self.tool("submit", gate, version)
         self.commit()
         state = self.status()
-        self.assertEqual((state["actor"], state["target_commit"]), ("CODEX", sha))
+        self.assertEqual((state["actor"], state["target_commit"]), ("REVIEWER", sha))
         return state
 
     def decide(self, state, decision):

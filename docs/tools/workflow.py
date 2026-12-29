@@ -91,7 +91,7 @@ def main():
             "Trạng thái đang được sửa, không nhận thêm việc")
     ready = s["status"] == "READY_FOR_REVIEW"
     if args.command == "status":
-        role = "CODEX" if ready else "CLAUDE" if next_gate(s) else "STOP"
+        role = "REVIEWER" if ready else "CLAUDE" if next_gate(s) else "STOP"
         print(json.dumps(dict(s, actor=role, next_gate=next_gate(s), head=head,
                               state_commit=marker, new_report=report_name(s) if ready else None), indent=2))
         return
@@ -126,11 +126,11 @@ def main():
             f"Báo cáo phải có SHA đầy đủ và tiêu đề đúng quyết định {decision}")
     allowed = {name, "docs/HANDOFF.md", "docs/README.md"}
     require(set(git("diff", "--name-only", "HEAD").splitlines()) <= allowed,
-            "Có thay đổi ngoài phạm vi kết luận của Codex")
+            "Có thay đổi ngoài phạm vi kết luận của người review")
     if decision == "APPROVED":
         date = datetime.now(timezone(timedelta(hours=7))).date()
         with (ROOT / LOG).open("a", encoding="utf-8") as f:
-            f.write(f"\n- {date} · Codex **DUYỆT THAY** {s['gate']} {s['version']} · "
+            f.write(f"\n- {date} · Agent review **DUYỆT THAY** {s['gate']} {s['version']} · "
                     f"[Phạm vi và bằng chứng]({name[5:]}) · "
                     f"[{target[:12]}](https://github.com/BinhNguyen2504/fitness/tree/{target})\n")
     save(dict(s, status=decision, report=name))

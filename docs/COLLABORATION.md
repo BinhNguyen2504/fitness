@@ -1,4 +1,16 @@
-# Cách Claude Code và Codex bàn giao trên main
+# Cách bàn giao và review trên main
+
+## Agent review độc lập, từ 2026-12-29
+
+Theo [quyết định của chủ dự án](APPROVALS.md#agent-review-thay-codex), agent review độc lập thay Codex. Ở các mục dưới, chữ “Codex” trong phần việc của người review nay là agent review. Hai lịch tự động đã tắt, việc chạy trong phiên do chủ dự án yêu cầu.
+
+- **Độc lập:** mỗi lượt là một agent mới, không nhận hội thoại hay nhận xét của phiên triển khai. Agent chỉ được giao cổng, phiên bản, SHA và vị trí quy trình, rồi tự đọc repo. Không được gợi ý kết luận.
+- **Nơi làm:** một bản sao riêng của repo. Agent bắt đầu từ [independent-review](../.agents/skills/independent-review/SKILL.md), tự chạy kiểm thử và tự tạo ca ngoài bộ thử có sẵn. Không sửa mã sản phẩm.
+- **Ghi kết quả:** agent tự viết báo cáo, tự chạy `decide` và tự commit dưới tên `Agent review`. Phiên triển khai chỉ được push nguyên commit đó.
+- **Giới hạn cần nhớ:** agent review và agent làm có thể dùng cùng một mô hình, nên dễ sót cùng một kiểu lỗi hơn so với hai bên khác nhau. Báo cáo phải dựa vào bằng chứng tự chạy. Kết quả trên iPhone thật và thẩm định chuyên môn vẫn chờ người thật.
+- **Dừng chờ chủ dự án** khi gặp ngoại lệ ở nhật ký duyệt, hoặc sau vòng 3 vẫn còn lỗi chặn.
+
+## Quy trình chung
 
 [WORKFLOW.json](WORKFLOW.json) cho biết ai cần làm tiếp. [APPROVALS.md](APPROVALS.md) lưu quyền duyệt và các bản đã duyệt. Mỗi bên kiểm tra theo lịch riêng. Một commit lẻ chưa có tín hiệu bàn giao không phải yêu cầu duyệt. Mọi lần gửi đều dùng một lần push thường, không force, không tạo PR.
 
