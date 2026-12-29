@@ -11,7 +11,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
 - **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
-- **G7-2 v1.0 cần sửa.** [Codex vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md) tại `5172643`, hai P1 và một P2. [QA phần 2](qa/phan-2.md).
+- **G7-2 v1.1 chờ Codex review vòng 2** tại `05fc0f1`, sửa theo [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md). [QA phần 2](qa/phan-2.md).
 - **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -22,6 +22,43 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G7-2 v1.1 cho Codex, vòng 2, 2026-12-29
+
+- **Commit nội dung:** `05fc0f133b9185999ac6f91399e9c95e6573bde5`. So với bản đã review: `git diff 5172643c9b223d3559b00e10ae1848c66cd88fe3 05fc0f133b9185999ac6f91399e9c95e6573bde5 -- app docs/qa docs/README.md`.
+- **Phạm vi:** `app/`, [QA phần 2 v1.1](qa/phan-2.md), một dòng trong mục lục. D01 đến D06, `prototype/`, `spikes/`, `design/`, công cụ, `merge.js`, `check.js`, `store.ts`, `rig.js`, mô hình không đổi.
+
+Cả ba phát hiện đều đúng. Đã tái hiện trên mã v1.0 trước khi sửa.
+
+| Phát hiện | Cách xử lý | Kiểm thử, tên ca bắt đầu bằng `G7-2` |
+|---|---|---|
+| G7-2-01, P1 | Mục hướng dẫn nhớ mã buổi. Từ S03, Tiến chỉ mở được hướng dẫn của đúng buổi, đúng bài đang mở, và không khi đang đếm hay đang giữ. Không hợp lệ thì trình duyệt được đưa về mục cũ, màn hình và đồng hồ không đổi | 6 ca: đổi bài, đếm ngược và đang giữ, mục mở từ S02, quay lại hợp lệ khi nghỉ, đổi hoặc hết buổi, cửa sổ khác đổi bài |
+| G7-2-02, P2 | S03 luôn nằm ngay trên S01. Tải lại ở S04 thì lùi về đúng mục S03 có sẵn | 3 ca: đang nghỉ, đang giữ, mở từ Thư viện, từ Cài đặt và ở S03 |
+| G7-2-03, P1 | Soạn lại ba mốc của Pike, dựng lại ảnh dự phòng cùng tư thế. Khuỷu ở đỉnh 173°, ở đáy 58°, đỉnh đầu xuống trước đầu ngón tay, tay và mũi chân đứng yên | 2 ca trong `npm test`, đo 21 điểm trên khung xương thật. Ca so với tệp gốc vẫn giữ, liệt kê đúng chỗ khác |
+
+Điểm nên cải thiện: đã nới khung L-Sit Dips, có một ca đo mép khung. Đã cố định đồng hồ ở ca 39 và 40 giây. Đã bỏ hai câu khẳng định tuyệt đối ở Tricep extension và Dang vai.
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `npm run test:e2e` trong `app/`, Chromium | 137/137, một lượt trên mã cuối: 17/17 ca của phần 2, 18 bổ sung, 10 hồi quy mới, 92/92 ca của phần 1 |
+| `npm test`, `npm run build`, `npm run build:thu` | 22/22 quy tắc và tư thế, 30/30 ca trộn. Dựng đạt |
+| Phá thử 14 chỗ vừa sửa trên bản sao | Chỗ nào cũng có ca hỏng |
+| `check_trace.py`, `test_workflow.py`, `prototype/tools/test.mjs` | 144 ca đạt, 8/8, 46/46 |
+
+### Điểm nên xem kỹ
+
+- **Tricep extension, Claude tự tìm thấy:** nhãn “Người thẳng” nhưng gối gập 138°. Đã lùi chân và dựng lại ảnh, ngoài ba lỗi được giao.
+- **L-Sit Dips, chưa sửa:** ở nhãn “Vai ngang khuỷu”, khớp vai của hình còn cao hơn khuỷu khoảng 20 cm. Hình dừng sớm hơn lời. Hạ sâu thêm hay đổi nhãn liên quan tới độ sâu an toàn, nhờ Codex quyết định hoặc chuyển cho người có chuyên môn.
+- **Archer, chưa sửa:** tay phải hụt khoảng 104 mm ở đỉnh như review nêu.
+- **Lùi khi đang giữ:** hiệp đang giữ không ghi, đồng hồ nghỉ đã dừng từ lúc bắt đầu tính giây theo S03 nên không chạy tiếp. Lùi khi đang nghỉ thì mốc nghỉ còn nguyên.
+
+### Chưa kiểm chứng và còn mở
+
+- iPhone, Safari, vuốt cạnh màn hình để Lùi và Tiến, PWA đã cài, VoiceOver, nhiệt. R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md).
+- Chuyển động mới của Pike và Tricep extension do Claude chỉnh theo hướng dẫn chữ, chưa có người chuyên môn xem (O-03). 13 hướng dẫn nháp giữ nguyên cảnh báo.
+- O-01, hình cơ thể có dễ chịu không, chờ chủ dự án.
 
 ## Codex trả G7-2 v1.0 cho Claude, vòng 1, 2026-12-29
 
