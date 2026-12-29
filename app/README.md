@@ -25,7 +25,7 @@ Kiểm thử trình duyệt cần Playwright và Chromium. Không cài chung th�
 | `src/update.ts`, `src/sw.js` | Tải trước, chạy khi mất mạng, thay bản mới |
 | `src/device.ts` | Âm báo, giữ màn hình sáng |
 | `src/model.ts` | Khung 3D duy nhất: màn hình nào cần thì mượn, tải chậm, lỗi, Thử lại, dựng lại khi hệ thống thu hồi bộ nhớ đồ họa |
-| `src/three/` | Mã 3D, tải riêng. `rig.js` chép nguyên và `moves.js` chép từ [spikes/3d-body](../spikes/3d-body/), chỉ khác khung nhìn của Weighted Pull-ups |
+| `src/three/` | Mã 3D, tải riêng. `rig.js` chép nguyên và `moves.js` chép từ [spikes/3d-body](../spikes/3d-body/), khác tư thế Pike Push-ups, chân của Tricep extension và khung nhìn ba bài, xem [QA phần 2](../docs/qa/phan-2.md) |
 | `src/ui/` | Màn hình |
 | `src/exercises/` | Thư viện bài, mỗi bài một tệp. Lúc dựng có kiểm tra đủ hướng dẫn, ảnh, chuyển động |
 

@@ -15,8 +15,8 @@ import type { Device, Doc, Draft, Live, Past, Plan, Run, Session } from './types
 import * as update from './update.ts';
 
 export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' } | { s: 'lib' }
-  /** tap: mở từ S03, buổi tập vẫn nằm ngay bên dưới. */
-  | { s: 'guide'; ex: string; tap?: boolean };
+  /** tap: mở từ S03, buổi tập vẫn nằm ngay bên dưới. Giá trị là mã buổi, để mục cũ trong lịch sử không mở nhầm sang buổi khác. */
+  | { s: 'guide'; ex: string; tap?: string };
 /** Ô tìm và bộ lọc của S05. Rỗng là không lọc. */
 export interface Filter { q: string; group: string; gear: string; d3: boolean }
 export const NO_FILTER: Filter = { q: '', group: '', gear: '', d3: false };
@@ -105,7 +105,8 @@ const sound = (k: Parameters<typeof beep>[0]) => { if (S.device.sound) beep(k); 
 
 // ---------- điều hướng (QC-16). Mỗi mục lịch sử của trình duyệt nhớ màn hình và độ sâu tính từ S01.
 interface Spot { r: Route; d: number }
-const depth = () => (history.state as Spot | null)?.d ?? 0;
+/** Độ sâu của màn hình đang hiện. Trình duyệt có thể đứng ở mục khác trong chốc lát, xem popstate. */
+let here = (history.state as Spot | null)?.d ?? 0;
 const scrolls = new Map<number, number>();
 history.scrollRestoration = 'manual';
 function show(r: Route, y = 0) {
@@ -115,21 +116,39 @@ function show(r: Route, y = 0) {
   if (r.s === 'tap') checkOld(); else idle();
   if (r.s === 'plan' || r.s === 'lib') warm(); // từ hai màn hình này thường sang bài có 3D
 }
-function push(r: Route) { scrolls.set(depth(), scrollY); history.pushState({ r, d: depth() + 1 } satisfies Spot, ''); show(r); }
-function swap(r: Route) { history.replaceState({ r, d: depth() } satisfies Spot, ''); show(r); }
-const home = () => { if (depth() > 0) history.go(-depth()); else show({ s: 'home' }, scrolls.get(0)); };
-/** Màn hình cần dữ liệu không còn nữa thì về S01. */
-const valid = (r: Route | undefined): Route => (!r || ((r.s === 'tap' || (r.s === 'guide' && r.tap)) && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) ? { s: 'home' } : r);
-addEventListener('popstate', (e) => { const st = e.state as Spot | null, r = valid(st?.r); if (r !== st?.r) history.replaceState({ r, d: st?.d ?? 0 } satisfies Spot, ''); show(r, scrolls.get(st?.d ?? 0)); });
+const stamp = (r: Route) => history.replaceState({ r, d: here } satisfies Spot, '');
+function push(r: Route) { scrolls.set(here, scrollY); here++; history.pushState({ r, d: here } satisfies Spot, ''); show(r); }
+function swap(r: Route) { stamp(r); show(r); }
+const home = () => { if (here > 0) history.go(-here); else show({ s: 'home' }, scrolls.get(0)); };
+/** Hướng dẫn mở từ S03 chỉ đúng với buổi và bài đang tập, vì nút Về hiệp lấy số từ đó. */
+const fits = (r: Route) => r.s === 'guide' && !!r.tap && r.tap === S.live?.id && r.ex === R.current(S.live).ex;
+/** Màn hình cần dữ liệu không còn nữa thì về S01, riêng hướng dẫn mở từ S03 thì về S03 nếu còn buổi dở. */
+const valid = (r: Route | undefined): Route => {
+  if (r?.s === 'guide' && r.tap && !fits(r)) r = { s: 'tap' };
+  return !r || (r.s === 'tap' && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) ? { s: 'home' } : r;
+};
+/** Màn hình đang hiện không còn đúng với dữ liệu vừa đọc thì rời đi. Trả về true nếu có rời. */
+const leaveStale = () => { const r = valid(S.route); if (r === S.route) return false; if (r.s === 'tap') history.back(); else home(); return true; };
+/**
+ * Mục phía trước còn lại trong lịch sử có thể đã cũ. Nút Tiến chỉ tới được màn hình còn đúng. Ở S03 thì chỉ tới được hướng dẫn của bài đang tập, và không khi đang đếm hay đang giữ.
+ * Không tới được thì đưa trình duyệt về mục cũ, màn hình và đồng hồ không đổi gì.
+ */
+addEventListener('popstate', (e) => {
+  const st = e.state as Spot | null, d = st?.d ?? 0; if (S.boot !== 'ok') { here = d; return; }
+  if (d === here) return stamp(S.route); // vừa được đưa về đúng mục của màn hình đang hiện
+  const r = valid(st?.r);
+  if (d > here && (r !== st?.r || (S.route.s === 'tap' && (!!S.run || !fits(r))))) return history.go(here - d);
+  here = d; if (r !== st?.r) stamp(r); show(r, scrolls.get(d));
+});
 
-export const back = () => (depth() > 0 ? history.back() : show({ s: 'home' }));
+export const back = () => (here > 0 ? history.back() : show({ s: 'home' }));
 export const openPlan = (id: string) => push({ s: 'plan', id });
 /** Thẻ và thanh trái: đổi thẻ không làm dài thêm đường quay lại. */
-const tab = (r: Route) => { if (S.route.s === r.s) return; if (depth() > 0) swap(r); else push(r); };
+const tab = (r: Route) => { if (S.route.s === r.s) return; if (here > 0) swap(r); else push(r); };
 export const openSettings = () => tab({ s: 'set' });
 export const openLibrary = () => tab({ s: 'lib' });
 export const setFilter = (p: Partial<Filter>) => set({ lib: { ...S.lib, ...p } });
-export const openGuide = (ex: string) => { if (S.route.s !== 'guide') push({ s: 'guide', ex, ...(S.route.s === 'tap' ? { tap: true } : {}) }); };
+export const openGuide = (ex: string) => { if (S.route.s !== 'guide') push({ s: 'guide', ex, ...(S.route.s === 'tap' && S.live ? { tap: S.live.id } : {}) }); };
 export const goHome = home;
 export const resume = () => (S.route.s === 'home' ? push({ s: 'tap' }) : swap({ s: 'tap' }));
 
@@ -256,21 +275,23 @@ export async function boot() {
     const l = await read(), { seeded } = l; take(l);
     if (SAMPLE && !seeded && !plansOf(S).length) await commit([{ store: 'docs', kind: 'plan', id: SAMPLE_ID, data: upper1 }, { store: 'meta', k: 'seeded', v: 1 }]);
   } catch (e) { console.error(e); return set({ boot: 'fail' }); }
-  const d = depth(), r = valid((history.state as Spot | null)?.r); set({ boot: 'ok' });
-  if (S.live && !d) { history.replaceState({ r: { s: 'home' }, d: 0 } satisfies Spot, ''); push({ s: 'tap' }); } else swap(S.live ? { s: 'tap' } : r);
+  const r: Route = S.live ? { s: 'tap' } : valid((history.state as Spot | null)?.r); set({ boot: 'ok' });
+  if (r.s === 'tap' && !here) { stamp({ s: 'home' }); return push(r); }
+  // S01 luôn ở đầu, S03 luôn ngay trên S01. Tải lại ở màn hình sâu hơn thì lùi về đó, popstate ghi lại mục ấy.
+  const d = r.s === 'home' ? 0 : r.s === 'tap' ? 1 : here, n = d - here; here = d; if (n) history.go(n); else stamp(r); show(r);
 }
 /** Cửa sổ khác của cùng ứng dụng có thể vừa ghi. Đang có việc dở trên màn hình này thì giữ bản này. */
 const reread = async () => {
   if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (S.run || S.sheet || (S.ended && !S.ask)) return; // S08 đang hỏi H04 thì vẫn phải xét lại câu hỏi
   const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.device, S.device)) return store.trust(l.rev);
-  take(l, { sheet: null }); const r = valid(S.route); if (r !== S.route) home();
+  take(l, { sheet: null }); leaveStale();
 };
 /** Sau khi báo cửa sổ khác đã ghi: bỏ phần chưa ghi của buổi tập ở đây, dùng bản trong kho. S08 chỉ ở lại khi buổi đó thật sự đã lưu. */
 export const reload = queued(async () => {
   if (!S.clash) return; const l = await read(), e = S.ended; store.drop();
   take(l, { clash: null, ended: e && saved(l.docs as Doc[], e) ? e : null, unsaved: store.pending() > 0, ...(store.pending() ? { device: S.device } : {}) }); lock();
   if (store.pending()) await commit([]); // cài đặt đang chờ ghi không liên quan tới buổi tập, ghi luôn
-  if (valid(S.route) !== S.route) home(); else checkOld();
+  if (!leaveStale()) checkOld();
 });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) return;

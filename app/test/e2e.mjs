@@ -333,7 +333,7 @@ t('G7-1-01 S02 ở cửa sổ cũ, cửa sổ kia vừa bắt đầu buổi: B�
 // Mỗi cửa sổ có đồng hồ riêng, nên tính giờ Dừng từ đúng lúc chạm Bắt đầu ở cửa sổ A, cách ranh giới giây nửa giây về hai phía của mốc 40.
 for (const sec of [39, 40]) t(`G7-1-01 cửa sổ cũ đang giữ tư thế ${sec} giây: Dừng báo đúng số giây chưa lưu, đổi cài đặt lúc đó vẫn lưu`, async () => {
   const d = await on({ docs: [one('hang', 3, { lo: 30, hi: 30 })] }); await begin(d, 'Buổi thử'); const w = await two(d); w.a(); await d.page.evaluate(() => addEventListener('click', () => { window.began ??= Date.now(); }, true)); await d.tap('Bắt đầu'); await d.pass(20_000); w.b(); await d.tap('Bắt đầu'); await d.pass(12_000); await d.tap('Dừng'); const was = (await d.db()).live; w.a(); await wake(d); await d.has('.mid', 'Dừng');
-  await d.pass(await d.page.evaluate((n) => window.began + 5000 + n * 1000 + 400 - Date.now(), sec)); await d.tap('Dừng', 0); await d.has('.dlg', `Chưa lưu: Passive Hang ${sec} giây.`); await d.tap('Tải bản mới nhất'); await d.has('.prog', '1/3'); assert.deepEqual((await d.db()).live, was); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); await d.tap('Tăng đếm ngược chuẩn bị, giây'); const z = await d.db(); assert.equal(z.device.count, 6); assert.equal(total(z.live.s), 1); await d.reopen(); assert.equal((await d.db()).device.count, 6); return d;
+  await d.page.clock.pauseAt(await d.page.evaluate((n) => window.began + 5000 + n * 1000 + 400, sec)); /* đồng hồ đứng yên trong lúc tìm và chạm nút */ await d.b('Dừng').click(); await d.page.clock.resume(); await d.has('.dlg', `Chưa lưu: Passive Hang ${sec} giây.`); await d.tap('Tải bản mới nhất'); await d.has('.prog', '1/3'); assert.deepEqual((await d.db()).live, was); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); await d.tap('Tăng đếm ngược chuẩn bị, giây'); const z = await d.db(); assert.equal(z.device.count, 6); assert.equal(total(z.live.s), 1); await d.reopen(); assert.equal((await d.db()).device.count, 6); return d;
 });
 t('G7-1-01 lần đọc kho quá hạn chờ rồi mới xong: cửa sổ cũ vẫn không được ghi đè', async () => {
   const d = await on({ docs: ALL }); await d.tap(/^Upper 2/); const w = await two(d); await begin(d, 'Upper 1'); await reps(d, 1); const now = (await d.db()).live; w.a();
@@ -447,7 +447,7 @@ t('G7-1-06 chỉ hết chỗ: H03, H04, B01, B02 vẫn có cảnh báo và Thử
   await fill(d, false); await d.tap('Thử lại'); await d.page.waitForSelector('.full', { state: 'detached' }); await d.has('.dlg', H03); assert.equal(total(await liveOf(d).then((l) => l.s)), 1); await d.tap('Tập tiếp'); await open(d); return d;
 });
 
-phan2({ t, on, begin, reps, go, s, ALL, doneOf, total, one });
+phan2({ t, on, begin, reps, go, s, ALL, doneOf, total, one, two, wake });
 
 for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) build(out, env, mode);
 let ok = 0, all = 0; const start = Date.now();

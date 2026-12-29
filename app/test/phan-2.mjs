@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { HISTORY, OWN, PHONE, UPPER, day, plan, session, upper } from './lib.mjs';
 
-export default function ({ t, on, begin, reps, go, s, ALL, doneOf, total, one }) {
+export default function ({ t, on, begin, reps, go, s, ALL, doneOf, total, one, two, wake }) {
   const WPU = 'Weighted Pull-ups', BASE = [...UPPER, ...HISTORY], xl = (d, z = 23) => d.page.evaluate((x) => { document.documentElement.style.setProperty('font-size', `${x}px`, 'important'); dispatchEvent(new Event('resize')); }, z);
   const lib = async (d, name) => { await d.tap('Thư viện'); await d.tap(new RegExp(`^${name}`)); await d.page.waitForSelector('.gd'); };
   /** Vị trí các vòng khoanh, làm tròn. Đứng yên thì chỉ đổi khi góc nhìn đổi. */
@@ -17,6 +17,8 @@ export default function ({ t, on, begin, reps, go, s, ALL, doneOf, total, one })
   const spin = async (d, dx = 120, dy = 0) => { const b = await slot(d), y = b.y + b.height / 2; await touch(d, [[195, y]], [[195 + dx, y + dy]]); };
   const moves = async (d, ms = 600) => { const a = JSON.stringify(await spots(d)); await d.pass(ms); return JSON.stringify(await spots(d)) !== a; };
   const canvases = (d) => d.page.evaluate(() => [document.querySelectorAll('canvas').length, window.made3d]);
+  /** Tạm dừng đúng lúc nhãn là f. Đồng hồ đứng yên trong lúc tìm và chạm nút, để máy chậm không trôi sang giai đoạn sau. */
+  const freeze = async (d, f) => { await d.page.clock.pauseAt(await d.page.evaluate(() => Date.now() + 500)); for (let k = 0; k < 200 && (await d.text('.phase')) !== f; k++) await d.pass(50); await d.pass(100); await d.b('Tạm dừng').click(); await d.page.clock.resume(); assert.equal(await d.text('.phase'), f); };
   const FAIL = 'Chưa tải được 3D, đang dùng ảnh. Thử lại';
   const loaded = (d) => d.page.waitForFunction(() => { const i = document.querySelector('.slot img'); return i?.complete && i.naturalWidth > 0; });
 
@@ -158,7 +160,7 @@ export default function ({ t, on, begin, reps, go, s, ALL, doneOf, total, one })
     const d = await on({ docs: BASE, gl3d: true, opt: { ...PHONE, reducedMotion: 'reduce', serviceWorkers: 'block' } }); let free; const gate = new Promise((ok) => { free = ok; }); await d.page.route('**/*.glb', async (r) => { await gate; await r.continue(); }); await lib(d, WPU); await loaded(d);
     /** Phần thân người: điểm không đen. */
     const mask = async () => { const b = await slot(d), png = (await d.page.screenshot({ clip: b })).toString('base64'); return d.page.evaluate(async (x) => { const i = new Image(); i.src = URL.createObjectURL(new Blob([Uint8Array.from(atob(x), (c) => c.charCodeAt(0))])); await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const p = g.getImageData(0, 0, i.width, i.height).data; let top = i.height; for (let y = 0; y < i.height; y++) for (let x = 0; x < i.width; x++) { const k = (y * i.width + x) * 4; if (p[k] + p[k + 1] + p[k + 2] > 90) top = Math.min(top, y); } return { top }; }, png); };
-    const a = await mask(); free(); await d.see3d(); const b = await mask(); assert.ok(a.top > 3 && b.top > 3, JSON.stringify([a, b])); await d.tap('Phát'); for (let k = 0; k < 80 && (await d.text('.phase')) !== 'Cằm qua xà'; k++) await d.pass(50); await d.pass(100); assert.equal(await d.text('.phase'), 'Cằm qua xà'); await d.tap('Tạm dừng', 0); assert.equal(await d.text('.phase'), 'Cằm qua xà'); const c = await mask(); assert.ok(c.top > 3, `đầu bị cắt ${JSON.stringify(c)}`); return d;
+    const a = await mask(); free(); await d.see3d(); const b = await mask(); assert.ok(a.top > 3 && b.top > 3, JSON.stringify([a, b])); await d.tap('Phát'); await freeze(d, 'Cằm qua xà'); const c = await mask(); assert.ok(c.top > 3, `đầu bị cắt ${JSON.stringify(c)}`); return d;
   });
   t('Thêm P2: khớp nằm sau thân thì ẩn vòng, bài đổi thì vòng và màu theo bài mới', async () => {
     const d = await on({ docs: BASE, gl3d: true, opt: { ...PHONE, reducedMotion: 'reduce' } }); await lib(d, 'L-Sit'); await d.see3d(); const box = d.page.locator('.host'), shown = () => d.page.locator('.care-mark:visible').count(); await box.focus(); const l = []; for (let k = 0; k < 24; k++) { l.push(await shown()); await box.press('ArrowRight'); } assert.ok(Math.max(...l) === 4 && Math.min(...l) < 4, l.join()); await d.tap('Quay lại'); await d.tap(/^Tricep/); await d.see3d(); assert.equal(await d.page.locator('.care-mark').count(), 2); await d.has('.phase', 'Gập khuỷu, trán về phía tay'); return d;
@@ -178,5 +180,61 @@ export default function ({ t, on, begin, reps, go, s, ALL, doneOf, total, one })
   });
   t('Thêm P2: máy tính có thanh trái, 3D đứng yên khi cuộn chữ', async () => {
     const d = await on({ docs: ALL, gl3d: true, opt: { viewport: { width: 1440, height: 700 } } }); assert.deepEqual(await d.page.locator('.rail button').allInnerTexts(), ['Tập', 'Thư viện', 'Cài đặt']); await d.tap('Cài đặt'); await d.tap('Thư viện'); const x = await d.page.evaluate(() => new Set([...document.querySelectorAll('.cols .exr')].map((e) => Math.round(e.getBoundingClientRect().left))).size); assert.equal(x, 3); await d.tap(/^Weighted Pull/); await d.see3d(); assert.equal(await d.page.locator('.rail').count(), 0); const a = await slot(d), g = await d.page.locator('.gdr').boundingBox(); assert.ok(g.x >= a.x + a.width); await d.page.mouse.move(g.x + 50, g.y + 300); await d.page.mouse.wheel(0, 150); await d.page.waitForFunction(() => scrollY > 60); const b = await slot(d); assert.ok(b.y >= 20 && b.y <= a.y); await d.tap('Quay lại'); await d.page.goBack(); await d.has('main', 'Hôm nay tập gì?'); return d;
+  });
+  // ---------- review vòng 1 của G7-2: đường lùi và tiến của trình duyệt
+  const spot = (d) => d.page.evaluate(() => [history.state?.r.s, history.state?.d]), HANG = 'Passive Hang';
+  /** Tiến hoặc lùi như nút của trình duyệt, rồi đợi mọi bước trong lịch sử chạy xong. */
+  const step = async (d, n) => { await d.page.evaluate((k) => history.go(k), n); await new Promise((ok) => setTimeout(ok, 250)); await d.pass(50); };
+  /** Tải lại ngay tại chỗ, lịch sử của trình duyệt còn nguyên. */
+  const refresh = async (d) => { await d.page.evaluate(() => { window.stale = true; }); await d.page.reload(); await d.page.waitForFunction(() => !window.stale && document.querySelector('.phone,.desk')); await new Promise((ok) => setTimeout(ok, 250)); await d.pass(50); };
+  /** Số giây đang hiện khi giữ tư thế. */
+  const held = async (d) => +(await d.text('.giant'));
+  /** Ghi một hiệp WPU, nghỉ, mở rồi đóng Hướng dẫn của WPU, để lại mục cũ ở phía trước, rồi sang Passive Hang. */
+  const trail = async (d) => { await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.tap('Hướng dẫn'); await d.has('.gd h1', WPU); await d.tap('Về hiệp 2'); await go(d, HANG); await d.has('.pan', HANG); };
+  t('G7-2-01 đổi bài rồi Tiến: không mở hướng dẫn bài cũ, S03 và đồng hồ nghỉ còn nguyên', async () => {
+    const d = await on({ docs: ALL }); await trail(d); const was = (await d.db()).live; for (let k = 0; k < 2; k++) { await step(d, 1); assert.equal(await d.page.locator('.gd').count(), 0); await d.has('.pan', HANG); await d.has('.rest', 'Nghỉ'); assert.deepEqual(await spot(d), ['tap', 1]); }
+    await d.tap('Danh sách'); await step(d, 1); assert.equal(await d.page.locator('.sheet').count(), 1); await d.tap('Đóng'); assert.deepEqual((await d.db()).live, was);
+    await d.tap('Hướng dẫn'); await d.has('.gd h1', HANG); await d.tap('Về hiệp 1'); await step(d, -1); await d.has('main', 'Đang tập dở Upper 1'); return d;
+  });
+  t('G7-2-01 Tiến khi đếm ngược và khi đang giữ: không mở S04, đồng hồ chạy tiếp, Dừng ghi một hiệp đúng số giây', async () => {
+    const d = await on({ docs: ALL }); await trail(d); await d.tap('Bắt đầu'); await d.pass(2000); await d.has('.mid', 'Vào tư thế'); await step(d, 1); await d.has('.mid', 'Vào tư thế'); assert.ok((await held(d)) <= 3); assert.equal(await d.page.locator('.gd').count(), 0);
+    while (!(await d.b('Dừng').count())) await d.pass(200); await d.pass(9000); const a = await held(d); assert.ok(a >= 8, `đang ${a}`); await step(d, 1); assert.equal(await d.page.locator('.gd').count(), 0); assert.ok((await held(d)) >= a); await d.pass(4000); await step(d, 1); const b = await held(d); assert.ok(b >= a + 4 && b <= a + 7, `${a} → ${b}`); await d.tap('Dừng', 0);
+    const l = doneOf((await d.db()).live.s, 'hang'); assert.equal(l.length, 1); assert.ok(l[0].r >= b && l[0].r <= b + 1, `${b}, ghi ${l[0].r}`); await d.has('.pan', `Đã ghi ${l[0].r} giây`); return d;
+  });
+  t('G7-2-01 hướng dẫn của chính bài đang giữ, và mục mở từ S02 trước khi tập: Tiến cũng không cắt hiệp', async () => {
+    const d = await on({ docs: ALL }); await d.tap(/^Upper 1/); await d.tap(/^Pike/); await d.has('.gd', 'Hạ đầu giữa hai tay'); await d.tap('Quay lại'); await d.tap('Bắt đầu tập'); await go(d, HANG); await step(d, 1); await d.has('.pan', HANG); await d.tap('Bắt đầu'); await d.pass(9000); const a = await held(d); await step(d, 1); assert.ok((await held(d)) >= a); await d.tap('Dừng'); await d.tap(/^Không nghỉ/);
+    await d.tap('Hướng dẫn'); await d.tap('Về hiệp 2'); await d.tap('Bắt đầu'); await d.pass(9000); const b = await held(d); await step(d, 1); assert.equal(await d.page.locator('.gd').count(), 0); assert.ok((await held(d)) >= b); await d.tap('Dừng'); assert.equal(doneOf((await d.db()).live.s, 'hang').length, 2); return d;
+  });
+  t('G7-2-01 đang nghỉ mà chưa đổi bài: Lùi rồi Tiến vẫn mở lại đúng hướng dẫn, đồng hồ nghỉ chạy tiếp', async () => {
+    const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.pass(20_000); const was = (await d.db()).live; await d.tap('Hướng dẫn'); await step(d, -1); await d.has('.big', 'Hiệp 2/4'); await step(d, 1); await d.has('.gd h1', WPU); await d.has('.gd .top', 'Về hiệp 2 Nghỉ 0:2'); await d.tap('Về hiệp 2'); await d.has('.rest', 'Nghỉ 0:2'); assert.deepEqual(await spot(d), ['tap', 1]); assert.deepEqual((await d.db()).live, was); return d;
+  });
+  t('G7-2-01 đổi buổi hoặc hết buổi rồi Tiến: không mở hướng dẫn của buổi cũ, kể cả nhảy hai mục từ S01', async () => {
+    const d = await on({ docs: ALL }); await trail(d); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.has('main', '4%'); await step(d, 1); assert.equal(await d.page.locator('.gd').count(), 0); await d.has('main', '4%'); await d.tap('Xong'); await d.has('main', 'Hôm nay tập gì?'); await step(d, 2); await d.has('main', 'Hôm nay tập gì?'); assert.deepEqual(await spot(d), ['home', 0]);
+    await begin(d, 'Upper 1'); await go(d, 'Weighted'); await d.tap('Hướng dẫn'); await d.tap('Về hiệp 1'); await go(d, HANG); await d.tap('Ra ngoài'); await step(d, 2); await d.has('main', 'Đang tập dở Upper 1'); assert.deepEqual(await spot(d), ['home', 0]);
+return d;
+  });
+  t('G7-2-01 cửa sổ khác đổi bài hoặc đổi buổi: hướng dẫn đang mở về S03 đúng bài, mục cũ không mở lại', async () => {
+    const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await d.tap('Hướng dẫn'); const w = await two(d); w.b(); await go(d, HANG); w.a(); await d.has('.gd h1', WPU); await wake(d); await d.has('.pan', HANG); assert.deepEqual(await spot(d), ['tap', 1]); await step(d, 1); assert.equal(await d.page.locator('.gd').count(), 0); await d.has('.pan', HANG);
+    // buổi mới cũng đang ở Weighted Pull-ups, nhưng mục cũ thuộc buổi trước
+    await go(d, 'Weighted'); await d.tap('Hướng dẫn'); await d.tap('Về hiệp 1'); const old = (await d.db()).live.id; w.b(); await wake(d); await reps(d, 1); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.tap('Xong'); await begin(d, 'Upper 1'); await go(d, 'Weighted'); const now = (await d.db()).live; assert.notEqual(now.id, old); w.a(); await wake(d); await d.has('.pan', WPU); await step(d, 1); assert.equal(await d.page.locator('.gd').count(), 0); await d.has('.pan', WPU); await d.tap('Hướng dẫn'); await d.has('.gd .top', 'Về hiệp 1'); assert.deepEqual((await d.db()).live, now); return d;
+  });
+  t('G7-2-02 tải lại ở S04 mở từ S03, đang nghỉ: Lùi một lần từ S03 về S01, hiệp và mốc nghỉ còn nguyên', async () => {
+    const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.tap('Hướng dẫn'); const was = (await d.db()).live; await refresh(d); await d.has('.big', 'Hiệp 2/4'); await d.has('.rest', 'Nghỉ'); assert.deepEqual(await spot(d), ['tap', 1]); await step(d, -1); await d.has('main', 'Đang tập dở Upper 1 1/25 hiệp'); assert.deepEqual(await spot(d), ['home', 0]); assert.deepEqual((await d.db()).live, was); await d.tap('Tập tiếp'); await d.has('.rest', 'Nghỉ'); return d;
+  });
+  t('G7-2-02 tải lại ở S04 rồi giữ tư thế: Lùi một lần về S01, hiệp đang giữ không tự ghi', async () => {
+    const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 1); await d.tap(/^Không nghỉ/); await go(d, HANG); await d.tap('Hướng dẫn'); await refresh(d); await d.has('.pan', HANG); await d.tap('Bắt đầu'); await d.pass(12_000); assert.ok((await held(d)) >= 5); await step(d, -1); await d.has('main', 'Đang tập dở Upper 1 1/25 hiệp'); await d.pass(3000); assert.equal(total((await d.db()).live.s), 1); await d.tap('Tập tiếp'); await d.has('.pan', HANG); await d.b('Bắt đầu').waitFor(); return d;
+  });
+  t('G7-2-02 có buổi dở, tải lại ở hướng dẫn mở từ Thư viện, từ Cài đặt, và ở S03: Lùi một lần luôn về S01', async () => {
+    const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await d.tap('Ra ngoài'); await lib(d, WPU); assert.deepEqual(await spot(d), ['guide', 2]); const back = async () => { await refresh(d); await d.has('.pan', 'Skin The Cat'); assert.deepEqual(await spot(d), ['tap', 1]); await step(d, -1); await d.has('main', 'Hôm nay tập gì?'); assert.deepEqual(await spot(d), ['home', 0]); }; await back(); await d.tap('Cài đặt'); await back(); await d.tap('Tập tiếp'); await back(); await back();
+    // không có buổi dở thì vẫn ở đúng màn hình đang xem
+    await d.tap('Tập tiếp'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await lib(d, WPU); await refresh(d); await d.has('.gd h1', WPU); await step(d, -1); await d.page.waitForSelector('.cols'); await step(d, -1); await d.has('main', 'Hôm nay tập gì?');
+    // buổi vừa hết ở cửa sổ khác thì tải lại ở S04 về thẳng S01, không để lại mục thừa
+    await begin(d, 'Upper 2'); await d.tap('Hướng dẫn'); const w = await two(d); w.b(); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); w.a(); await refresh(d); await d.has('main', 'Hôm nay tập gì?'); assert.deepEqual(await spot(d), ['home', 0]); return d;
+  });
+  t('G7-2 khung 3D: L-Sit Dips thấy trọn người ở đầu và đáy, Pike và Tricep không bị cắt', async () => {
+    const d = await on({ docs: BASE, gl3d: true });
+    /** Khoảng trống từ mép khung tới thân người. Xương, cơ sáng hơn vòng sàn và cột xà nhiều nên lọc theo độ sáng và bề dày. */
+    const gap = async () => { const b = await slot(d), png = (await d.page.screenshot({ clip: b })).toString('base64'); return d.page.evaluate(async (x) => { const i = new Image(); i.src = URL.createObjectURL(new Blob([Uint8Array.from(atob(x), (c) => c.charCodeAt(0))])); await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const p = g.getImageData(0, 0, i.width, i.height).data, on = (x, y) => { const k = (y * i.width + x) * 4; return p[k] + p[k + 1] + p[k + 2] > 210; }; let l = i.width, r = 0; for (let y = 3; y < i.height - 3; y++) for (let x = 3; x < i.width - 3; x++) if (on(x, y) && on(x - 3, y) && on(x + 3, y) && on(x, y - 3) && on(x, y + 3)) { l = Math.min(l, x); r = Math.max(r, x); } return [l, i.width - r]; }, png); };
+    for (const [n, phases] of [['L-Sit', ['Chống thẳng tay', 'Vai ngang khuỷu']], ['Pike', ['Hông cao, tay thẳng', 'Gần chạm sàn']], ['Tricep', ['Người thẳng, tay thẳng', 'Dừng']]]) { await lib(d, n); await d.see3d(); for (const f of phases) { await freeze(d, f); const g = await gap(); assert.ok(g[0] > 8 && g[1] > 8, `${n}, ${f}: ${g}`); await d.tap('Phát', 0); } await d.tap('Quay lại'); } return d;
   });
 }

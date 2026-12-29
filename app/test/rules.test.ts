@@ -154,9 +154,43 @@ test('S05: tìm không phân biệt hoa thường, dấu, gạch nối', () => {
   for (const [q, n] of [['dips', 'Dip Bar Leg Raises'], ['day vai', 'Xoay vai'], ['pull up', 'Push up normal']] as const) assert.ok(!R.finds(n, q), `${q} → ${n}`);
 });
 
-test('3D: tệp chép từ spikes/3d-body còn nguyên, chỉ khác khung nhìn của Weighted Pull-ups', async () => {
+test('3D: tệp chép từ spikes/3d-body còn nguyên, moves.js chỉ khác đúng những chỗ đã ghi', async () => {
   const at = (p: string) => new URL(p, import.meta.url), same = (a: string, b: string) => assert.ok(fs.readFileSync(at(a)).equals(fs.readFileSync(at(b))), a);
   same('../src/three/rig.js', '../../spikes/3d-body/src/rig.js'); same('../src/assets/body-lite.glb', '../../spikes/3d-body/body-lite.glb');
   const mine = (await import('../src/three/moves.js')).MOVES, old = (await import(at('../../spikes/3d-body/src/moves.js').href)).MOVES as typeof mine;
-  old['weighted-pull-up']!.view.y = 1.84; assert.deepEqual(mine, old);
+  // Khung nhìn: thấy đủ đầu ở Weighted Pull-ups, đủ bàn chân ở L-Sit Dips và Tricep extension
+  old['weighted-pull-up']!.view.y = 1.84; Object.assign(old['l-sit-dip']!.view, { yaw: 32, dist: 3.8, wide: 1.18 }); Object.assign(old['ring-triceps-extension']!.view, { dist: 3.7, wide: 1.24 });
+  // Tư thế: chân của Tricep extension, và toàn bộ mốc của Pike Push-ups (G7-2-03). Ca dưới đo tư thế thật
+  old['ring-triceps-extension']!.keys.forEach((k, n) => { (k.legs as { foot: number[] }).foot = [[.07, .176, -1.025], [.07, .182, -1.003]][n]!; });
+  const { keys, track } = mine['pike-push-up']!; Object.assign(old['pike-push-up']!, { keys, track }); assert.deepEqual(mine, old);
+});
+
+/** Dựng khung xương thật từ mô hình của sản phẩm, trả về hàm đo tư thế tại một điểm trên dãy mốc. */
+const body = async () => {
+  const [{ GLTFLoader }, { MeshoptDecoder }, { MOVES }, { createRig, mix }, T] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js'), import('../src/three/moves.js'), import('../src/three/rig.js'), import('three')]);
+  const f = fs.readFileSync(new URL('../src/assets/body-lite.glb', import.meta.url)), g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(f.buffer.slice(f.byteOffset, f.byteOffset + f.byteLength) as ArrayBuffer, '');
+  let found: InstanceType<typeof T.SkinnedMesh> | undefined; g.scene.traverse((o) => { if ((o as InstanceType<typeof T.SkinnedMesh>).isSkinnedMesh) found = o as InstanceType<typeof T.SkinnedMesh>; }); const mesh = found!, rig = createRig(mesh);
+  const bone = mesh.geometry.attributes.skinIndex!, skull: number[] = [], foot: number[] = []; for (let i = 0; i < bone.count; i++) { const n = mesh.skeleton.bones[bone.getX(i)]!.name; if (n === 'head') skull.push(i); else if (/^(toes|hallux|foot)/.test(n)) foot.push(i); }
+  const angle = (a: string, b: string, c: string) => (rig.pos(a).sub(rig.pos(b)).angleTo(rig.pos(c).sub(rig.pos(b))) * 180) / Math.PI, both = (f: (s: string) => number) => ['_L', '_R'].map(f);
+  const low = (l: number[]) => { const v = new T.Vector3(); let y = 9, z = 0; for (const i of l) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); if (v.y < y) { y = v.y; z = v.z; } } return { y, z }; };
+  return (id: string, x: number) => {
+    const { keys } = MOVES[id]!, k = Math.min(keys.length - 2, Math.floor(x)); rig.apply(mix(keys[k]!, keys[k + 1]!, x - k)); g.scene.updateMatrixWorld(true); mesh.skeleton.update();
+    return { elbow: both((s) => angle(`arm${s}`, `ulna${s}`, `hand${s}`)), knee: both((s) => angle(`thigh${s}`, `leg${s}`, `foot${s}`)), hand: both((s) => rig.pos(`hand${s}`).z), palm: both((s) => rig.pos(`hand${s}`).y), tip: both((s) => rig.pos(`d3${s}`).z), toe: both((s) => rig.pos(`hallux${s}`).z), hip: rig.pos('thigh_L').y, shoulder: rig.pos('arm_L').y, skull: low(skull), foot: low(foot).y };
+  };
+};
+
+test('G7-2-03: Pike Push-ups trên khung xương thật. Tay thẳng ở đỉnh, đầu gần chạm sàn phía trước hai tay ở đáy, tay chân không trượt', async () => {
+  const at = await body(), id = 'pike-push-up', { MOVES } = await import('../src/three/moves.js'), m = MOVES[id]!, top = at(id, 0), end = m.keys.length - 1, low = at(id, end);
+  assert.deepEqual(m.phases.map((p, n) => [p[0], ...m.track[n]!]), [['Hông cao, tay thẳng', 0, 0], ['Hạ đầu ra trước hai tay', 0, end], ['Gần chạm sàn', end, end], ['Đẩy lên', end, 0]]);
+  for (const e of top.elbow) assert.ok(e > 165, `đỉnh: khuỷu ${e}`); for (const e of low.elbow) assert.ok(e > 40 && e < 100, `đáy: khuỷu ${e}`);
+  assert.ok(low.skull.y > 0 && low.skull.y < 0.05, `đầu cách sàn ${low.skull.y}`); assert.ok(low.skull.z > Math.max(...low.tip), 'đỉnh đầu ở trước đầu ngón tay'); let was = top;
+  for (let n = 0; n <= 20; n++) {
+    const p = at(id, (n / 20) * end), t = `điểm ${n}`; for (const s of [0, 1]) { assert.ok(p.elbow[s]! <= was.elbow[s]! + 0.01, `${t}: khuỷu phải gập dần`); assert.ok(p.knee[s]! > 160, `${t}: gối ${p.knee[s]}`); assert.ok(Math.abs(p.hand[s]! - top.hand[s]!) < 0.005 && Math.abs(p.palm[s]! - top.palm[s]!) < 0.005, `${t}: tay trượt`); assert.ok(Math.abs(p.toe[s]! - top.toe[s]!) < 0.01, `${t}: chân trượt`); }
+    assert.ok(p.hip > p.shoulder + 0.3, `${t}: hông phải cao hơn vai`); assert.ok(p.foot > -0.01 && p.foot < 0.02, `${t}: chân cách sàn ${p.foot}`); assert.ok(p.skull.y <= was.skull.y + 0.001 && p.skull.y > 0, `${t}: đầu`); was = p;
+  }
+});
+
+test('G7-2-03: các nhãn “thẳng” khác cũng đúng với khung xương', async () => {
+  const at = await body(); for (const [id, x] of [['l-sit-dip', 0], ['ring-triceps-extension', 0]] as const) for (const e of at(id, x).elbow) assert.ok(e > 165, `${id}: khuỷu ${e}`);
+  for (const x of [0, 0.5, 1]) { const p = at('ring-triceps-extension', x); for (const k of p.knee) assert.ok(k > 160, `Tricep: gối ${k}`); assert.ok(p.foot > -0.01, `Tricep: chân ${p.foot}`); }
 });

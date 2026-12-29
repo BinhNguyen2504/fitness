@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.0 |
-| Trạng thái | **Chờ review vòng 1** |
+| Phiên bản | v1.1, sửa theo [review vòng 1](../reviews/G7-2-v1.0-r1-5172643c9b22.md) |
+| Trạng thái | **Chờ review vòng 2** |
 | Ngày | 2026-12-29 |
 | Căn cứ | [D06B mục 2 và 3](../06-delivery-plan.md#2-các-phần), [D06A v1.5](../06-architecture.md), [D05 v1.4](../screens/README.md): [S03](../screens/S03-dang-tap.md), [S04](../screens/S04-huong-dan.md), [S05](../screens/S05-thu-vien.md) |
 | Mã | [app/](../../app/README.md), bản 0.2.0 |
@@ -21,18 +21,52 @@ Linux, Node 22.24, Chromium của Playwright, trên bản dựng thật qua HTTP
 
 | Việc | Lệnh trong `app/` | Kết quả |
 |---|---|---|
-| Quy tắc | `npm test` | 20/20, thêm 5 ca: kết quả của bài, tìm bài, tệp 3D còn giống bản thử |
+| Quy tắc | `npm test` | 22/22. Hai ca mới đo tư thế trên khung xương thật của mô hình |
 | Trộn dữ liệu, tệp sao lưu | `npm test` | 30/30 |
 | **17 ca nghiệm thu của phần 2** | `npm run test:e2e` | 17/17 |
 | Ca bổ sung của phần 2, tên bắt đầu bằng `Thêm P2` | Như trên | 18/18 |
+| Hồi quy của review vòng 1, tên bắt đầu bằng `G7-2` | Như trên | 10/10 |
 | Chạy lại phần 1: 36 ca nghiệm thu, 22 bổ sung, 34 hồi quy | Như trên | 92/92 |
 | Thư viện, kiểu dữ liệu, dựng | `npm run build`, `npm run build:thu` | Đạt |
 
-Lượt trọn bộ cuối: **127/127, hai lượt liên tiếp trên bản cuối**.
+Lượt trọn bộ cuối: **137/137 trên bản cuối**, một lượt. Mã v1.0 chạy lại trên máy này được 126/127: ca Weighted Pull-ups lúc cằm qua xà trôi sang giai đoạn sau trước khi chạm Tạm dừng, đã sửa cách đo.
 
 Phần lớn ca của phần 1 chạy khi tắt WebGL, nên cũng chứng minh cả buổi tập dùng được khi không có 3D. Ca có `gl3d` thì vẽ thật. Góc nhìn đọc từ vị trí vòng khoanh, màu đọc từ ảnh chụp, sản phẩm không có cửa riêng cho kiểm thử.
 
-### Lỗi tìm thấy khi tự rà, đã sửa
+### Sửa theo review vòng 1
+
+Ba phát hiện đều đúng, đã tái hiện trước khi sửa: 7 trong 8 ca viết trước hỏng trên mã v1.0, ca còn lại là đường Tiến hợp lệ. Góc khuỷu Pike đo lại đúng 107° và 52°.
+
+| Phát hiện | Nguyên nhân | Sửa |
+|---|---|---|
+| G7-2-01, P1 | Nút Tiến mở lại mục cũ chỉ cần còn buổi dở, và rời S03 thì hủy hiệp đang giữ | Mục hướng dẫn nhớ mã buổi. Từ S03, Tiến chỉ tới được hướng dẫn của đúng buổi, đúng bài đang mở, và không khi đang đếm hay đang giữ. Không hợp lệ thì trình duyệt được đưa về mục cũ, màn hình và đồng hồ không đổi |
+| G7-2-02, P2 | Tải lại ở S04 ghi S03 đè lên mục S04, trong khi bên dưới đã là S03 | S03 luôn nằm ngay trên S01. Tải lại ở màn hình sâu hơn thì lùi về đúng mục đó |
+| G7-2-03, P1 | Tư thế mốc đầu của Pike sai từ bản thử | Soạn lại ba mốc trên khung xương thật, dựng lại ảnh dự phòng cùng tư thế |
+
+Pike đo trên khung xương, từ đỉnh tới đáy. Đây là số đo của hình, không phải chỉ định góc tập:
+
+| | v1.0 | v1.1 |
+|---|---|---|
+| Khuỷu | 107° → 52° | 173° → 58°, gập dần đều |
+| Gối | 155° → 150° | 165° đến 176° |
+| Đầu ở đáy | Lún 9 mm dưới sàn, nằm giữa hai tay | Cách sàn 21 mm, đỉnh đầu ở trước đầu ngón tay |
+| Bàn tay, mũi chân | Ngón chân lún 30 mm ở đỉnh | Đứng yên trong 5 mm, chân không lún quá 3 mm |
+
+**Tìm thêm khi sửa, ngoài báo cáo:**
+
+- **Tricep extension** ghi “Người thẳng, tay thẳng” nhưng gối gập 138°. Đã lùi chân, nay gối từ 164°.
+- **Cửa sổ khác đổi bài lúc đang mở hướng dẫn:** nút Về hiệp cũng lấy nhầm số của bài mới. Nay về S03 đúng bài.
+- **Mục mở từ S02 trước khi tập** cũng cắt được hiệp đang giữ khi bấm Tiến. Cùng cách sửa.
+
+**Điểm nên cải thiện của Codex:**
+
+- **Khung L-Sit Dips:** đã nới, thấy trọn hai bàn chân ở đầu và đáy. Có ca đo khoảng trống hai mép.
+- **Ca 39 và 40 giây:** đồng hồ đứng yên trong lúc tìm và chạm Dừng. Ca Weighted Pull-ups lúc cằm qua xà cũng sửa cùng cách, vì đã hỏng một lần khi máy bận.
+- **Câu chữ:** bỏ “chịu lực lớn nhất” ở Tricep extension và “dễ gây kẹt khớp” ở Dang vai. Hai câu mới vẫn chưa được thẩm định.
+- **Chưa sửa, Claude đo thấy:** L-Sit Dips ở nhãn “Vai ngang khuỷu” thì khớp vai còn cao hơn khuỷu khoảng 20 cm, khuỷu 86°, tức là hình dừng sớm hơn lời. Hạ sâu thêm hay đổi nhãn là quyết định về độ sâu an toàn, nên Claude không tự chọn. Cần Codex hoặc người có chuyên môn.
+- **Chưa sửa:** bàn tay phải của Archer hụt khoảng 104 mm ở đỉnh. Cần quyết định tay trượt dọc xà hay xoay cổ tay, nên chờ cùng O-03. Thang xám giữ nguyên theo review.
+
+### Lỗi tìm thấy khi tự rà ở v1.0, đã sửa
 
 | Lỗi | Sửa | Ca |
 |---|---|---|
@@ -45,7 +79,9 @@ Phần lớn ca của phần 1 chạy khi tắt WebGL, nên cũng chứng minh c
 
 ### Phá thử
 
-Bỏ hoặc làm sai 33 chỗ mới trên bản sao. Lượt đầu sót ba chỗ: vòng lặp vẽ chạy ngầm, giới hạn phóng to, phím mũi tên làm cuộn trang. Đã siết ca, nay chỗ nào cũng có ca hỏng.
+**v1.1:** bỏ hoặc làm sai 14 chỗ vừa sửa, chỗ nào cũng có ca hỏng.
+
+**v1.0:** bỏ hoặc làm sai 33 chỗ mới trên bản sao. Lượt đầu sót ba chỗ: vòng lặp vẽ chạy ngầm, giới hạn phóng to, phím mũi tên làm cuộn trang. Đã siết ca, nay chỗ nào cũng có ca hỏng.
 
 ### Số đo
 
@@ -60,6 +96,12 @@ Các số này **không thay cho iPhone**. Chưa đo số hình mỗi giây và 
 
 ## 3. Hình
 
+Tư thế và khung nhìn mới ở v1.1. Hàng trên: Pike ở đỉnh, giữa, đáy, rồi L-Sit Dips ở đầu và đáy. Hàng dưới: Tricep extension ở đầu và đáy, Pike ở S03, Pike khi dùng ảnh dự phòng:
+
+![Tư thế v1.1](phan-2/tu-the-v1.1.webp)
+
+Ảnh chụp ở v1.0, hình Pike, L-Sit Dips và Tricep extension đã được thay bằng ảnh trên:
+
 ![Điện thoại 390×844](phan-2/dien-thoai.webp)
 
 Thang xám, 3D lỗi ở S03 và S04, máy 375×667, chữ 23 px, nằm ngang 844×390 và 667×375, máy tính 1440×900:
@@ -67,6 +109,11 @@ Thang xám, 3D lỗi ở S03 và S04, máy 375×667, chữ 23 px, nằm ngang 84
 ![Các trạng thái và cỡ khác](phan-2/khac.webp)
 
 ## 4. Khác đặc tả hoặc mockup
+
+**Mới ở v1.1:**
+
+- **Chuyển động khác bản thử G4** ở Pike Push-ups, chân của Tricep extension và khung nhìn ba bài. Phép thử vẫn so với tệp gốc và chỉ cho khác đúng những chỗ này. `spikes/` không đổi.
+- **Lùi khi đang giữ tư thế** vẫn là Ra ngoài theo QC-16: hiệp đang giữ không ghi. Đồng hồ nghỉ đã dừng từ lúc bắt đầu tính giây theo S03 nên không chạy tiếp. Lùi khi đang nghỉ hoặc đang đếm ngược thì mốc nghỉ còn nguyên.
 
 **Để lại cho phần sau:** S04 chưa có Sửa và Thêm hướng dẫn, S05 chưa có Thêm bài, S02 chưa có Sửa (phần 3, vì mở S06, S07). Chưa đọc bản sửa hướng dẫn, vì chưa có chỗ tạo ra nó (phần 3). Thẻ Lịch sử ở phần 4.
 
@@ -102,5 +149,6 @@ Chưa cần để duyệt phần 2. D06B mục 2 ghi “nhìn mô hình có dễ
 
 - **iPhone, Safari, PWA đã cài.** Cảm ứng thử bằng lệnh của Chromium, việc thu hồi bộ nhớ đồ họa là giả lập.
 - **Mã 3D không tải được ở lần mở đầu tiên trên Safari,** khi chưa kịp tải trước. Safari có thể nhớ lần tải hỏng, khi đó Thử lại không đủ, phải mở lại ứng dụng. Đã thử mất tệp mô hình, chưa thử được mất tệp mã trên Safari.
-- **Tính đúng của chuyển động và vùng cẩn thận.** Chuyển động chép nguyên từ bản thử, vẫn chờ người có chuyên môn (O-03).
+- **Tính đúng của chuyển động và vùng cẩn thận.** Pike và Tricep extension do Claude chỉnh theo hướng dẫn chữ, các bài khác chép từ bản thử. Tất cả vẫn chờ người có chuyên môn (O-03).
+- **Vuốt cạnh màn hình để Lùi, Tiến trên Safari.** Mới thử lệnh Lùi, Tiến của Chromium.
 - VoiceOver mới kiểm tra nhãn, chưa nghe thật.
