@@ -19,6 +19,10 @@ Yêu cầu của chủ dự án từ 2026-12-28:
 - Từ 2026-12-29, **agent review độc lập** thay Codex, yêu cầu sửa hoặc duyệt thay chủ dự án, kể cả từng phần G7. Agent làm không tự duyệt. Cách chạy ở [docs/COLLABORATION.md](docs/COLLABORATION.md#agent-review-độc-lập-từ-2026-12-29). Đọc quyết định mới nhất trong [nhật ký duyệt](docs/APPROVALS.md).
 - Claude chỉ chuyển cổng sau khi có bản duyệt đúng phiên bản và phạm vi. Khi agent review đã duyệt thay, không cần xin duyệt lại. Nếu còn vấn đề chỉ chủ dự án quyết định được, dừng riêng phần phụ thuộc và tiếp tục các việc độc lập được phép.
 
+## Codex tạm làm Developer
+
+Từ 2026-12-29, chủ dự án chuyển việc cho Codex làm tiếp thay phiên Claude. Bắt đầu từ [bản bàn giao](docs/HANDOFF.md#bàn-giao-cho-codex-tiếp-tục-triển-khai) và làm theo mục “Claude thực hiện” trong [quy trình](docs/COLLABORATION.md): `actor` là `CLAUDE` nghĩa là đến lượt Developer. Codex không tự review phần mình làm, mỗi lượt giao cho một agent mới theo [cách tách agent review](docs/REVIEW-AGENT.md).
+
 ## Review độc lập
 
 Khi nhận lượt review Fitness, bắt đầu với [independent-review](.agents/skills/independent-review/SKILL.md). Mở các SKILL.md tương ứng trong [danh mục kỹ năng](.agents/skills/README.md) theo phạm vi thay đổi. Đọc tệp trực tiếp nếu môi trường chưa tự nhận skill. Đối chiếu [lựa chọn công nghệ](docs/TECH-STACK.md) với trạng thái duyệt thực tế ở G6.

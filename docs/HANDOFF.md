@@ -2,6 +2,73 @@
 
 Cập nhật: 2026-12-29
 
+## Bàn giao cho Codex tiếp tục triển khai
+
+Cập nhật 2026-12-29, sau khi G7-3 được duyệt. Chủ dự án nhờ Codex tạm làm tiếp. Phiên Claude dừng ở đây, chưa bắt đầu G7-4. Mục này là trạng thái hiện hành, các mục bên dưới là lịch sử.
+
+### Tiến độ
+
+| Cổng | Nội dung | Trạng thái |
+|---|---|---|
+| G1 đến G6 | Nhu cầu, thiết kế, đặc tả, kiến trúc | Đã duyệt |
+| G7-1 v1.2 | Tập trọn một buổi, 36 ca | Đã duyệt |
+| G7-2 v1.3 | Hướng dẫn và 3D sáu bài, 17 ca | Đã duyệt |
+| G7-3 v1.1 | Soạn buổi, đổi bài, 38 ca | Đã duyệt |
+| **G7-4** | **Lịch sử và tiến bộ, 19 ca** | **Việc tiếp theo, chưa có mã, không vướng gì** |
+| G7-5 | Đăng nhập, đồng bộ, sao lưu, 34 ca | Chưa làm. Có sẵn quy tắc trộn, SQL và project Supabase |
+| G7-6 | 3D cho bốn bài còn lại của Upper 1 | Chưa làm, chờ O-01, O-02 |
+| G7-7 | Bản thật trên Vercel, thử iPhone | Chưa làm. Mới có bản chạy thử |
+| G8 | Nghiệm thu bản đầu | Chưa làm |
+
+Làm lần lượt, phần trước được duyệt mới sang phần sau. Danh sách ca ở [D06B mục 3](06-delivery-plan.md#3-ca-nghiệm-thu-theo-phần).
+
+### Bắt đầu G7-4
+
+1. Đọc [AGENTS.md](../AGENTS.md), [quy trình](COLLABORATION.md), [D06B](06-delivery-plan.md), [D05](screens/README.md) với [S08](screens/S08-ket-thuc.md), [S09](screens/S09-lich-su.md), [S10](screens/S10-buoi-da-tap.md), [mô tả mã](../app/README.md).
+2. Chạy `python3 docs/tools/workflow.py status`. Phải thấy `actor` là `CLAUDE` (vai Developer) và `next_gate` là `G7-4`.
+3. Phạm vi: S09, S10, H05, phần tiến bộ của S08. Nghiệm thu trọn S07-9, chạy lại các ca lịch sử nêu dưới bảng ở D06B mục 3. Viết ca vào `app/test/phan-4.mjs`, kết quả vào `docs/qa/phan-4.md`.
+4. Commit nội dung, rồi `python3 docs/tools/workflow.py submit G7-4 v1.0`, commit bàn giao, push cả hai lên `main`.
+5. Tách agent review theo [REVIEW-AGENT.md](REVIEW-AGENT.md).
+
+**Không sửa `docs/APPROVALS.md` hay `docs/reviews/` giữa hai lượt.** Lệnh `submit` sẽ từ chối. Có quyết định mới của chủ dự án thì ghi vào HANDOFF.
+
+### Lỗi đã biết, chưa sửa
+
+| Mã | Mức | Lỗi | Hạn |
+|---|---|---|---|
+| [G7-3-05](reviews/G7-3-v1.1-r2-84af4ac5aff2.md) | P2 | Khi tập, chuyển ba bài liền nhau sang nhóm khác thì bài giữa quay về nhóm cũ. Lưu vào plan thì nhóm bị cắt đôi. Ở `settled` trong `app/src/today.ts` | G7-5, và trước lần tập thật đầu tiên. Nên sửa luôn ở G7-4 |
+| [G7-2-08](reviews/G7-2-v1.3-r1-0c98c81bd58b.md) | P2 | Archer Pull-ups: cổ tay phải bẻ 129° ở đỉnh | G7-6, và trước lần tập thật đầu tiên |
+| [G7-2-09](reviews/G7-2-v1.3-r1-0c98c81bd58b.md) | P2 | Archer và Weighted Pull-ups: xà xuyên qua mặt khi đầu qua xà | Như trên |
+| Tải trước | P3 | Hết chỗ lưu thì tải lặp khoảng 1 MB mỗi phút | G7-7 |
+| S06, S08 | P3 | Ba điểm trong [báo cáo G7-3 v1.1](reviews/G7-3-v1.1-r2-84af4ac5aff2.md) | Tùy phiên triển khai |
+
+### Chờ chủ dự án
+
+| Việc | Chặn gì |
+|---|---|
+| Tắt đăng ký mới và tạo một tài khoản đăng nhập trên Supabase | Bước nối thật của G7-5. Mã và thử với Postgres trên máy làm trước được |
+| O-01: hình giải phẫu nhìn hằng ngày có dễ chịu không | G7-6 |
+| O-02: tư thế xoay vai, đẩy vai, dụng cụ Skin The Cat | G7-6 |
+| R4, R5 trên iPhone theo [QA phần 1 mục 5.2](qa/phan-1.md): âm báo cùng nhạc, giữ sáng màn hình | Lần tập thật đầu tiên, muộn nhất G7-7 |
+| O-03: người có chuyên môn xem nội dung kỹ thuật và hình 3D | Bỏ dòng “chưa được thẩm định”. Kèm câu hỏi độ rộng tay của Archer |
+| Cho phép phát hành bản thật | G7-7 |
+| Chọn kỹ năng ngoài ở [bản đề xuất](SKILL-PROPOSALS.md) | Không chặn gì |
+
+Ngoài ra luôn phải hỏi trước khi phát sinh chi phí, tạo tài khoản, cấp khóa, thao tác có thể mất dữ liệu, hoặc đổi điều đã chốt ở G1.
+
+### Môi trường và kiểm thử
+
+- Trong `app/`: `npm ci` với Node từ 22.18, `npm test` (44 ca quy tắc, 30 ca trộn), `JOBS=4 node test/e2e.mjs` (204 ca, khoảng 5 phút, thêm chữ để lọc), `npm run build`, `npm run build:thu`.
+- Bộ trình duyệt cần Playwright và Chromium. Không cài trong dự án thì đặt `PLAYWRIGHT` là đường dẫn gói. Không chạy hai lần dựng Vite cùng lúc trong một thư mục.
+- Ở gốc repo: `python3 docs/tools/check_trace.py`, `python3 docs/tools/test_workflow.py`.
+- `rig.js`, `merge.js`, `check.js` là bản chép đã duyệt từ `spikes/`, không sửa riêng.
+
+### Bản chạy thử và database
+
+- **Vercel:** gói Hobby, Root Directory `app`, dựng `build:thu` theo [vercel.json](../app/vercel.json). Mỗi lần push lên `main` đều tự deploy, nên chỉ push mã đã qua kiểm thử. Bản này có Upper 1 mẫu, dữ liệu chỉ nằm trên máy. Chủ dự án giữ địa chỉ, không ghi vào repo.
+- **Supabase:** project `fitness`, gói Free, Singapore, đã chạy [schema.sql](../app/supabase/schema.sql). Tệp này **phải được review trong G7-5**. Chưa có dữ liệu, tài khoản hay kho ảnh. Ứng dụng chưa gọi tới.
+- Chỉ dùng gói miễn phí. Không ghi khóa, địa chỉ riêng hay dữ liệu cá nhân vào repo. Không động tới project khác của chủ dự án trên hai dịch vụ này.
+
 ## Trạng thái
 
 - **Đã duyệt:** G1, [D01 v1.2](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), ngày 2026-12-28.
@@ -22,7 +89,7 @@ Cập nhật: 2026-12-29
 
 ## Điều phối hiện tại
 
-Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các lựa chọn công nghệ tại D06A v1.5 đã được duyệt theo [nhật ký](APPROVALS.md). Lịch thử dừng trước 17:00 ngày 29/12/2026 giờ Việt Nam theo [quy trình](COLLABORATION.md). Khi tổng kết, đối chiếu các lượt bàn giao, thời gian chờ, lỗi tái mở và kết quả kiểm thử với lịch sử hai dịch vụ. Commit trên main không chứng minh tác vụ theo lịch đã chạy.
+Agent review dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các lựa chọn công nghệ tại D06A v1.5 đã được duyệt theo [nhật ký](APPROVALS.md). Hai lịch tự động đã dừng, việc chạy trong phiên do chủ dự án mở.
 
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
@@ -766,9 +833,7 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude sửa G7-2-04 theo [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md), đồng bộ hướng dẫn và pha 3D.
-2. Chạy lại nghiệm thu và hồi quy cả ba lỗi cũ, bàn giao G7-2 vòng 3.
-3. Theo dõi R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md). Chưa cần địa chỉ thử. Xin phép riêng trước khi đưa bản thử lên web, tạo tài khoản, cấp khóa hay phát sinh phí.
+Xem [bàn giao cho Codex](#bàn-giao-cho-codex-tiếp-tục-triển-khai) ở đầu tệp.
 
 ## Cách mở và kiểm tra
 

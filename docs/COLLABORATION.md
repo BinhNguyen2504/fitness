@@ -10,6 +10,15 @@ Theo [quyết định của chủ dự án](APPROVALS.md#agent-review-thay-codex
 - **Giới hạn cần nhớ:** agent review và agent làm có thể dùng cùng một mô hình, nên dễ sót cùng một kiểu lỗi hơn so với hai bên khác nhau. Báo cáo phải dựa vào bằng chứng tự chạy. Kết quả trên iPhone thật và thẩm định chuyên môn vẫn chờ người thật.
 - **Dừng chờ chủ dự án** khi gặp ngoại lệ ở nhật ký duyệt, hoặc sau vòng 3 vẫn còn lỗi chặn.
 
+## Codex tạm làm Developer, từ 2026-12-29
+
+Theo lời chủ dự án: “khi done G7-3 thì sync lại toàn bộ trạng thái và tiến độ để tôi có thể forward cho codex tạm thời handle tiếp”.
+
+- **Đổi vai, không đổi quy trình.** Ở mục “Claude thực hiện” và trong `workflow.py`, chữ `CLAUDE` là vai Developer. Hiện Codex giữ vai này.
+- **Review vẫn do agent độc lập,** quyền duyệt không đổi. Các bước cho cả hai công cụ ở [REVIEW-AGENT.md](REVIEW-AGENT.md).
+- **Mỗi lúc chỉ một bên làm Developer.** Phiên Claude dừng sau G7-3 và chỉ làm tiếp khi chủ dự án yêu cầu. Bên nhận lại đọc HANDOFF và lượt mới nhất trước.
+- **Phiên do chủ dự án mở** không phụ thuộc hạn `check-trial`.
+
 ## Quy trình chung
 
 [WORKFLOW.json](WORKFLOW.json) cho biết ai cần làm tiếp. [APPROVALS.md](APPROVALS.md) lưu quyền duyệt và các bản đã duyệt. Mỗi bên kiểm tra theo lịch riêng. Một commit lẻ chưa có tín hiệu bàn giao không phải yêu cầu duyệt. Mọi lần gửi đều dùng một lần push thường, không force, không tạo PR.

@@ -24,6 +24,8 @@ Tệp điều phối:
 - [CR-02 v1.3, thử âm báo và giữ sáng trên iPhone trước khi tập thật, muộn nhất trong G7-7](changes/CR-02-thu-iphone-that.md)
 - [Bộ kỹ năng review Fitness](../.agents/skills/README.md)
 
+- [Cách tách agent review độc lập](REVIEW-AGENT.md), cho Claude và Codex
+- [Đề xuất kỹ năng ngoài](SKILL-PROPOSALS.md), chờ chủ dự án chọn, chưa cài
 - [Quy trình bàn giao và review](COLLABORATION.md), [trạng thái](WORKFLOW.json), [checklist review](REVIEW-CHECKLIST.md)
 - [Nhật ký duyệt](APPROVALS.md)
 - [Bàn giao giữa các phiên](HANDOFF.md)
