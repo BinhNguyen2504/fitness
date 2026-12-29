@@ -5,6 +5,19 @@ export type Load = 'không' | 'mỗi tay' | 'đeo' | 'dây';
 /** Tính theo, tập từng bên, tạ hoặc dây. Cố định theo mã bài. */
 export type Calc = ['rep' | 'giây', boolean, Load];
 
+/** Hướng dẫn chữ. Bài tự thêm có thể thiếu bất kỳ phần nào, phần trống thì ẩn. */
+export interface Guide {
+  /** Lỗi và cách sửa. */
+  errors: [string, string][];
+  /** Vùng cần cẩn thận, và lý do. */
+  care: string;
+  why: string;
+  prime: string;
+  assist: string;
+  setup: string;
+  motion: string;
+  feel: string;
+}
 export interface Exercise {
   id: string;
   name: string;
@@ -17,7 +30,10 @@ export interface Exercise {
   pic?: string;
   /** Ảnh tĩnh cùng tư thế với 3D. */
   still?: string;
+  /** Mã chuyển động 3D trong three/moves.js. */
+  move?: string;
   cue: string[];
+  guide?: Guide;
   own?: boolean;
 }
 

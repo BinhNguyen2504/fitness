@@ -11,5 +11,27 @@
   "group": "Vai",
   "gear": "Tạ đơn",
   "pic": "t-vai-truoc",
-  "draft": true
+  "cue": [
+    "Nâng tới ngang vai",
+    "Không ngả người ra sau"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Lắc người lấy đà",
+        "Giảm tạ, siết bụng"
+      ],
+      [
+        "Nâng cao kèm rụt vai",
+        "Dừng ở ngang vai, giữ vai xa tai"
+      ]
+    ],
+    "care": "Vai",
+    "why": "Vung tạ hoặc rụt vai khi nâng dễ làm vai quá tải.",
+    "prime": "Vai trước",
+    "assist": "Ngực trên, vai giữa",
+    "setup": "Đứng thẳng, hai tay cầm tạ trước đùi, khuỷu hơi chùng.",
+    "motion": "Nâng tạ ra trước tới ngang vai, thở ra. Hạ chậm, hít vào.",
+    "feel": "Mặt trước vai làm việc."
+  }
 }

@@ -11,5 +11,27 @@
   "group": "Bụng",
   "gear": "Xà kép",
   "pic": "t-bung",
-  "draft": true
+  "cue": [
+    "Ép vai xuống, khóa khuỷu",
+    "Hạ chân chậm"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Đung đưa lấy đà",
+        "Dừng ở đáy, nâng bằng bụng"
+      ],
+      [
+        "Rụt vai gần tai",
+        "Đẩy tay xuống xà, giữ cổ dài"
+      ]
+    ],
+    "care": "Vai, lưng dưới",
+    "why": "Vai đỡ cả người, lưng dưới dễ ưỡn khi thả rơi chân.",
+    "prime": "Bụng",
+    "assist": "Gập hông, đùi trước",
+    "setup": "Chống thẳng tay trên xà kép, hai chân buông thẳng.",
+    "motion": "Nâng hai chân ra trước tới ngang hông, thở ra. Hạ chậm, hít vào. Co gối nếu quá nặng.",
+    "feel": "Bụng siết khi chân lên cao."
+  }
 }

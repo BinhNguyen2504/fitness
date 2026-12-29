@@ -22,15 +22,15 @@ const precache = (): Plugin => {
   };
 };
 
-/** Chỉ cho gọi tới chính trang (D06A mục 7). Phần 5 thêm địa chỉ Supabase. Không đặt khi chạy dev vì Vite cần mã nội tuyến. */
+/** Chỉ cho gọi tới chính trang (D06A mục 7). 'wasm-unsafe-eval' chỉ mở đường cho bộ giải nén mô hình (WebAssembly), không cho chạy mã dạng chữ. Phần 5 thêm địa chỉ Supabase. Không đặt khi chạy dev vì Vite cần mã nội tuyến. */
 const csp = (): Plugin => ({
   name: 'tap-csp', apply: 'build',
-  transformIndexHtml: () => [{ tag: 'meta', injectTo: 'head-prepend', attrs: { 'http-equiv': 'Content-Security-Policy', content: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'" } }],
+  transformIndexHtml: () => [{ tag: 'meta', injectTo: 'head-prepend', attrs: { 'http-equiv': 'Content-Security-Policy', content: "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'" } }],
 });
 
 export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [react(), precache(), csp()],
   define: { __VERSION__: JSON.stringify(version) },
-  build: { target: 'safari16.4', assetsInlineLimit: 0, outDir: mode === 'thu' ? 'dist-thu' : 'dist' },
+  build: { target: 'safari16.4', assetsInlineLimit: 0, chunkSizeWarningLimit: 750, outDir: mode === 'thu' ? 'dist-thu' : 'dist' },
 }));

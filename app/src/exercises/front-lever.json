@@ -11,5 +11,27 @@
   "group": "Lưng",
   "gear": "Xà đơn",
   "pic": "t-skin-the-cat",
-  "draft": true
+  "cue": [
+    "Tay thẳng, ép vai xuống",
+    "Hông ngang vai, gối co"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Gập khuỷu",
+        "Duỗi thẳng tay, co gối sát hơn"
+      ],
+      [
+        "Hông tụt xuống",
+        "Siết bụng, giảm số giây hoặc dùng dây"
+      ]
+    ],
+    "care": "Vai, khuỷu",
+    "why": "Tay thẳng chịu cả thân người nên khuỷu và vai chịu tải lớn.",
+    "prime": "Xô",
+    "assist": "Vai sau, giữa lưng, bụng",
+    "setup": "Nắm xà rộng bằng vai, tay thẳng, co gối sát ngực.",
+    "motion": "Ép tay xuống, đưa thân lên nằm ngang, mặt hướng lên, gối co. Giữ và thở ngắn đều. Hạ chậm.",
+    "feel": "Xô và bụng gồng cứng, khuỷu không đau."
+  }
 }

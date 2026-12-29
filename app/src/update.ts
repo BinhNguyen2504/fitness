@@ -18,7 +18,7 @@ export async function begin(ready: (r: boolean) => void, free: () => void) {
   try {
     reg = await sw.register('./sw.js', { updateViaCache: 'none' });
     const follow = (w: ServiceWorker | null) => w?.addEventListener('statechange', () => { if (w.state === 'activated') void tell(); if (w.state === 'installed') idle(); });
-    follow(reg.installing); reg.addEventListener('updatefound', () => follow(reg!.installing));
+    follow(reg.installing); follow(reg.waiting); reg.addEventListener('updatefound', () => follow(reg!.installing));
     sw.controller?.postMessage('clean'); // trang này chạy bằng bản đang điều khiển, tệp của bản cũ không ai dùng nữa
     void tell(); idle(); addEventListener('online', () => void tell());
   } catch { told(false); }

@@ -11,5 +11,27 @@
   "group": "Ngực",
   "gear": "Tạ đơn",
   "pic": "t-nguc",
-  "draft": true
+  "cue": [
+    "Ép hai bả vai vào ghế",
+    "Khuỷu chếch, không bè ngang"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Khuỷu bè ngang vai",
+        "Đưa khuỷu về gần thân hơn"
+      ],
+      [
+        "Nhấc mông khỏi ghế",
+        "Đặt chắc hai chân, giảm tạ"
+      ]
+    ],
+    "care": "Vai",
+    "why": "Hạ quá sâu khi khuỷu bè ngang kéo căng mặt trước vai.",
+    "prime": "Ngực",
+    "assist": "Vai trước, tay sau",
+    "setup": "Nằm ngửa trên ghế, hai chân chạm sàn, tạ ngang ngực. Đưa tạ lên và đặt xuống có kiểm soát.",
+    "motion": "Đẩy tạ lên thẳng tay, thở ra. Hạ chậm tới khi tạ ngang ngực, hít vào.",
+    "feel": "Ngực làm việc nhiều hơn vai."
+  }
 }

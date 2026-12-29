@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Mã | D-DATA-01 |
-| Phiên bản | v0.3 |
+| Phiên bản | v0.4 |
 | Trạng thái | **Nháp** |
 | Ngày kiểm tra | 2026-12-28 |
 | Liên quan | [D01](../01-product.md), [Thử nghiệm 3D](../../spikes/3d-weighted-pull-up/README.md), [Bàn giao](../HANDOFF.md) |
@@ -82,6 +82,24 @@ Viết bằng lời riêng. Cột nguồn: **GC** là ghi chú của chủ dự 
 | 9 | Tay sau, ngực, vai trước, bụng | Không hạ quá sâu. Vai xa tai, giữ chân chữ L | Phía trước vai | MA, AI |
 | 10 | Cẳng tay, vùng quanh vai | Thở đều. Bước xuống, không nhảy buông | Vai | AI |
 
+### 13 bài còn lại của Upper 2 và Upper 3
+
+Soạn ở G7-2, nằm trong [app/src/exercises](../../app/src/exercises/). Nguồn: **AI**, chưa đối chiếu MoveAtlas vì bản lưu không có trong repository. Trong ứng dụng, mọi bài đều ghi “Nội dung chưa được người có chuyên môn thẩm định.”
+
+| Bài | Cơ chính | Vùng cần cẩn thận | Cần xem kỹ |
+|---|---|---|---|
+| Tuck Front Lever Hold | Xô | Vai, khuỷu | |
+| Tuck Back Lever Hold | Xô | Vai, khuỷu | Cơ chính, cách vào và ra tư thế |
+| Tuck Planche Hold | Vai trước | Cổ tay, khuỷu, vai | Tải lên khuỷu và cổ tay |
+| Pseudo push up | Vai trước | Cổ tay, vai | Góc đặt tay |
+| Pull up normal | Xô | Vai, khuỷu | |
+| Push up normal | Ngực | Vai, cổ tay | |
+| Bench press | Ngực | Vai | |
+| Ring Dips, Weighted Dips | Ngực | Vai, khuỷu | Độ sâu |
+| Frontal raise | Vai trước | Vai | |
+| Dip Bar Leg Raises, Hanging L-sit Flutter Kicks | Bụng | Vai, lưng dưới | |
+| Ring Ab Rollout | Bụng | Lưng dưới, vai | Tầm lăn |
+
 ## 5. Phương án 3D
 
 | | A. Tự dựng bằng mã | B. Mô hình giải phẫu gốc Z-Anatomy, tự làm chuyển động | C. Liên kết sang MoveAtlas |
@@ -107,3 +125,4 @@ Viết bằng lời riêng. Cột nguồn: **GC** là ghi chú của chủ dự 
 | v0.1 | 2026-12-28 | Bản đầu |
 | v0.2 | 2026-12-28 | Lưu toàn bộ dữ liệu MoveAtlas. Thêm phân loại cho Upper 2 và Upper 3. Cập nhật phương án B |
 | v0.3 | 2026-12-28 | Chuyển mô hình cơ thể sang GLB. Thêm cơ chế quay lại trang gốc khi cần |
+| v0.4 | 2026-12-29 | Thêm danh sách hướng dẫn của 13 bài Upper 2 và Upper 3 |

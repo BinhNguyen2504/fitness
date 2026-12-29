@@ -11,7 +11,7 @@ export function PlanView({ s, id, desk }: { s: A.State; id: string; desk: boolea
     {p.items.length ? <p className="q">{p.items.length} bài, {p.items.reduce((n, i) => n + i.sets, 0)} hiệp</p> : <p>Buổi này chưa có bài.</p>}
     {p.items.map((i, n) => { const e = A.look(i.ex); return <div key={i.id}>
       {i.sec !== p.items[n - 1]?.sec ? <h2 className="grp">{i.sec}</h2> : null}
-      <div className="exr"><Thumb ex={i.ex} /><span className="tx"><b>{e?.name ?? 'Bài chưa tải về máy'}</b>{e ? <span className="q">{spec(e.calc, i)}</span> : null}</span></div>
+      {e ? <button className="exr" onClick={() => A.openGuide(i.ex)}><Thumb ex={i.ex} /><span className="tx"><b>{e.name}</b><span className="q">{spec(e.calc, i)}</span></span></button> : <div className="exr"><Thumb ex={i.ex} /><b>Bài chưa tải về máy</b></div>}
     </div>; })}
     {p.items.length ? <div className="dock">{desk ? <p className="q">Mở ứng dụng trên iPhone để tập buổi này.</p> : <button className="go" onClick={() => A.start(id)}>Bắt đầu tập</button>}</div> : null}
   </main>;

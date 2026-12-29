@@ -11,5 +11,27 @@
   "group": "Bụng",
   "gear": "Xà đơn",
   "pic": "t-bung",
-  "draft": true
+  "cue": [
+    "Siết bụng, chân thẳng",
+    "Đá nhỏ, không đung đưa"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Đung đưa cả người",
+        "Đá nhỏ và chậm lại"
+      ],
+      [
+        "Chân tụt thấp dần",
+        "Co gối nhẹ hoặc giảm số giây"
+      ]
+    ],
+    "care": "Vai, lưng dưới",
+    "why": "Chân dài kéo hông xuống, lưng dưới dễ ưỡn khi bụng mỏi.",
+    "prime": "Bụng",
+    "assist": "Gập hông, đùi trước, cẳng tay",
+    "setup": "Treo người trên xà, ép vai xuống, nâng hai chân thẳng ngang hông.",
+    "motion": "Giữ thân yên, đá hai chân lên xuống luân phiên với biên độ nhỏ. Thở đều, không nín thở.",
+    "feel": "Bụng dưới và mặt trước hông nóng dần."
+  }
 }

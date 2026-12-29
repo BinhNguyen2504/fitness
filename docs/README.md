@@ -10,11 +10,12 @@ Căn cứ phát triển là phiên bản **đã duyệt có hiệu lực**. Bả
 | D04 | [Prototype](04-prototype.md) | G4 | Không có | [v1.3, Codex duyệt thay](reviews/G4-v1.3-r2-2e6f281f252a.md) | [prototype/](../prototype/) |
 | D05 | [Đặc tả màn hình](screens/README.md), [truy vết](05-traceability.md) | G5 | Không có | [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) | [Bổ sung v1.1](../design/g5/v1.1/) |
 | D06 | [Kiến trúc](06-architecture.md), [kế hoạch](06-delivery-plan.md) | G6 | Không có | [v1.5, Codex duyệt thay](reviews/G6-v1.5-r2-2f50988ef8bf.md) | [Thử đồng bộ](../spikes/offline-sync/README.md) |
-| D-DATA-01 | [Nguồn dữ liệu và 3D cho Upper 1](data/exercise-sources.md) | Theo mục 5 | v0.3, Nháp | Chưa có | [Thử nghiệm 3D](../spikes/3d-weighted-pull-up/README.md), [bản lưu MoveAtlas](../spikes/moveatlas-snapshot/README.md) |
+| D-DATA-01 | [Nguồn dữ liệu và 3D cho Upper 1](data/exercise-sources.md) | Theo mục 5 | v0.4, Nháp | Chưa có | [Thử nghiệm 3D](../spikes/3d-weighted-pull-up/README.md), [bản lưu MoveAtlas](../spikes/moveatlas-snapshot/README.md) |
 
 Báo cáo QA theo phần:
 
 - [Phần 1, G7-1 v1.2](qa/phan-1.md), [đã duyệt thay vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md), [vòng 2](reviews/G7-1-v1.1-r2-df0c2c605557.md), [vòng 1](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md). Mã ở [app/](../app/README.md)
+- [Phần 2, G7-2 v1.0](qa/phan-2.md), chờ review vòng 1
 
 Tệp điều phối:
 

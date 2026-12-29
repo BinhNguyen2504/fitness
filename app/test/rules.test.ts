@@ -1,5 +1,6 @@
 // Quy tắc của buổi tập. Số mong đợi viết tay theo D05, không gọi lại hàm của sản phẩm để tính.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import * as R from '../src/rules.ts';
 import * as F from '../src/fmt.ts';
@@ -121,4 +122,41 @@ test('QC-03, QC-04: cách viết', () => {
   assert.equal(F.spec(['rep', false, 'mỗi tay'], I('a', 'x', 1, 12, 15, { kg: 3 })), '1 hiệp, 12–15 rep, 3 kg mỗi tay'); assert.equal(F.spec(['rep', true, 'dây'], I('a', 'x', 3, 3, 5, { band: 12.5 })), '3 hiệp, 3–5 rep mỗi bên, dây 12,5 kg');
   assert.equal(F.spec(['giây', false, 'không'], I('a', 'x', 2, 30, 30)), '2 hiệp, 30 giây'); assert.equal(F.result(['giây', true, 'không'], { r: 18, l: 20, kg: 0, band: 0 }), 'Trái 20, phải 18 giây');
   assert.equal(F.date('2026-12-23', '2026-12-28'), '23/12'); assert.equal(F.date('2026-12-28', '2026-12-28'), 'hôm nay'); assert.equal(F.date('2026-12-28', '2027-01-02'), '28/12/2026'); assert.equal(F.clock(65), '1:05'); assert.equal(R.dayOf(new Date(2026, 11, 28, 23, 59).getTime()), '2026-12-28');
+});
+
+test('S04: kết quả của một bài. Gộp mọi mục, không lẫn bài khác, bỏ hiệp đã xóa', () => {
+  const H = [
+    past('b', 'u1', [['wpu', [set(0, 7, { kg: 8, at: 30 })]], ['apu', [set(0, 40, { l: 40 })]], ['wpu', [set(0, 11, { kg: 3, at: 31 }), set(1, 5, { kg: 12, at: 32 }), set(2, 50, { kg: 50, x: 1 })]]]),
+    past('a', 'u2', [['lsit', [set(0, 6)]]]),
+  ];
+  const t = R.timesOf(H, 'wpu'), b = R.bestOf(t);
+  assert.deepEqual(t.map((x) => [x.id, x.sets.map((d) => d.r)]), [['b', [7, 11, 5]]]); assert.deepEqual([b.most!.r, b.most!.kg, b.heavy!.r, b.heavy!.kg], [11, 3, 5, 12]);
+  assert.deepEqual(R.timesOf(H, 'hang'), []); assert.deepEqual(R.bestOf([]), { most: null, heavy: null });
+});
+
+test('S04: bằng nhau thì lấy hiệp nặng hơn, rồi gần hơn. Dây càng nhẹ càng nặng. Bài đổi bên so tổng hai bên', () => {
+  const best = (ex: string, ...l: SetLog[]) => R.bestOf(R.timesOf([past('a', 'u', [[ex, l]])], ex));
+  assert.equal(best('wpu', set(0, 7, { kg: 3, at: 9 }), set(1, 7, { kg: 8, at: 1 })).most!.kg, 8);
+  assert.equal(best('wpu', set(0, 7, { kg: 8, at: 1 }), set(1, 7, { kg: 8, at: 9 })).most!.at, 9);
+  assert.equal(best('wpu', set(0, 4, { kg: 12, at: 9 }), set(1, 5, { kg: 12, at: 1 })).heavy!.r, 5);
+  assert.equal(best('wpu', set(0, 9)).heavy, null); // chưa từng đeo tạ
+  const band = best('lsit', set(0, 6, { band: 30, at: 9 }), set(1, 6, { band: 10, at: 1 })); assert.equal(band.most!.band, 10); assert.equal(band.heavy, null);
+  assert.deepEqual([best('apu', set(0, 6, { l: 1 }), set(1, 4, { l: 5 })).most!].map((d) => [d.l, d.r]), [[5, 4]]);
+});
+
+test('S04: hiệp khác mức thì luôn nói rõ mức', () => {
+  assert.equal(F.exact(LIB.wpu!, { r: 9, kg: 0, band: 0 }), '9 rep, không tạ'); assert.equal(F.exact(LIB.wpu!, { r: 7, kg: 8, band: 0 }), '7 rep, 8 kg');
+  assert.equal(F.exact(LIB.lsit!, { r: 4, kg: 0, band: 0 }), '4 rep, không dây'); assert.equal(F.exact(LIB.apu!, { r: 4, l: 5, kg: 0, band: 10 }), 'Trái 5, phải 4, dây 10 kg');
+});
+
+test('S05: tìm không phân biệt hoa thường, dấu, gạch nối', () => {
+  for (const [q, n] of [['day vai', 'Đẩy vai'], ['ĐẨY', 'Đẩy vai'], ['pull up', 'Weighted Pull-ups'], ['pull-up', 'Pull up normal'], ['pullup', 'Archer Pull-ups'], ['  l sit ', 'L-Sit Dips'], ['', 'Bench press'], ['Đẩy vai'.normalize('NFD'), 'Đẩy vai']] as const) assert.ok(R.finds(n, q), `${q} → ${n}`);
+  for (const [q, n] of [['dips', 'Dip Bar Leg Raises'], ['day vai', 'Xoay vai'], ['pull up', 'Push up normal']] as const) assert.ok(!R.finds(n, q), `${q} → ${n}`);
+});
+
+test('3D: tệp chép từ spikes/3d-body còn nguyên, chỉ khác khung nhìn của Weighted Pull-ups', async () => {
+  const at = (p: string) => new URL(p, import.meta.url), same = (a: string, b: string) => assert.ok(fs.readFileSync(at(a)).equals(fs.readFileSync(at(b))), a);
+  same('../src/three/rig.js', '../../spikes/3d-body/src/rig.js'); same('../src/assets/body-lite.glb', '../../spikes/3d-body/body-lite.glb');
+  const mine = (await import('../src/three/moves.js')).MOVES, old = (await import(at('../../spikes/3d-body/src/moves.js').href)).MOVES as typeof mine;
+  old['weighted-pull-up']!.view.y = 1.84; assert.deepEqual(mine, old);
 });

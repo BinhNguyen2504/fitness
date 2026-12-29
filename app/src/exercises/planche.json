@@ -11,5 +11,27 @@
   "group": "Vai",
   "gear": "Xà kép",
   "pic": "t-vai-truoc",
-  "draft": true
+  "cue": [
+    "Tay thẳng, vai đưa ra trước",
+    "Đẩy lưng trên lên cao"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Gập khuỷu",
+        "Duỗi thẳng tay, giảm số giây hoặc dùng dây"
+      ],
+      [
+        "Hông tụt xuống",
+        "Co gối sát ngực, ngả vai ra trước thêm"
+      ]
+    ],
+    "care": "Cổ tay, khuỷu, vai",
+    "why": "Vai ở trước bàn tay nên cổ tay, khuỷu và vai chịu tải lớn.",
+    "prime": "Vai trước",
+    "assist": "Ngực, tay sau, bụng",
+    "setup": "Chống thẳng tay trên xà kép, co hai gối sát ngực.",
+    "motion": "Ngả vai ra trước tới khi thân nằm ngang, gối vẫn co. Giữ và thở ngắn đều. Hạ chân chậm.",
+    "feel": "Vai trước và bụng gồng mạnh, khuỷu không đau."
+  }
 }

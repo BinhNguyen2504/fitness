@@ -9,6 +9,7 @@ self.addEventListener('message', (e) => {
   if (e.data === 'swap') e.waitUntil(self.clients.matchAll({ type: 'window' }).then((l) => { if (l.length < 2) return self.skipWaiting(); })); // cửa sổ khác có thể đang tập
   if (e.data === 'clean') e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith('tap-') && k !== NAME && !self.registration.waiting && !self.registration.installing).map((k) => caches.delete(k)))));
   if (e.data === 'check') e.waitUntil((async () => {
+    await self.clients.claim(); // trang mở đúng lúc bộ này vừa được kích hoạt có thể bị sót, khi đó mất mạng là không lấy được 3D và ảnh
     const c = await caches.open(NAME); let m = await missing(c);
     if (m.length) { await c.addAll(m).catch(() => {}); m = await missing(c); }
     e.ports[0].postMessage(!m.length);

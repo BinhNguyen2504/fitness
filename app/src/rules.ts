@@ -53,6 +53,27 @@ export function draftFor(past: Past[], s: Session, i: Item): Draft {
   return i.calc[1] ? { ...d, l: p?.l ?? d.r } : d;
 }
 
+// ---------- kết quả của một bài (S04)
+/** Một lần tập: mọi hiệp của bài trong một buổi, nối các mục theo QC-05. */
+export interface Time { id: string; day: string; calc: Calc; sets: SetLog[] }
+export function timesOf(past: Past[], ex: string): Time[] {
+  return past.flatMap(({ id, s }) => { const l = (shown(s) as Item[]).filter((i) => i.ex === ex).sort(byPlace), sets = l.flatMap(doneOf); return sets.length ? [{ id, day: s.day, calc: l[0]!.calc, sets }] : []; });
+}
+const count = (d: SetLog) => d.r + (d.l ?? 0);
+/** Dây đỡ bớt người, nên dây càng nặng thì hiệp càng nhẹ. */
+const hard = (d: SetLog) => d.kg - d.band;
+const top = (l: SetLog[], ...by: ((d: SetLog) => number)[]) => [...l].sort((a, b) => { for (const f of by) if (f(b) !== f(a)) return f(b) - f(a); return b.at - a.at; })[0] ?? null;
+/** most: số lớn nhất, bằng nhau thì nặng hơn rồi gần hơn. heavy: chỉ có với bài có tạ, bằng nhau thì nhiều rep hơn. */
+export function bestOf(times: Time[]) {
+  const l = times.flatMap((t) => t.sets), kind = times[0]?.calc[2];
+  return { most: top(l, count, hard), heavy: kind === 'đeo' || kind === 'mỗi tay' ? top(l.filter((d) => d.kg > 0), (d) => d.kg, count) : null };
+}
+
+// ---------- tìm bài (S05)
+/** Bỏ dấu, hoa thường và gạch nối, để “day vai” tìm ra “Đẩy vai”, “pull up” tìm ra “Pull-ups”. */
+export const fold = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('đ', 'd').replace(/[-\u2010-\u2015\s]+/g, ' ').trim();
+export const finds = (name: string, q: string) => { const n = fold(name), k = fold(q); return n.includes(k) || n.replaceAll(' ', '').includes(k.replaceAll(' ', '')); };
+
 // ---------- vòng đời của buổi
 export const dayOf = (t: number) => { const d = new Date(t), p = (n: number) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
 

@@ -11,5 +11,27 @@
   "group": "Bụng",
   "gear": "Vòng treo",
   "pic": "t-bung",
-  "draft": true
+  "cue": [
+    "Siết bụng, lưng không võng",
+    "Lăn tới mức còn kiểm soát"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Võng lưng dưới",
+        "Siết bụng và mông, lăn ngắn lại"
+      ],
+      [
+        "Gập khuỷu để kéo về",
+        "Giữ tay thẳng, kéo về bằng bụng và vai"
+      ]
+    ],
+    "care": "Lưng dưới, vai",
+    "why": "Lăn quá xa khi bụng chưa giữ được dồn lực vào lưng dưới và vai.",
+    "prime": "Bụng",
+    "assist": "Xô, ngực, vai",
+    "setup": "Quỳ gối, nắm hai vòng treo thấp, tay thẳng. Vòng càng thấp càng nặng.",
+    "motion": "Siết bụng, đưa vòng ra trước và ngả người theo, hít vào. Kéo vòng về tới tư thế đầu, thở ra.",
+    "feel": "Bụng gồng suốt hiệp, lưng dưới không mỏi."
+  }
 }

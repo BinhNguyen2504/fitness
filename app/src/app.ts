@@ -5,6 +5,7 @@ import { same } from './data/merge.js';
 import { beep, keepAwake, wakeSound } from './device.ts';
 import { clock, result } from './fmt.ts';
 import { exercise } from './library.ts';
+import { warm } from './model.ts';
 import * as R from './rules.ts';
 import { SAMPLE_ID, upper1 } from './sample.ts';
 import * as store from './store.ts';
@@ -13,7 +14,12 @@ import { DATA_V } from './types.ts';
 import type { Device, Doc, Draft, Live, Past, Plan, Run, Session } from './types.ts';
 import * as update from './update.ts';
 
-export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' };
+export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' } | { s: 'lib' }
+  /** tap: mở từ S03, buổi tập vẫn nằm ngay bên dưới. */
+  | { s: 'guide'; ex: string; tap?: boolean };
+/** Ô tìm và bộ lọc của S05. Rỗng là không lọc. */
+export interface Filter { q: string; group: string; gear: string; d3: boolean }
+export const NO_FILTER: Filter = { q: '', group: '', gear: '', d3: false };
 export type Sheet = { k: 'list' } | { k: 'num'; item: string; set: string | null };
 /** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
 export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
@@ -24,6 +30,7 @@ export interface State {
   run: Run | null;
   device: Device;
   route: Route;
+  lib: Filter;
   sheet: Sheet | null;
   ask: Ask | null;
   /** Buổi vừa kết thúc đang hiện ở S08. */
@@ -42,7 +49,7 @@ export interface State {
 }
 export const SAMPLE = import.meta.env.MODE === 'thu';
 
-let S: State = { boot: 'loading', docs: [], live: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null };
+let S: State = { boot: 'loading', docs: [], live: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, lib: NO_FILTER, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null };
 const subs = new Set<() => void>();
 const set = (p: Partial<State>) => { S = { ...S, ...p }; for (const f of subs) f(); };
 export const useApp = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => S);
@@ -104,19 +111,25 @@ history.scrollRestoration = 'manual';
 function show(r: Route, y = 0) {
   if (S.route.s === 'tap' && r.s !== 'tap') S = { ...S, run: null }; // hiệp giây đang chạy thì không ghi
   lock(); set({ route: r, sheet: null, ask: null, ...(r.s === 'done' ? {} : { ended: null }) });
-  keepAwake(r.s === 'tap' && S.device.awake); requestAnimationFrame(() => scrollTo(0, y));
+  keepAwake((r.s === 'tap' || (r.s === 'guide' && !!r.tap)) && S.device.awake); requestAnimationFrame(() => scrollTo(0, y));
   if (r.s === 'tap') checkOld(); else idle();
+  if (r.s === 'plan' || r.s === 'lib') warm(); // từ hai màn hình này thường sang bài có 3D
 }
 function push(r: Route) { scrolls.set(depth(), scrollY); history.pushState({ r, d: depth() + 1 } satisfies Spot, ''); show(r); }
 function swap(r: Route) { history.replaceState({ r, d: depth() } satisfies Spot, ''); show(r); }
 const home = () => { if (depth() > 0) history.go(-depth()); else show({ s: 'home' }, scrolls.get(0)); };
 /** Màn hình cần dữ liệu không còn nữa thì về S01. */
-const valid = (r: Route | undefined): Route => (!r || (r.s === 'tap' && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) ? { s: 'home' } : r);
+const valid = (r: Route | undefined): Route => (!r || ((r.s === 'tap' || (r.s === 'guide' && r.tap)) && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) ? { s: 'home' } : r);
 addEventListener('popstate', (e) => { const st = e.state as Spot | null, r = valid(st?.r); if (r !== st?.r) history.replaceState({ r, d: st?.d ?? 0 } satisfies Spot, ''); show(r, scrolls.get(st?.d ?? 0)); });
 
 export const back = () => (depth() > 0 ? history.back() : show({ s: 'home' }));
 export const openPlan = (id: string) => push({ s: 'plan', id });
-export const openSettings = () => { if (S.route.s !== 'set') push({ s: 'set' }); };
+/** Thẻ và thanh trái: đổi thẻ không làm dài thêm đường quay lại. */
+const tab = (r: Route) => { if (S.route.s === r.s) return; if (depth() > 0) swap(r); else push(r); };
+export const openSettings = () => tab({ s: 'set' });
+export const openLibrary = () => tab({ s: 'lib' });
+export const setFilter = (p: Partial<Filter>) => set({ lib: { ...S.lib, ...p } });
+export const openGuide = (ex: string) => { if (S.route.s !== 'guide') push({ s: 'guide', ex, ...(S.route.s === 'tap' ? { tap: true } : {}) }); };
 export const goHome = home;
 export const resume = () => (S.route.s === 'home' ? push({ s: 'tap' }) : swap({ s: 'tap' }));
 

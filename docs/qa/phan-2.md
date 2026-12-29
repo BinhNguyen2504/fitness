@@ -1,0 +1,106 @@
+# QA phần 2 (G7-2): hướng dẫn và 3D
+
+| | |
+|---|---|
+| Phiên bản | v1.0 |
+| Trạng thái | **Chờ review vòng 1** |
+| Ngày | 2026-12-29 |
+| Căn cứ | [D06B mục 2 và 3](../06-delivery-plan.md#2-các-phần), [D06A v1.5](../06-architecture.md), [D05 v1.4](../screens/README.md): [S03](../screens/S03-dang-tap.md), [S04](../screens/S04-huong-dan.md), [S05](../screens/S05-thu-vien.md) |
+| Mã | [app/](../../app/README.md), bản 0.2.0 |
+
+## 1. Phạm vi
+
+- **Yêu cầu có đủ ca ở phần này:** YC-04, YC-10, YC-13, YC-14, YC-15, YC-16, YC-17, YC-18. Riêng YC-13 chỉ thật sự đạt khi chủ dự án đọc được trên kệ (P2).
+- **17 ca:** S03-12, 14, 23. S04-1 đến S04-10. S05-1 đến S05-4.
+- **Làm được:** 3D của sáu bài ở S03 và S04, xoay, phóng to, dừng, chậm, tắt bật vùng cơ và vòng cẩn thận. Hướng dẫn chữ cho cả 23 bài. Kết quả từng bài. Thư viện có tìm và lọc. Thẻ Tập, Thư viện. Mở bài từ S02.
+- **3D sáu bài:** Weighted Pull-ups, Archer Pull-ups, Passive Hang, L-Sit Dips, Pike Push-ups, Tricep extension. Bốn bài còn lại của Upper 1 thuộc phần 6, chờ O-01, O-02.
+
+## 2. Kết quả
+
+Linux, Node 22.24, Chromium của Playwright, trên bản dựng thật qua HTTP cục bộ. 3D được vẽ thật, nhưng **bằng phần mềm**, không có chip đồ họa.
+
+| Việc | Lệnh trong `app/` | Kết quả |
+|---|---|---|
+| Quy tắc | `npm test` | 20/20, thêm 5 ca: kết quả của bài, tìm bài, tệp 3D còn giống bản thử |
+| Trộn dữ liệu, tệp sao lưu | `npm test` | 30/30 |
+| **17 ca nghiệm thu của phần 2** | `npm run test:e2e` | 17/17 |
+| Ca bổ sung của phần 2, tên bắt đầu bằng `Thêm P2` | Như trên | 18/18 |
+| Chạy lại phần 1: 36 ca nghiệm thu, 22 bổ sung, 34 hồi quy | Như trên | 92/92 |
+| Thư viện, kiểu dữ liệu, dựng | `npm run build`, `npm run build:thu` | Đạt |
+
+Lượt trọn bộ cuối: **127/127, hai lượt liên tiếp trên bản cuối**.
+
+Phần lớn ca của phần 1 chạy khi tắt WebGL, nên cũng chứng minh cả buổi tập dùng được khi không có 3D. Ca có `gl3d` thì vẽ thật. Góc nhìn đọc từ vị trí vòng khoanh, màu đọc từ ảnh chụp, sản phẩm không có cửa riêng cho kiểm thử.
+
+### Lỗi tìm thấy khi tự rà, đã sửa
+
+| Lỗi | Sửa | Ca |
+|---|---|---|
+| **Mất mạng có thể không có 3D dù S01 không báo thiếu.** Lần mở đầu, trang mở đúng lúc bộ tải trước vừa được kích hoạt thì không được nhận, mọi tệp lấy thẳng từ mạng. Đo 60 lần mở: 12 lần bị. Bản phần 1 đo cùng cách: 0 lần, phần 2 tải nặng hơn nên lộ ra | Bộ tải trước nhận trang mỗi khi được hỏi đã đủ tệp chưa. Đo lại 160 lần mở, 0 lần bị | Trang chưa được nhận |
+| Weighted Pull-ups bị cắt đầu đúng lúc cằm qua xà, có từ bản thử | Nâng khung nhìn của riêng bài này, dựng lại ảnh tĩnh cùng khung | Vẫn thấy đủ đầu |
+| Máy nằm ngang 667×375: đồng hồ tới mốc đè lên nút Hướng dẫn | Nhãn và số của đồng hồ nằm cùng một hàng khi máy nằm ngang | Tên dài |
+| Hết chỗ lưu và lỗi 3D cùng lúc ở máy nhỏ: hai nút “Thử lại”, một nút bị che | Ở S03, còn phần chưa lưu thì chỉ hiện Thử lại của việc lưu. Nút của 3D có tên đọc riêng là “Thử lại 3D” | Hết chỗ |
+
+**Ca Passive Hang không ổn định** mà Codex nêu ở [review G7-1 v1.2](../reviews/G7-1-v1.2-r3-fc4020cff281.md): nay tính giờ Dừng từ đúng lúc chạm Bắt đầu, thử riêng 39 và 40 giây, đối chiếu cả thông báo, hiệp của cửa sổ kia và cài đặt sau khi mở lại.
+
+### Phá thử
+
+Bỏ hoặc làm sai 33 chỗ mới trên bản sao. Lượt đầu sót ba chỗ: vòng lặp vẽ chạy ngầm, giới hạn phóng to, phím mũi tên làm cuộn trang. Đã siết ca, nay chỗ nào cũng có ca hỏng.
+
+### Số đo
+
+| Đo | Kết quả trên máy thử này | Đích trên iPhone, [D06B mục 5](../06-delivery-plan.md#5-tiêu-chí-3d-chốt-trước-khi-đo) |
+|---|---|---|
+| Chạm tới lúc có ảnh tĩnh, đã tải trước | Khung hình đầu tiên | Dưới 0,5 giây |
+| Chạm tới lúc 3D hiện, đã tải trước | 0,13 giây lần đầu, khoảng 0,01 giây các lần sau | Dưới 2 giây |
+| Mở và đóng 20 lần, xen S03 và S04 | Một khung 3D, xin bộ nhớ đồ họa một lần | Không lỗi, không tự tải lại |
+| Tải trước | 2,4 MB cả ứng dụng. Mã 3D 694 KB và mô hình 792 KB tải riêng, không chặn màn hình đầu | |
+
+Các số này **không thay cho iPhone**. Chưa đo số hình mỗi giây và nhiệt.
+
+## 3. Hình
+
+![Điện thoại 390×844](phan-2/dien-thoai.webp)
+
+Thang xám, 3D lỗi ở S03 và S04, máy 375×667, chữ 23 px, nằm ngang 844×390 và 667×375, máy tính 1440×900:
+
+![Các trạng thái và cỡ khác](phan-2/khac.webp)
+
+## 4. Khác đặc tả hoặc mockup
+
+**Để lại cho phần sau:** S04 chưa có Sửa và Thêm hướng dẫn, S05 chưa có Thêm bài, S02 chưa có Sửa (phần 3, vì mở S06, S07). Chưa đọc bản sửa hướng dẫn, vì chưa có chỗ tạo ra nó (phần 3). Thẻ Lịch sử ở phần 4.
+
+**Cần Codex xem:**
+
+- **Nội dung 13 bài của Upper 2 và Upper 3 do Claude soạn mới**, vì D06B ghi “hướng dẫn đủ” và D01 mục 7 muốn các bài chưa có 3D có hướng dẫn chữ. Nguồn là nhận định của AI, bản lưu MoveAtlas không có trong môi trường này nên chưa đối chiếu. Mọi bài đều có dòng “Nội dung chưa được người có chuyên môn thẩm định” (O-03). Danh sách ở [D-DATA-01 mục 4](../data/exercise-sources.md#4-nội-dung-nháp-cho-từng-bài). Tuck Back Lever và Tuck Planche là các bài rủi ro nhất.
+- **Hình nhóm cơ của Tuck Back Lever** chép từ bản thử, tô xô là cơ chính. Phần chữ theo hình này. Nhờ xem kỹ khi thẩm định.
+- **Thang xám:** sọc và vòng nét đứt phân biệt rõ. Cơ chính chỉ sáng hơn cơ thường khoảng 25% (101 so với 81 trên thang 255), vì màu giữ đúng bản G3 đã duyệt. Muốn rõ hơn thì làm tối cơ thường, nhưng phải dựng lại toàn bộ ảnh tĩnh.
+- **Chính sách nội dung có thêm `'wasm-unsafe-eval'`**, cần cho bộ giải nén mô hình. Không mở đường cho mã dạng chữ, vẫn chỉ gọi tới chính trang như D06A mục 7.
+- **Đã hỏng 3D thì không tự thử lại mỗi lần đổi bài,** chỉ thử khi chạm Thử lại hoặc có mạng lại. Riêng khi hệ thống thu hồi bộ nhớ đồ họa thì tự dựng lại một lần.
+- **Tạm dừng, Chậm và chú giải áp dụng cho cả S03,** vì S04 ghi “nhớ tới khi đóng ứng dụng”. S03 không có nút Phát, muốn chạy lại thì mở Hướng dẫn.
+- **Góc xoay** giữ khi S03 đổi trạng thái hoặc xoay máy. Sang bài khác hoặc sang S04 thì về góc đầu.
+- **Màn hình vẫn sáng khi mở Hướng dẫn từ S03.** QC-14 chỉ nói S03, nhưng S03 vẫn nằm ngay dưới và đồng hồ nghỉ vẫn chạy.
+- **Chú giải khi đang dùng ảnh** chỉ để đọc, không bấm được, vì màu nằm sẵn trong ảnh. Bài chưa có 3D thì không có chú giải, như bản thử.
+- **Xếp theo tiếng Việt** thì Đẩy vai đứng sau Dip Bar Leg Raises, khác thứ tự trong mockup.
+- **Trên máy tính,** lăn chuột trong khung 3D là phóng to, ngoài khung là cuộn.
+- **Hiệp hơn kém nhau về dây** khi bằng số rep: dây nhẹ hơn được coi là nặng hơn.
+
+## 5. Thử trên iPhone
+
+Chưa cần để duyệt phần 2. D06B mục 2 ghi “nhìn mô hình có dễ chịu không” là việc của chủ dự án (O-01). Thử cùng lúc với R4, R5 theo [CR-02 v1.3](../changes/CR-02-thu-iphone-that.md) khi có địa chỉ thử.
+
+| Mã | Thao tác | Cần biết | Kết quả |
+|---|---|---|---|
+| P1 | Tập Upper 1 tới Weighted Pull-ups, xoay mô hình | Có mượt không | Đạt trên bản thử G4, chưa thử trên sản phẩm |
+| P2 | Đặt máy trên kệ, đọc S03 | Đọc được tên bài, số hiệp, đồng hồ không | Chưa thử |
+| P5 | Tập cả buổi | Máy có nóng khó chịu không | Chưa thử |
+| O-01 | Mở Hướng dẫn vài bài | Hình cơ thể có dễ chịu không | Chưa trả lời |
+| Mới | Đang ở bài có 3D, sang ứng dụng khác vài phút rồi quay lại | 3D còn chạy không, có tự hiện lại không | Chưa thử |
+| Mới | Chế độ máy bay, đóng hẳn, mở lại, vào bài có 3D | 3D có hiện không | Chưa thử |
+
+## 6. Chưa kiểm chứng
+
+- **iPhone, Safari, PWA đã cài.** Cảm ứng thử bằng lệnh của Chromium, việc thu hồi bộ nhớ đồ họa là giả lập.
+- **Mã 3D không tải được ở lần mở đầu tiên trên Safari,** khi chưa kịp tải trước. Safari có thể nhớ lần tải hỏng, khi đó Thử lại không đủ, phải mở lại ứng dụng. Đã thử mất tệp mô hình, chưa thử được mất tệp mã trên Safari.
+- **Tính đúng của chuyển động và vùng cẩn thận.** Chuyển động chép nguyên từ bản thử, vẫn chờ người có chuyên môn (O-03).
+- VoiceOver mới kiểm tra nhãn, chưa nghe thật.

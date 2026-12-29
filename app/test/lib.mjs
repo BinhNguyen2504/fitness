@@ -51,10 +51,13 @@ const spy = () => {
   const fake = { async request() { window.asked++; if (window.noLight) throw new DOMException('từ chối', 'NotAllowedError'); window.lit++; const l = new EventTarget(); let on = true; l.release = async () => { if (on) { on = false; window.lit--; l.dispatchEvent(new Event('release')); } }; window.dark = () => l.release(); return l; } };
   Object.defineProperty(navigator, 'wakeLock', { value: fake, configurable: true });
 };
+/** Chrome trên máy thử vẽ 3D bằng phần mềm, rất chậm khi giờ giả lập trôi hàng nghìn khung hình. Ca không xét 3D thì tắt hẳn, khi đó ứng dụng phải tự dùng ảnh. */
+const gl = (off) => { window.frames3d = 0; window.made3d = 0; const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { if (k !== 'webgl2') return g.call(this, k, ...a); if (off || window.no3d) return null; window.made3d++; return (window.gl3d = g.call(this, k, ...a)); }; const c = WebGL2RenderingContext.prototype.clear; WebGL2RenderingContext.prototype.clear = function (...a) { window.frames3d++; return c.apply(this, a); }; };
+export const GL = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'];
 export const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 };
-export async function device(browser, url, { docs = [], opt = PHONE, now = NOW } = {}) {
+export async function device(browser, url, { docs = [], opt = PHONE, now = NOW, gl3d = false } = {}) {
   const ctx = await browser.newContext({ ...opt, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' }), errors = [];
-  await ctx.addInitScript(spy);
+  await ctx.addInitScript(spy); await ctx.addInitScript(gl, !gl3d);
   const d = { ctx, errors, url, taps: 0 };
   d.open = async (at) => {
     d.page = await ctx.newPage(); d.page.setDefaultTimeout(5000);
@@ -70,9 +73,11 @@ export async function device(browser, url, { docs = [], opt = PHONE, now = NOW }
   d.sleep = (ms) => d.page.clock.fastForward(ms); // giờ trôi khi máy khóa hoặc ứng dụng ở nền
   d.b = (name, exact = true) => d.page.getByRole('button', { name, exact });
   /** Chạm như người dùng, đợi hết 1 giây khóa của QC-01 trừ khi wait là 0. */
-  d.tap = async (name, wait = 1050) => { if (wait) await d.pass(wait); const b = typeof name === 'string' ? d.b(name) : name instanceof RegExp ? d.b(name, false) : name; await b.click(); d.taps++; await d.page.evaluate(() => new Promise((ok) => setTimeout(ok, 0))).catch(() => {}); if (wait) await new Promise((ok) => setTimeout(ok, 25)); /* giờ thật: đợi lệnh ghi xong rồi giờ giả lập mới trôi tiếp */ };
+  d.tap = async (name, wait = 1050) => { if (wait) await (gl3d ? d.sleep(wait) : d.pass(wait)); /* vẽ phần mềm chậm: nhảy giờ thay vì vẽ đủ mọi khung */ const b = typeof name === 'string' ? d.b(name) : name instanceof RegExp ? d.b(name, false) : name; await b.click(); d.taps++; await d.page.evaluate(() => new Promise((ok) => setTimeout(ok, 0))).catch(() => {}); if (wait) await new Promise((ok) => setTimeout(ok, gl3d ? 80 : 25)); /* giờ thật: đợi lệnh ghi xong rồi giờ giả lập mới trôi tiếp */ };
   d.see = (t) => d.page.getByText(t, { exact: false }).first().waitFor();
   d.text = async (sel = 'main') => (await d.page.locator(sel).first().innerText()).replace(/\s+/g, ' ');
   d.has = async (sel, t) => { await d.page.waitForFunction(([s, x]) => (document.querySelector(s)?.innerText ?? '').replace(/\s+/g, ' ').includes(x), [sel, t]).catch(async () => { throw new Error(`cần “${t}” trong ${sel}, đang là “${await d.text(sel).catch(() => 'không có')}”`); }); };
+  /** Đợi 3D hiện. Giờ giả lập phải trôi thì trang mới chạy tiếp. */
+  d.see3d = async () => { for (let k = 0; k < 200; k++) { if (await d.page.evaluate(() => !!document.querySelector('.slot canvas') && !document.querySelector('.slot img'))) return d.pass(50); await d.pass(20); await new Promise((ok) => setTimeout(ok, 50)); } throw new Error(`không thấy 3D: ${await d.text('.slot')}`); };
   await d.open(); if (docs.length) { await d.seed(docs); await d.reopen(); } return d;
 }

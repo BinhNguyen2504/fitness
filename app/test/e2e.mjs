@@ -1,16 +1,19 @@
-// 36 ca nghiệm thu của phần 1 (D06B mục 3) và ca bổ sung, bấm trên bản dựng thật trong trình duyệt.
+// Ca nghiệm thu của phần 1 (D06B mục 3) và ca bổ sung. Ca của phần 2 ở phan-2.mjs. Bấm trên bản dựng thật trong trình duyệt.
 // node test/e2e.mjs [chuỗi lọc tên ca]. Đọc kho trên máy trực tiếp để đối chiếu, không chỉ nhìn màn hình.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { HISTORY, OWN, PHONE, UPPER, chromium, day, device, plan, serve, session, upper } from './lib.mjs';
+import { GL, HISTORY, OWN, PHONE, UPPER, chromium, day, device, plan, serve, session, upper } from './lib.mjs';
+import phan2 from './phan-2.mjs';
 
 const root = new URL('..', import.meta.url).pathname, only = process.argv[2] ?? '', cases = [];
 const build = (out, env = {}, mode = 'production') => execFileSync('npx', ['vite', 'build', '--mode', mode, '--outDir', out, '--logLevel', 'error', '--emptyOutDir'], { cwd: root, env: { ...process.env, ...env }, stdio: 'inherit' });
 const t = (name, f) => cases.push([name, f]);
 const ALL = [...UPPER, ...HISTORY, ...OWN], first = (d) => d.data.items[0].id;
 const s = await serve(`${root}dist-test`), b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] });
-const on = (o) => device(b, s.url, o);
+const b3 = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required', ...GL] });
+/** gl3d: vẽ 3D thật bằng phần mềm. Không đặt thì máy như không có WebGL, ứng dụng dùng ảnh. */
+const on = (o) => device(o?.gl3d ? b3 : b, s.url, o);
 /** Bắt đầu một buổi từ S01. */
 const begin = async (d, name) => { await d.tap(new RegExp(`^${name}`)); await d.tap('Bắt đầu tập'); await d.page.waitForSelector('.tap'); };
 /** Ghi n hiệp rep liền nhau, đứng lại ngay sau hiệp cuối. */
@@ -327,8 +330,10 @@ t('G7-1-01 hết chỗ, còn cài đặt và hiệp chưa lưu: tải bản mớ
 t('G7-1-01 S02 ở cửa sổ cũ, cửa sổ kia vừa bắt đầu buổi: Bắt đầu tập hỏi H04', async () => {
   const d = await on({ docs: ALL }); await d.tap(/^Upper 2/); const w = await two(d); await begin(d, 'Upper 1'); await reps(d, 1); const now = (await d.db()).live; w.a(); await d.tap('Bắt đầu tập'); await d.has('.dlg', 'Bạn đang tập dở Upper 1 Đã xong 1/25 hiệp.'); await d.tap('Tiếp tục Upper 1'); await d.has('.prog', '1/25'); assert.deepEqual((await d.db()).live, now); return d;
 });
-t('G7-1-01 cửa sổ cũ đang giữ tư thế: Dừng báo số giây chưa lưu, đổi cài đặt lúc đó vẫn lưu', async () => {
-  const d = await on({ docs: [one('hang', 3, { lo: 30, hi: 30 })] }); await begin(d, 'Buổi thử'); const w = await two(d); w.a(); await d.tap('Bắt đầu'); await d.pass(27_000); w.b(); await d.tap('Bắt đầu'); await d.pass(12_000); await d.tap('Dừng'); w.a(); await wake(d); await d.has('.mid', 'Dừng'); await d.tap('Dừng'); await d.has('.dlg', 'Chưa lưu: Passive Hang 3'); await d.tap('Tải bản mới nhất'); await d.has('.prog', '1/3'); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); await d.tap('Tăng đếm ngược chuẩn bị, giây'); const z = await d.db(); assert.equal(z.device.count, 6); assert.equal(total(z.live.s), 1); return d;
+// Mỗi cửa sổ có đồng hồ riêng, nên tính giờ Dừng từ đúng lúc chạm Bắt đầu ở cửa sổ A, cách ranh giới giây nửa giây về hai phía của mốc 40.
+for (const sec of [39, 40]) t(`G7-1-01 cửa sổ cũ đang giữ tư thế ${sec} giây: Dừng báo đúng số giây chưa lưu, đổi cài đặt lúc đó vẫn lưu`, async () => {
+  const d = await on({ docs: [one('hang', 3, { lo: 30, hi: 30 })] }); await begin(d, 'Buổi thử'); const w = await two(d); w.a(); await d.page.evaluate(() => addEventListener('click', () => { window.began ??= Date.now(); }, true)); await d.tap('Bắt đầu'); await d.pass(20_000); w.b(); await d.tap('Bắt đầu'); await d.pass(12_000); await d.tap('Dừng'); const was = (await d.db()).live; w.a(); await wake(d); await d.has('.mid', 'Dừng');
+  await d.pass(await d.page.evaluate((n) => window.began + 5000 + n * 1000 + 400 - Date.now(), sec)); await d.tap('Dừng', 0); await d.has('.dlg', `Chưa lưu: Passive Hang ${sec} giây.`); await d.tap('Tải bản mới nhất'); await d.has('.prog', '1/3'); assert.deepEqual((await d.db()).live, was); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); await d.tap('Tăng đếm ngược chuẩn bị, giây'); const z = await d.db(); assert.equal(z.device.count, 6); assert.equal(total(z.live.s), 1); await d.reopen(); assert.equal((await d.db()).device.count, 6); return d;
 });
 t('G7-1-01 lần đọc kho quá hạn chờ rồi mới xong: cửa sổ cũ vẫn không được ghi đè', async () => {
   const d = await on({ docs: ALL }); await d.tap(/^Upper 2/); const w = await two(d); await begin(d, 'Upper 1'); await reps(d, 1); const now = (await d.db()).live; w.a();
@@ -442,11 +447,13 @@ t('G7-1-06 chỉ hết chỗ: H03, H04, B01, B02 vẫn có cảnh báo và Thử
   await fill(d, false); await d.tap('Thử lại'); await d.page.waitForSelector('.full', { state: 'detached' }); await d.has('.dlg', H03); assert.equal(total(await liveOf(d).then((l) => l.s)), 1); await d.tap('Tập tiếp'); await open(d); return d;
 });
 
+phan2({ t, on, begin, reps, go, s, ALL, doneOf, total, one });
+
 for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) build(out, env, mode);
 let ok = 0, all = 0; const start = Date.now();
 for (const [name, f] of cases) {
   if (!name.includes(only)) continue; all++;
-  try { const d = await f(); if (d?.errors.length) throw new Error('lỗi trong trang: ' + d.errors.join(' | ')); if (!d?.closed) await d?.ctx.close(); ok++; console.log('ĐẠT ', name); } catch (e) { console.log('HỎNG', name, '\n     ', String(e.stack ?? e).split('\n').slice(0, 6).join('\n      ')); for (const c of b.contexts()) await c.close(); }
+  try { const d = await f(); if (d?.errors.length) throw new Error('lỗi trong trang: ' + d.errors.join(' | ')); if (!d?.closed) await d?.ctx.close(); ok++; console.log('ĐẠT ', name); } catch (e) { console.log('HỎNG', name, '\n     ', String(e.stack ?? e).split("\n").slice(0, 30).join('\n      ')); for (const c of [...b.contexts(), ...b3.contexts()]) await c.close(); }
 }
-await b.close(); s.stop(); for (const x of ['dist-test', 'dist-test2', 'dist-test-thu']) fs.rmSync(`${root}${x}`, { recursive: true, force: true });
+await b.close(); await b3.close(); s.stop(); for (const x of ['dist-test', 'dist-test2', 'dist-test-thu']) fs.rmSync(`${root}${x}`, { recursive: true, force: true });
 console.log(`${ok}/${all} đạt, ${Math.round((Date.now() - start) / 1000)} giây`); process.exit(ok === all ? 0 : 1);

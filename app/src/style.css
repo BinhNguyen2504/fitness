@@ -1,8 +1,9 @@
-/* Quy chuẩn ở D03 mục 3. Ba màu của cơ thể chỉ nằm trong ảnh, không dùng cho nút hay trạng thái. */
+/* Quy chuẩn ở D03 mục 3. Ba màu của cơ thể chỉ nằm trong hình và chú giải, không dùng cho nút hay trạng thái. */
 @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: block; src: url('./assets/fonts/archivo-latin-wdth-normal.woff2') format('woff2'); }
 @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: block; src: url('./assets/fonts/archivo-vietnamese-wdth-normal.woff2') format('woff2'); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+306, U+308-309, U+31B, U+323, U+1EA0-1EF9, U+20AB; }
 :root {
   --phan: #f1f2f4; --thep: #a3a6b0; --vien: #6b6f7b; --khung: #24262d; --bang: #141519; --focus: #8fd6ff;
+  --chinh: #ff4b33; --phu: #ffb13d; /* chỉ dùng cho cơ thể và chú giải */
   --t: env(safe-area-inset-top, 0px); --d: env(safe-area-inset-bottom, 0px);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -11,7 +12,8 @@ html { font: 400 17px/1.35 Archivo, system-ui, sans-serif; background: #000; col
 @supports (font: -apple-system-body) { html { font: -apple-system-body; font-family: Archivo, system-ui, sans-serif; line-height: 1.35; } }
 body { font-variant-numeric: tabular-nums; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-height: 44px; touch-action: manipulation; }
-:is(button, input, a):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:is(button, input, select, a, .host):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+select { font: inherit; color: inherit; }
 button:active { opacity: .6; }
 [tabindex='-1']:focus { outline: none; }
 h1, h2 { font-weight: 650; }
@@ -30,6 +32,8 @@ a { color: inherit; }
 .btn { border-radius: 16px; background: var(--khung); font-weight: 600; padding: 0 18px; min-height: 48px; text-align: center; }
 .btn.pri { background: var(--phan); color: #000; }
 .wide { display: block; width: 100%; margin-top: 12px; }
+.pill { border-radius: 22px; background: var(--khung); font-weight: 600; font-size: .94rem; padding: 0 16px; white-space: nowrap; }
+.pill.on { background: var(--phan); color: #000; }
 .go { display: block; width: 100%; min-height: 80px; border-radius: 26px; background: var(--phan); color: #000; font-size: 1.47rem; font-weight: 700; font-stretch: 92%; text-align: center; flex: none; }
 .go.out { background: none; color: var(--phan); box-shadow: inset 0 0 0 2px var(--vien); }
 
@@ -44,6 +48,12 @@ a { color: inherit; }
 .empty { padding: 40px 0; color: var(--thep); }
 .tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
 .tx .q { font-size: .92rem; }
+
+/* ba thẻ dưới cùng. Thẻ Lịch sử có ở phần 4 */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 8px calc(env(safe-area-inset-right, 0px) + 20px) calc(var(--d) + 8px) calc(env(safe-area-inset-left, 0px) + 20px); background: #000; border-top: 1px solid var(--khung); z-index: 3; }
+.tabs button { padding: 0 14px; font-weight: 600; color: var(--thep); }
+.tabs .on { color: var(--phan); }
+.tabbed .pg { padding-bottom: calc(var(--d) + 100px); }
 
 /* S01, S02 */
 .card { background: var(--khung); border-radius: 22px; padding: 18px; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 14px; }
@@ -68,13 +78,24 @@ a { color: inherit; }
 .tap .top { margin: 0; min-height: 44px; flex: none; }
 .prog { display: flex; flex-direction: column; align-items: center; font-size: .82rem; line-height: 1.25; color: var(--thep); }
 .prog b { color: var(--phan); font-size: 1.06rem; }
-.slot { position: relative; flex: 1 1 0; min-height: 120px; margin: 0 -20px -34px; display: flex; justify-content: center; overflow: hidden; }
-.slot img { height: 100%; max-width: 100%; object-fit: contain; -webkit-mask: linear-gradient(#000 calc(100% - 90px), transparent calc(100% - 26px)); mask: linear-gradient(#000 calc(100% - 90px), transparent calc(100% - 26px)); }
-.tag { position: absolute; left: 20px; bottom: 42px; font-size: .88rem; background: rgba(0, 0, 0, .72); border-radius: 10px; padding: 5px 10px; }
+.slot { position: relative; margin: 0 -20px; display: flex; justify-content: center; overflow: hidden; }
+.slot img { height: 100%; max-width: 100%; object-fit: contain; }
+.host, .holder { position: absolute; inset: 0; }
+.host:focus-visible { outline-offset: -3px; }
+.holder canvas { display: block; width: 100%; height: 100%; }
+.care-mark { position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; border: 7px solid rgba(0, 0, 0, .6); pointer-events: none; }
+.care-mark::after { content: ''; position: absolute; inset: -5px; border: 2.5px dashed var(--focus); border-radius: 50%; }
+.grow { flex: 1 1 0; min-height: 120px; margin-bottom: -34px; }
+.grow :is(img, .host) { -webkit-mask: linear-gradient(#000 calc(100% - 90px), transparent calc(100% - 26px)); mask: linear-gradient(#000 calc(100% - 90px), transparent calc(100% - 26px)); }
+.tag { position: absolute; left: 20px; right: 20px; bottom: 6px; width: fit-content; font-size: .88rem; background: rgba(0, 0, 0, .72); border-radius: 10px; padding: 5px 10px; }
+.tag button { font-weight: 600; text-decoration: underline; padding: 0 6px; min-width: 44px; }
+.grow .tag { bottom: 42px; }
 .pan { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; flex: none; min-width: 0; }
 .pan > .act { order: 9; }
 .nmr { display: flex; align-items: center; min-height: 44px; }
 .nmr .q { font-size: 1rem; display: block; }
+.pan > .nmr { padding-right: 7.6rem; }
+.how { position: absolute; right: 0; top: 0; }
 .bigr { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; min-height: 4.7rem; }
 .big { font-size: min(4.7rem, 20.5vw); white-space: nowrap; }
 .big small { font-size: 2.1rem; font-weight: 650; }
@@ -116,6 +137,32 @@ button.line > b:first-child { font-stretch: 88%; }
 .hit .bar { background: var(--thep); }
 .hit .bar i { background: #000; }
 .hit .go { background: #000; color: var(--phan); }
+
+/* S04, S05 */
+.tall { height: min(46dvh, 420px); }
+.gd .top .rest { flex-direction: row; align-items: baseline; gap: 6px; margin: 0; }
+.gd .top .rest b { font-size: 1.5rem; }
+.ctl { display: flex; gap: 8px; margin-top: 10px; }
+.phase { min-height: 1.6rem; margin-top: 10px; font-weight: 600; }
+.leg { display: flex; gap: 0 18px; flex-wrap: wrap; margin-bottom: 4px; }
+.lg { display: flex; align-items: center; gap: 7px; font-size: .94rem; min-height: 44px; }
+.lg.off { color: var(--thep); text-decoration: line-through; }
+.lg i { width: 16px; height: 16px; border-radius: 5px; flex: none; }
+.lg .k1 { background: var(--chinh); }
+.lg .k2 { background: repeating-linear-gradient(135deg, var(--phu) 0 3px, #6b4a1a 3px 6px); margin-left: 8px; }
+.lg .k3 { border: 2.5px dashed var(--focus); border-radius: 50%; }
+.gd .seg { margin: 12px 0; }
+.er { padding: 8px 0; border-bottom: 1px solid var(--khung); display: flex; flex-direction: column; gap: 2px; }
+.src { margin-top: 2rem; font-size: .88rem; }
+.two { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 16px; }
+.two > div { display: flex; flex-direction: column; gap: 2px; }
+.two b { font-size: 1.2rem; }
+.kv > b { display: flex; flex-direction: column; text-align: right; }
+.kv > b.row { flex-flow: row wrap; justify-content: flex-end; gap: 0 12px; }
+.inp { display: block; width: 100%; min-height: 48px; border-radius: 14px; border: 1.5px solid var(--vien); background: #000; color: inherit; font: inherit; font-size: max(16px, 1rem); padding: 10px 14px; -webkit-appearance: none; appearance: none; }
+.inp::placeholder { color: var(--thep); opacity: 1; }
+select.chip { background: #000; border: 0; min-height: 44px; font-size: max(16px, 1rem); }
+select.chip.on { background: var(--phan); }
 
 /* bảng trượt, hộp thoại */
 .veil { position: fixed; inset: 0; background: rgba(0, 0, 0, .66); z-index: 5; }
@@ -187,6 +234,8 @@ button.line > b:first-child { font-stretch: 88%; }
 /* cỡ chữ hệ thống lớn: bớt phần phụ để giữ hình */
 .xl .prog span { display: none; }
 .xl .tap .nm { font-size: 1.2rem; }
+.xl .how { font-size: .8rem; padding: 0 12px; }
+.xl .pan > .nmr { padding-right: 6rem; }
 .xl .tap .nmr .q { font-size: .8rem; }
 .xl .pan { gap: 4px; }
 .xl .bigr { min-height: 0; }
@@ -205,6 +254,12 @@ button.line > b:first-child { font-stretch: 88%; }
 .desk .rail ~ .pg { margin: 0; max-width: none; padding: 32px 40px 80px 260px; }
 .desk .rail ~ .pg.set { max-width: 900px; }
 .desk .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0 40px; }
+.desk .cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 36px; }
+/* 3D bên trái đứng yên, chữ bên phải cuộn */
+.desk .gd { max-width: 1200px; padding: 32px 40px 80px; display: grid; grid-template-columns: minmax(380px, 1.1fr) 1fr; gap: 0 48px; align-items: start; align-content: start; }
+.desk .gd .top { grid-column: 1 / 3; }
+.desk .gdl { position: sticky; top: 24px; }
+.desk .tall { height: min(66vh, 620px); margin: 0; }
 @media (hover: hover) { .plan:hover, button.exr:hover { background: var(--bang); } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -218,13 +273,15 @@ button.line > b:first-child { font-stretch: 88%; }
   .tap { max-width: none; padding: 6px calc(env(safe-area-inset-right, 0px) + 20px) calc(var(--d) + 8px) calc(env(safe-area-inset-left, 0px) + 20px); }
   .tap:not(.mid) { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 20px; }
   .tap > :is(.top, .bar) { grid-column: 1 / 3; }
-  .slot { margin: 0; height: 100%; min-height: 0; }
-  .slot img { -webkit-mask: none; mask: none; }
-  .tag { bottom: 6px; left: 0; }
+  .grow { margin: 0; height: 100%; min-height: 0; }
+  .grow :is(img, .host) { -webkit-mask: none; mask: none; }
+  .grow .tag { bottom: 6px; left: 0; right: 0; }
+  .how { top: 4px; }
   .pan { gap: 4px; padding-top: 4px; justify-content: space-between; min-height: 0; }
-  .nmr { min-height: 0; }
   .nmr .q { display: inline; }
   .big, .rest b { font-size: 3rem; }
+  .tap .rest { flex-direction: row; align-items: baseline; gap: 8px; }
+  .tap .rest.due { padding: 2px 8px; }
   .big small { font-size: 1.4rem; }
   .big s { font-size: 1.8rem; }
   .big.bd { font-size: 2.4rem; }

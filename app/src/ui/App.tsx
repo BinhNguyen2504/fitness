@@ -5,6 +5,8 @@ import { Home } from './Home.tsx';
 import { PlanView } from './PlanView.tsx';
 import { Workout } from './Workout.tsx';
 import { Finished } from './Finished.tsx';
+import { Guide } from './Guide.tsx';
+import { Library } from './Library.tsx';
 import { Settings } from './Settings.tsx';
 import { ListSheet, NumSheet } from './sheets.tsx';
 import { Dialog, Full, Top } from './parts.tsx';
@@ -22,11 +24,14 @@ export function App() {
   if (s.boot === 'loading') return <main className="pg"><Top left={<h1>Hôm nay tập gì?</h1>} /></main>;
   if (s.boot === 'fail') return <main className="pg"><Top left={<h1>Không mở được dữ liệu trên máy</h1>} /><p className="q">Đóng hẳn ứng dụng rồi mở lại. Các buổi đã ghi không bị đổi.</p><button className="btn wide" onClick={() => void A.boot()}>Thử lại</button></main>;
   // Chỉ khóa nội dung khi thật sự có lớp phủ: tính từ đúng thứ sẽ vẽ ra
-  const live = s.live, ask = live && s.ask?.id === live.id && !s.clash ? s.ask : null, sheet = live ? s.sheet : null, covered = !!(sheet || ask || s.clash), nav = desk && (r.s === 'home' || r.s === 'set');
-  return <div className={`${desk ? 'desk' : 'phone'} ${xl ? 'xl' : ''} ${s.unsaved ? 'short' : ''}`}>
+  const live = s.live, ask = live && s.ask?.id === live.id && !s.clash ? s.ask : null, sheet = live ? s.sheet : null, covered = !!(sheet || ask || s.clash),
+    main = r.s === 'home' || r.s === 'lib', tabs: [string, string, () => void][] = [['home', 'Tập', A.goHome], ['lib', 'Thư viện', A.openLibrary], ...(desk ? [['set', 'Cài đặt', A.openSettings] as [string, string, () => void]] : [])];
+  const nav = main || (desk && r.s === 'set') ? <nav className={desk ? 'rail' : 'tabs'} aria-label="Màn hình chính">{tabs.map(([k, t, f]) => <button key={k} className={r.s === k ? 'on' : ''} aria-current={r.s === k ? 'page' : undefined} onClick={f}>{t}</button>)}</nav> : null;
+  return <div className={`${desk ? 'desk' : 'phone'} ${!desk && main ? 'tabbed' : ''} ${xl ? 'xl' : ''} ${s.unsaved ? 'short' : ''}`}>
     <div inert={covered}>
-      {nav ? <nav className="rail">{([['home', 'Tập', A.goHome], ['set', 'Cài đặt', A.openSettings]] as const).map(([k, t, f]) => <button key={k} className={r.s === k ? 'on' : ''} aria-current={r.s === k ? 'page' : undefined} onClick={f}>{t}</button>)}</nav> : null}
-      {r.s === 'home' ? <Home s={s} desk={desk} /> : r.s === 'plan' ? <PlanView s={s} id={r.id} desk={desk} /> : r.s === 'tap' ? (live ? <Workout s={s} a={live} /> : null) : r.s === 'done' ? (s.ended ? <Finished s={s} e={s.ended} /> : null) : <Settings s={s} desk={desk} />}
+      {desk ? nav : null}
+      {r.s === 'home' ? <Home s={s} desk={desk} /> : r.s === 'plan' ? <PlanView s={s} id={r.id} desk={desk} /> : r.s === 'tap' ? (live ? <Workout s={s} a={live} /> : null) : r.s === 'done' ? (s.ended ? <Finished s={s} e={s.ended} /> : null) : r.s === 'lib' ? <Library s={s} /> : r.s === 'guide' ? <Guide key={r.ex} s={s} ex={r.ex} tap={!!r.tap} /> : <Settings s={s} desk={desk} />}
+      {desk ? null : nav}
     </div>
     {live && sheet?.k === 'list' ? <ListSheet a={live} /> : null}
     {live && sheet?.k === 'num' ? <NumSheet s={s} a={live} item={sheet.item} set={sheet.set} /> : null}

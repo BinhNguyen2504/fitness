@@ -15,5 +15,23 @@
     "Vòng sát thân",
     "Hạ chậm"
   ],
-  "draft": true
+  "guide": {
+    "errors": [
+      [
+        "Vòng trôi ra xa thân",
+        "Ép tay sát sườn, giảm biên độ"
+      ],
+      [
+        "Hạ quá sâu",
+        "Dừng khi vai ngang khuỷu"
+      ]
+    ],
+    "care": "Vai, khuỷu",
+    "why": "Vòng không cố định nên vai phải tự giữ ổn định, dễ quá tải ở đáy.",
+    "prime": "Ngực",
+    "assist": "Vai trước, tay sau",
+    "setup": "Chống thẳng tay trên hai vòng, vòng sát thân, giữ yên trước khi hạ.",
+    "motion": "Hạ người tới khi vai ngang khuỷu, hít vào. Đẩy lên thẳng tay, thở ra.",
+    "feel": "Ngực và tay sau đẩy, quanh vai gồng giữ vòng."
+  }
 }

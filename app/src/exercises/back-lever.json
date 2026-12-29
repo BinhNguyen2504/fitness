@@ -11,5 +11,27 @@
   "group": "Lưng",
   "gear": "Xà đơn",
   "pic": "t-skin-the-cat",
-  "draft": true
+  "cue": [
+    "Hông và vai cùng độ cao",
+    "Dừng khi vai căng quá"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Vào tư thế quá nhanh",
+        "Hạ chậm từ tư thế lộn ngược"
+      ],
+      [
+        "Hông tụt thấp hơn vai",
+        "Co gối sát ngực hơn, giảm số giây"
+      ]
+    ],
+    "care": "Vai, khuỷu",
+    "why": "Tay ở sau lưng làm vai căng sâu. Khuỷu và gân tay trước chịu lực lớn khi tay thẳng.",
+    "prime": "Xô",
+    "assist": "Ngực, vai trước, tay trước, lưng dưới",
+    "setup": "Treo xà, co gối và lộn người qua giữa hai tay tới khi treo ngược.",
+    "motion": "Từ tư thế treo ngược, hạ lưng chậm về phía sau tới khi thân nằm ngang, mặt hướng xuống, gối co. Giữ và thở đều. Lộn về chậm.",
+    "feel": "Xô, ngực và vai gồng đều, vai căng nhưng không nhói."
+  }
 }

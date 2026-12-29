@@ -11,5 +11,27 @@
   "group": "Lưng",
   "gear": "Xà đơn",
   "pic": "t-wpu",
-  "draft": true
+  "cue": [
+    "Ép vai xuống xa tai",
+    "Hạ chậm tới thẳng tay"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Rụt vai gần tai",
+        "Ép bả vai xuống trước khi kéo"
+      ],
+      [
+        "Đung đưa lấy đà",
+        "Siết bụng, giữ chân yên"
+      ]
+    ],
+    "care": "Vai, khuỷu",
+    "why": "Thả rơi ở đáy làm vai và khuỷu chịu lực giật.",
+    "prime": "Xô",
+    "assist": "Tay trước, giữa lưng, vai sau",
+    "setup": "Nắm xà rộng hơn vai một chút, lòng bàn tay hướng trước, treo thẳng tay.",
+    "motion": "Ép vai xuống, kéo tới khi cằm qua xà, thở ra. Hạ chậm tới thẳng tay, hít vào.",
+    "feel": "Xô làm việc nhiều hơn bắp tay."
+  }
 }

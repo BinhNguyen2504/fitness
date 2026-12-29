@@ -1,5 +1,6 @@
 // Kiểm tra thư viện bài lúc dựng (D06A mục 3.1): đủ trường, lưu ý tối đa 32 ký tự, ảnh có thật.
 import fs from 'node:fs';
+import { MOVES } from '../src/three/moves.js';
 const dir = new URL('../src/exercises/', import.meta.url), img = new URL('../src/assets/img/', import.meta.url), err = [], ids = new Set();
 const text = (v) => typeof v === 'string' && v.trim().length > 0;
 for (const f of fs.readdirSync(dir)) {
@@ -10,8 +11,11 @@ for (const f of fs.readdirSync(dir)) {
   if (!(Number.isInteger(e.lo) && Number.isInteger(e.hi) && e.lo >= 1 && e.hi >= e.lo && e.hi <= 999)) bad('sai mục tiêu');
   for (const k of ['pic', 'still']) if (e[k] && !fs.existsSync(new URL(`${e[k]}.webp`, img))) bad(`không có ảnh ${e[k]}`);
   for (const t of e.cue ?? []) if (!text(t) || [...t].length > 32) bad(`lưu ý quá 32 ký tự: ${t}`);
-  // draft: chưa soạn hướng dẫn, làm ở phần 2. Mười bài của Upper 1 phải có đủ.
-  if (!e.draft) { if (e.cue?.length !== 2) bad('phải có đúng hai lưu ý'); for (const k of ['care', 'why', 'prime', 'assist', 'setup', 'motion', 'feel']) if (!text(e.guide?.[k])) bad(`thiếu hướng dẫn ${k}`); if (!e.guide?.errors?.length) bad('thiếu lỗi cần tránh'); }
+  if (e.move && !(MOVES[e.move] && e.still)) bad('3D phải có chuyển động trong moves.js và ảnh tĩnh cùng tư thế');
+  for (const g of e.gear?.split(', ') ?? []) if (!['Xà đơn', 'Xà kép', 'Vòng treo', 'Tạ đơn', 'Đai tạ', 'Không dụng cụ'].some((x) => x.toLowerCase() === g.toLowerCase())) bad(`dụng cụ không có trong bộ lọc: ${g}`);
+  if (!['Lưng', 'Vai', 'Ngực', 'Tay', 'Bụng'].includes(e.group)) bad('nhóm không có trong bộ lọc');
+  // Mọi bài có sẵn phải có đủ hướng dẫn chữ, kể cả bài chưa có 3D (D01 mục 7).
+  if (e.cue?.length !== 2) bad('phải có đúng hai lưu ý'); for (const k of ['care', 'why', 'prime', 'assist', 'setup', 'motion', 'feel']) if (!text(e.guide?.[k])) bad(`thiếu hướng dẫn ${k}`); if (!e.guide?.errors?.length || !e.guide.errors.every((x) => x.length === 2 && x.every(text))) bad('thiếu lỗi cần tránh hoặc cách sửa');
 }
 for (const id of ['skin-the-cat', 'xoay-vai', 'dang-vai', 'day-vai', 'pike', 'tricep-ring', 'wpu', 'apu', 'lsit', 'hang']) if (!ids.has(id)) err.push(`thiếu bài ${id} của Upper 1`);
 if (err.length) { console.error(err.join('\n')); process.exit(1); }

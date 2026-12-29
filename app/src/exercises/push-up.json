@@ -11,5 +11,27 @@
   "group": "Ngực",
   "gear": "Không dụng cụ",
   "pic": "t-nguc",
-  "draft": true
+  "cue": [
+    "Người thẳng một đường",
+    "Khuỷu chếch, không bè ngang"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Võng lưng",
+        "Siết bụng và mông"
+      ],
+      [
+        "Khuỷu bè ngang vai",
+        "Đưa khuỷu chếch về phía chân"
+      ]
+    ],
+    "care": "Vai, cổ tay",
+    "why": "Khuỷu bè ngang vai làm vai chịu tải nhiều hơn.",
+    "prime": "Ngực",
+    "assist": "Vai trước, tay sau, bụng",
+    "setup": "Chống tay rộng hơn vai một chút, thân thẳng từ đầu tới gót.",
+    "motion": "Hạ ngực gần chạm sàn, hít vào. Đẩy lên thẳng tay, thở ra.",
+    "feel": "Ngực và tay sau đẩy, bụng giữ thân thẳng."
+  }
 }

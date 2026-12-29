@@ -11,5 +11,27 @@
   "group": "Ngực",
   "gear": "Xà kép, đai tạ",
   "pic": "t-nguc",
-  "draft": true
+  "cue": [
+    "Vai xa tai, thân hơi nghiêng",
+    "Hạ tới vai ngang khuỷu"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Hạ quá sâu",
+        "Dừng khi vai ngang khuỷu"
+      ],
+      [
+        "Tạ đung đưa",
+        "Khép chân giữ tạ, hạ chậm"
+      ]
+    ],
+    "care": "Vai, khuỷu",
+    "why": "Tạ đeo làm mặt trước vai và khuỷu chịu tải lớn hơn ở đáy.",
+    "prime": "Ngực",
+    "assist": "Vai trước, tay sau",
+    "setup": "Đeo đai, tạ treo giữa hai chân. Chống thẳng tay trên xà kép.",
+    "motion": "Hạ người tới khi vai ngang khuỷu, hít vào. Đẩy lên thẳng tay, thở ra.",
+    "feel": "Ngực dưới và tay sau đẩy, vai không nhói."
+  }
 }

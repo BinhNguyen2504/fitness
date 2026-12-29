@@ -1,12 +1,22 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { look, retry, useApp } from '../app.ts';
-import { num } from '../fmt.ts';
+import { look, retry, useApp, useNow } from '../app.ts';
+import { clock, num } from '../fmt.ts';
 import { picture } from '../library.ts';
-import { clampTo, readNumber, type Field } from '../rules.ts';
+import { clampTo, readNumber, restState, type Field } from '../rules.ts';
+import type { Rest } from '../types.ts';
 
 export const Bar = ({ v }: { v: number }) => <div className="bar" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></div>;
 export const Thumb = ({ ex }: { ex: string }) => { const src = picture(look(ex)?.pic); return src ? <img className="th" alt="" src={src} /> : <span className="th blank" />; };
 export const Top = ({ left, mid, right }: { left?: ReactNode; mid?: ReactNode; right?: ReactNode }) => <header className="top">{left ?? <i />}{mid ? <b>{mid}</b> : null}{right ?? <i />}</header>;
+
+export function RestClock({ rest }: { rest: Rest }) {
+  const { sec, mark } = restState(rest, useNow());
+  return <div className={`rest ${mark ? 'due' : ''}`} role="timer" aria-live="off"><span>{mark ? `Đủ ${clock(mark)}` : 'Nghỉ'}</span><b className="num">{clock(sec)}</b></div>;
+}
+/** Hai hay nhiều lựa chọn cạnh nhau, luôn có đúng một cái đang chọn. */
+export function Seg<T>({ label, list, on, set }: { label: string; list: [string, T][]; on: T; set: (v: T) => void }) {
+  return <div className="seg" role="group" aria-label={label}>{list.map(([t, v]) => <button key={t} className={on === v ? 'on' : ''} aria-pressed={on === v} onClick={() => set(v)}>{t}</button>)}</div>;
+}
 
 /** Thanh báo hết chỗ (QC-10). Đang xung đột thì không có Thử lại: ghi lại lần nữa vẫn bị từ chối, phải tải bản mới nhất. */
 export function Full() {

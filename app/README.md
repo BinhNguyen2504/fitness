@@ -1,6 +1,6 @@
 # Ứng dụng Tập
 
-Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-architecture.md). Kết quả kiểm thử từng phần: [docs/qa](../docs/qa/phan-1.md).
+Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-architecture.md). Kết quả kiểm thử từng phần: [phần 1](../docs/qa/phan-1.md), [phần 2](../docs/qa/phan-2.md).
 
 | Lệnh | Việc |
 |---|---|
@@ -10,7 +10,9 @@ Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-archit
 | `npm run build:thu` | Bản chạy thử vào `dist-thu/`, có sẵn Upper 1 là dữ liệu mẫu |
 | `npm test` | Quy tắc của buổi tập, trộn dữ liệu và kiểm tra tệp sao lưu |
 | `npm run test:e2e` | Dựng rồi bấm thử trên Chromium. Thêm chuỗi để lọc: `node test/e2e.mjs S03-5` |
-| `node test/shots.mjs <thư mục>` | Chụp màn hình từ `dist/` để so với mockup |
+| `node test/shots.mjs <thư mục>` | Chụp màn hình từ `dist/` để so với mockup, 3D vẽ thật bằng phần mềm nên mất vài phút |
+
+Ca của phần 2 ở `test/phan-2.mjs`. Ca có `gl3d` vẽ 3D thật, ca khác tắt WebGL nên cũng là thử đường dự phòng dùng ảnh.
 
 Kiểm thử trình duyệt cần Playwright và Chromium. Không cài chung thì đặt `PLAYWRIGHT` là đường dẫn gói.
 
@@ -22,7 +24,9 @@ Kiểm thử trình duyệt cần Playwright và Chromium. Không cài chung th�
 | `src/data/merge.js`, `check.js` | Chép nguyên từ [spikes/offline-sync](../spikes/offline-sync/), đã duyệt ở G6. Không sửa riêng |
 | `src/update.ts`, `src/sw.js` | Tải trước, chạy khi mất mạng, thay bản mới |
 | `src/device.ts` | Âm báo, giữ màn hình sáng |
+| `src/model.ts` | Khung 3D duy nhất: màn hình nào cần thì mượn, tải chậm, lỗi, Thử lại, dựng lại khi hệ thống thu hồi bộ nhớ đồ họa |
+| `src/three/` | Mã 3D, tải riêng. `rig.js` chép nguyên và `moves.js` chép từ [spikes/3d-body](../spikes/3d-body/), chỉ khác khung nhìn của Weighted Pull-ups |
 | `src/ui/` | Màn hình |
-| `src/exercises/` | Thư viện bài, mỗi bài một tệp. `draft` là chưa soạn hướng dẫn |
+| `src/exercises/` | Thư viện bài, mỗi bài một tệp. Lúc dựng có kiểm tra đủ hướng dẫn, ảnh, chuyển động |
 
-Hình cơ thể trong `src/assets/img` theo CC BY-SA 4.0, xem [ghi công](../spikes/3d-body/ATTRIBUTION.md). Chữ Archivo theo [SIL OFL 1.1](public/OFL.txt).
+Mô hình `src/assets/body-lite.glb` và hình cơ thể trong `src/assets/img` theo CC BY-SA 4.0, xem [ghi công](../spikes/3d-body/ATTRIBUTION.md). Chữ Archivo theo [SIL OFL 1.1](public/OFL.txt). React, three.js, meshoptimizer: MIT, xem [licenses.txt](public/licenses.txt).

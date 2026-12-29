@@ -11,5 +11,27 @@
   "group": "Vai",
   "gear": "Không dụng cụ",
   "pic": "t-vai-truoc",
-  "draft": true
+  "cue": [
+    "Vai ở trước bàn tay",
+    "Người thẳng một đường"
+  ],
+  "guide": {
+    "errors": [
+      [
+        "Vai lùi về khi đẩy",
+        "Giữ vai trước bàn tay cả hiệp"
+      ],
+      [
+        "Võng lưng",
+        "Siết bụng và mông"
+      ]
+    ],
+    "care": "Cổ tay, vai",
+    "why": "Bàn tay đặt gần hông làm cổ tay gập nhiều và vai chịu tải lớn.",
+    "prime": "Vai trước",
+    "assist": "Ngực, tay sau, bụng",
+    "setup": "Chống tay ngang bụng, mũi tay chếch ra ngoài, ngả vai ra trước bàn tay.",
+    "motion": "Gập khuỷu hạ ngực, hít vào. Đẩy lên mà vai vẫn ở trước bàn tay, thở ra.",
+    "feel": "Vai trước nóng nhanh hơn chống đẩy thường."
+  }
 }

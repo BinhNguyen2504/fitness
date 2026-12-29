@@ -1,25 +1,13 @@
 // S03 — Đang tập. Mọi trạng thái S03a đến S03e ở một chỗ, nút chính luôn cùng vị trí.
 import { useEffect, useRef, type ReactNode } from 'react';
 import * as A from '../app.ts';
-import { brief, clock, load, range, result } from '../fmt.ts';
-import { picture } from '../library.ts';
+import { brief, load, range, result } from '../fmt.ts';
 import * as R from '../rules.ts';
-import type { Item, Live, Rest, Run } from '../types.ts';
-import { Bar } from './parts.tsx';
+import type { Live, Run } from '../types.ts';
+import { Figure } from './Figure.tsx';
+import { Bar, RestClock } from './parts.tsx';
 
 const nowrap = (t: string) => t.split(' ').map((w, n) => <span key={n}>{n ? ' ' : ''}{w.includes('-') ? <span className="nw">{w}</span> : w}</span>);
-
-function RestClock({ rest }: { rest: Rest }) {
-  const { sec, mark } = R.restState(rest, A.useNow());
-  return <div className={`rest ${mark ? 'due' : ''}`} role="timer" aria-live="off"><span>{mark ? `Đủ ${clock(mark)}` : 'Nghỉ'}</span><b className="num">{clock(sec)}</b></div>;
-}
-
-function Figure({ i }: { i: Item }) {
-  const e = A.look(i.ex), src = picture(e?.still ?? e?.pic);
-  // Phần 1 dùng ảnh tĩnh cùng tư thế. 3D làm ở phần 2.
-  const tag = e?.still ? '' : e && !e.own ? 'Nhóm cơ, bài này chưa có 3D' : 'Bài tự thêm, không có 3D';
-  return <div className="slot">{src ? <img alt={`Hình bài ${i.name}`} src={src} /> : null}{tag ? <div className="tag">{tag}</div> : null}</div>;
-}
 
 const Head = ({ a, bare }: { a: Live; bare?: boolean }) => <>
   <header className="top">
@@ -75,7 +63,7 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
   const justRow = just ? <div className="just"><span>Vừa xong {R.doneOf(just).length}/{just.sets}<br /><b>{nowrap(just.name)}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: just.id, set: a.last!.set })}>Sửa</button><button className="txt" onClick={A.undo}>Hoàn tác</button></div> : null;
   return <main className="tap">
     <Head a={a} />
-    <Figure i={i} />
+    <Figure ex={i.ex} name={i.name} />
     {/* Thứ tự đọc: tên bài, số hiệp, nút chính, rồi phần còn lại. Vị trí nhìn thấy do CSS đặt, nút chính luôn ở đáy. */}
     <section className="pan">
       <div className="nmr"><h1 className="nm">{just && a.adv ? <span className="q">Tiếp theo </span> : null}{nowrap(i.name)}</h1></div>
@@ -84,6 +72,8 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
         {a.rest && !logged ? <RestClock rest={a.rest} /> : null}
       </div>
       <div className="act">{main}</div>
+      {/* Nằm cùng hàng với tên bài, nhưng đọc sau nút chính */}
+      <button className="pill how" onClick={() => A.openGuide(i.ex)}>Hướng dẫn</button>
       {logged && last ? <div className="just rec"><span>Đã ghi<br /><b>{result(i.calc, last)}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: i.id, set: last.id })}>Sửa</button>{a.last ? <button className="txt" onClick={A.undo}>Hoàn tác</button> : null}</div>
         : justRow && n ? justRow : cue.length ? <div className="cue">{cue.slice(0, 2).map((c) => <span key={c}>{c}</span>)}</div> : null}
       {justRow && !n ? justRow
