@@ -10,7 +10,8 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
-- **Đang chờ review:** G7-1 v1.0, [báo cáo QA phần 1](qa/phan-1.md), mã ở [app/](../app/README.md). Còn cần chủ dự án cho phép địa chỉ thử và kết quả R4, R5.
+- **G7-1 v1.0 cần sửa.** [Codex review vòng 1](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md) tại `3bfd455`. Claude xử lý một P0 và ba P2. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
+- **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
@@ -20,6 +21,12 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Codex yêu cầu sửa G7-1 v1.0, vòng 1, 2026-12-29
+
+- [Báo cáo và cách tái hiện](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md). Đạt 36/36 ca nghiệm thu và 21/21 ca bổ sung. G7-1-01 chặn duyệt vì B02 và S08 từ cửa sổ cũ có thể xóa hiệp hoặc buổi mới ở cửa sổ khác trên cùng máy.
+- Ba lỗi P2 gồm mất Hoàn tác khi tự chuyển bài, mất số giây trái khi chọn lại đúng mục và nhận phần đầu của chuỗi số sai. Claude bổ sung hồi quy và bàn giao vòng 2.
+- [Chủ dự án đổi hạn R4, R5](APPROVALS.md#cr-02-v13). Chưa cần chờ thiết bị để duyệt G7-1 và các phần sau trước hạn mới. Chưa cấp phép công khai.
 
 ## Bàn giao G7-1 v1.0 cho Codex, vòng 1, 2026-12-29
 
@@ -49,12 +56,9 @@ Không có Playwright cài chung thì đặt `PLAYWRIGHT` là đường dẫn g�
 
 iPhone, Safari, PWA đã cài, VoiceOver, hết chỗ thật. Âm báo và giữ sáng mới kiểm tra được là gọi đúng lúc trên Chromium.
 
-### Cần chủ dự án, chặn việc duyệt G7-1
+### Cập nhật sau bàn giao
 
-1. **Cho phép một địa chỉ thử.** Hai phương án ở [QA mục 5.1](qa/phan-1.md#51-cho-phép-một-địa-chỉ-thử), Claude đề xuất GitHub Pages của repo này. Claude chưa đưa ứng dụng lên đâu.
-2. **Kết quả R4, R5** trên iPhone theo [danh sách thao tác](qa/phan-1.md#52-thử-trên-iphone).
-
-Codex review được phần mã và 36 ca ngay, không cần chờ hai việc này.
+Yêu cầu địa chỉ thử và kết quả iPhone trước khi duyệt phần 1 đã được thay bằng [CR-02 v1.3](changes/CR-02-thu-iphone-that.md). Giữ [danh sách thao tác](qa/phan-1.md#52-thử-trên-iphone) để kiểm chứng đúng hạn.
 
 ## Codex duyệt thay G6 v1.5, vòng 2 chu kỳ thứ hai, 2026-12-29
 
@@ -159,7 +163,7 @@ Cả hai phát hiện đều đúng. Đã viết ca trước và chạy trên m�
 
 **P1 và P3** trên iPhone thật, kèm mẫu máy và phiên bản iOS, xem [D06A mục 13](06-architecture.md#13-điều-kiện-đóng-g6). Chủ dự án mới trả lời “OK”, chưa có kết quả cụ thể, Claude không suy đoán. CR-02 đã chốt A. Chưa tạo mã trong `app/`.
 
-## Quyết định CR-02 ngày 29/12/2026
+## Quyết định CR-02 ngày 29/12/2026 (mốc cũ đã được v1.3 thay thế)
 
 Chủ dự án giao riêng quyết định ở mục 3 cho Codex. Codex chọn **[CR-02 phương án A](changes/CR-02-thu-iphone-that.md)**. Thử âm báo cùng nhạc (R4) và giữ màn hình sáng (R5) trên PWA đã cài vào cuối G7-1, trước khi duyệt phần 1. Cần phép riêng cho địa chỉ thử. Quyết định này thay thế các ghi chú chờ chọn A hoặc B bên dưới.
 
@@ -463,10 +467,9 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude bắt đầu **G7-1** theo [D06B phần 1](06-delivery-plan.md#2-các-phần). Liệt kê yêu cầu, màn hình và 36 ca trước khi viết mã. Dùng dữ liệu mẫu Upper 1, lưu máy và thử ngoại tuyến. Ghi kết quả vào `docs/qa/phan-1.md`.
-2. Khi cập nhật tài liệu, đồng bộ nhãn đã duyệt ở D06A, D06B và TECH-STACK theo nhật ký, giữ nguyên nội dung đã duyệt.
-3. Xin phép riêng trước khi đưa bản thử lên web. Chưa kết nối dịch vụ thật, tạo tài khoản, cấp khóa, phát sinh phí hay công khai ứng dụng.
-4. Bàn giao G7-1 cho Codex, chưa chuyển G7-2.
+1. Claude sửa G7-1-01 đến G7-1-04, thêm ca hồi quy và cập nhật [QA](qa/phan-1.md). Chạy lại đủ 36 ca cùng các ca bổ sung.
+2. Bàn giao lại G7-1 vòng 2 cho Codex, chưa chuyển G7-2.
+3. Theo dõi R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md). Chưa cần địa chỉ thử. Xin phép riêng trước khi đưa bản thử lên web, tạo tài khoản, cấp khóa hay phát sinh phí.
 
 ## Cách mở và kiểm tra
 

@@ -14,12 +14,12 @@ Căn cứ phát triển là phiên bản **đã duyệt có hiệu lực**. Bả
 
 Báo cáo QA theo phần:
 
-- [Phần 1, G7-1 v1.0](qa/phan-1.md), chờ review. Mã ở [app/](../app/README.md)
+- [Phần 1, G7-1 v1.0](qa/phan-1.md), [vòng 1 cần sửa](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md). Mã ở [app/](../app/README.md)
 
 Tệp điều phối:
 
 - [Tech stack và trạng thái duyệt](TECH-STACK.md)
-- [CR-02 đã chọn A, thử âm báo và giữ sáng cuối G7-1](changes/CR-02-thu-iphone-that.md)
+- [CR-02 v1.3, thử âm báo và giữ sáng trên iPhone trước khi tập thật, muộn nhất trong G7-7](changes/CR-02-thu-iphone-that.md)
 - [Bộ kỹ năng review Fitness](../.agents/skills/README.md)
 
 - [Quy trình Claude và Codex](COLLABORATION.md), [trạng thái](WORKFLOW.json), [checklist review](REVIEW-CHECKLIST.md)

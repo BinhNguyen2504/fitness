@@ -62,3 +62,15 @@ Cùng tin nhắn có nhắc “quyết định tôi tự duyệt từ G4”. Cá
 - 2026-12-29 · Codex **DUYỆT THAY** G5 v1.4 · [Phạm vi và bằng chứng](reviews/G5-v1.4-r2-12849b99e304.md) · [12849b99e304](https://github.com/BinhNguyen2504/fitness/tree/12849b99e3048c79f834024c8a655d1e0f7d35fa)
 
 - 2026-12-29 · Codex **DUYỆT THAY** G6 v1.5 · [Phạm vi và bằng chứng](reviews/G6-v1.5-r2-2f50988ef8bf.md) · [2f50988ef8bf](https://github.com/BinhNguyen2504/fitness/tree/2f50988ef8bf908ad3127245bada89d8fa3f7446)
+
+## CR-02 v1.3
+
+**2026-12-29 · Chủ dự án quyết định đổi hạn kiểm chứng trên iPhone** trong lúc xét G7-1 v1.0. [CR-02 v1.3](changes/CR-02-thu-iphone-that.md) thay mốc cuối G7-1 của phương án A.
+
+> Tôi hoãn thử R4, R5 trên iPhone, chưa cần địa chỉ thử. Việc này không chặn duyệt G7-1 và các phần sau, nhưng phải thử xong trước khi tôi tập thật, muộn nhất là ở G7-7.
+
+R4 và R5 vẫn chưa có kết quả trên iPhone. Việc đổi hạn không cấp quyền công khai hay tự động duyệt cổng. Codex xét G7-1 theo mã và 36 ca nghiệm thu.
+
+## Nhật ký duyệt các phần G7
+
+Mỗi phần cần kết luận riêng theo [quy trình phối hợp](COLLABORATION.md).
