@@ -10,12 +10,13 @@ export const { chromium, webkit } = await import(process.env.PLAYWRIGHT ? path.j
 });
 
 const TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json', txt: 'text/plain' };
-/** Phục vụ một thư mục đã dựng. dir đổi được khi đang chạy để thử bản mới, down là mất máy chủ. */
+/** Phục vụ một thư mục đã dựng. dir đổi được khi đang chạy để thử bản mới, down là mất máy chủ, broken là hàm chọn đường dẫn trả lỗi 503. */
 export async function serve(dir) {
-  const me = { dir, down: false, hits: [] };
+  const me = { dir, down: false, broken: null, hits: [] };
   const s = http.createServer((q, r) => {
     if (me.down) return q.socket.destroy();
     const f = path.join(me.dir, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html')); me.hits.push(q.url);
+    if (me.broken?.(q.url)) { r.writeHead(503); return r.end(); }
     if (!f.startsWith(me.dir) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
     r.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] ?? 'application/octet-stream', 'cache-control': 'no-cache' }); r.end(fs.readFileSync(f));
   });

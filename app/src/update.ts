@@ -8,22 +8,32 @@ const check = () => new Promise<boolean>((ok) => {
   const w = reg?.active; if (!w) return ok(false);
   const c = new MessageChannel(); c.port1.onmessage = (e) => ok(e.data === true); w.postMessage('check', [c.port2]);
 });
-const tell = async () => told(await check());
+/** Chưa đủ thì hẹn thử lại, thưa dần từ 3 giây tới 1 phút. Ở nền hoặc mất mạng thì không hẹn, vì có mạng lại và quay lại đều gọi retry. */
+let timer: ReturnType<typeof setTimeout> | undefined, wait = 0;
+const later = () => { clearTimeout(timer); if (document.hidden || !navigator.onLine) return; wait = Math.min(60_000, wait * 2 || 3000); timer = setTimeout(() => void mend(), wait); };
+const tell = async () => { later(); const ok = await check(); if (ok) { clearTimeout(timer); wait = 0; } told(ok); };
+/** Lần cài đầu hỏng thì trình duyệt bỏ luôn đăng ký, phải đăng ký lại. Đang cài dở thì chỉ hỏi lại sau. */
+const mend = async () => { if (!sw || document.hidden || !navigator.onLine) return; if (reg?.active || reg?.installing || reg?.waiting) return tell(); await join(); };
+const retry = () => { wait = 0; void mend(); };
+async function join() {
+  try {
+    reg = await sw!.register('./sw.js', { updateViaCache: 'none' }); const mine = reg;
+    const follow = (w: ServiceWorker | null) => w?.addEventListener('statechange', () => { if (w.state === 'activated') void tell(); if (w.state === 'installed') idle(); });
+    follow(mine.installing); follow(mine.waiting); mine.addEventListener('updatefound', () => follow(mine.installing));
+    void tell();
+  } catch { later(); told(false); }
+}
 
 export async function begin(ready: (r: boolean) => void, free: () => void) {
   told = ready; idle = free;
   if (!sw) return told(false);
   let ours = !!sw.controller; // lần cài đầu tiên cũng đổi bộ điều khiển, khi đó không có gì phải tải lại
   sw.addEventListener('controllerchange', () => { if (ours) { late = true; idle(); } ours = true; void tell(); });
-  try {
-    reg = await sw.register('./sw.js', { updateViaCache: 'none' });
-    const follow = (w: ServiceWorker | null) => w?.addEventListener('statechange', () => { if (w.state === 'activated') void tell(); if (w.state === 'installed') idle(); });
-    follow(reg.installing); follow(reg.waiting); reg.addEventListener('updatefound', () => follow(reg!.installing));
-    sw.controller?.postMessage('clean'); // trang này chạy bằng bản đang điều khiển, tệp của bản cũ không ai dùng nữa
-    void tell(); idle(); addEventListener('online', () => void tell());
-  } catch { told(false); }
+  addEventListener('online', retry); await join();
+  sw.controller?.postMessage('clean'); // trang này chạy bằng bản đang điều khiển, tệp của bản cũ không ai dùng nữa
+  idle();
 }
-export const look = async () => { try { await reg?.update(); } catch { /* mất mạng */ } if (reg) void tell(); };
+export const look = async () => { if (reg?.active) try { await reg.update(); } catch { /* mất mạng */ } retry(); };
 /** Gọi khi đang rảnh. free được hỏi lại ngay trước khi tải lại, vì người dùng có thể vừa bắt đầu tập. */
 export function take(free: () => boolean) {
   if (late) { if (free()) { late = false; location.reload(); } return; }

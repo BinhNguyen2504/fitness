@@ -2,15 +2,13 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.2, sửa theo [review vòng 2](../reviews/G7-2-v1.1-r2-05fc0f133b91.md), [vòng 1](../reviews/G7-2-v1.0-r1-5172643c9b22.md) |
-| Trạng thái | **Chờ review vòng 3** |
+| Phiên bản | v1.3, sửa theo [review vòng 3 của v1.2](../reviews/G7-2-v1.2-r3-cbb916cd58e0.md), [vòng 2](../reviews/G7-2-v1.1-r2-05fc0f133b91.md), [vòng 1](../reviews/G7-2-v1.0-r1-5172643c9b22.md) |
+| Trạng thái | **Chờ review, vòng 1 của chu kỳ thứ hai** |
 | Ngày | 2026-12-29 |
 | Căn cứ | [D06B mục 2 và 3](../06-delivery-plan.md#2-các-phần), [D06A v1.5](../06-architecture.md), [D05 v1.4](../screens/README.md): [S03](../screens/S03-dang-tap.md), [S04](../screens/S04-huong-dan.md), [S05](../screens/S05-thu-vien.md) |
 | Mã | [app/](../../app/README.md), bản 0.2.0 |
 
-**Bàn giao lại ngày 2026-12-29 cho agent review**, vì Codex dừng trước khi kết luận vòng 3. `app/src`, `app/test`, `app/public` không đổi so với `735a7cf`. Chạy lại hôm nay: `npm test` 24/24 và 30/30, `npm run build`, `npm run build:thu` đạt, cả trên Node 26. Chưa chạy lại 138 ca trình duyệt, kết quả ở mục 2 là của `735a7cf`.
-
-Bản chạy thử đã lên Vercel theo [phép của chủ dự án](../APPROVALS.md#địa-chỉ-thử-trên-vercel). Trên Chromium qua HTTPS thật: 35 tệp trùng bản dựng ở máy, vào tập, xem 3D Weighted Pull-ups, tải lại khi mất mạng đều được. **Còn mở:** 1 trong 12 lần mở đầu tiên báo “Chưa tải xong để tập khi mất mạng” sau 25 giây, chưa tìm ra nguyên nhân và chưa tái hiện được.
+Bản chạy thử trên Vercel theo [phép của chủ dự án](../APPROVALS.md#địa-chỉ-thử-trên-vercel) tự deploy theo `main`.
 
 ## 1. Phạm vi
 
@@ -25,17 +23,51 @@ Linux, Node 22.24, Chromium của Playwright, trên bản dựng thật qua HTTP
 
 | Việc | Lệnh trong `app/` | Kết quả |
 |---|---|---|
-| Quy tắc | `npm test` | 24/24. Bốn ca đo tư thế trên khung xương thật của mô hình |
+| Quy tắc | `npm test` | 29/29. Chín ca đo tư thế trên khung xương thật của mô hình |
 | Trộn dữ liệu, tệp sao lưu | `npm test` | 30/30 |
 | **17 ca nghiệm thu của phần 2** | `npm run test:e2e` | 17/17 |
 | Ca bổ sung của phần 2, tên bắt đầu bằng `Thêm P2` | Như trên | 18/18 |
-| Hồi quy của review vòng 1 và 2, tên bắt đầu bằng `G7-2` | Như trên | 11/11 |
+| Hồi quy của các vòng review, tên bắt đầu bằng `G7-2` | Như trên | 14/14 |
 | Chạy lại phần 1: 36 ca nghiệm thu, 22 bổ sung, 34 hồi quy | Như trên | 92/92 |
 | Thư viện, kiểu dữ liệu, dựng | `npm run build`, `npm run build:thu` | Đạt |
 
-Lượt trọn bộ cuối: **138/138 trên mã v1.2**, một lượt, 561 giây. Mã v1.0 chạy lại trên máy này được 126/127: ca Weighted Pull-ups lúc cằm qua xà trôi sang giai đoạn sau trước khi chạm Tạm dừng, đã sửa cách đo.
+Lượt trọn bộ cuối: **141/141 trên mã v1.3**, `JOBS=4 npm run test:e2e`, khoảng 3 phút. `JOBS` dựng một lần rồi chia ca cho bốn tiến trình, chỉ báo đạt khi đủ mọi ca. Mã v1.0 chạy lại trên máy này được 126/127: ca Weighted Pull-ups lúc cằm qua xà trôi sang giai đoạn sau trước khi chạm Tạm dừng, đã sửa cách đo.
 
 Phần lớn ca của phần 1 chạy khi tắt WebGL, nên cũng chứng minh cả buổi tập dùng được khi không có 3D. Ca có `gl3d` thì vẽ thật. Góc nhìn đọc từ vị trí vòng khoanh, màu đọc từ ảnh chụp, sản phẩm không có cửa riêng cho kiểm thử.
+
+### Sửa theo review vòng 3 của v1.2
+
+Ba phát hiện đều đúng, đã tự đo lại trước khi sửa. Lời hướng dẫn, đặc tả và `rig.js` không đổi, chỉ đổi tư thế và mã tải trước. Ca mới viết trước, đều hỏng trên mã v1.2.
+
+**G7-2-05, P1, Tricep extension.** Khuỷu trỏ xuống và ra trước, tay nắm vòng cao và xa hơn. Thân, chân, gối giữ như v1.2.
+
+| | v1.2, đáy | v1.3, đáy |
+|---|---|---|
+| Hai khuỷu cách nhau, hai vai cách 434 mm | 812 mm | 442 mm |
+| Khuỷu ra ngoài vai nhiều nhất cả vòng, mỗi bên | 189 mm | 9 mm |
+
+**G7-2-06, P1, Archer Pull-ups.** Có hai nguyên nhân. Hướng bàn tay phải chỉ ghi ở mốc cuối nên `mix` lấy ngay giá trị đó, làm tay giật. Hông đi đường thẳng nên vai phải lại gần bàn tay phải, buộc khuỷu gập. Nay có bảy mốc, tính để vai phải đi theo cung quanh bàn tay phải, mốc nào cũng đủ trường.
+
+| | v1.2 | v1.3 |
+|---|---|---|
+| Góc khuỷu tay duỗi nhỏ nhất | 126° | 166° |
+| Khớp nhảy xa nhất giữa hai điểm liền nhau | 142 mm | Không còn nhảy, dưới 30 mm |
+| Bàn tay lệch khỏi chỗ nắm nhiều nhất | 104 mm | 5 mm |
+
+**G7-2-07, P2, tải trước.** Lần cài đầu hỏng thì trình duyệt bỏ luôn đăng ký, còn trang không đăng ký lại. Nay:
+
+- Trang tự thử lại sau 3 giây, thưa dần tới mỗi phút một lần. Có mạng lại hoặc quay lại từ nền thì thử ngay. Ở nền hoặc mất mạng thì không thử.
+- Tải từng tệp và giữ tệp đã xong, nên lần sau chỉ tải phần thiếu. Chưa đủ thì vẫn không cài.
+- Lỗi này có thể giải thích lần báo chưa tải xong trên Vercel (1 trong 12 lần mở đầu), nhưng chưa chứng minh được.
+
+**Điểm P3, L-Sit Dips.** Lưu ý ghi “Chân giữ ngang” mà chân dốc xuống 7° đến 14°. Đã gập hông thêm, nay lệch dưới 1° cả vòng. Độ sâu của vai không đổi.
+
+- **Ca mới trong `npm test`, năm ca:** khuỷu Tricep hai bên ở 101 điểm. Tay duỗi, tay kéo, chỗ nắm, thân không xoay của Archer ở 301 điểm. Khớp nhảy của mọi bài. Mốc thiếu trường của mọi bài. Chân của L-Sit Dips.
+- **Ca mới trên trình duyệt, ba ca `G7-2-07`:** hỏng một lần, hỏng lâu và số lần thử, có mạng lại, quay lại từ nền, hỏng chính `sw.js`.
+- **Phá thử tư thế:** bảy cách, gồm loe khuỷu ở đầu và đáy, tay rời vòng, bỏ mốc giữa, thiếu hướng tay, lệch hông, hạ chân. Cả bảy đều có ca hỏng.
+- **Ảnh dự phòng và ảnh nhỏ** của ba bài được dựng lại cùng tư thế.
+
+![Tư thế v1.3: Archer, L-Sit Dips, Tricep extension, trên là đầu, dưới là cuối](phan-2/tu-the-v1.3.webp)
 
 ### Sửa theo review vòng 2
 
@@ -128,7 +160,7 @@ Các số này **không thay cho iPhone**. Chưa đo số hình mỗi giây và 
 
 ## 3. Hình
 
-Tư thế và khung nhìn mới ở v1.1. Hàng trên: Pike ở đỉnh, giữa, đáy, rồi L-Sit Dips ở đầu và đáy. Hàng dưới: Tricep extension ở đầu và đáy, Pike ở S03, Pike khi dùng ảnh dự phòng:
+Archer, L-Sit Dips và Tricep extension đã được thay bằng hình v1.3 ở mục 2. Tư thế và khung nhìn mới ở v1.1. Hàng trên: Pike ở đỉnh, giữa, đáy, rồi L-Sit Dips ở đầu và đáy. Hàng dưới: Tricep extension ở đầu và đáy, Pike ở S03, Pike khi dùng ảnh dự phòng:
 
 ![Tư thế v1.1](phan-2/tu-the-v1.1.webp)
 
@@ -141,6 +173,10 @@ Thang xám, 3D lỗi ở S03 và S04, máy 375×667, chữ 23 px, nằm ngang 84
 ![Các trạng thái và cỡ khác](phan-2/khac.webp)
 
 ## 4. Khác đặc tả hoặc mockup
+
+**Mới ở v1.3:** chuyển động khác bản thử G4 thêm ở tay của Tricep extension, toàn bộ mốc của Archer Pull-ups và hông của L-Sit Dips.
+
+**Chưa sửa, để thẩm định O-03 quyết định:** Archer ghi “Nắm xà rộng gấp rưỡi vai”, hình nắm khoảng 2,3 lần. Nắm hẹp đúng như lời thì tay kia không thể duỗi thẳng khi cằm qua xà, nên hình theo lưu ý “Tay kia duỗi thẳng”. Đổi câu này là đổi nội dung hướng dẫn, chưa làm.
 
 **Mới ở v1.2:** lời của L-Sit Dips khác bản thử G4 ở bốn chỗ nêu tại mục 2.
 

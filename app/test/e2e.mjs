@@ -1,12 +1,12 @@
 // Ca nghiệm thu của phần 1 (D06B mục 3) và ca bổ sung. Ca của phần 2 ở phan-2.mjs. Bấm trên bản dựng thật trong trình duyệt.
-// node test/e2e.mjs [chuỗi lọc tên ca]. Đọc kho trên máy trực tiếp để đối chiếu, không chỉ nhìn màn hình.
+// node test/e2e.mjs [chuỗi lọc tên ca]. Đặt JOBS=4 thì dựng một lần rồi chia ca cho 4 tiến trình, đủ mọi ca như khi chạy một tiến trình. Đọc kho trên máy trực tiếp để đối chiếu, không chỉ nhìn màn hình.
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { GL, HISTORY, OWN, PHONE, UPPER, chromium, day, device, plan, serve, session, upper } from './lib.mjs';
 import phan2 from './phan-2.mjs';
 
-const root = new URL('..', import.meta.url).pathname, only = process.argv[2] ?? '', cases = [];
+const root = new URL('..', import.meta.url).pathname, only = process.argv[2] ?? '', cases = [], jobs = Number(process.env.JOBS ?? 1), [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
 const build = (out, env = {}, mode = 'production') => execFileSync('npx', ['vite', 'build', '--mode', mode, '--outDir', out, '--logLevel', 'error', '--emptyOutDir'], { cwd: root, env: { ...process.env, ...env }, stdio: 'inherit' });
 const t = (name, f) => cases.push([name, f]);
 const ALL = [...UPPER, ...HISTORY, ...OWN], first = (d) => d.data.items[0].id;
@@ -449,11 +449,17 @@ t('G7-1-06 chỉ hết chỗ: H03, H04, B01, B02 vẫn có cảnh báo và Thử
 
 phan2({ t, on, begin, reps, go, s, ALL, doneOf, total, one, two, wake });
 
-for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) build(out, env, mode);
-let ok = 0, all = 0; const start = Date.now();
+for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) if (parts === 1) build(out, env, mode);
+const clean = () => { for (const x of ['dist-test', 'dist-test2', 'dist-test-thu']) fs.rmSync(`${root}${x}`, { recursive: true, force: true }); };
+if (jobs > 1) {
+  await b.close(); await b3.close(); s.stop(); let done = 0, want = 0;
+  const codes = await Promise.all(Array.from({ length: jobs }, (_, k) => new Promise((end) => { const c = spawn(process.execPath, [import.meta.filename, only], { env: { ...process.env, JOBS: '1', PART: `${k + 1}/${jobs}` } }); let out = ''; c.stdout.on('data', (x) => { out += x; }); c.stderr.pipe(process.stderr); c.on('close', (code) => { const n = /^(\d+)\/(\d+) đạt/m.exec(out); if (n) { done += +n[1]; want += +n[2]; } process.stdout.write(out); end(n ? code : 1); }); })));
+  clean(); const all = cases.filter(([n]) => n.includes(only)).length; console.log(`Cộng: ${done}/${all} đạt`); process.exit(codes.every((c) => c === 0) && done === all && want === all ? 0 : 1);
+}
+let ok = 0, all = 0, seen = 0; const start = Date.now();
 for (const [name, f] of cases) {
-  if (!name.includes(only)) continue; all++;
+  if (!name.includes(only) || seen++ % parts !== part - 1) continue; all++;
   try { const d = await f(); if (d?.errors.length) throw new Error('lỗi trong trang: ' + d.errors.join(' | ')); if (!d?.closed) await d?.ctx.close(); ok++; console.log('ĐẠT ', name); } catch (e) { console.log('HỎNG', name, '\n     ', String(e.stack ?? e).split("\n").slice(0, 30).join('\n      ')); for (const c of [...b.contexts(), ...b3.contexts()]) await c.close(); }
 }
-await b.close(); await b3.close(); s.stop(); for (const x of ['dist-test', 'dist-test2', 'dist-test-thu']) fs.rmSync(`${root}${x}`, { recursive: true, force: true });
+await b.close(); await b3.close(); s.stop(); if (parts === 1) clean();
 console.log(`${ok}/${all} đạt, ${Math.round((Date.now() - start) / 1000)} giây`); process.exit(ok === all ? 0 : 1);

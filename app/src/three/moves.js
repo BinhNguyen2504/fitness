@@ -21,12 +21,18 @@ export const MOVES = {
     prime: ['latissimus_dorsi_muscle_L', 'brachialis_muscle_L'], assist: ['long_head_of_biceps_brachii_L', 'short_head_of_biceps_brachii_L', 'brachioradialis_muscle_L', 'teres_major_muscle_L', 'rhomboid', 'ascending_part_of_trapezius', 'latissimus_dorsi_muscle_R'],
     care: ['arm_L', 'ulna_L', 'arm_R', 'ulna_R'],
     phases: [['Treo, hai tay rộng', .8], ['Kéo về một bên', 1.5], ['Cằm qua tay kéo', .5], ['Hạ có kiểm soát', 2.2]],
+    // Khác bản thử: tay phải gần thẳng cả vòng, vai phải đi theo cung quanh bàn tay phải nên cần nhiều mốc. Mốc nào cũng ghi đủ hướng bàn tay phải,
+    // vì mix lấy ngay giá trị của mốc sau khi mốc trước không có, làm tay giật.
     keys: [
-      { pelvis: [0, .9, 0], tilt: [3, 0, 0], thoracic: [0, 0, 0], neck: [-6, 0, 0], arms: { hand: [.5, 2.25, 0], pole: [1, -.2, .2], shoulder: [22, 2, 24], ...overhead }, legs: { hip: [6, 1, 0], knee: 14, point: 32 } },
-      { pelvis: [.17, 1.2, -.06], tilt: [6, 0, -3], thoracic: [-6, 0, -3], neck: [-4, 0, 0], arms: { hand: [.5, 2.25, 0], pole: [1, -.5, .1], shoulder: [8, -2, 14], ...overhead }, armR: { pole: [1, -.6, 0], shoulder: [14, 0, 14] }, legs: { hip: [8, 1, 0], knee: 20, point: 32 } },
-      { pelvis: [.3, 1.5, -.1], tilt: [8, 0, -5], thoracic: [-10, 0, -4], neck: [0, 12, 0], arms: { hand: [.5, 2.25, 0], pole: [.8, -1, -.1], shoulder: [-3, -8, 2], ...overhead }, armR: { pole: [1, -1, 0], shoulder: [6, -4, 4], palm: [0, 0, 1], fingers: [-.7, .7, .1] }, legs: { hip: [10, 1, 0], knee: 26, point: 32 } },
+      { pelvis: [0, .885, 0], tilt: [3, 0, 0], thoracic: [0, 0, 0], neck: [-6, 0, 0], arms: { hand: [.5, 2.25, 0], pole: [1, -.2, .2], shoulder: [22, 2, 24], ...overhead }, armR: { pole: [1, -.2, .2], shoulder: [22, 2, 24], fingers: [0, 1, .12], palm: [0, 0, 1] }, legs: { hip: [6, 1, 0], knee: 14, point: 32 } },
+      { pelvis: [.076, .953, -.013], tilt: [3.66, 0, -.66], thoracic: [-1.319, 0, -.66], neck: [-5.6, 0, 0], arms: { hand: [.5, 2.25, 0], pole: [1, -.266, .178], shoulder: [18.9, 1.12, 21.8], ...overhead }, armR: { pole: [1, -.288, .156], shoulder: [20.2, 1.56, 21.8], fingers: [-.077, .967, .118], palm: [0, 0, 1] }, legs: { hip: [6.4, 1, 0], knee: 15.3, point: 32 } },
+      { pelvis: [.142, 1.038, -.03], tilt: [4.495, 0, -1.495], thoracic: [-2.989, 0, -1.495], neck: [-5, 0, 0], arms: { hand: [.5, 2.25, 0], pole: [1, -.349, .15], shoulder: [15, .007, 19], ...overhead }, armR: { pole: [1, -.399, .1], shoulder: [18, 1.004, 19], fingers: [-.174, .925, .115], palm: [0, 0, 1] }, legs: { hip: [7, 1, 0], knee: 17, point: 32 } },
+      { pelvis: [.184, 1.139, -.05], tilt: [5.5, 0, -2.479], thoracic: [-4.958, 0, -2.479], neck: [-4.347, 0, 0], arms: { hand: [.5, 2.25, 0], pole: [1, -.448, .117], shoulder: [10.4, -1.305, 15.7], ...overhead }, armR: { pole: [1, -.531, .035], shoulder: [15.4, .347, 15.7], fingers: [-.289, .876, .112], palm: [0, 0, 1] }, legs: { hip: [7.7, 1, 0], knee: 19, point: 32 } },
+      { pelvis: [.206, 1.252, -.068], tilt: [6.4, 0, -3.388], thoracic: [-6.8, 0, -3.194], neck: [-3.225, 2.326, 0], arms: { hand: [.5, 2.25, 0], pole: [.961, -.597, .061], shoulder: [5.9, -3.163, 11.7], ...overhead }, armR: { pole: [1, -.678, 0], shoulder: [12.4, -.775, 12.1], fingers: [-.418, .821, .108], palm: [0, 0, 1] }, legs: { hip: [8.4, 1, 0], knee: 21.2, point: 32 } },
+      { pelvis: [.209, 1.374, -.084], tilt: [7.2, 0, -4.178], thoracic: [-8.4, 0, -3.589], neck: [-1.643, 7.1, 0], arms: { hand: [.5, 2.25, 0], pole: [.882, -.795, -.018], shoulder: [1.519, -5.5, 6.9], ...overhead }, armR: { pole: [1, -.836, 0], shoulder: [9.3, -2.357, 8.1], fingers: [-.556, .762, .104], palm: [0, 0, 1] }, legs: { hip: [9.2, 1, 0], knee: 23.5, point: 32 } },
+      { pelvis: [.194, 1.5, -.1], tilt: [8, 0, -5], thoracic: [-10, 0, -4], neck: [0, 12, 0], arms: { hand: [.5, 2.25, 0], pole: [.8, -1, -.1], shoulder: [-3, -8, 2], ...overhead }, armR: { pole: [1, -1, 0], shoulder: [6, -4, 4], fingers: [-.7, .7, .1], palm: [0, 0, 1] }, legs: { hip: [10, 1, 0], knee: 26, point: 32 } },
     ],
-    track: [[0, 0], [0, 2], [2, 2], [2, 0]],
+    track: [[0, 0], [0, 6], [6, 6], [6, 0]],
   },
   'passive-hang': {
     name: 'Passive Hang', bar: 2.25, view: { yaw: 200, pitch: 4, dist: 3.7, y: 1.6 },
@@ -39,13 +45,13 @@ export const MOVES = {
     track: [[0, 1]], swing: true,
   },
   'l-sit-dip': {
-    name: 'L-Sit Dips', bars: 1.15, view: { yaw: 32, pitch: 6, dist: 3.8, y: 1.42, wide: 1.18 }, // bản thử nhìn gần hơn, bàn chân bị cắt
+    name: 'L-Sit Dips', bars: 1.15, view: { yaw: 32, pitch: 6, dist: 3.8, y: 1.42, wide: 1.18 }, // bản thử nhìn gần hơn, bàn chân bị cắt. Hông gập thêm để chân ngang thật, bản thử dốc xuống 7 đến 14 độ
     prime: ['sternocostal_head_of_pectoralis_major', 'long_head_of_triceps_brachii', 'lateral_head_of_triceps_brachii', 'medial_head_of_triceps_brachii'], assist: ['clavicular_part_of_deltoid', 'rectus_abdominis', 'clavicular_head_of_pectoralis_major'],
     care: ['arm_L', 'arm_R', 'ulna_L', 'ulna_R'],
     phases: [['Chống thẳng tay', .7], ['Hạ người', 1.8], ['Điểm dừng', .4], ['Đẩy lên', 1.3]],
     keys: [
-      { pelvis: [0, 1.262, -.03], tilt: [-4, 0, 0], thoracic: [8, 0, 0], neck: [-6, 0, 0], arms: { hand: [.28, 1.15, .02], pole: [.35, 0, -1], fingers: [.55, -.6, .5], palm: [-.4, -.9, 0], shoulder: [-4, 4, 0], curl: 55 }, legs: { hip: [84, 2, 0], knee: 4, point: 30 } },
-      { pelvis: [0, 1.06, -.1], tilt: [12, 0, 0], thoracic: [10, 0, 0], neck: [-18, 0, 0], arms: { hand: [.28, 1.15, .02], pole: [.35, .1, -1], fingers: [.55, -.6, .5], palm: [-.4, -.9, 0], shoulder: [0, 0, 0], curl: 55 }, legs: { hip: [94, 2, 0], knee: 6, point: 30 } },
+      { pelvis: [0, 1.262, -.03], tilt: [-4, 0, 0], thoracic: [8, 0, 0], neck: [-6, 0, 0], arms: { hand: [.28, 1.15, .02], pole: [.35, 0, -1], fingers: [.55, -.6, .5], palm: [-.4, -.9, 0], shoulder: [-4, 4, 0], curl: 55 }, legs: { hip: [90, 2, 0], knee: 4, point: 30 } },
+      { pelvis: [0, 1.06, -.1], tilt: [12, 0, 0], thoracic: [10, 0, 0], neck: [-18, 0, 0], arms: { hand: [.28, 1.15, .02], pole: [.35, .1, -1], fingers: [.55, -.6, .5], palm: [-.4, -.9, 0], shoulder: [0, 0, 0], curl: 55 }, legs: { hip: [108, 2, 0], knee: 6, point: 30 } },
     ],
     track: [[0, 0], [0, 1], [1, 1], [1, 0]],
   },
@@ -66,10 +72,10 @@ export const MOVES = {
     name: 'Tricep extension', floor: true, rings: [0, 2.35, .62], view: { yaw: 68, pitch: 4, dist: 3.7, y: .78, wide: 1.24 },
     prime: ['long_head_of_triceps_brachii', 'lateral_head_of_triceps_brachii', 'medial_head_of_triceps_brachii'], assist: ['rectus_abdominis', 'serratus_anterior', 'anconeus'], care: ['ulna_L', 'ulna_R'],
     phases: [['Người thẳng, tay thẳng', .6], ['Gập khuỷu, trán về phía tay', 1.8], ['Dừng', .3], ['Duỗi thẳng khuỷu', 1.3]],
-    // Khác bản thử: chân lùi ra để gối thẳng khi nhãn ghi “Người thẳng”.
+    // Khác bản thử: chân lùi ra để gối thẳng khi nhãn ghi “Người thẳng”. Khuỷu nằm trong bề rộng vai cả vòng, hướng xuống và ra trước.
     keys: [
-      { pelvis: [0, .79, -.36], tilt: [38, 0, 0], thoracic: [0, 0, 0], neck: [-4, 0, 0], arms: { hand: [.15, .76, .55], pole: [.12, -1, -.2], fingers: [0, -.35, .9], palm: [0, -.9, -.35], shoulder: [0, 6, 0], curl: 78 }, legs: { foot: [.07, .176, -1.025], pole: [.1, 0, 1], pitch: 48, toes: -44 } },
-      { pelvis: [0, .67, -.24], tilt: [51, 0, 0], thoracic: [0, 0, 0], neck: [-4, 0, 0], arms: { hand: [.14, .97, .5], pole: [.12, -1, .4], fingers: [0, .7, .5], palm: [0, -.5, .7], shoulder: [8, 6, 8], curl: 78 }, legs: { foot: [.07, .182, -1.003], pole: [.1, 0, 1], pitch: 56, toes: -52 } },
+      { pelvis: [0, .79, -.36], tilt: [38, 0, 0], thoracic: [0, 0, 0], neck: [-4, 0, 0], arms: { hand: [.15, .85, .605], pole: [0, -1, .1], fingers: [0, -.35, .9], palm: [0, -.9, -.35], shoulder: [0, 6, 0], curl: 78 }, legs: { foot: [.07, .176, -1.025], pole: [.1, 0, 1], pitch: 48, toes: -44 } },
+      { pelvis: [0, .67, -.24], tilt: [51, 0, 0], thoracic: [0, 0, 0], neck: [-4, 0, 0], arms: { hand: [.15, 1.07, .59], pole: [0, -1, .25], fingers: [0, .85, .5], palm: [0, -.5, .85], shoulder: [8, 6, 8], curl: 78 }, legs: { foot: [.07, .182, -1.003], pole: [.1, 0, 1], pitch: 56, toes: -52 } },
     ],
     track: [[0, 0], [0, 1], [1, 1], [1, 0]],
   },
