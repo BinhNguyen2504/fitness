@@ -16,11 +16,11 @@ import { DATA_V } from './types.ts';
 import type { Device, Doc, Draft, Item, Live, Past, Plan, Question, Run, Session, Sketch, Load } from './types.ts';
 import * as update from './update.ts';
 
-export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' } | { s: 'lib' }
+export type Route = { s: 'home' } | { s: 'plan'; id: string } | { s: 'tap' } | { s: 'done' } | { s: 'set' } | { s: 'lib' } | { s: 'history'; month: string } | { s: 'record'; id: string }
   /** S06 và S07. Nội dung đang nhập nằm ở edit và form, không nằm trong lịch sử của trình duyệt. */
   | { s: 'edit' } | { s: 'form' }
   /** tap: mở từ S03, buổi tập vẫn nằm ngay bên dưới. Giá trị là mã buổi, để mục cũ trong lịch sử không mở nhầm sang buổi khác. */
-  | { s: 'guide'; ex: string; tap?: string };
+  | { s: 'guide'; ex: string; tap?: string; log?: boolean };
 /** Ô tìm và bộ lọc của S05. Rỗng là không lọc. */
 export interface Filter { q: string; group: string; gear: string; d3: boolean }
 export const NO_FILTER: Filter = { q: '', group: '', gear: '', d3: false };
@@ -32,7 +32,7 @@ export interface Edit { key: string; id: string; base: Plan | null; p: Plan; ope
 export interface Form { ex: string | null; own: boolean; was: FormData; d: FormData; err: { name?: string; pics?: string } }
 export interface FormData { name: string; by: 'rep' | 'giây'; side: boolean; load: Load; group: string; words: Record<Word, string>; pics: string[] }
 /** Hộp thoại về plan và bài tập. h01 lấy hai bản từ bản nháp hoặc câu hỏi có khóa key. */
-export type Dlg = { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; id: string } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
+export type Dlg = { k: 'deleteSession'; id: string } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; id: string } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
 /** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
 export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
 export interface State {
@@ -55,6 +55,7 @@ export interface State {
   /** Buổi vừa kết thúc đang hiện ở S08. */
   ended: { a: Live; s: Session } | null;
   toast: string;
+  undoToast?: () => void;
   /** Câu cho trình đọc màn hình. */
   say: string;
   /** Còn phần chưa ghi được xuống máy. */
@@ -101,7 +102,7 @@ const queued = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => { 
 export const questions = (s: State) => Object.entries(s.locals).filter((x): x is [string, Question] => x[0].startsWith('ask:') && !!planOf(s, (x[1] as Question).plan)).sort((a, b) => a[1].at - b[1].at);
 
 const applyLocals = (l: State['locals'], w: Write[]) => { const ch = w.filter((x) => x.store === 'local' && x.k !== 'live') as { k: string; v?: { data: unknown } }[]; if (!ch.length) return l; const n = { ...l }; for (const { k, v } of ch) if (v) n[k] = v.data; else delete n[k]; return n; };
-const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted }]), docs);
+const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted, dirty: true }]), docs);
 async function commit(w: Write[], next: Partial<State> = {}) {
   const r = await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
   if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null, dlg: null }); throw new Clash(); }
@@ -125,7 +126,11 @@ store.onSettle(() => { if (S.unsaved && !store.pending()) { mark(); set({ unsave
 export const retry = queued(() => commit([]));
 
 let toastT: ReturnType<typeof setTimeout> | undefined;
-function toast(t: string) { clearTimeout(toastT); set({ toast: t }); toastT = setTimeout(() => set({ toast: '' }), 4000); }
+function toast(t: string, undoToast?: () => void) {
+  clearTimeout(toastT);
+  set({ toast: t, undoToast });
+  if (t) toastT = setTimeout(() => set({ toast: '', undoToast: undefined }), 4000);
+}
 const sound = (k: Parameters<typeof beep>[0]) => { if (S.device.sound) beep(k); };
 
 // ---------- điều hướng (QC-16). Mỗi mục lịch sử của trình duyệt nhớ màn hình và độ sâu tính từ S01.
@@ -135,6 +140,7 @@ let here = (history.state as Spot | null)?.d ?? 0;
 const scrolls = new Map<number, number>();
 history.scrollRestoration = 'manual';
 function show(r: Route, y = 0) {
+  if (S.undoToast) toast('');
   if (S.route.s === 'tap' && r.s !== 'tap') S = { ...S, run: null }; // hiệp giây đang chạy thì không ghi
   lock(); set({ route: r, sheet: null, ask: null, dlg: null, ...(r.s === 'edit' ? {} : { edit: null }), ...(r.s === 'form' ? {} : { form: null }), ...(r.s === 'done' ? {} : { ended: null }) });
   keepAwake((r.s === 'tap' || (r.s === 'guide' && !!r.tap)) && S.device.awake); requestAnimationFrame(() => scrollTo(0, y));
@@ -151,10 +157,11 @@ const fits = (r: Route) => r.s === 'guide' && !!r.tap && r.tap === S.live?.id &&
 /** Màn hình cần dữ liệu không còn nữa thì về S01, riêng hướng dẫn mở từ S03 thì về S03 nếu còn buổi dở. */
 const valid = (r: Route | undefined): Route => {
   if (r?.s === 'guide' && r.tap && !fits(r)) r = { s: 'tap' };
+  if (r?.s === 'record' && !pastOf(S).some(p => p.id === r!.id)) return { s: 'history', month: R.dayOf(Date.now()).slice(0, 7) };
   return !r || (r.s === 'tap' && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) || (r.s === 'edit' && !S.edit) || (r.s === 'form' && !S.form) ? { s: 'home' } : r;
 };
 /** Màn hình đang hiện không còn đúng với dữ liệu vừa đọc thì rời đi. Trả về true nếu có rời. */
-const leaveStale = () => { const r = valid(S.route); if (r === S.route) return false; if (r.s === 'tap') history.back(); else home(); return true; };
+const leaveStale = () => { const r = valid(S.route); if (r === S.route) return false; if (S.route.s === 'record') { toast('Buổi này đã được xóa trên thiết bị khác.'); history.back(); } else if (r.s === 'tap') history.back(); else home(); return true; };
 /**
  * Mục phía trước còn lại trong lịch sử có thể đã cũ. Nút Tiến chỉ tới được màn hình còn đúng. Ở S03 thì chỉ tới được hướng dẫn của bài đang tập, và không khi đang đếm hay đang giữ.
  * Không tới được thì đưa trình duyệt về mục cũ, màn hình và đồng hồ không đổi gì.
@@ -177,9 +184,12 @@ export const openPlan = (id: string) => push({ s: 'plan', id });
 /** Thẻ và thanh trái: đổi thẻ không làm dài thêm đường quay lại. */
 const tab = (r: Route) => { if (S.route.s === r.s) return; if (here > 0) swap(r); else push(r); };
 export const openSettings = () => tab({ s: 'set' });
+export const openHistory = () => tab({ s: 'history', month: R.dayOf(Date.now()).slice(0, 7) });
+export const changeMonth = (month: string) => { const route = { s: 'history', month } as const; stamp(route); set({ route }); };
+export const openRecord = (id: string) => push({ s: 'record', id });
 export const openLibrary = () => tab({ s: 'lib' });
 export const setFilter = (p: Partial<Filter>) => set({ lib: { ...S.lib, ...p } });
-export const openGuide = (ex: string) => { if (S.route.s !== 'guide') push({ s: 'guide', ex, ...(S.route.s === 'tap' && S.live ? { tap: S.live.id } : {}) }); };
+export const openGuide = (ex: string) => { if (S.route.s !== 'guide') push({ s: 'guide', ex, log: S.route.s === 'record', ...(S.route.s === 'tap' && S.live ? { tap: S.live.id } : {}) }); };
 export const goHome = home;
 export const resume = () => (S.route.s === 'home' ? push({ s: 'tap' }) : swap({ s: 'tap' }));
 
@@ -297,7 +307,7 @@ function beat() {
 const DEVICE: Device = { count: 5, sound: true, awake: true };
 async function read() {
   const l = await store.load(), live = l.live as Live | undefined, newer = !!live && live.v > DATA_V;
-  return { docs: l.docs.map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted })) as Doc[], live: newer ? null : live ?? null, newer, me: (l.me as string | undefined) ?? '',
+  return { docs: l.docs.map(({ kind, id, data, deleted, dirty }) => ({ kind, id, data, deleted, dirty })) as Doc[], live: newer ? null : live ?? null, newer, me: (l.me as string | undefined) ?? '',
     locals: Object.fromEntries(l.locals.filter((x) => (x.data as { v: number }).v <= DATA_V).map((x) => [x.id, x.data])) as State['locals'], device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev };
 }
 type Got = Awaited<ReturnType<typeof read>>;

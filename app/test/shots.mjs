@@ -3,6 +3,28 @@ import fs from 'node:fs';
 import { GL, HISTORY, OWN, PHONE, UPPER, chromium, device, serve } from './lib.mjs';
 const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
 const s = await serve(new URL('../dist', import.meta.url).pathname), b = await chromium.launch({ args: GL }), docs = [...UPPER, ...HISTORY, ...OWN];
+if (process.argv[3] === '4') {
+  for (const [width, height, big] of [[390,844], [320,568], [844,390], [960,700], [1440,900], [390,844,26]]) {
+    const d = await device(b, s.url, { docs, opt: { viewport: { width, height } } });
+    const shot = async name => {
+      await d.pass(300);
+      await d.page.evaluate(() => document.fonts.ready);
+      await d.page.screenshot({ path: `${out}/${name}-${width}${big ? '-lon' : ''}.png` });
+    };
+    if (big) await d.page.evaluate(v => { document.documentElement.style.fontSize = v + 'px'; dispatchEvent(new Event('resize')); }, big);
+    await d.tap('Lịch sử'); await shot('S09');
+    await d.tap(/^23 tháng/); await shot('S10');
+    await d.tap('Xóa buổi'); await shot('H05');
+    if (width === 390 && !big) {
+      await d.page.keyboard.press('Escape'); await d.tap('Lịch sử'); await d.tap('Tập');
+      await d.tap(/^Upper 1/); await d.tap('Bắt đầu tập'); await d.tap('Danh sách'); await d.tap(/^Weighted/);
+      await d.tap(d.page.locator('.line')); await d.tap('Tăng rep'); await d.tap('Xong'); await d.tap(/^Xong hiệp/);
+      await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await shot('S08');
+    }
+    await d.ctx.close();
+  }
+  await b.close(); s.stop(); process.exit(0);
+}
 const run = async (tag, opt, big) => {
   const d = await device(b, s.url, { docs, opt, gl3d: true }), shot = async (n) => { await d.pass(400); await d.page.screenshot({ animations: 'disabled', path: `${out}/${tag}${n}.png` }); };
   if (big) { await d.page.addStyleTag({ content: `html{font-size:${big}px!important}` }).catch(() => {}); await d.page.evaluate((z) => { document.documentElement.style.setProperty('font-size', `${z}px`, 'important'); dispatchEvent(new Event('resize')); }, big); }
@@ -27,7 +49,7 @@ const run3 = async (tag, opt, big) => {
   await d.tap('Tạo buổi mới'); await d.tap('Lưu'); await shot('S06-moi'); await d.tap('Hủy'); await d.tap(/^Upper 1/); await d.tap('Sửa'); await shot('S06'); await row('Weighted Pull').click(); await shot('S06-mo'); await d.tap('Thêm bài'); await shot('B03-soan'); await d.tap(d.page.locator('.pick .grip button')); await d.tap(/^Tăng Số hiệp/); await d.tap('Hủy'); await shot('S06-huy'); await d.tap('Bỏ thay đổi'); await d.tap('Buổi khác');
   await d.tap('Thư viện'); await d.tap('Thêm bài'); await d.page.getByLabel('Tên bài', { exact: true }).fill('Ring Dips'); await shot('S07-them'); await quit(); await d.tap(/^Pike/); await d.tap('Sửa'); await d.page.getByLabel('Lưu ý khi tập, dòng 1').fill('Đầu xuống trước'); await d.tap('Lưu'); await d.tap('Sửa'); await d.pass(4500); await shot('S07-sua'); await d.tap('Hủy'); await d.tap('Quay lại'); await d.tap('Tập'); await d.tap('Cài đặt'); await d.page.evaluate(() => scrollTo(0, 260)); await shot('S12'); await d.tap('Quay lại');
   await d.tap(/^Upper 1/); await d.tap('Bắt đầu tập'); await d.tap(/^Xong hiệp/); await d.tap('Danh sách'); await d.tap(/^L-Sit/); await d.tap(/^Xong hiệp/); await d.tap('Danh sách'); await shot('B01'); await d.tap('Đổi bài'); await shot('B01b'); await row('L-Sit').click(); await shot('B01b-mo'); await d.tap('Thay bài'); await shot('B03'); await d.tap(/^Ring Dips/); await d.tap('Xong'); await d.tap('Danh sách'); await shot('B01-da-thay'); await d.tap('Đóng');
-  await d.tap('Ra ngoài'); await d.tap(/^Upper 1,/); await d.tap('Sửa'); await row('Passive').click(); await d.tap('Bỏ khỏi buổi'); await d.tap('Lưu'); await d.tap('Buổi khác'); await d.tap('Tập tiếp'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await shot('S08'); await d.tap('Lưu vào plan'); await d.tap('Xong, lưu vào plan'); await shot('H01'); await d.page.reload(); await d.page.waitForSelector('.card'); await shot('S01-hoi'); await d.ctx.close();
+  await d.tap('Ra ngoài'); await d.tap(/^Upper 1 [0-9]/); await d.tap('Sửa'); await row('Passive').click(); await d.tap('Bỏ khỏi buổi'); await d.tap('Lưu'); await d.tap('Buổi khác'); await d.tap('Tập tiếp'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await shot('S08'); await d.tap('Lưu vào plan'); await d.tap('Xong, lưu vào plan'); await shot('H01'); await d.page.reload(); await d.page.waitForSelector('.card'); await shot('S01-hoi'); await d.ctx.close();
 };
 if (process.argv[3] === '3') { await Promise.all([run3('', PHONE), run3('nho-', { ...PHONE, viewport: { width: 320, height: 568 } }), run3('lon-', PHONE, 26), run3('ngang-', { ...PHONE, viewport: { width: 844, height: 390 } }), run3('may-tinh-', { viewport: { width: 1440, height: 900 } }), run3('hep-', { viewport: { width: 960, height: 700 } })]); await b.close(); s.stop(); process.exit(0); }
 await run('', PHONE); await run('nho-', { ...PHONE, viewport: { width: 375, height: 667 } }); await run('ngang-', { ...PHONE, viewport: { width: 844, height: 390 } }); await run('ngang-nho-', { ...PHONE, viewport: { width: 667, height: 375 } }); await run('may-tinh-', { viewport: { width: 1440, height: 900 } }); await run('chu-lon-', PHONE, 23);

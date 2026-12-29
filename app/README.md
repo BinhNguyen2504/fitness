@@ -1,6 +1,6 @@
 # Ứng dụng Tập
 
-Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-architecture.md). Kết quả kiểm thử từng phần: [phần 1](../docs/qa/phan-1.md), [phần 2](../docs/qa/phan-2.md), [phần 3](../docs/qa/phan-3.md).
+Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-architecture.md). Kết quả kiểm thử từng phần: [phần 1](../docs/qa/phan-1.md), [phần 2](../docs/qa/phan-2.md), [phần 3](../docs/qa/phan-3.md), [phần 4](../docs/qa/phan-4.md).
 
 | Lệnh | Việc |
 |---|---|
@@ -10,9 +10,9 @@ Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-archit
 | `npm run build:thu` | Bản chạy thử vào `dist-thu/`, có sẵn Upper 1 là dữ liệu mẫu |
 | `npm test` | Quy tắc của buổi tập, trộn dữ liệu và kiểm tra tệp sao lưu |
 | `npm run test:e2e` | Dựng rồi bấm thử trên Chromium. Thêm chuỗi để lọc: `node test/e2e.mjs S03-5`. Đặt `JOBS=4` để chạy song song |
-| `node test/shots.mjs <thư mục>` | Chụp màn hình từ `dist/` để so với mockup, 3D vẽ thật bằng phần mềm nên mất vài phút. Thêm `3` ở cuối để chỉ chụp phần 3 |
+| `node test/shots.mjs <thư mục>` | Chụp màn hình từ `dist/` để so với mockup, 3D vẽ thật bằng phần mềm nên mất vài phút. Thêm `3` hoặc `4` ở cuối để chỉ chụp phần tương ứng |
 
-Ca của phần 2, phần 3 ở `test/phan-2.mjs`, `test/phan-3.mjs`. Ca có `gl3d` vẽ 3D thật, ca khác tắt WebGL nên cũng là thử đường dự phòng dùng ảnh.
+Ca của phần 2 đến 4 ở `test/phan-2.mjs`, `test/phan-3.mjs`, `test/phan-4.mjs`. S07-9 đi hết tới S10 trong `test/phan-3.mjs`. Ca có `gl3d` vẽ 3D thật, ca khác tắt WebGL nên cũng là thử đường dự phòng dùng ảnh.
 
 Kiểm thử trình duyệt cần Playwright và Chromium. Không cài chung thì đặt `PLAYWRIGHT` là đường dẫn gói.
 
@@ -22,6 +22,7 @@ Kiểm thử trình duyệt cần Playwright và Chromium. Không cài chung th�
 | `src/app.ts` | Trạng thái, hành động, khóa chạm, điều hướng. Mọi thay đổi ghi xuống máy xong mới đổi màn hình |
 | `src/plan.ts`, `src/today.ts` | Hàm thuần: soạn plan, so hai bản plan, đổi bài trong buổi đang tập |
 | `src/plans.ts` | Hành động của phần 3: S06, S07, đổi bài, lưu vào plan, H01 |
+| `src/history.ts`, `src/records.ts` | Tiến bộ, Hay bỏ, sửa và xóa trong lịch sử, khôi phục đúng mã hiệp |
 | `src/photo.ts` | Thu nhỏ ảnh, bỏ vị trí chụp, đọc ảnh từ kho |
 | `src/store.ts` | IndexedDB, bộ nhớ tạm khi không ghi được, chặn cửa sổ cũ ghi đè buổi đang tập |
 | `src/data/merge.js`, `check.js` | Chép nguyên từ [spikes/offline-sync](../spikes/offline-sync/), đã duyệt ở G6. Không sửa riêng |

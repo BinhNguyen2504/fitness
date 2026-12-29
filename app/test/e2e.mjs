@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { GL, HISTORY, OWN, PHONE, UPPER, chromium, day, device, plan, serve, session, upper } from './lib.mjs';
 import phan2 from './phan-2.mjs';
 import phan3 from './phan-3.mjs';
+import phan4 from './phan-4.mjs';
 
 const root = new URL('..', import.meta.url).pathname, only = process.argv[2] ?? '', cases = [], jobs = Number(process.env.JOBS ?? 1), [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
 const build = (out, env = {}, mode = 'production') => execFileSync('npx', ['vite', 'build', '--mode', mode, '--outDir', out, '--logLevel', 'error', '--emptyOutDir'], { cwd: root, env: { ...process.env, ...env }, stdio: 'inherit' });
@@ -30,6 +31,14 @@ const total = (x) => x.items.reduce((n, i) => n + i.done.filter((k) => k.x % 2 =
 const fill = (d, full) => d.page.evaluate((f) => { const P = IDBObjectStore.prototype; P.realPut ??= P.put; P.put = f ? function (...a) { const r = P.realPut.apply(this, a); this.transaction.abort(); return r; } : P.realPut; }, full);
 const one = (ex, sets, o = {}) => plan('p', 'Buổi thử', [{ ex, sets, lo: 6, hi: 8, ...o }]);
 
+// Đối chiếu cả hai màn hình lịch sử (D06B mục 3).
+const latest = async (d, n, text) => {
+  await d.tap('Lịch sử');
+  if (!n) return d.has('main', 'Chưa có buổi tập nào.');
+  await d.page.waitForSelector('.past');
+  assert.equal(await d.page.locator('.past').count(), n);
+  await d.tap(d.page.locator('.past').first()); await d.has('.record', text);
+};
 // ---------- S01
 t('S01-1 Ba buổi, số bài, số hiệp, lần gần nhất', async () => {
   const d = await on({ docs: ALL }); const l = await d.page.locator('.plan').allInnerTexts();
@@ -43,7 +52,7 @@ t('S01-2 Ra ngoài ở 15/25 rồi Tập tiếp: đúng bài, hiệp, đồng h�
 t('S01-3 Buổi dở 13 giờ trước, hiệp cuối ở phút 40: lịch sử ghi 40 phút', async () => {
   let d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await d.pass(40 * 60_000 - 2000); await d.tap(/^Xong hiệp/); d = await d.reopen(12.4 * 3600_000);
   await d.has('.dlg', 'Buổi này bắt đầu đã lâu Upper 1 đã xong 1/25 hiệp.'); await d.tap('Kết thúc, lưu ở 4%'); await d.has('main', '40 phút');
-  const x = (await d.sessions()).find((k) => k.data.day === day(28)).data; assert.equal(Math.round((x.end - x.start) / 6e4), 40); return d;
+  const x = (await d.sessions()).find((k) => k.data.day === day(28)).data; assert.equal(Math.round((x.end - x.start) / 6e4), 40); await d.tap('Xong'); await latest(d, 13, '4% 1/25 hiệp 40 phút'); return d;
 });
 t('S01-5 Mở khi có mạng, tắt mạng, mở lại: danh sách như cũ, không lỗi', async () => {
   const d = await on({ docs: ALL }); await d.page.evaluate(() => navigator.serviceWorker.ready); await d.page.waitForFunction(() => navigator.serviceWorker.controller); await d.page.waitForFunction(() => !document.body.innerText.includes('Chưa tải xong'));
@@ -61,14 +70,14 @@ t('S02-3 Dở Upper 1, bắt đầu Upper 2 và lưu Upper 1', async () => {
   await d.has('.dlg', 'Bạn đang tập dở Upper 1 Đã xong 3/25 hiệp.'); await d.tap('Hủy'); await d.tap('Bắt đầu tập'); await d.pass(600_000); await d.tap('Lưu Upper 1 ở 12%, bắt đầu Upper 2');
   await d.has('.pan', 'Tuck Front Lever Hold'); const z = await d.db(), x = z.docs.find((k) => k.id === id).data; assert.equal(total(x), 3); assert.equal(z.live.s.name, 'Upper 2');
   assert.equal(x.end, Math.max(...x.items.flatMap((i) => i.done.map((k) => k.at)))); assert.equal((await d.sessions()).length, 13);
-  await d.page.goBack(); await d.has('main', 'Hôm nay tập gì?'); await d.has('main', 'Upper 1 10 bài, 25 hiệp Lần gần nhất hôm nay'); return d;
+  await d.page.goBack(); await d.has('main', 'Hôm nay tập gì?'); await d.has('main', 'Upper 1 10 bài, 25 hiệp Lần gần nhất hôm nay'); await latest(d, 13, '12% 3/25 hiệp 1 phút'); return d;
 });
 t('S02-4 Cửa sổ 1440 px: không có Bắt đầu tập', async () => {
   const d = await on({ docs: ALL, opt: { viewport: { width: 1440, height: 900 } } }); await d.tap(/^Upper 1/); await d.has('main', 'Mở ứng dụng trên iPhone để tập buổi này.'); assert.equal(await d.b('Bắt đầu tập').count(), 0); return d;
 });
 t('S02-5 Dở chính Upper 1 ở 15/25: lưu và bắt đầu buổi riêng', async () => {
   const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await until(d, 15); const id = (await d.db()).live.id; await d.tap('Ra ngoài'); await d.tap(/^Upper 1/); await d.tap('Bắt đầu tập'); await d.tap('Lưu Upper 1 ở 60%, bắt đầu Upper 1');
-  await d.has('.prog', '0% 0/25 hiệp'); await d.has('.pan', 'Skin The Cat'); const z = await d.db(); assert.notEqual(z.live.id, id); const l = (await d.sessions()).filter((x) => x.data.day === day(28)); assert.equal(l.length, 1); assert.equal(total(l[0].data), 15); return d;
+  await d.has('.prog', '0% 0/25 hiệp'); await d.has('.pan', 'Skin The Cat'); const z = await d.db(); assert.notEqual(z.live.id, id); const l = (await d.sessions()).filter((x) => x.data.day === day(28)); assert.equal(l.length, 1); assert.equal(total(l[0].data), 15); await d.tap('Ra ngoài'); await latest(d, 13, '60% 15/25 hiệp'); return d;
 });
 // ---------- S03
 t('S03-1 Upper 1 từ S01 tới khi đóng S08: đúng 55 chạm, 100%', async () => {
@@ -122,7 +131,7 @@ t('S03-13 Bài tự thêm, giây, đổi bên: trái 20, phải 18 thành một 
   assert.deepEqual(await d.page.locator('button.tile').allInnerTexts(), ['20/18']); assert.equal(total((await d.db()).live.s), 1); return d;
 });
 t('S03-15 Chưa ghi hiệp nào, Kết thúc buổi: về S01, không có trong lịch sử', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.has('main', 'Hôm nay tập gì?'); await d.see('Buổi chưa ghi hiệp nào nên không lưu.'); const z = await d.db(); assert.equal(z.live, null); assert.equal(z.docs.filter((x) => x.kind === 'session').length, 12); return d;
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.has('main', 'Hôm nay tập gì?'); await d.see('Buổi chưa ghi hiệp nào nên không lưu.'); const z = await d.db(); assert.equal(z.live, null); assert.equal(z.docs.filter((x) => x.kind === 'session').length, 12); await latest(d, 12, '27/12'); return d;
 });
 t('S03-18 Hiệp 1 đã ghi 25/31, giữ trái 40, Bỏ bên trái: hiệp 1 còn nguyên', async () => {
   const d = await on({ docs: [...OWN, one('my-plank', 3, { lo: 20, hi: 30 })] }); await begin(d, 'Buổi thử'); const hold = async (n) => { await d.tap(/^Bắt đầu bên/); await d.pass(5000 + n * 1000 - 950); await d.tap('Dừng'); };
@@ -164,18 +173,18 @@ t('S03-35 Đã giữ trái 25, đang giữ phải thì đóng: còn Trái đã g
 });
 // ---------- S08
 t('S08-1 Xong 7/14 hiệp: 50%, lịch sử ghi 50%', async () => {
-  const d = await on({ docs: [plan('p', 'Buổi thử', [{ ex: 'pike', sets: 7, lo: 8, hi: 12 }, { ex: 'lsit', sets: 7, lo: 5, hi: 8 }])] }); await begin(d, 'Buổi thử'); await reps(d, 7); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.has('main', '50% 7/14 hiệp'); const x = (await d.sessions())[0].data; assert.equal(total(x), 7); assert.equal(x.items.reduce((n, i) => n + i.sets, 0), 14); return d;
+  const d = await on({ docs: [plan('p', 'Buổi thử', [{ ex: 'pike', sets: 7, lo: 8, hi: 12 }, { ex: 'lsit', sets: 7, lo: 5, hi: 8 }])] }); await begin(d, 'Buổi thử'); await reps(d, 7); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.has('main', '50% 7/14 hiệp'); const x = (await d.sessions())[0].data; assert.equal(total(x), 7); assert.equal(x.items.reduce((n, i) => n + i.sets, 0), 14); await d.tap('Xong'); await latest(d, 1, '50% 7/14 hiệp'); return d;
 });
 t('S08-7 Chạm lần nữa trong 1 giây sau Kết thúc buổi: S08 vẫn mở', async () => {
   const d = await on({ docs: [one('pike', 1)] }); await begin(d, 'Buổi thử'); await reps(d, 1); await d.pass(1100); await d.page.locator('.go').dblclick(); await d.has('main', '100% 1/1 hiệp'); await d.pass(500); await d.tap('Xong', 0); await d.has('main', '100% 1/1 hiệp'); await d.tap('Xong'); await d.has('main', 'Hôm nay tập gì?'); return d;
 });
 t('S08-8 Quay lại tập tiếp, ghi thêm một hiệp, kết thúc lại: một buổi', async () => {
   const d = await on({ docs: [one('pike', 3)] }); await begin(d, 'Buổi thử'); await reps(d, 1); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); const x0 = (await d.sessions())[0]; await d.tap('Quay lại tập tiếp'); await d.has('.big', 'Xong hiệp 1/3'); await d.pass(60_000); await d.tap(/^Không nghỉ/); await reps(d, 1); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.has('main', '67% 2/3 hiệp');
-  const l = await d.sessions(); assert.equal(l.length, 1); assert.equal(l[0].id, x0.id); assert.equal(l[0].data.fin, 2); assert.equal(l[0].data.start, x0.data.start); assert.equal(total(l[0].data), 2); return d;
+  const l = await d.sessions(); assert.equal(l.length, 1); assert.equal(l[0].id, x0.id); assert.equal(l[0].data.fin, 2); assert.equal(l[0].data.start, x0.data.start); assert.equal(total(l[0].data), 2); await d.tap('Xong'); await latest(d, 1, '67% 2/3 hiệp'); return d;
 });
 t('S08-10 Quay lại, hoàn tác hiệp duy nhất, kết thúc lại: lịch sử không còn buổi đó', async () => {
   const d = await on({ docs: [one('pike', 3)] }); await begin(d, 'Buổi thử'); await reps(d, 1); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); assert.equal((await d.sessions()).length, 1); await d.tap('Quay lại tập tiếp'); await d.tap('Hoàn tác'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.see('Buổi chưa ghi hiệp nào nên không lưu.');
-  const z = await d.db(); assert.equal(z.live, null); const x = z.docs.find((k) => k.kind === 'session'); assert.equal(x.deleted, true); assert.equal(x.data.items[0].done[0].x, 1); await d.has('main', 'Chưa tập lần nào'); return d;
+  const z = await d.db(); assert.equal(z.live, null); const x = z.docs.find((k) => k.kind === 'session'); assert.equal(x.deleted, true); assert.equal(x.data.items[0].done[0].x, 1); await d.has('main', 'Chưa tập lần nào'); await latest(d, 0); return d;
 });
 t('S08-16 Lịch sử trống, ghi một hiệp rồi kết thúc', async () => {
   const d = await on({ docs: [upper(1)] }); await begin(d, 'Upper 1'); await reps(d, 1); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.has('main', 'Lần đầu tập các bài này, chưa có gì để so.'); return d;
@@ -450,6 +459,7 @@ t('G7-1-06 chỉ hết chỗ: H03, H04, B01, B02 vẫn có cảnh báo và Thử
 
 phan2({ t, on, begin, reps, go, s, ALL, doneOf, total, one, two, wake });
 phan3({ t, on, begin, reps, go, until, s, ALL, doneOf, total, one, two, fill });
+phan4({ t, on, begin, reps, one, ALL, fill });
 
 for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) if (parts === 1) build(out, env, mode);
 const clean = () => { for (const x of ['dist-test', 'dist-test2', 'dist-test-thu']) fs.rmSync(`${root}${x}`, { recursive: true, force: true }); };

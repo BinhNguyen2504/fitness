@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import * as A from '../app.ts';
 import * as P from '../plans.ts';
 import { doneSets, allSets, percent } from '../rules.ts';
+import { History, RecordView } from './History.tsx';
+import { deleteSession } from '../records.ts';
+import { date } from '../fmt.ts';
+import { dayOf } from '../rules.ts';
 import { Home } from './Home.tsx';
 import { PlanView } from './PlanView.tsx';
 import { Workout } from './Workout.tsx';
@@ -25,6 +29,12 @@ function useLayout() {
 /** Các hộp thoại về plan và bài tập (H01, H02, S06, S07). */
 function choicesOf(s: A.State, d: A.Dlg): { title: string; text: string; choices: [string, () => void][] } | null {
   switch (d.k) {
+    case 'deleteSession': {
+      const x = A.pastOf(s).find(p => p.id === d.id)?.s;
+      if (!x) return null;
+      const when = date(x.day, dayOf(Date.now()));
+      return { title: 'Xóa buổi tập này?', text: `Các hiệp của ${x.name} ${when === 'hôm nay' ? when : 'ngày ' + when} sẽ mất khỏi lịch sử và kết quả từng bài. Plan không đổi.`, choices: [['Giữ lại', P.closeDlg], ['Xóa buổi', () => deleteSession(d.id)]] };
+    }
     case 'draft': return { title: d.id ? 'Có bản đang soạn dở' : 'Có buổi mới đang soạn dở', text: '', choices: [['Soạn tiếp', () => P.resumeDraft(d.id)], ['Bỏ bản dở', () => P.dropDraft(d.id, true)]] };
     case 'discard': return { title: 'Bỏ các thay đổi?', text: '', choices: [['Sửa tiếp', P.closeDlg], ['Bỏ thay đổi', P.discard]] };
     case 'del': return { title: `Xóa ${A.planOf(s, d.id)?.name ?? 'buổi này'}?`, text: 'Buổi này không còn trong danh sách. Lịch sử đã tập vẫn giữ.', choices: [['Giữ lại', P.closeDlg], ['Xóa', () => P.deletePlan(d.id)]] };
@@ -41,15 +51,21 @@ export function App() {
   if (s.boot === 'loading') return <main className="pg"><Top left={<h1>Hôm nay tập gì?</h1>} /></main>;
   if (s.boot === 'fail') return <main className="pg"><Top left={<h1>Không mở được dữ liệu trên máy</h1>} /><p className="q">Đóng hẳn ứng dụng rồi mở lại. Các buổi đã ghi không bị đổi.</p><button className="btn wide" onClick={() => void A.boot()}>Thử lại</button></main>;
   // Chỉ khóa nội dung khi thật sự có lớp phủ: tính từ đúng thứ sẽ vẽ ra
-  const live = s.live, ask = live && s.ask?.id === live.id && !s.clash ? s.ask : null, pick = s.sheet?.k === 'pick' && 'into' in s.sheet && r.s === 'edit' && !desk && s.edit, sheet = live && r.s === 'tap' ? s.sheet : null, dlg = s.dlg && !s.clash && !ask ? choicesOf(s, s.dlg) : null, covered = !!(sheet || pick || ask || dlg || s.clash),
-    main = r.s === 'home' || r.s === 'lib', tabs: [string, string, () => void][] = [['home', 'Tập', A.goHome], ['lib', 'Thư viện', A.openLibrary], ...(desk ? [['set', 'Cài đặt', A.openSettings] as [string, string, () => void]] : [])];
+  const record = r.s === 'record' ? A.pastOf(s).find(p => p.id === r.id) : null;
+  const input = s.sheet?.k === 'num' ? s.sheet : null;
+  const num = record && input && record.s.items.some(i => i.id === input.item && i.done.some(x => x.id === input.set && x.x % 2 === 0)) ? input : null;
+  const live = s.live, ask = live && s.ask?.id === live.id && !s.clash ? s.ask : null, pick = s.sheet?.k === 'pick' && 'into' in s.sheet && r.s === 'edit' && !desk && s.edit, sheet = live && r.s === 'tap' ? s.sheet : null, dlg = s.dlg && !s.clash && !ask ? choicesOf(s, s.dlg) : null, covered = !!(num || sheet || pick || ask || dlg || s.clash),
+    main = r.s === 'home' || r.s === 'lib' || r.s === 'history', tabs: [string, string, () => void][] = [['home', 'Tập', A.goHome], ['lib', 'Thư viện', A.openLibrary], ['history', 'Lịch sử', A.openHistory], ...(desk ? [['set', 'Cài đặt', A.openSettings] as [string, string, () => void]] : [])];
   const nav = main || (desk && r.s === 'set') ? <nav className={desk ? 'rail' : 'tabs'} aria-label="Màn hình chính">{tabs.map(([k, t, f]) => <button key={k} className={r.s === k ? 'on' : ''} aria-current={r.s === k ? 'page' : undefined} onClick={f}>{t}</button>)}</nav> : null;
   return <div className={`${desk ? 'desk' : 'phone'} ${!desk && main ? 'tabbed' : ''} ${xl ? 'xl' : ''} ${s.unsaved ? 'short' : ''}`}>
     <div inert={covered}>
       {desk ? nav : null}
-      {r.s === 'home' ? <Home s={s} desk={desk} /> : r.s === 'plan' ? <PlanView s={s} id={r.id} desk={desk} /> : r.s === 'tap' ? (live ? <Workout s={s} a={live} /> : null) : r.s === 'done' ? (s.ended ? <Finished s={s} e={s.ended} /> : null) : r.s === 'lib' ? <Library s={s} /> : r.s === 'edit' ? (s.edit ? <Editor s={s} e={s.edit} desk={desk} /> : null) : r.s === 'form' ? (s.form ? <ExForm s={s} f={s.form} /> : null) : r.s === 'guide' ? <Guide key={r.ex} s={s} ex={r.ex} tap={!!r.tap} /> : <Settings s={s} desk={desk} />}
+      {r.s === 'history' ? <History s={s} month={r.month} />
+        : r.s === 'record' ? (record ? <RecordView id={record.id} session={record.s} /> : null)
+        : r.s === 'home' ? <Home s={s} desk={desk} /> : r.s === 'plan' ? <PlanView s={s} id={r.id} desk={desk} /> : r.s === 'tap' ? (live ? <Workout s={s} a={live} /> : null) : r.s === 'done' ? (s.ended ? <Finished s={s} e={s.ended} /> : null) : r.s === 'lib' ? <Library s={s} /> : r.s === 'edit' ? (s.edit ? <Editor s={s} e={s.edit} desk={desk} /> : null) : r.s === 'form' ? (s.form ? <ExForm s={s} f={s.form} /> : null) : r.s === 'guide' ? <Guide key={r.ex} s={s} ex={r.ex} tap={!!r.tap} /> : <Settings s={s} desk={desk} />}
       {desk ? null : nav}
     </div>
+    {record && num ? <NumSheet s={s} a={record} item={num.item} set={num.set} /> : null}
     {live && sheet?.k === 'list' ? <ListSheet a={live} /> : null}
     {live && sheet?.k === 'num' ? <NumSheet s={s} a={live} item={sheet.item} set={sheet.set} /> : null}
     {live && sheet?.k === 'swap' ? <SwapSheet a={live} open={sheet.open} /> : null}
@@ -67,7 +83,7 @@ export function App() {
     {s.clash ? <Dialog key="clash" title="Buổi tập vừa đổi ở cửa sổ khác" text={`Thao tác vừa rồi ở đây chưa được ghi. Bản mới nhất vẫn còn trên máy.${s.clash.length ? ` Chưa lưu: ${s.clash.join('; ')}.` : ''}`} choices={[['Tải bản mới nhất', A.reload]]} /> : null}
     {/* Có lớp phủ thì thanh báo nằm trong lớp đó, để không che chữ và nút */}
     {covered ? null : <Full />}
-    <div role="status">{s.toast ? <div className="toast">{s.toast}</div> : null}</div>
+    <div role="status">{s.toast && !(covered && s.undoToast) ? <div className="toast">{s.toast}{s.undoToast ? <button className="txt" onClick={s.undoToast}>Hoàn tác</button> : null}</div> : null}</div>
     <div className="sr" aria-live="polite">{s.say}</div>
   </div>;
 }

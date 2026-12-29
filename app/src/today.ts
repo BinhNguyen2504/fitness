@@ -56,11 +56,18 @@ function blocks(s: Session) { const out: Item[][] = []; let held: Item[] = []; f
 export function shift<T extends { sec: string }>(l: T[], from: number, to: number): T[] {
   if (from === to || !l[from] || !l[to]) return l; const x = l[from]!, r = l.filter((_, k) => k !== from); r.splice(to, 0, { ...x, sec: l[to]!.sec }); return r;
 }
-/** Bài của plan đứng lại đúng giữa hai bài như trong plan thì về nhóm cũ, dù đi bằng đường nào. Bài thêm hôm nay ở cuối thì về nhóm lúc thêm. */
+/** Chỉ khôi phục nhóm khi cả dãy về thứ tự cũ. Ba bài đi cùng nhau vẫn giữ hai hàng xóm của bài giữa. */
 function settled(l: Item[], base: Plan): Item[] {
-  const open = l.filter((i) => !i.closed), now = open.flatMap((i) => (i.plan ? [i.plan] : [])), was = base.items.map((p) => p.id), sec = new Map<string, string>();
-  for (const i of open) { const n = now.indexOf(i.plan ?? ''), b = was.indexOf(i.plan ?? ''); if (b >= 0 && now[n - 1] === was[b - 1] && now[n + 1] === was[b + 1]) sec.set(i.id, base.items[b]!.sec); }
-  for (const i of [...open].reverse()) { if (i.plan) break; sec.set(i.id, ADDED); }
+  const open = l.filter(i => !i.closed), sec = new Map<string, string>();
+  if (base.items.every((p, n) => open[n]?.plan === p.id)) {
+    base.items.forEach((p, n) => sec.set(open[n]!.id, p.sec));
+    for (const i of open.slice(base.items.length)) sec.set(i.id, ADDED);
+  } else {
+    const last = open.findLastIndex(i => i.plan);
+    if (!open.slice(0, last + 1).some(i => i.sec === ADDED)) {
+      for (const i of open.slice(last + 1)) sec.set(i.id, ADDED);
+    }
+  }
   let to: string | undefined; return [...l].reverse().map((i) => { if (!i.closed) to = sec.get(i.id); return to === undefined || to === i.sec ? i : { ...i, sec: to }; }).reverse();
 }
 /** to là vị trí mới trong các bài đang hiện. */

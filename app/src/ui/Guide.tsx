@@ -55,7 +55,7 @@ function Results({ s, ex }: { s: A.State; ex: string }) {
 const More = ({ id, n }: { id: string; n: number }) => { const src = usePhoto(id); return src ? <img alt={`Ảnh ${n}`} src={src} /> : null; };
 
 export function Guide({ s, ex, tap }: { s: A.State; ex: string; tap: boolean }) {
-  const [tab, setTab] = useState<'how' | 'log'>('how'), a = tap ? s.live : null, e = A.look(ex);
+  const [tab, setTab] = useState<'how' | 'log'>(s.route.s === 'guide' && s.route.log ? 'log' : 'how'), a = tap ? s.live : null, e = A.look(ex);
   const name = e?.name ?? [...(a ? [a.s] : []), ...A.pastOf(s).map((p) => p.s)].flatMap((x) => x.items).find((i) => i.ex === ex)?.name ?? 'Bài đã xóa'; // bài không còn trong thư viện thì dùng tên đã chép
   const set = a ? Math.min(R.doneOf(R.current(a)).length + (a.phase === 'logged' ? 0 : 1), R.current(a).sets) : 0;
   return <main className="pg gd">

@@ -374,3 +374,39 @@ test('G7-3-03: khôi phục ở máy này, máy kia sửa ô khác hoặc gửi 
   for (const r of [S2(back, old), S2(old, back)]) { assert.equal(r.deleted, false); assert.equal(r.data.f.cue1.v, null); }
   const other = { f: { cue1: { v: 'Câu của tôi', ed: 5 }, care: { v: 'Khuỷu mở nhẹ', ed: 7 }, feel: { v: 'Xô', ed: 12 } } }; for (const r of [S2(back, other), S2(other, back)]) { assert.equal(r.deleted, false); assert.deepEqual([r.data.f.cue1.v, r.data.f.care.v, r.data.f.feel.v], [null, null, 'Xô']); }
 });
+
+import { progress, missed } from '../src/history.ts';
+
+test('G7-3-05: chuyển ba mục liền nhau, không chia đôi nhóm', () => {
+  const base = plan(...['A','A','A','A','B','B','C','C'].map((sec,n) => I(String(n), 'wpu', 2, 1, 2, { sec })));
+  let a = R.startSession('p', base, look, [], T0);
+  for (const n of [3,2,1]) for (const j of [1,2]) a = T.moveItem(a, String(n), n+j, []);
+  assert.equal(T.toPlan(a).items.map(i => i.sec).join(''), 'ABBBBBCC');
+  let seed = 17;
+  const next = () => (seed = seed * 16807 % 2147483647) % 8;
+  for (let k = 0; k < 3000; k++) {
+    a = T.moveItem(a, String(next()), next(), []);
+    const groups = T.toPlan(a).items.map(i => i.sec).filter((v,n,l) => v !== l[n-1]);
+    assert.equal(groups.length, new Set(groups).size);
+  }
+});
+test('QC-07: cộng hai bên, đạt từng bên khi giảm dây, gộp mục và bỏ hiệp xóa', () => {
+  const prev = past('x','p',[['apu',[set(0,5,{l:5,band:30}),set(1,5,{l:4,band:10}),set(2,6,{l:5,band:10})]]]);
+  const s = past('y','p',[['apu',[set(0,5,{l:0,band:10}),set(1,5,{l:7,band:10})]],['apu',[set(0,9,{x:1}),set(1,5,{l:5})]]]).s;
+  assert.deepEqual(progress(s,[prev]).rows.map(x => x.lines), [['Hiệp 3 dùng dây nhẹ hơn 10 kg','Hiệp 2 hơn 3 rep']]);
+  s.items[1]!.lo = 6;
+  assert.deepEqual(progress(s,[prev]).rows[0]!.lines, ['Hiệp 2 hơn 3 rep']);
+});
+test('QC-07: ưu tiên plan, hiệp dư chỉ xét kỷ lục, không bịa kỷ lục ở mức mới', () => {
+  const prev = [past('x','q',[['wpu',[set(0,10,{kg:8})]]]),past('y','p',[['wpu',[set(0,6,{kg:8})]]])];
+  const s = past('z','p',[['wpu',[set(0,7,{kg:8}), set(1,11,{kg:8}),set(2,12,{kg:5})]]]).s;
+  assert.deepEqual(progress(s,prev).rows[0]!.lines, ['Hiệp 1 hơn 1 rep']);
+  s.items[0]!.done[0]!.r = 5;
+  assert.deepEqual(progress(s,prev).rows[0]!.lines, ['Tốt nhất với 8 kg: 11 rep']);
+});
+test('QC-07: cộng giây của các hiệp tăng. Hay bỏ chỉ xét mười buổi, tối đa ba bài', () => {
+  const p = past('x','p',[['hang',[set(0,10),set(1,20)]],['wpu',[]],['plank',[]],['lsit',[]],['apu',[]]]);
+  const s = past('y','p',[['hang',[set(0,12),set(1,24)]]]).s;
+  assert.deepEqual(progress(s,[p]).rows[0]!.lines, ['Lâu hơn 6 giây ở 2 hiệp']);
+  assert.deepEqual(missed(Array(13).fill(p)).map(x => x.skipped), [10,10,10]);
+});

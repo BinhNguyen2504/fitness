@@ -5,7 +5,8 @@ import { brief, num, result } from '../fmt.ts';
 import { everyone } from '../library.ts';
 import * as P from '../plans.ts';
 import * as R from '../rules.ts';
-import type { Draft, Exercise, Live } from '../types.ts';
+import * as Records from '../records.ts';
+import type { Draft, Exercise, Live, Session } from '../types.ts';
 import { Full, Grab, Sheet, Stepper, Thumb, useDrag } from './parts.tsx';
 
 export function ListSheet({ a }: { a: Live }) {
@@ -21,10 +22,11 @@ export function ListSheet({ a }: { a: Live }) {
   </Sheet>;
 }
 
-export function NumSheet({ s, a, item, set }: { s: A.State; a: Live; item: string; set: string | null }) {
+export function NumSheet({ s, a, item, set }: { s: A.State; a: Live | { s: Session }; item: string; set: string | null }) {
   const i = R.itemOf(a.s, item), l = R.doneOf(i), k = set ? l.findIndex((x) => x.id === set) : l.length, old = set ? l[k] : undefined;
-  const [d, put] = useState<Draft>(() => (old ? { r: old.r, ...(old.l === undefined ? {} : { l: old.l }), kg: old.kg, band: old.band } : a.draft));
-  const [by, side, kind] = i.calc, p = R.before(A.pastOf(s), a.s, i, k), g = A.gear(s), some = kind === 'mỗi tay' || kind === 'đeo';
+  const [d, put] = useState<Draft>(() => (old ? { r: old.r, ...(old.l === undefined ? {} : { l: old.l }), kg: old.kg, band: old.band } : 'draft' in a ? a.draft : { r: 0, kg: 0, band: 0 }));
+  const history = !('draft' in a);
+  const [by, side, kind] = i.calc, p = R.before(A.pastOf(s).filter(x => !history || x.s.start < a.s.start), a.s, i, k), g = A.gear(s), some = kind === 'mỗi tay' || kind === 'đeo';
   const kgs = [0, ...g.kgs], [other, setOther] = useState(some && !kgs.includes(d.kg)), bands = [...new Set([0, ...g.bands, d.band])].sort((x, y) => x - y);
   const chip = (t: string, on: boolean, f: () => void) => <button key={t} className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={f}>{t}</button>;
   return <Sheet kind="num-sheet" label="Sửa kết quả" onClose={A.closeSheet}>
@@ -42,8 +44,9 @@ export function NumSheet({ s, a, item, set }: { s: A.State; a: Live; item: strin
         <div className="chips">{bands.map((v) => chip(v ? `Dây ${num(v)} kg` : 'Không dây', d.band === v, () => put((o) => ({ ...o, band: v, kg: 0 }))))}</div>
         <p className="q">Dây trợ lực, số kg là lực đỡ của dây.</p>
       </> : null}
+      {history ? <button className="btn wide" onClick={Records.remove}>Xóa hiệp này</button> : null}
     </div>
-    <button className="go" onClick={() => A.saveNum(d)}>Xong</button>
+    <button className="go" onClick={() => history ? Records.save(d) : A.saveNum(d)}>Xong</button>
     <div className="away" />
   </Sheet>;
 }

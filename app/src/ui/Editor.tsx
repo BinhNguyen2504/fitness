@@ -54,6 +54,7 @@ export function Editor({ s, e, desk }: { s: A.State; e: A.Edit; desk: boolean })
   </>;
   return <main className={`pg ed ${desk ? 'edk' : ''}`}>
     <Top left={<button className="txt" onClick={P.cancel}>Hủy</button>} mid={A.dirty(s) ? 'Chưa lưu' : e.base ? 'Sửa buổi' : 'Buổi mới'} right={<button className="btn pri" onClick={P.saveEdit}>Lưu</button>} />
+    <h1 className="sr">Soạn buổi</h1>
     {desk ? <div className="cols2"><aside><h2>Thư viện</h2><input className="inp" type="search" autoComplete="off" spellCheck={false} placeholder="Tìm bài tập" aria-label="Tìm bài tập" value={q} onChange={(x) => setQ(x.target.value)} />
       <div className="pickl">{everyone(s.docs).filter((x) => finds(x.name, q)).map((x) => <button key={x.id} className="exr" aria-label={`Thêm ${x.name}`} onClick={() => P.addTo(x.id)}><Thumb ex={x.id} /><span className="tx"><b>{x.name}</b><span className="q">{x.own ? 'Bài của tôi' : x.group}</span></span><b>Thêm</b></button>)}</div></aside><section>{body}</section></div>
       : <>{body}<button className="btn wide" onClick={() => A.openSheet({ k: 'pick', into: 'plan' })}>Thêm bài</button>{e.base ? <><button className="btn wide" onClick={() => P.duplicate(e.id)}>Nhân bản</button><button className="btn wide" onClick={() => P.askDelete(e.id)}>Xóa buổi</button></> : null}</>}

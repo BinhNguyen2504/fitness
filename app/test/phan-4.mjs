@@ -1,0 +1,121 @@
+// D06B phần 4. S07-9 dùng lại luồng tạo và đổi tên ở phan-3.mjs, kiểm tra tới S10.
+// Mười một ca chạy lại có bước mở lịch sử ngay trong luồng gốc ở e2e.mjs và phan-3.mjs.
+import assert from 'node:assert/strict';
+import { day, HISTORY, UPPER, session, plan } from './lib.mjs';
+
+const make = (n, items, name = 'Buổi thử') => session('s' + n, 'p', name, day(n), 42, items);
+const wpu = (...pairs) => ['wpu', pairs.map(([r, kg]) => ({ r, kg }))];
+const no = async (d, text) => assert.ok(!(await d.text()).includes(text), text);
+const entry = (d, title) => d.page.locator('.entry').filter({ hasText: title });
+
+export default function ({ t, on, begin, reps, one, ALL, fill }) {
+  const stop = async d => { await d.tap('Danh sách'); await d.tap(d.page.locator('.sheet').getByRole('button',{name:'Kết thúc buổi'})); await d.page.waitForSelector('.fin'); };
+  const history = async (docs, n) => {
+    const d = await on({ docs }); await d.tap('Lịch sử');
+    if (n) await d.tap(new RegExp('^' + n + ' tháng'));
+    return d;
+  };
+  const log = async (d, r, kg) => {
+    await d.tap(d.page.locator('.line'));
+    if (kg !== undefined) {
+      if ([3, 8].includes(kg)) await d.tap(kg + ' kg');
+      else { await d.tap('Khác'); await d.page.getByLabel('số kg', { exact: true }).fill(String(kg)); }
+    }
+    await d.page.getByRole('textbox', { name: 'rep', exact: true }).fill(String(r)); await d.tap('Xong'); await reps(d, 1);
+  };
+  t('S03-17 Giữ 8 giây với dây 10 kg như lần trước', async () => {
+    const d = await on({ docs: [one('front-lever', 2), make(24, [['front-lever', [{ r: 7, band: 10 }]]])] });
+    await begin(d, 'Buổi thử'); await d.has('.line', 'Dây 10 kg'); await d.tap('Bắt đầu'); await d.pass(12050); await d.tap('Dừng');
+    await d.has('.pan', '8 giây, dây 10 kg'); await stop(d); await d.has('.gain', 'Hiệp 1 lâu hơn 1 giây'); await no(d, 'nhẹ hơn'); return d;
+  });
+  for (const [n, r, kg, expect] of [[2,9,8,'Hiệp 1 hơn 1 rep'], [3,5,11,'Lần này chưa có bài nào hơn lần trước.'], [4,7,8,'Tốt nhất với 8 kg: 7 rep']]) {
+    t(`S08-${n} Weighted Pull-ups, ${r} rep với ${kg} kg`, async () => {
+      const old = n === 4 ? [make(23,[wpu([6,8])]), make(24,[wpu([6,11])])] : [make(24,[wpu([8,8])])];
+      const d = await on({ docs: [one('wpu', 4), ...old] }); await begin(d,'Buổi thử'); await log(d,r,kg); await stop(d);
+      await d.has('main',expect); await no(d,'nặng hơn'); return d;
+    });
+  }
+  t('S08-14 Nối hai mục WPU ở cả hai lần', async () => {
+    const i = { ex: 'wpu', lo: 6, hi: 8, sets: 1 };
+    const d = await on({ docs: [plan('p','Buổi thử',[i,i]), make(24,[wpu([7,8]),wpu([11,3])])] });
+    await begin(d,'Buổi thử'); await reps(d,1); await d.tap(/^Không nghỉ/); await d.has('.line','11 rep, 3 kg');
+    await log(d,12); await stop(d); assert.equal(await d.text('.gain'), 'Weighted Pull-ups Hiệp 2 hơn 1 rep'); return d;
+  });
+  t('S08-15 Cả ba hiệp: nặng hơn tới 5 kg rồi hơn 1 rep', async () => {
+    const d = await on({ docs: [one('wpu',4),make(24,[wpu([7,8],[7,8],[6,8],[6,8])])] }); await begin(d,'Buổi thử');
+    await log(d,8); await d.tap(/^Không nghỉ/); await log(d,7,11); await d.tap(/^Không nghỉ/); await log(d,7,13); await stop(d);
+    assert.deepEqual(await d.page.locator('.gain b span').allInnerTexts(), ['2 hiệp nặng hơn tới 5 kg','Hiệp 1 hơn 1 rep']); return d;
+  });
+
+  t('S09-1 Mười hai buổi, thứ Hai 28/12', async () => {
+    const d = await history(ALL); await d.has('.fin', '0 buổi tuần này 12 buổi trong tháng 12');
+    assert.deepEqual(await d.page.locator('.calendar button').allInnerTexts(),[2,4,6,9,11,13,16,18,20,23,25,27].map(String));
+    assert.equal(await d.text('[aria-current=date]'),'28'); await no(d,'Hay bỏ');
+    assert.equal(await d.page.locator('.past').count(),12); assert.ok(await d.b('Không có buổi nào trước đó').isDisabled());
+    await d.tap('23 tháng 12, Upper 1, 100 phần trăm'); await d.has('.record','23/12 100% 25/25 hiệp 63 phút'); return d;
+  });
+  const four = f => [1,2,3,4].map(n => make(n, [['lsit',n>2?[{r:5}]:[],3],['pike',[{r:8}]],...f(n)], 'Upper 1'));
+  t('S09-7 Bỏ L-Sit Dips hai trong bốn buổi, mẫu số theo mã bài', async () => {
+    const d = await history([...four(()=>[]), ...Array.from({length:6},(_,k)=>make(5+k,[wpu([6,8])]))]);
+    await d.has('.gain','L-Sit Dips, bỏ 2 trong 4 buổi'); return d;
+  });
+  t('S09-3 Không tính bài đã thay là bỏ', async () => {
+    const docs = four(()=>[['ring-dips',[{r:7}]]]);
+    for (const p of docs) { const [i,,j] = p.data.items; i.closed=true; j.from=i.id; }
+    const d = await history(docs); await no(d,'Hay bỏ'); await d.tap(/^4 tháng/); await d.has('.entry','1/3, sau đó thay bằng Ring Dips'); return d;
+  });
+  t('S09-4 Chạm ngày có hai buổi, chọn buổi thứ hai rồi lùi', async () => {
+    const p = make(22,[wpu([7,8])]); p.data.day = day(23);
+    const d = await history([...ALL,p]); await d.tap(/^23 tháng/);
+    const row = d.page.locator('#day-2026-12-23'); assert.ok((await row.boundingBox()).y < 670);
+    assert.equal(await row.evaluate(e => document.activeElement === e),true);
+    await d.tap(/^Buổi thử/); await d.has('.record','23/12'); await d.page.goBack(); await d.has('main','Đã tập'); return d;
+  });
+  t('S09-5 Qua nửa đêm, ngày bắt đầu không đổi', async () => {
+    const p = make(23,[wpu([7,8])]); p.data.start = Date.parse('2026-12-23T23:50:00+07:00'); p.data.end = p.data.start + 50 * 60000;
+    const d = await history([p],23); await d.has('.record','23/12 100% 1/1 hiệp 50 phút'); return d;
+  });
+  t('S09-6 Chỉ tập một trong hai mục WPU', async () => {
+    const d = await history(four(()=>[wpu(),wpu([7,8])])); await no(d,'Weighted'); await d.has('.gain','L-Sit Dips'); return d;
+  });
+  t('S10-1 Sửa 17 thành 7, xem kết quả và tập lại', async () => {
+    const d = await history([one('wpu',4),make(23,[wpu([6,8],[17,8])])],23);
+    await d.tap('Sửa hiệp 2, đang là 17 rep, 8 kg'); await d.page.getByRole('textbox',{name:'rep'}).fill('7'); await d.tap('Xong');
+    await d.tap('Weighted Pull-ups'); await d.has('main','Nhiều rep nhất 7 rep'); await no(d,'17 rep');
+    await d.tap('Quay lại'); await d.tap('Lịch sử'); await d.tap('Tập'); await begin(d,'Buổi thử'); await reps(d,1); await d.tap(/^Không nghỉ/); await d.has('.line','7 rep, 8 kg'); return d;
+  });
+  t('S10-2 Giữ lại, xác nhận xóa, plan không đổi và mất lần trước', async () => {
+    const p = one('wpu',2), d = await history([p,make(23,[wpu([17,8])])],23);
+    await d.tap('Xóa buổi'); await d.has('.dlg','Các hiệp của Buổi thử ngày 23/12'); await d.tap('Giữ lại'); assert.equal((await d.sessions()).length,1);
+    await d.tap('Xóa buổi'); await d.tap(d.page.locator('.dlg').getByRole('button',{name:'Xóa buổi'})); await d.has('main','Chưa có buổi tập nào.'); await d.reopen(); assert.deepEqual(await d.plan('p'),p.data);
+    await begin(d,'Buổi thử'); await d.has('.line','6 rep'); await no(d,'17 rep'); return d;
+  });
+  t('S10-3 Plan không còn Pike nhưng lịch sử vẫn còn', async () => {
+    const d = await history([one('wpu',2),make(23,[['pike',[{r:9}]]])],23); await d.has('.entry','Pike Push-ups 1/1 9'); return d;
+  });
+  t('S10-4 Xóa hiệp cuối phải hỏi H05', async () => {
+    const d = await history([make(23,[wpu([7,8])])],23); await d.tap(/^Sửa hiệp/); await d.tap('Xóa hiệp này');
+    await d.has('.dlg','Xóa buổi tập này?'); await d.page.keyboard.press('Escape'); await d.has('.entry','1/1, 8 kg'); assert.equal((await d.sessions()).length,1); return d;
+  });
+  t('S10-5 Mỗi hiệp một mức dây', async () => {
+    const d = await history([make(23,[['lsit',[{r:5,band:30},{r:6,band:10},{r:4}]]])],23);
+    assert.equal(await d.text('.entry .q'),'3/3'); assert.deepEqual(await d.page.locator('.tile span').allInnerTexts(),['dây 30 kg','dây 10 kg','không dây']); return d;
+  });
+  t('S10-6 Xóa hiệp 4 Pike, Hoàn tác cùng mã và vị trí', async () => {
+    const d = await history(ALL,23), pike = entry(d,'Pike Push-ups'), get = async () => (await d.sessions()).find(p=>p.data.day===day(23)).data.items.find(i=>i.ex==='pike').done;
+    const before = await get(); await d.tap(pike.locator('.tile').last()); await d.tap('Xóa hiệp này'); await d.has('.fin','96% 24/25'); assert.match(await pike.innerText(),/3\/4/); assert.equal((await get())[3].x,1);
+    await d.tap('Hoàn tác'); await d.has('.fin','100% 25/25'); const after = await get(); assert.equal(after[3].x,2); assert.deepEqual(after.map(({ed,x,...v})=>v),before.map(({ed,x,...v})=>v)); return d;
+  });
+  t('S09 tháng trống, qua năm, lùi giữ vị trí, desktop 960', async () => {
+    const p = make(1,[wpu([8,8])]); p.data.day='2025-12-31';
+    const d = await history([p,...HISTORY,...UPPER]); await d.page.setViewportSize({width:960,height:700}); await d.tap('Tháng trước'); await d.has('main','Tháng này không có buổi nào.');
+    for (let k=0;k<11;k++) await d.tap('Tháng trước',0);
+    await d.tap(/^31 tháng/); await d.has('.record','31/12/2025'); await d.tap('Lịch sử'); await d.has('.month','Tháng 12/2025'); return d;
+  });
+  t('S10 hết chỗ lúc sửa khi đang tập dở, thử lại giữ số đã hiện', async () => {
+    const d = await on({docs:[one('wpu',2),make(23,[wpu([9,8])])]}); await begin(d,'Buổi thử'); await d.tap('Ra ngoài');
+    await d.tap('Lịch sử'); await d.tap(/^23 tháng/); await d.tap(/^Sửa hiệp/); await fill(d,true); await d.tap('Tăng rep'); await d.tap('Xong');
+    await d.has('.full','Máy không còn chỗ lưu'); await fill(d,false); await d.tap('Thử lại'); await d.tap('Lịch sử'); await d.tap('Tập'); await d.tap('Tập tiếp');
+    await d.has('.line','9 rep, 8 kg'); assert.equal((await d.sessions())[0].data.items[0].done[0].r,10); return d;
+  });
+}
