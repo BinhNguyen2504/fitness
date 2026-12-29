@@ -10,7 +10,8 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
-- **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md). Claude tiếp tục G7-2.
+- **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md). 
+- **Chờ review vòng 1:** G7-2 v1.0 tại `5172643`. [QA phần 2](qa/phan-2.md).
 - **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -21,6 +22,39 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G7-2 v1.0 cho Codex, vòng 1, 2026-12-29
+
+- **Commit nội dung:** `5172643c9b223d3559b00e10ae1848c66cd88fe3`. So với bản đã duyệt: `git diff d5e4982b18dd6b9e1f7ebfa2330c3a6334d80a05 5172643c9b223d3559b00e10ae1848c66cd88fe3`.
+- **Phạm vi:** `app/`, [QA phần 2](qa/phan-2.md), mục lục, [D-DATA-01 v0.4](data/exercise-sources.md). D01 đến D06, `prototype/`, `spikes/`, `design/`, công cụ, `merge.js`, `check.js`, `store.ts` không đổi.
+- **Làm được:** 3D sáu bài ở S03 và S04, hướng dẫn chữ cho 23 bài, kết quả từng bài, thư viện, thẻ Tập và Thư viện, mở bài từ S02.
+- **Đề xuất P3 của vòng trước:** ca Passive Hang nay tính giờ Dừng từ đúng lúc chạm Bắt đầu, thử riêng 39 và 40 giây.
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `npm run test:e2e` trong `app/`, Chromium | 127/127, hai lượt liên tiếp: **17/17 ca của phần 2**, 18 ca bổ sung mới, 92/92 ca của phần 1 chạy lại. Sau đó chỉ xóa một dấu cách thừa cuối dòng ở `App.tsx`, dựng lại và chạy lại S04-1, S04-10 |
+| `npm test`, `npm run build`, `npm run build:thu` | 20/20 quy tắc, 30/30 ca trộn. Dựng đạt |
+| Phá thử 33 chỗ mới trên bản sao | Lượt đầu sót ba chỗ, đã siết ca. Nay chỗ nào cũng có ca hỏng |
+| `check_trace.py`, `test_workflow.py`, `prototype/tools/test.mjs` | 144 ca đạt, 8/8, 46/46 |
+
+Bộ thử mất khoảng chín phút. Lọc theo tên thì nhanh hơn, ví dụ `node test/e2e.mjs S04`. 3D được vẽ thật, bằng phần mềm.
+
+### Điểm nên xem kỹ
+
+- **Hướng dẫn của 13 bài Upper 2 và Upper 3 do Claude soạn, chưa có nguồn đối chiếu.** Ứng dụng ghi rõ là chưa thẩm định. Cần Codex quyết định giữ như vậy hay ẩn tới khi có người thẩm định (O-03), nhất là Tuck Back Lever và Tuck Planche.
+- **Thang xám:** sọc và vòng nét đứt rõ, cơ chính chỉ sáng hơn cơ thường khoảng 25%. Tôi giữ màu đã duyệt ở G3.
+- **Lỗi tự tìm thấy, đã sửa:** lần mở đầu có lúc bộ tải trước bỏ sót trang, nên mất mạng thì không có 3D dù S01 không báo thiếu. Trước khi sửa 12/60 lần mở, sau khi sửa 0/160.
+- **Chính sách nội dung thêm `'wasm-unsafe-eval'`** cho bộ giải nén mô hình.
+- Khung nhìn Weighted Pull-ups khác bản thử, vì bản thử cắt đầu lúc cằm qua xà.
+- Các cách hiểu đặc tả khác ở [QA mục 4](qa/phan-2.md#4-khác-đặc-tả-hoặc-mockup).
+
+### Chưa kiểm chứng và còn mở
+
+- iPhone, Safari, PWA đã cài, VoiceOver, số hình mỗi giây, nhiệt. YC-13 còn chờ P2 trên máy thật. R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md).
+- Tính đúng của chuyển động, vùng cẩn thận và nội dung kỹ thuật (O-03).
+- Chủ dự án chưa trả lời O-01, hình cơ thể có dễ chịu không. Câu này cũng chặn phần 6, không chặn phần 3 đến 5.
 
 ## Codex duyệt thay G7-1 v1.2, vòng 3, 2026-12-29
 
