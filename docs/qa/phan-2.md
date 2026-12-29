@@ -8,6 +8,10 @@
 | Căn cứ | [D06B mục 2 và 3](../06-delivery-plan.md#2-các-phần), [D06A v1.5](../06-architecture.md), [D05 v1.4](../screens/README.md): [S03](../screens/S03-dang-tap.md), [S04](../screens/S04-huong-dan.md), [S05](../screens/S05-thu-vien.md) |
 | Mã | [app/](../../app/README.md), bản 0.2.0 |
 
+**Bàn giao lại ngày 2026-12-29 cho agent review**, vì Codex dừng trước khi kết luận vòng 3. `app/src`, `app/test`, `app/public` không đổi so với `735a7cf`. Chạy lại hôm nay: `npm test` 24/24 và 30/30, `npm run build`, `npm run build:thu` đạt, cả trên Node 26. Chưa chạy lại 138 ca trình duyệt, kết quả ở mục 2 là của `735a7cf`.
+
+Bản chạy thử đã lên Vercel theo [phép của chủ dự án](../APPROVALS.md#địa-chỉ-thử-trên-vercel). Trên Chromium qua HTTPS thật: 35 tệp trùng bản dựng ở máy, vào tập, xem 3D Weighted Pull-ups, tải lại khi mất mạng đều được. **Còn mở:** 1 trong 12 lần mở đầu tiên báo “Chưa tải xong để tập khi mất mạng” sau 25 giây, chưa tìm ra nguyên nhân và chưa tái hiện được.
+
 ## 1. Phạm vi
 
 - **Yêu cầu có đủ ca ở phần này:** YC-04, YC-10, YC-13, YC-14, YC-15, YC-16, YC-17, YC-18. Riêng YC-13 chỉ thật sự đạt khi chủ dự án đọc được trên kệ (P2).
