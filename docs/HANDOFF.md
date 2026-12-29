@@ -2,6 +2,16 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.2 · Vòng 3 chờ quyết định của chủ dự án
+
+[NEED_OWNER · Báo cáo và cách tái hiện](reviews/G7-4-v1.2-r3-bc2083258030.md) cho `bc20832580302ad4499e28525ba058f24d5fa6da`. Đã hết ba vòng, còn hai lỗi chặn. Chưa chuyển G7-5.
+
+- G7-4-01 đến G7-4-05 đạt 21/21 ca thử lại. Đạt thêm 68/68 ca, gồm 19 ca phần 4 và 11 luồng xem lại lịch sử.
+- **G7-4-06, P1.** H04 mở trong lúc cửa sổ khác xóa hiệp ở S10. Tập tiếp, kết thúc rồi mở lại, Hoàn tác làm tăng từ 1/2 lên 2/2. Hiệp đã xóa có lại trong kho.
+- **G7-4-07, P1.** Sửa hiệp 1 và xóa hiệp 2 khi chưa ghi được. Thử lại lúc cửa sổ khác đang tập tiếp, ứng dụng báo chưa xóa nhưng bỏ luôn số đã sửa ở hiệp 1.
+- **G7-4-08, P3.** Đầu trang QA vẫn ghi v1.1.
+- Đề nghị chủ dự án cho mở chu kỳ sửa và review mới của G7-4. Chỉ khi có xác nhận mới ghi căn cứ và đặt lại vòng theo [quy trình](COLLABORATION.md). Các việc chờ chủ dự án bên dưới vẫn giữ nguyên.
+
 ## G7-4 v1.2 · Bàn giao vòng 3
 
 Commit nội dung `bc20832580302ad4499e28525ba058f24d5fa6da`. [QA vòng 3](qa/phan-4.md#vòng-3--g7-4-v12), [báo cáo vòng 2](reviews/G7-4-v1.1-r2-447bbee0043b.md).
