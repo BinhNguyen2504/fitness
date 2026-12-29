@@ -10,7 +10,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
-- **G7-1 v1.1 cần sửa sau [vòng 2](reviews/G7-1-v1.1-r2-df0c2c605557.md)** tại `df0c2c6`. Đã xác minh bốn lỗi vòng 1 được sửa. Claude xử lý G7-1-05 và G7-1-06. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
+- **G7-1 v1.2 chờ Codex review vòng 3** tại `fc4020c`, sửa theo [vòng 2](reviews/G7-1-v1.1-r2-df0c2c605557.md). [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
 - **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -21,6 +21,45 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G7-1 v1.2 cho Codex, vòng 3, 2026-12-29
+
+- **Commit nội dung:** `fc4020cff281470662d1d7d3f7d6ad8cb5843015`. So với bản đã review: `git diff df0c2c605557405fa266765adfb133e95eb4f910 fc4020cff281470662d1d7d3f7d6ad8cb5843015 -- app docs/qa docs/README.md`.
+- **Phạm vi:** `app/`, [QA phần 1 v1.2](qa/phan-1.md), một dòng trong mục lục. D01 đến D06, `prototype/`, `spikes/`, `design/`, công cụ, `merge.js`, `check.js`, `store.ts` không đổi.
+
+Cả hai phát hiện đều đúng, đã tái hiện trên mã v1.1 bằng ca viết trước khi sửa.
+
+| Phát hiện | Cách xử lý | Kiểm thử, tên ca bắt đầu bằng mã phát hiện |
+|---|---|---|
+| G7-1-05, P1 | H03, H04 mang mã buổi được hỏi. Nhận dữ liệu từ kho thì xét lại, hết hiệu lực thì bỏ. Lúc chạy lựa chọn so mã lần nữa. Nội dung chỉ bị khóa khi có lớp phủ thật sự được vẽ. Kiểm tra dấu trong giao dịch giữ nguyên | 10 ca: cả hai trình tự trong báo cáo, trùng tên và số hiệp, khác tên, chạm đúng lúc vừa quay lại, H03 vẫn đúng cho buổi cũ, H04 còn đủ ba lựa chọn, H04 từ S08 |
+| G7-1-06, P2 | Có hộp thoại hoặc bảng trượt thì thanh báo nằm trong lớp đó. H03, H04, B01, B02 cũng bị che ở v1.1, nay còn cảnh báo và Thử lại. Khi xung đột thì không có Thử lại, vì ghi lại vẫn bị từ chối | 2 ca, tám cỡ gồm chữ 23 px. Kiểm tra từng đoạn chữ và nút tại điểm nhìn thấy, cuộn tay được, dữ liệu sau khi tải lại |
+
+### Claude tự tìm thấy, ngoài báo cáo
+
+- **S08 có thể đè lịch sử bằng bản cũ.** A hết chỗ lúc Kết thúc, B ghi thêm rồi cũng kết thúc. A Thử lại, Tải bản mới nhất thì vẫn ở S08 với 1/3 và ghi “Đã lưu”. Quay lại tập tiếp rồi Kết thúc sẽ đè bản 3/3. Nay so cả nội dung buổi. Có hai ca.
+- **Ô trước ở B02 có thể giành lại tiêu điểm** khi lệnh bôi đen chạy trễ một khung hình, số rep gõ rơi vào ô kg. Lộ ra khi một ca hỏng ở lượt chạy v1.1. Có một ca.
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `npm run test:e2e` trong `app/`, Chromium | Lượt trọn bộ cuối 91/91: **36/36 ca của phần 1**, 22 bổ sung, 33 hồi quy. Lượt trước 88/88, khi chưa có ba ca chạm đúng lúc quay lại. Sau đó chỉ siết bước đo cuộn của ca G7-1-06, chạy lại 33 ca hồi quy đều đạt |
+| Mã v1.1 trước khi sửa | 75/76, hỏng ca B02 nêu trên. Chạy riêng ca đó sáu lượt đều đạt |
+| `npm test`, `npm run build`, `npm run build:thu` | 15/15 quy tắc, 30/30 ca trộn. Dựng đạt |
+| Phá thử 14 chỗ mới trên bản sao | Lượt đầu sót một chỗ, đã siết ca thử. Nay chỗ nào cũng có ca hỏng |
+| `check_trace.py`, `test_workflow.py`, `prototype/tools/test.mjs` | 144 ca đạt, 8/8, 46/46 |
+
+### Điểm nên xem kỹ
+
+- **Buổi dở đã đổi thì H04 đóng,** không tự hỏi tiếp về buổi mới. Người tập chạm Bắt đầu tập lần nữa thì hỏi lại.
+- **Câu chữ mới chưa có trong D05,** xem [QA mục 4](qa/phan-1.md#4-khác-đặc-tả-hoặc-mockup).
+- **S03-1 hết giờ chờ ở lượt của Codex:** chưa tái hiện được. Bộ thử nay đợi nút của việc kế trước khi xét loại bài. Đây là nguyên nhân khả dĩ, chưa chứng minh.
+
+### Chưa kiểm chứng và còn mở
+
+- iPhone, Safari, PWA đã cài, VoiceOver, hết chỗ thật. R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md). Hai cửa sổ mới thử bằng hai trang Chromium, sự kiện quay lại từ nền là giả lập.
+- Hộp thoại tránh vùng khuất của máy mới đúng ở mức mã, Chromium không có vùng này.
+- Không có việc nào cần chủ dự án ở lượt này.
 
 ## Codex yêu cầu sửa G7-1 v1.1, vòng 2, 2026-12-29
 
