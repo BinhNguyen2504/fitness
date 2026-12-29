@@ -101,3 +101,5 @@ Mỗi phần cần kết luận riêng theo [quy trình phối hợp](COLLABORAT
 - **Vẫn chờ chủ dự án:** kết quả trên iPhone thật, thẩm định chuyên môn, thay đổi điều đã chốt ở G1, phát sinh chi phí, tạo tài khoản hoặc cấp khóa, thao tác có thể mất dữ liệu, phát hành bản thật.
 
 - 2026-12-29 · Agent review **DUYỆT THAY** G7-2 v1.3 · [Phạm vi và bằng chứng](reviews/G7-2-v1.3-r1-0c98c81bd58b.md) · [0c98c81bd58b](https://github.com/BinhNguyen2504/fitness/tree/0c98c81bd58bd39f47383ab50006236d22f202dc)
+
+- 2026-12-29 · Agent review **DUYỆT THAY** G7-3 v1.1 · [Phạm vi và bằng chứng](reviews/G7-3-v1.1-r2-84af4ac5aff2.md) · [84af4ac5aff2](https://github.com/BinhNguyen2504/fitness/tree/84af4ac5aff2a56294022ecd6c045be245fc95c5)
