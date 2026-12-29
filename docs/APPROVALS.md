@@ -99,3 +99,5 @@ Mỗi phần cần kết luận riêng theo [quy trình phối hợp](COLLABORAT
 - Agent làm không tự duyệt. Cách chạy ở [quy trình](COLLABORATION.md#agent-review-độc-lập-từ-2026-12-29).
 - Làm đúng thứ tự trong [kế hoạch](06-delivery-plan.md). Không đưa phần 5 lên trước.
 - **Vẫn chờ chủ dự án:** kết quả trên iPhone thật, thẩm định chuyên môn, thay đổi điều đã chốt ở G1, phát sinh chi phí, tạo tài khoản hoặc cấp khóa, thao tác có thể mất dữ liệu, phát hành bản thật.
+
+- 2026-12-29 · Agent review **DUYỆT THAY** G7-2 v1.3 · [Phạm vi và bằng chứng](reviews/G7-2-v1.3-r1-0c98c81bd58b.md) · [0c98c81bd58b](https://github.com/BinhNguyen2504/fitness/tree/0c98c81bd58bd39f47383ab50006236d22f202dc)

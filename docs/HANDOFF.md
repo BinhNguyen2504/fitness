@@ -11,7 +11,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
 - **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
-- **G7-2 v1.3 đã bàn giao cho agent review, vòng 1 của chu kỳ thứ hai.** [Chủ dự án đã cho mở lại](#chủ-dự-án-mở-lại-g7-2-ngày-2026-12-29). [QA phần 2](qa/phan-2.md). [Vòng 3 của v1.2](reviews/G7-2-v1.2-r3-cbb916cd58e0.md).
+- **Đã duyệt thay G7-2 v1.3.** [Agent review, vòng 1 của chu kỳ thứ hai](reviews/G7-2-v1.3-r1-0c98c81bd58b.md) tại `0c98c81`. [QA phần 2](qa/phan-2.md). Việc tiếp theo: G7-3. Còn hai lỗi P2 của hình, hạn G7-6.
 - **Agent review độc lập thay Codex** từ 2026-12-29, xem [ủy quyền](APPROVALS.md#agent-review-thay-codex) và [cách chạy](COLLABORATION.md#agent-review-độc-lập-từ-2026-12-29).
 - **Đã rút lượt bàn giao G7-2 v1.2 gửi Codex** vì Codex dừng trước khi kết luận. WORKFLOW trở lại đúng trạng thái sau vòng 2 (`1ac8a31`) để bàn giao lại cho vòng 3. Số vòng không đổi.
 - **Chủ dự án cho phép đưa bản chạy thử lên Vercel**, xem [phạm vi](APPROVALS.md#địa-chỉ-thử-trên-vercel). Chủ dự án tự deploy. Root Directory `app`, lệnh dựng bản thử nằm trong [app/vercel.json](../app/vercel.json), tới G7-7 thì đổi sang bản thật. **Đã deploy ngày 2026-12-29**, chủ dự án giữ địa chỉ. 35 tệp tải trước trùng bản dựng ở máy. Trên Chromium: vào tập và mở lại khi mất mạng đạt. Tải trước xong ở 11/12 lần mở đầu, một lần báo “Chưa tải xong để tập khi mất mạng”, chưa rõ nguyên nhân. Mỗi lần push lên main đều tự deploy lại. **Chưa thử iPhone.**
@@ -26,6 +26,17 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Agent review duyệt thay G7-2 v1.3, vòng 1 của chu kỳ thứ hai, 2026-12-29
+
+[APPROVED · báo cáo và cách tái hiện](reviews/G7-2-v1.3-r1-0c98c81bd58b.md) cho `0c98c81bd58bd39f47383ab50006236d22f202dc`. G7-2-05, G7-2-06, G7-2-07 và chân L-Sit Dips đã sửa xong. Bộ thử 141/141, `npm test` đạt.
+
+Không chặn G7-3, sửa muộn nhất ở G7-6 và trước lần tập thật đầu tiên:
+
+- **G7-2-08, P2.** Archer Pull-ups: bàn tay phải quặt về phía thân, lệch 129° so với cẳng tay ở đỉnh.
+- **G7-2-09, P2.** Archer và Weighted Pull-ups: xà xuyên qua mặt và hàm khi đầu qua xà.
+
+P3: hết chỗ lưu thì tải lặp khoảng 1 MB mỗi phút, nên sửa trước G7-7. Bước chờ `waitForFunction(async …)` trong bộ thử không có tác dụng. Độ rộng tay của Archer để O-03. iPhone, O-01, O-03, R4, R5 còn mở.
 
 ## Bàn giao G7-2 v1.3 cho agent review, vòng 1 của chu kỳ thứ hai, 2026-12-29
 
