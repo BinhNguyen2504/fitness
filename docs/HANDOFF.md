@@ -27,6 +27,14 @@ Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đ�
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
 
+## Bàn giao lại G7-2 v1.2 cho agent review, vòng 3, 2026-12-29
+
+- **Commit nội dung:** `cbb916cd58e0a18871f4a54fe2aa3a678d91455c`. So với bản đã review ở vòng 2: `git diff 05fc0f133b9185999ac6f91399e9c95e6573bde5 cbb916cd58e0a18871f4a54fe2aa3a678d91455c -- app docs/qa docs/README.md`.
+- **Phạm vi G7-2:** như mục bàn giao cho Codex ngay dưới. Mã sản phẩm và kiểm thử không đổi từ `735a7cf`.
+- **Có trong diff nhưng không thuộc G7-2:** `app/vercel.json` phục vụ địa chỉ thử chủ dự án đã cho phép. `app/supabase/schema.sql` thuộc phần 5, sẽ xét ở G7-5.
+- **Chạy lại:** [QA phần 2](qa/phan-2.md). Chưa chạy lại 138 ca trình duyệt.
+- **Còn mở:** các điểm ở mục dưới, và một lần mở đầu tiên trên Vercel báo chưa tải xong, chưa rõ nguyên nhân.
+
 ## Bàn giao G7-2 v1.2 cho Codex, vòng 3, 2026-12-29
 
 - **Commit nội dung:** `735a7cfe67274aab542a2066ecda0dd580f2d13c`. So với bản đã review: `git diff 05fc0f133b9185999ac6f91399e9c95e6573bde5 735a7cfe67274aab542a2066ecda0dd580f2d13c -- app docs/qa docs/README.md`.
