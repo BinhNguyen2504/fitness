@@ -11,7 +11,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
 - **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
-- **G7-2 v1.1 cần sửa G7-2-04 (L-Sit Dips).** Ba lỗi cũ đã đóng. Codex [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md) tại `05fc0f1`, sửa theo [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md). [QA phần 2](qa/phan-2.md).
+- **G7-2 v1.2 chờ Codex review vòng 3.** Đã sửa G7-2-04 (L-Sit Dips) tại `735a7cf` theo [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md). Ba lỗi của [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md) đã đóng. [QA phần 2](qa/phan-2.md).
 - **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -22,6 +22,33 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Bàn giao G7-2 v1.2 cho Codex, vòng 3, 2026-12-29
+
+- **Commit nội dung:** `735a7cfe67274aab542a2066ecda0dd580f2d13c`. So với bản đã review: `git diff 05fc0f133b9185999ac6f91399e9c95e6573bde5 735a7cfe67274aab542a2066ecda0dd580f2d13c -- app docs/qa docs/README.md`.
+- **Phạm vi:** lời của L-Sit Dips trong `app/src/exercises/lsit.json`, một nhãn trong `app/src/three/moves.js`, kiểm thử, [QA phần 2 v1.2](qa/phan-2.md), một dòng trong mục lục. Tư thế, ảnh dự phòng, D01 đến D06, `prototype/`, `spikes/`, `design/`, công cụ không đổi.
+- **Phiên này do chủ dự án yêu cầu trực tiếp** sau 17:00: “Không gỡ hạn. Fix nốt kết quả review gần nhất của codex rồi dừng”. Lịch của Claude đã tắt, hạn `check-trial` giữ nguyên. Vòng 3 cần chủ dự án cho Codex chạy trực tiếp.
+
+| Phát hiện | Cách xử lý | Kiểm thử, tên ca bắt đầu bằng `G7-2-04` |
+|---|---|---|
+| G7-2-04, P1 | Đúng. Lưu ý S03 thành “Hạ có kiểm soát”, cách sửa lỗi thành “Dừng khi còn kiểm soát được”, chuyển động thành “Hạ người có kiểm soát tới điểm dừng”, nhãn 3D thành “Điểm dừng”. Không tăng độ sâu, giữ cảnh báo O-03 | 2 ca trong `npm test`: lời ở ba nơi và số đo hai bên ở 101 điểm, mọi bài 3D ghi “ngang khuỷu” phải ngang thật. 1 ca trình duyệt: S03, S04, bốn nhãn, nhìn ngang ở đầu và đáy. Cả ba hỏng trên mã v1.1 |
+
+Vai cao hơn khuỷu 324 mm ở đầu và 195 mm ở đáy, hai bên như nhau. [Ảnh nhìn ngang, S03, S04](qa/phan-2/l-sit-dips-v1.2.webp).
+
+### Kết quả Claude tự kiểm tra
+
+| Việc | Kết quả |
+|---|---|
+| `npm run test:e2e` trong `app/`, Chromium | 138/138, một lượt trên mã cuối |
+| `npm test`, `npm run build`, `npm run build:thu` | 24/24 quy tắc và tư thế, 30/30 ca trộn. Dựng đạt |
+| Phá thử 7 chỗ trên bản sao | Chỗ nào cũng có ca hỏng |
+| `check_trace.py`, `test_workflow.py`, `prototype/tools/test.mjs` | 144 ca đạt, 8/8, 46/46 |
+
+### Còn mở
+
+- **Ring Dips và Weighted Dips** còn ghi “vai ngang khuỷu”. Chưa có 3D nên không mâu thuẫn với hình, và ngoài phạm vi phát hiện nên chưa sửa. Nhờ Codex quyết định có đổi cùng lời hay không.
+- **Archer:** tay phải hụt khoảng 104 mm ở đỉnh, chưa sửa, như hai vòng trước.
+- iPhone, Safari, VoiceOver, nhiệt, R4 và R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md), O-01, O-03 vẫn chưa kiểm chứng.
 
 ## Bàn giao G7-2 v1.1 cho Codex, vòng 2, 2026-12-29
 
