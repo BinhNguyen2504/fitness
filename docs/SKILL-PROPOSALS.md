@@ -1,10 +1,21 @@
 # Đề xuất kỹ năng ngoài cho Claude và Codex
 
-Soạn ngày 2026-12-29 theo yêu cầu của chủ dự án. **Chưa cài kỹ năng nào.** Chủ dự án chọn rồi mới thêm vào repo.
+Soạn ngày 2026-12-29 theo yêu cầu của chủ dự án. Cùng ngày, chủ dự án hỏi các kỹ năng có thật sự cần và hiệu quả không, nếu ổn thì cài. **Đã cài hai: accessibility và supabase.**
 
-Đã đọc tệp SKILL.md và giấy phép tại nguồn gốc, tìm ký tự ẩn và lệnh gọi mạng trong tệp chính. Chưa đọc hết tệp phụ, chưa chạy thử. Phải đọc hết tại đúng commit trước khi thêm.
+## Đã quyết
 
-## Nên thêm
+Không kỹ năng nào bắt buộc: đặc tả, mười kỹ năng review và bộ thử hiện có đã bắt được phần lớn. Chưa đo được mức cải thiện khi có và không có kỹ năng.
+
+| Kỹ năng | Kết quả | Vì sao |
+|---|---|---|
+| accessibility | **Đã cài** ở [.agents/skills/accessibility](../.agents/skills/accessibility/NGUON.md) | Bổ sung tiêu chí WCAG 2.2 cho màn hình mới và S11 |
+| supabase | **Đã cài** ở [.agents/skills/supabase](../.agents/skills/supabase/NGUON.md) | Danh sách bẫy phân quyền, phiên đăng nhập, kho ảnh, đúng việc của G7-5 |
+| web-design-guidelines | Không cài | Phần lớn trùng D05, bộ thử và accessibility. Vài quy tắc trái đặc tả |
+| supabase-postgres-best-practices | Không cài | Chủ yếu cho cơ sở dữ liệu lớn, nhiều người dùng. Phần phân quyền đã có trong supabase |
+
+Đã đọc hết các tệp của hai kỹ năng được cài tại đúng commit, không thấy ký tự ẩn. Bản chép ở `.agents/skills`, Claude Code đọc qua liên kết ở `.claude/skills`. Mười kỹ năng review giữ nguyên.
+
+## Đề xuất ban đầu
 
 | Kỹ năng | Giúp gì cho ứng dụng này | Lúc nào | Giấy phép | Cần lưu ý |
 |---|---|---|---|---|

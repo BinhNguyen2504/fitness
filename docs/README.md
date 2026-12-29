@@ -25,7 +25,8 @@ Tệp điều phối:
 - [Bộ kỹ năng review Fitness](../.agents/skills/README.md)
 
 - [Cách tách agent review độc lập](REVIEW-AGENT.md), cho Claude và Codex
-- [Đề xuất kỹ năng ngoài](SKILL-PROPOSALS.md), chờ chủ dự án chọn, chưa cài
+- [Đề xuất kỹ năng ngoài](SKILL-PROPOSALS.md), đã cài accessibility và supabase
+- [Bản thử hình cơ thể bớt giải phẫu](../spikes/3d-skin/README.md), chờ chủ dự án chọn
 - [Quy trình bàn giao và review](COLLABORATION.md), [trạng thái](WORKFLOW.json), [checklist review](REVIEW-CHECKLIST.md)
 - [Nhật ký duyệt](APPROVALS.md)
 - [Bàn giao giữa các phiên](HANDOFF.md)

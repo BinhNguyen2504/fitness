@@ -1,0 +1,44 @@
+--- a/src/body.js
++++ b/src/body.js
+@@ -1,10 +1,24 @@
+ // Tải mô hình, vật liệu và tô vùng cơ. 0 bình thường, 1 cơ chính, 2 cơ hỗ trợ.
+ import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+ export const COLORS = { prime: '#ff4b33', assist: '#ffb13d', muscle: '#666975', bone: '#d9d5cc' };
+-let cache; export const loadBody = (url) => (cache ??= (async () => { const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); 
++let SK, cache; export const loadBody = (url) => (cache ??= (async () => { const l = new GLTFLoader(); l.setMeshoptDecoder(MeshoptDecoder); 
+   // Khung bị hạn chế có thể chặn fetch tới data:, nên giải mã tại chỗ.
+-  if (url.startsWith('data:')) return l.parseAsync(Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0)).buffer, ''); return l.loadAsync(url); })().catch((e) => { cache = null; throw e; }));
+-export function dress(gltf) {
++  if (url.startsWith('data:')) return l.parseAsync(Uint8Array.from(atob(url.slice(url.indexOf(',') + 1)), (c) => c.charCodeAt(0)).buffer, ''); const g = await l.loadAsync(url); if (window.STYLE === 'skin') { const get = async (k, A) => new A(await (await fetch('/' + (window.MESH || 'skin') + '_' + k)).arrayBuffer()); const [P, N, J, W, St, I] = await Promise.all([get('P', Float32Array), get('N', Float32Array), get('J', Uint16Array), get('W', Float32Array), get('S', Uint16Array), get('I', Uint32Array)]); SK = { P, N, J, W, St, I }; } return g; })().catch((e) => { cache = null; throw e; }));
++export function dress(gltf) { return window.STYLE === 'skin' ? dressSkin(gltf) : dressOld(gltf); }
++function dressSkin(gltf) {
++  let mesh; gltf.scene.traverse((o) => { if (o.isSkinnedMesh) mesh = o; }); mesh.frustumCulled = false; const names = mesh.userData.structures || mesh.geometry.userData.structures, s = SK, n = s.P.length / 3;
++  const g = new THREE.BufferGeometry(), role = new Float32Array(n * 2); for (const [k, a, w] of [['position', s.P, 3], ['normal', s.N, 3], ['skinIndex', s.J, 4], ['skinWeight', s.W, 4], ['aRole', role, 2]]) g.setAttribute(k, new THREE.BufferAttribute(a, w)); g.setIndex(new THREE.BufferAttribute(s.I, 1)); mesh.geometry = g;
++  const mat = new THREE.MeshStandardMaterial({ color: window.SKIN || '#8a8e99', roughness: .78, metalness: 0 });
++  mat.onBeforeCompile = (h) => { h.uniforms.u_p = { value: new THREE.Color(COLORS.prime) }; h.uniforms.u_a = { value: new THREE.Color(COLORS.assist) };
++    h.vertexShader = h.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aRole; varying vec2 vR;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=aRole;');
++    h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vR; uniform vec3 u_p,u_a;').replace('#include <color_fragment>', `vec2 sc=gl_FragCoord.xy/6.; float st=smoothstep(.35,.65,abs(fract((sc.x+sc.y)*.5)-.5)*2.); float kp=smoothstep(.4,.6,vR.x), ka=smoothstep(.4,.6,vR.y); diffuseColor.rgb=mix(diffuseColor.rgb,mix(u_a,u_a*.45,st),ka); diffuseColor.rgb=mix(diffuseColor.rgb,u_p,kp);`).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=u_p*.14*kp;'); };
++  mesh.material = mat; const find = (list) => new Set(Object.entries(names).filter(([, x]) => list.some((y) => x.startsWith(y))).map(([i]) => +i));
++  function paint(prime, assist, on = true) { const a = find(prime), b = find(assist); let r = new Float32Array(n * 2); if (on) for (let i = 0; i < n; i++) { if (a.has(s.St[i])) r[i * 2] = 1; else if (b.has(s.St[i])) r[i * 2 + 1] = 1; }
++    for (let k = 0; k < 6; k++) { const q = new Float32Array(n * 2), c = new Float32Array(n); for (let t = 0; t < s.I.length; t += 3) for (let e = 0; e < 3; e++) { const x = s.I[t + e], y = s.I[t + (e + 1) % 3]; q[x * 2] += r[y * 2]; q[x * 2 + 1] += r[y * 2 + 1]; c[x]++; } for (let i = 0; i < n; i++) if (c[i]) { r[i * 2] = .5 * r[i * 2] + .5 * q[i * 2] / c[i]; r[i * 2 + 1] = .5 * r[i * 2 + 1] + .5 * q[i * 2 + 1] / c[i]; } }
++    role.set(r); g.attributes.aRole.needsUpdate = true; return [a.size, b.size]; }
++  return { mesh, paint, names, dispose() { mat.dispose(); g.dispose(); } };
++}
++function dressOld(gltf) { if (window.STYLE === 'soft') { COLORS.bone = '#7d818c'; COLORS.muscle = '#767a86'; }
+   let mesh; gltf.scene.traverse((o) => { if (o.isSkinnedMesh) mesh = o; }); mesh.frustumCulled = false;
+   const names = mesh.userData.structures || mesh.geometry.userData.structures, W = 1200, data = new Uint8Array(W), tex = new THREE.DataTexture(data, W, 1, THREE.RedFormat); tex.magFilter = tex.minFilter = THREE.NearestFilter; tex.needsUpdate = true;
+   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0 });
+--- a/tools/still.mjs
++++ b/tools/still.mjs
+@@ -3,8 +3,8 @@
+ const { chromium } = createRequire(import.meta.url)('playwright'), here = path.resolve(import.meta.dirname, '..'), jobs = JSON.parse(process.argv[2]);
+ const js = (await build({ entryPoints: [here + '/src/still.js'], bundle: true, write: false, format: 'iife' })).outputFiles[0].contents;
+ const css = 'body{margin:0;background:transparent}#c{position:relative;width:100vw;height:100vh;overflow:hidden}.care-mark{box-sizing:border-box;position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:7px solid rgba(0,0,0,.6);z-index:2}.care-mark::after{content:"";box-sizing:border-box;position:absolute;inset:-5px;border:2.5px dashed #8fd6ff;border-radius:50%}';
+-const srv = http.createServer((q, r) => { if (q.url === '/body-lite.glb') return fs.createReadStream(here + '/body-lite.glb').pipe(r); r.setHeader('content-type', q.url === '/a.js' ? 'text/javascript' : 'text/html'); r.end(q.url === '/a.js' ? js : `<!doctype html><meta charset=utf-8><style>${css}</style><body><div id=c></div><script src=/a.js></script>`); }).listen(0, '127.0.0.1');
++const srv = http.createServer((q, r) => { if (q.url === '/body-lite.glb') return fs.createReadStream(here + '/body-lite.glb').pipe(r); if (/^\/skin/.test(q.url)) return fs.createReadStream(here + '/w' + q.url + '.bin').pipe(r); r.setHeader('content-type', q.url === '/a.js' ? 'text/javascript' : 'text/html'); r.end(q.url === '/a.js' ? js : `<!doctype html><meta charset=utf-8><style>${css}</style><body><div id=c></div><script src=/a.js></script>`); }).listen(0, '127.0.0.1');
+ await new Promise((r) => srv.once('listening', r)); const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+-await Promise.all(jobs.map(async (j) => { const p = await b.newPage({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: j.dpr || 2 }); p.on('pageerror', (e) => console.log(j.out, String(e))); await p.goto(`http://127.0.0.1:${srv.address().port}/`); await p.evaluate(([i, o]) => window.go(i, o), [j.id, j]);
++const run = (async (j) => { const p = await b.newPage({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: j.dpr || 2 }); p.on('pageerror', (e) => console.log(j.out, String(e))); await p.addInitScript((s) => { window.STYLE = s.style; window.SKIN = s.skin; window.MESH = s.mesh; }, { style: j.style, skin: j.skin, mesh: j.mesh }); await p.goto(`http://127.0.0.1:${srv.address().port}/`); await p.evaluate(([i, o]) => window.go(i, o), [j.id, j]);
+   const png = await p.screenshot({ omitBackground: true }); const url = await p.evaluate(async (d) => { const i = new Image(); i.src = 'data:image/png;base64,' + d; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; c.getContext('2d').drawImage(i, 0, 0); return c.toDataURL('image/webp', .86); }, png.toString('base64'));
+-  fs.mkdirSync(path.dirname(path.resolve(j.out)), { recursive: true }); fs.writeFileSync(j.out, Buffer.from(url.split(',')[1], 'base64')); console.log(j.out, (fs.statSync(j.out).size / 1024).toFixed(0) + ' KB'); await p.close(); })); await b.close(); srv.close();
++  fs.mkdirSync(path.dirname(path.resolve(j.out)), { recursive: true }); fs.writeFileSync(j.out, Buffer.from(url.split(',')[1], 'base64')); console.log(j.out, (fs.statSync(j.out).size / 1024).toFixed(0) + ' KB'); await p.close(); }); const q = [...jobs]; await Promise.all([1, 2, 3, 4].map(async () => { while (q.length) await run(q.shift()); })); await b.close(); srv.close();

@@ -47,14 +47,15 @@ Làm lần lượt, phần trước được duyệt mới sang phần sau. Danh
 | Việc | Chặn gì |
 |---|---|
 | Tắt đăng ký mới và tạo một tài khoản đăng nhập trên Supabase | Bước nối thật của G7-5. Mã và thử với Postgres trên máy làm trước được |
-| O-01: hình giải phẫu nhìn hằng ngày có dễ chịu không | G7-6 |
+| O-01: chủ dự án muốn hình **vẫn thấy nhóm cơ nhưng bớt giải phẫu**. Đang chờ chọn kiểu trong [bản thử](../spikes/3d-skin/README.md). Chưa chọn thì không dựng hình mới theo kiểu cũ | G7-6 |
 | O-02: tư thế xoay vai, đẩy vai, dụng cụ Skin The Cat | G7-6 |
 | R4, R5 trên iPhone theo [QA phần 1 mục 5.2](qa/phan-1.md): âm báo cùng nhạc, giữ sáng màn hình | Lần tập thật đầu tiên, muộn nhất G7-7 |
 | O-03: người có chuyên môn xem nội dung kỹ thuật và hình 3D | Bỏ dòng “chưa được thẩm định”. Kèm câu hỏi độ rộng tay của Archer |
 | Cho phép phát hành bản thật | G7-7 |
-| Chọn kỹ năng ngoài ở [bản đề xuất](SKILL-PROPOSALS.md) | Không chặn gì |
 
 Ngoài ra luôn phải hỏi trước khi phát sinh chi phí, tạo tài khoản, cấp khóa, thao tác có thể mất dữ liệu, hoặc đổi điều đã chốt ở G1.
+
+Chủ dự án đã cho cài kỹ năng ngoài nếu thấy đáng. Đã thêm **accessibility** và **supabase**, lý do và giới hạn ở [bản đề xuất](SKILL-PROPOSALS.md). Quét bằng axe-core trên các màn hình chính của v0.3.0 ra hai điểm nhỏ, nên sửa cùng G7-4: S06 không có tiêu đề `h1`, và nhãn đọc của nút buổi ở S01 không khớp nguyên văn chữ đang hiện.
 
 ### Môi trường và kiểm thử
 
