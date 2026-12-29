@@ -226,6 +226,7 @@ select.chip.on { background: var(--phan); }
 
 /* S06, S07, B01b */
 .acts { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; }
+.acts .txt { min-width: 44px; }
 .grip .acts { flex-wrap: nowrap; }
 button:disabled { opacity: .4; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -336,6 +337,7 @@ select.inp { padding-right: 34px; line-height: 1.5; background: linear-gradient(
 .tr small { color: var(--thep); font-size: .82rem; line-height: 1.15; }
 .tr select { min-height: 48px; padding: 8px 28px 8px 12px; }
 .tr .acts { padding: 0 0 8px 48px; }
+.tr .chips { margin: 0; padding: 8px 0 4px 48px; }
 @media (max-width: 1239px) {
   .cols2 { grid-template-columns: 216px minmax(0, 1fr); gap: 0 24px; }
   .desk .edk { padding: 0 24px 80px; }

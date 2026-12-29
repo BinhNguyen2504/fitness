@@ -1,7 +1,7 @@
 // Hành động của phần 3: soạn buổi (S06), đổi bài hôm nay (B01b, B03), lưu lại vào plan (S08, S01, H01), bài tự thêm (S07), tạ và dây (S12).
 import { kit, look, title, pastOf, planOf, plansOf, dirty, gear, openSheet, closeSheet, type Dlg, type Edit, type FormData, type State } from './app.ts';
 import { fits } from './data/check.js';
-import { mergePlan, same, stamp } from './data/merge.js';
+import { same, stamp } from './data/merge.js';
 import { sentence } from './plan.ts';
 import * as P from './plan.ts';
 import { docOf, exercise, original, WORDS, wordsOf, type Fields, type Word } from './library.ts';
@@ -43,10 +43,10 @@ export const setName = (name: string) => change((p) => ({ ...p, name }));
 export const putItem = (i: PlanItem) => items((l) => l.map((x) => (x.id === i.id ? i : x)));
 export const openRow = (id: string | null) => { const e = kit.s.edit; if (e) set({ edit: { ...e, open: id } }); };
 export const addTo = (ex: string) => { const e = look(ex), at = kit.s.edit; if (!e || !at) return; const i = P.itemFor(e, at.p.items.at(-1), gear(kit.s).kgs); items((l) => [...l, i], { open: i.id }); set({ sheet: null, say: `Đã thêm ${e.name}.` }); };
-export const moveRow = (from: number, to: number) => items((l) => T.shift(l, from, to));
+export const moveRow = (from: number, to: number) => { const e = kit.s.edit; if (!e) return; const r = P.move(e.p.items, e.trail ?? {}, from, to); items(() => r.items, { trail: r.trail }); };
 export const dropRow = (id: string) => { items((l) => l.filter((i) => i.id !== id), { open: null }); set({ say: 'Đã bỏ bài khỏi buổi.' }); };
-export const splitAt = (k: number) => items((l) => P.split(l, k));
-export const setGroup = (ids: string[], sec: string) => items((l) => P.renameGroup(l, ids, sec));
+export const splitAt = (k: number) => items((l) => P.split(l, k), { trail: {} });
+export const setGroup = (ids: string[], sec: string) => items((l) => P.renameGroup(l, ids, sec), { trail: {} });
 
 // ---------- S06: lưu, hủy, nhân bản, xóa
 /** Thiếu tên hoặc chưa có bài thì báo cạnh chỗ thiếu và trả về null. */
@@ -92,8 +92,9 @@ export const finishWith = guarded(async (id: string, yes: boolean) => { const ke
 function sides(key: string) { const l = kit.s.locals[key]; if (!l) return null; const q = l as Question, d = l as Sketch, edit = key.startsWith('draft'), id = edit ? d.id : q.plan, mine = edit ? d.p : q.mine, base = l && (l as { base: Plan | null }).base, cur = planOf(kit.s, id); return base ? { id, edit, base, mine, cur } : null; }
 export const choose = queued(async (key: string, how: 'both' | 'theirs' | 'mine') => {
   const x = sides(key); if (!x?.cur) return set({ dlg: null }); const { id, edit, base, mine, cur } = x;
-  const p = how === 'both' ? mergePlan(base, mine, cur) : how === 'mine' ? { ...mine, made: cur.made } : null;
+  const p = how === 'both' ? P.both(base, mine, cur) : how === 'mine' ? { ...mine, made: cur.made } : null;
   if (p && !fits(p)) return toast('Buổi này quá dài để lưu. Bỏ bớt bài rồi thử lại.');
+  if (p && !p.items.length) return toast('Giữ cả hai thì buổi không còn bài nào. Chọn một trong hai bản.');
   const w = p ? [planRow(id, p)] : [], t = p ? (edit ? `Đã lưu ${p.name}.` : saved(p)) : '';
   if (edit && kit.s.route.s === 'edit') { await commit([...w, localRow(key)]); leaveEdit(t); } else await answered(key, w, t);
 });
@@ -115,7 +116,7 @@ export function h01(key: string): { title: string; text: string; choices: [strin
 const today = (f: (a: Live) => Live) => queued(async () => { const a = kit.s.live; if (!a) return; const b = f(a); if (b !== a) await keep(b); });
 export const skip = (id: string, on: boolean) => today((a) => T.skipItem(a, id, on, pastOf(kit.s)))();
 export const setsToday = (id: string, v: number) => today((a) => T.setSets(a, id, v))();
-export const moveToday = (id: string, to: number) => today((a) => T.moveItem(a, id, to))();
+export const moveToday = (id: string, to: number) => today((a) => T.moveItem(a, id, to, pastOf(kit.s)))();
 export const openSwap = (id: string | null = null) => openSheet({ k: 'swap', open: id });
 /** Chọn xong ở B03 thì về B01b, đúng dòng vừa đổi. */
 export const pickToday = queued(async (ex: string, item?: string) => {
@@ -139,7 +140,10 @@ export const word = (k: Word, v: string) => { const f = kit.s.form; if (f) fill(
 const fresh = new Map<string, Photo>();
 export const unsavedPhoto = (id: string) => fresh.get(id);
 export const MAX_PICS = 4;
-export async function addPhotos(files: File[]) {
+/** Lưu phải chờ ảnh đang đọc, nếu không ảnh vừa chọn bị bỏ mà vẫn báo đã lưu. */
+let reading: Promise<unknown> = Promise.resolve();
+export const addPhotos = (files: File[]) => (reading = Promise.all([reading, takePhotos(files)]));
+async function takePhotos(files: File[]) {
   for (const x of files) {
     if ((kit.s.form?.d.pics.length ?? MAX_PICS) >= MAX_PICS) return; let p: Photo | null = null; try { p = await readPhoto(x); } catch (e) { console.warn('Không đọc được ảnh', e); }
     const f = kit.s.form; if (!f) return; if (!p) { set({ form: { ...f, err: { ...f.err, pics: 'Không đọc được ảnh này. Chọn ảnh khác.' } } }); return; }
@@ -149,7 +153,7 @@ export async function addPhotos(files: File[]) {
 export const dropPhoto = (id: string) => { const f = kit.s.form; if (f) { fill({ pics: f.d.pics.filter((x) => x !== id) }); set({ say: 'Đã bỏ ảnh.' }); } };
 const text = (t: string) => t.replace(/\p{Surrogate}|\u0000/gu, '').trim();
 export const saveForm = queued(async () => {
-  const f = kit.s.form; if (!f || kit.s.dlg) return; const { d, own, was } = f, now = Date.now(), id = f.ex ?? crypto.randomUUID(), kind = own ? 'exercise' : 'override';
+  const bad = kit.s.form?.err.pics; await reading; const f = kit.s.form; if (!f || kit.s.dlg || (f.err.pics && !bad)) return; const { d, own, was } = f, now = Date.now(), id = f.ex ?? crypto.randomUUID(), kind = own ? 'exercise' : 'override';
   const name = text(d.name); if (own && !name) return set({ form: { ...f, err: { ...f.err, name: 'Đặt tên cho bài trước khi lưu.' } } });
   // Bản đã xóa vẫn giữ giờ của từng ô, để lần sửa mới luôn mới hơn.
   const old = (kit.s.docs.find((x) => x.kind === kind && x.id === id)?.data as { f: Fields } | undefined)?.f ?? {}, gone = kit.s.docs.some((x) => x.kind === kind && x.id === id && x.deleted), out: Fields = {};
@@ -161,11 +165,12 @@ export const saveForm = queued(async () => {
   for (const k of WORDS) { const v = text(d.words[k]); if (base) { const cur = typeof old[k]?.v === 'string' && !gone ? old[k]!.v : null, want = v === text(base[k]) ? null : v; if (want !== cur) out[k] = { v: want, ed: stamp(now, old[k]?.ed) }; } else put(k, v, was.words[k]); }
   const data = own ? { v: DATA_V, calc: f.ex ? docOf<{ calc: Calc }>(kit.s.docs, 'exercise', id)!.calc : [d.by, d.side, d.load], f: out } : { v: DATA_V, f: out };
   if (!fits(data)) return toast('Phần chữ quá dài để lưu. Rút ngắn rồi thử lại.');
-  await commit([{ store: 'docs', kind, id, data, ...(own || WORDS.some((k) => typeof out[k]?.v === 'string') ? {} : { deleted: true }) }, ...d.pics.filter((x) => fresh.has(x)).map((x): Write => ({ store: 'img', k: x, v: fresh.get(x) })), ...was.pics.filter((x) => !d.pics.includes(x)).map((x): Write => ({ store: 'img', k: x, v: undefined }))]);
+  await commit([{ store: 'docs', kind, id, data }, ...d.pics.filter((x) => fresh.has(x)).map((x): Write => ({ store: 'img', k: x, v: fresh.get(x) })), ...was.pics.filter((x) => !d.pics.includes(x)).map((x): Write => ({ store: 'img', k: x, v: undefined }))]);
   fresh.clear(); set({ form: null }); if (f.ex) { kit.up(1); said('Đã lưu hướng dẫn.'); } else { kit.swap({ s: 'guide', ex: id }); said(`Đã lưu ${name}.`); }
 });
+/** Khôi phục là một lần sửa có giờ (D06A mục 3.2): mọi ô về trống, tài liệu ở lại, để bản cũ của máy khác không đưa chữ đã bỏ trở lại. */
 export const askRestore = (ex: string) => set({ dlg: { k: 'restore', ex } });
-export const restore = queued(async (ex: string) => { const o = docOf<object>(kit.s.docs, 'override', ex); if (o) await commit([{ store: 'docs', kind: 'override', id: ex, data: o, deleted: true }]); set({ form: null, dlg: null }); kit.up(1); said('Đã khôi phục bản gốc.'); });
+export const restore = queued(async (ex: string) => { const f = docOf<{ f: Fields }>(kit.s.docs, 'override', ex)?.f, now = Date.now(); if (f) await commit([{ store: 'docs', kind: 'override', id: ex, data: { v: DATA_V, f: Object.fromEntries(WORDS.map((k) => [k, { v: null, ed: stamp(now, f[k]?.ed) }])) } }]); set({ form: null, dlg: null }); kit.up(1); said('Đã khôi phục bản gốc.'); });
 /** Tên các buổi còn dùng bài này: plan đã lưu, bản đang soạn, buổi đang tập và câu hỏi còn chờ. */
 const usedBy = (ex: string) => { const has = (p: Plan | null | undefined) => !!p?.items.some((i) => i.ex === ex), s = kit.s; return [...new Set([...plansOf(s).filter((d) => has(d.data)).map((d) => d.data.name), ...Object.values(s.locals).map((l) => (l as Sketch).p ?? (l as Question).mine).filter(has).map((p) => p.name || 'buổi mới đang soạn'), ...(s.live && has(T.toPlan(s.live)) ? [s.live.s.name] : [])])].join(', '); };
 export const askDeleteEx = (ex: string) => { const name = usedBy(ex); set({ dlg: name ? { k: 'used', name } : { k: 'delex', ex } }); };

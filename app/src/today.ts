@@ -1,6 +1,6 @@
 // Đổi bài hôm nay (B01b, B03) và phần lưu lại vào plan (QT-15, QC-06, S08). Hàm thuần như rules.ts.
-import { shown } from './data/merge.js';
-import { doneOf, draftFor, full, inOrder, itemOf, nextItem, rejoin, clampTo } from './rules.ts';
+import { same, shown } from './data/merge.js';
+import { doneOf, draftFor, full, inOrder, itemOf, nextItem, rejoin, relink, rightful, clampTo } from './rules.ts';
 import type { Calc, Exercise, Item, Live, Past, Plan, PlanItem, Session } from './types.ts';
 
 const uid = () => crypto.randomUUID();
@@ -25,12 +25,14 @@ export function swapItem(a: Live, id: string, e: Exercise, goal: Goal, past: Pas
   const fresh: Item = { ...rest, ...(home ?? goal), ex: e.id, id: home && !a.s.items.some((i) => i.id === home.id) ? home.id : uid(), sec: old.sec, r1: home?.r1 ?? old.r1, r2: home?.r2 ?? old.r2, name: e.name, calc: [...e.calc] as Calc, sets: old.sets - n, from, done: [] };
   if (fresh.id === from) delete fresh.from;
   const shut: Item[] = old.done.length ? [{ ...old, sets: Math.max(1, n), closed: true }] : [];
-  const b = withItems(a, [...l.slice(0, k), ...shut, fresh, ...l.slice(k + 1)]), to = rejoin(b.s, fresh.id), c = withItems({ ...b, s: to.s }, inOrder(to.s));
+  // Bài gốc lấy lại mã cũ thì mục từng thay nó không còn trỏ tới mã đó, nếu không hai mục sẽ trỏ vào nhau.
+  const b = withItems(a, [...relink(l.slice(0, k), fresh.id), ...shut.flatMap((i) => relink([i], fresh.id)), fresh, ...relink(l.slice(k + 1), fresh.id)]), to = rejoin(b.s, fresh.id), c = withItems({ ...b, s: to.s }, inOrder(to.s));
   return a.cur === id ? goTo(c, to.id, past) : c;
 }
 
+const ADDED = 'Thêm hôm nay';
 export function addItem(a: Live, e: Exercise, goal: Goal): Live {
-  return withItems(a, [...inOrder(a.s), { ...goal, id: uid(), ex: e.id, sec: 'Thêm hôm nay', sets: 3, orig: 3, r1: 90, r2: 90, n: 0, name: e.name, calc: [...e.calc] as Calc, fin: a.s.fin + 1, done: [] }]);
+  return withItems(a, [...inOrder(a.s), { ...goal, id: uid(), ex: e.id, sec: ADDED, sets: 3, orig: 3, r1: 90, r2: 90, n: 0, name: e.name, calc: [...e.calc] as Calc, fin: a.s.fin + 1, done: [] }]);
 }
 
 /** Bỏ qua bài đang mở thì sang bài kế. Không còn bài nào thì đứng lại, màn hình mời kết thúc. */
@@ -44,8 +46,8 @@ export function skipItem(a: Live, id: string, on: boolean, past: Past[]): Live {
 /** Số hiệp hôm nay. Trùng với số tự nhiên của mục, tức phần plan còn lại, thì không tính là tự đổi. */
 export function setSets(a: Live, id: string, v: number): Live {
   const i = itemOf(a.s, id), sets = Math.max(doneOf(i).length, clampTo('sets', v)); if (i.closed || sets === i.sets) return a;
-  const gone = i.plan ? a.s.items.filter((x) => x.closed && x.plan === i.plan).reduce((n, x) => n + doneOf(x).length, 0) : 0;
-  return { ...a, s: { ...a.s, items: a.s.items.map((x) => { if (x.id !== id) return x; const { want: _, ...y } = x; return sets === x.orig - gone ? { ...y, sets } : { ...y, sets, want: sets }; }) } };
+  const own = rightful(a.s, i);
+  return { ...a, s: { ...a.s, items: a.s.items.map((x) => { if (x.id !== id) return x; const { want: _, ...y } = x; return sets === own ? { ...y, sets } : { ...y, sets, want: sets }; }) } };
 }
 
 /** Mỗi bài đi cùng các mục đã đóng ngay trước nó, để thứ tự hiệp của QC-05 không đổi khi kéo. */
@@ -54,10 +56,19 @@ function blocks(s: Session) { const out: Item[][] = []; let held: Item[] = []; f
 export function shift<T extends { sec: string }>(l: T[], from: number, to: number): T[] {
   if (from === to || !l[from] || !l[to]) return l; const x = l[from]!, r = l.filter((_, k) => k !== from); r.splice(to, 0, { ...x, sec: l[to]!.sec }); return r;
 }
+/** Bài của plan đứng lại đúng giữa hai bài như trong plan thì về nhóm cũ, dù đi bằng đường nào. Bài thêm hôm nay ở cuối thì về nhóm lúc thêm. */
+function settled(l: Item[], base: Plan): Item[] {
+  const open = l.filter((i) => !i.closed), now = open.flatMap((i) => (i.plan ? [i.plan] : [])), was = base.items.map((p) => p.id), sec = new Map<string, string>();
+  for (const i of open) { const n = now.indexOf(i.plan ?? ''), b = was.indexOf(i.plan ?? ''); if (b >= 0 && now[n - 1] === was[b - 1] && now[n + 1] === was[b + 1]) sec.set(i.id, base.items[b]!.sec); }
+  for (const i of [...open].reverse()) { if (i.plan) break; sec.set(i.id, ADDED); }
+  let to: string | undefined; return [...l].reverse().map((i) => { if (!i.closed) to = sec.get(i.id); return to === undefined || to === i.sec ? i : { ...i, sec: to }; }).reverse();
+}
 /** to là vị trí mới trong các bài đang hiện. */
-export function moveItem(a: Live, id: string, to: number): Live {
+export function moveItem(a: Live, id: string, to: number, past: Past[]): Live {
   const b = blocks(a.s), from = b.findIndex((l) => l.at(-1)!.id === id), n = b.filter((l) => !l.at(-1)!.closed).length; if (from < 0 || to < 0 || to >= n || to === from) return a;
-  const l = shift(b.map((x) => ({ sec: x.at(-1)!.sec, x })), from, to); return withItems(a, l.flatMap(({ x, sec }) => x.map((i) => (i.sec === sec ? i : { ...i, sec }))));
+  const l = shift(b.map((x) => ({ sec: x.at(-1)!.sec, x })), from, to), r = withItems(a, settled(l.flatMap(({ x, sec }) => x.map((i) => (i.sec === sec ? i : { ...i, sec }))), a.base));
+  // Một bài có hai mục thì số điền sẵn theo thứ tự trong buổi (QC-05). Số đã chỉnh tay thì giữ.
+  const i = itemOf(a.s, a.cur); return a.phase === 'work' && !a.half && same(a.draft, draftFor(past, a.s, i)) ? { ...r, draft: draftFor(past, r.s, itemOf(r.s, a.cur)) } : r;
 }
 
 // ---------- lưu lại vào plan

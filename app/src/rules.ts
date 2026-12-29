@@ -106,12 +106,21 @@ export function openItem(a: Live, id: string, past: Past[]): Live {
   return { ...a, s, cur: id, phase: 'work', half: null, adv: false, draft: draftFor(past, s, itemOf(s, id)) };
 }
 
-/** Mục đang nhận phần còn lại của một mục đã đóng. */
-export function heirOf(s: Session, id: string): Item | null { for (let i = s.items.find((x) => x.from === id); i; i = s.items.find((x) => x.from === i!.id)) if (!i.closed) return i; return null; }
+/** Mục đang nhận phần còn lại của một mục đã đóng. Nhớ mục đã qua, vì buổi dở ghi từ bản 0.3.0 đầu tiên có thể có hai mục trỏ vào nhau. */
+export function heirOf(s: Session, id: string): Item | null {
+  const seen = new Set([id]), next = [id];
+  for (const at of next) for (const x of s.items) if (x.from === at && !seen.has(x.id)) { if (!x.closed) return x; seen.add(x.id); next.push(x.id); }
+  return null;
+}
+/** Mục có mã id sắp mất hoặc vừa được tạo lại: mục nào trỏ tới nó thì trỏ sang to, không có thì thôi. Không mục nào trỏ vào chính nó. */
+export const relink = (items: Item[], id: string, to?: string): Item[] => items.map((i) => { if (i.from !== id) return i; const { from: _, ...x } = i; return to && to !== i.id ? { ...x, from: to } : x; });
+/** Số hiệp plan còn giao cho mục này, sau khi trừ hiệp đã ghi ở các mục đóng của cùng chỗ. */
+export const rightful = (s: Session, i: Item) => i.orig - (i.plan ? s.items.filter((x) => x.closed && x.plan === i.plan && x.id !== i.id).reduce((n, x) => n + doneOf(x).length, 0) : 0);
 /** Bài thay chưa có hiệp nào mà trùng bài của mục đóng ngay trước nó thì mục đóng mở lại, khỏi có hai dòng cùng một bài (QC-06). */
 export function rejoin(s: Session, id: string): { s: Session; id: string } {
   const i = itemOf(s, id), p = s.items.find((x) => x.id === i.from); if (!p?.closed || p.ex !== i.ex || i.done.length) return { s, id };
-  const { closed: _, ...back } = p; return { s: { ...s, items: s.items.filter((x) => x !== i).map((x) => (x === p ? { ...back, sets: doneOf(p).length + i.sets, want: i.want } : x)) }, id: p.id };
+  const { closed: _, want: _w, ...rest } = p, back: Item = { ...rest, sets: doneOf(p).length + i.sets }; if (i.want !== undefined && back.sets !== rightful(s, back)) back.want = back.sets;
+  return { s: { ...s, items: relink(s.items.filter((x) => x !== i).map((x) => (x === p ? back : x)), i.id) }, id: p.id };
 }
 
 /** Bỏ số tạm của bên trái nếu có, không thì bỏ hiệp vừa ghi. */
@@ -125,7 +134,7 @@ export function undo(a: Live, past: Past[]): Live {
   if (!heir) return { ...a, ...back, s, cur: l.item, draft: l.draft };
   // Bài của hiệp đó đã bị thay: hiệp trả cho bài thay. Mục cũ không còn gì thì mất, còn dấu xóa thì ở lại nhưng không hiện.
   s = patch(s, heir.id, ({ skip: _, ...i }) => ({ ...i, sets: i.sets + 1 }));
-  if (!was.done.length) s = { ...s, items: s.items.filter((i) => i.id !== was.id).map((i) => (i.from === was.id && was.from ? { ...i, from: was.from } : i)) };
+  if (!was.done.length) s = { ...s, items: relink(s.items.filter((i) => i.id !== was.id), was.id, was.from) };
   const to = rejoin(s, heir.id); return { ...a, ...back, s: to.s, cur: to.id, draft: draftFor(past, to.s, itemOf(to.s, to.id)) };
 }
 

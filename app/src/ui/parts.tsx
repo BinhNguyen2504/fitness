@@ -91,7 +91,8 @@ export function Stepper({ field, v, label, unit, step = 1, big, onChange }: { fi
 /** Một ô số của plan (QC-02). Mỗi lần gõ tính lại từ bản trước khi gõ, nên gõ dở “1” của “150” không kéo đầu kia của khoảng nghỉ xuống 1. */
 export function NumBox({ item, f, put, label }: { item: PlanItem; f: Box; put: (i: PlanItem) => void; label: string }) {
   const [text, setText] = useState<string | null>(null), was = useRef(item), rest = f === 'r1' || f === 'r2', shown = rest && !item[f] ? 'Không' : num(item[f]);
-  const type = (t: string) => { setText(t); const n = readNumber(t), o = was.current; put(n === null ? (f === 'r1' && !t.trim() ? setBox(o, 'r1', 0) : o) : setBox(o, f, n)); };
+  // Đang gõ dở thì đầu kia của khoảng tính từ số lúc bắt đầu gõ. Ô khác vừa đổi thì giữ số mới của nó.
+  const type = (t: string) => { setText(t); const n = readNumber(t), w = was.current, o: PlanItem = { ...item, ...(rest ? { r1: w.r1, r2: w.r2 } : f === 'lo' || f === 'hi' ? { lo: w.lo, hi: w.hi } : { [f]: w[f] }) }; put(n === null ? (f === 'r1' && !t.trim() ? setBox(o, 'r1', 0) : o) : setBox(o, f, n)); };
   return <input className={`nb ${text === null && shown === 'Không' ? 'none' : ''}`} inputMode="decimal" autoComplete="off" maxLength={6} aria-label={label} value={text ?? shown}
     onFocus={(e) => { was.current = item; setText(rest && !item[f] ? '' : num(item[f])); const el = e.currentTarget; requestAnimationFrame(() => { if (document.activeElement === el) el.select(); }); }} onChange={(e) => type(e.target.value)} onBlur={() => setText(null)}
     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); nextBox(e.currentTarget); } }} />;

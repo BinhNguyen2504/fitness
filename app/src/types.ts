@@ -33,6 +33,8 @@ export interface Exercise {
   /** Mã chuyển động 3D trong three/moves.js. */
   move?: string;
   cue: string[];
+  /** Hai ô lưu ý ở S07, ô trống vẫn giữ chỗ. Có khi bài đã được sửa hoặc là bài tự thêm. */
+  lines?: string[];
   guide?: Guide;
   own?: boolean;
   /** Ảnh của bài tự thêm, mã trong kho ảnh. */

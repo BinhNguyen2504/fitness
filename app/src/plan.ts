@@ -1,7 +1,8 @@
 // Soạn plan (S06) và so hai bản plan (S08, H01). Hàm thuần.
-import { same } from './data/merge.js';
+import { mergePlan, same } from './data/merge.js';
 import { load, range } from './fmt.ts';
 import { clampTo } from './rules.ts';
+import { shift } from './today.ts';
 import { DATA_V } from './types.ts';
 import type { Exercise, Plan, PlanItem } from './types.ts';
 
@@ -32,6 +33,17 @@ export const renameGroup = (items: PlanItem[], ids: string[], sec: string) => it
 export function split(items: PlanItem[], k: number) {
   const { sec } = items[k]!, near = [items[k - 1]?.sec, sec]; let name = 'Nhóm mới'; for (let n = 2; near.includes(name); n++) name = `Nhóm mới ${n}`;
   let end = k; while (items[end]?.sec === sec) end++; return items.map((i, n) => (n >= k && n < end ? { ...i, sec: name } : i));
+}
+/** Nhóm của từng bài ở mỗi thứ tự đã đi qua, để đưa bài về chỗ cũ thì được cả nhóm cũ. Đổi tên hoặc tách nhóm thì bỏ. */
+export type Trail = Record<string, string[]>;
+export function move(items: PlanItem[], trail: Trail, from: number, to: number): { items: PlanItem[]; trail: Trail } {
+  const key = (l: PlanItem[]) => l.map((i) => i.id).join(' '), next = shift(items, from, to), was = trail[key(next)];
+  return { items: was ? next.map((i, n) => (i.sec === was[n] ? i : { ...i, sec: was[n]! })) : next, trail: { ...trail, [key(items)]: items.map((i) => i.sec) } };
+}
+/** H01, Giữ cả hai. Hai bên cùng đổi một khoảng có thể ra khoảng ngược: giữ đầu mà bản này đã đổi, đầu kia theo (QC-02). */
+export function both(base: Plan, mine: Plan, theirs: Plan): Plan {
+  const p: Plan = mergePlan(base, mine, theirs), of = (l: Plan, id: string) => l.items.find((i) => i.id === id);
+  return { ...p, items: p.items.map((i) => { let r = i; for (const [a, b] of [['lo', 'hi'], ['r1', 'r2']] as const) if (r[a] > r[b] || (a === 'r1' && !r[a] !== !r[b])) { const f = of(mine, i.id)?.[a] !== of(base, i.id)?.[a] ? a : b; r = setBox(r, f, r[f]); } return r; }) };
 }
 /** Bản sao có mã mục riêng. */
 export const copyPlan = (p: Plan): Plan => ({ ...p, name: `${clean([...p.name].slice(0, NAME - 8).join(''))} bản sao`, items: p.items.map((i) => ({ ...i, id: uid() })) });

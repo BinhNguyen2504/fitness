@@ -6,7 +6,7 @@ import { beep, keepAwake, wakeSound } from './device.ts';
 import { clock, result } from './fmt.ts';
 import { exercise, type Word } from './library.ts';
 import { warm } from './model.ts';
-import { samePlan } from './plan.ts';
+import { samePlan, type Trail } from './plan.ts';
 import * as R from './rules.ts';
 import { SAMPLE_ID, upper1 } from './sample.ts';
 import * as store from './store.ts';
@@ -27,7 +27,7 @@ export const NO_FILTER: Filter = { q: '', group: '', gear: '', d3: false };
 /** swap là B01b, open là mục đang mở ra. pick là B03: thay mục item, không có item thì thêm bài. into plan là chọn bài cho S06. */
 export type Sheet = { k: 'list' } | { k: 'num'; item: string; set: string | null } | { k: 'swap'; open: string | null } | { k: 'pick'; item?: string } | { k: 'pick'; into: 'plan' };
 /** S06 đang mở. key là khóa của bản nháp trên máy, base là plan lúc mở, null là buổi mới. */
-export interface Edit { key: string; id: string; base: Plan | null; p: Plan; open: string | null; err: 'name' | 'items' | null }
+export interface Edit { key: string; id: string; base: Plan | null; p: Plan; open: string | null; err: 'name' | 'items' | null; trail?: Trail }
 /** S07 đang mở. ex là null khi thêm bài mới. */
 export interface Form { ex: string | null; own: boolean; was: FormData; d: FormData; err: { name?: string; pics?: string } }
 export interface FormData { name: string; by: 'rep' | 'giây'; side: boolean; load: Load; group: string; words: Record<Word, string>; pics: string[] }

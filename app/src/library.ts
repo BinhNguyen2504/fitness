@@ -15,13 +15,13 @@ export const docOf = <T,>(docs: Doc[], kind: string, id: string) => docs.find((x
 /** Các ô chữ của S07, và cách ghép vào hướng dẫn. Vùng cẩn thận: câu đầu là tên vùng, phần sau là lý do. */
 export const WORDS = ['cue1', 'cue2', 'errors', 'care', 'prime', 'setup', 'motion', 'feel'] as const;
 export type Word = (typeof WORDS)[number];
-export const wordsOf = (e: Exercise): Record<Word, string> => { const g = e.guide; return { cue1: e.cue[0] ?? '', cue2: e.cue[1] ?? '', errors: g?.errors.map(([a, b]) => (b ? `${a}: ${b}` : a)).join('\n') ?? '', care: [g?.care, g?.why].filter(Boolean).join('. '), prime: g?.prime ?? '', setup: g?.setup ?? '', motion: g?.motion ?? '', feel: g?.feel ?? '' }; };
+export const wordsOf = (e: Exercise): Record<Word, string> => { const g = e.guide; return { cue1: (e.lines ?? e.cue)[0] ?? '', cue2: (e.lines ?? e.cue)[1] ?? '', errors: g?.errors.map(([a, b]) => (b ? `${a}: ${b}` : a)).join('\n') ?? '', care: [g?.care, g?.why].filter(Boolean).join('. '), prime: g?.prime ?? '', setup: g?.setup ?? '', motion: g?.motion ?? '', feel: g?.feel ?? '' }; };
 const errorsOf = (t: string) => t.split('\n').map((l) => l.trim()).filter(Boolean).map((l): [string, string] => { const k = l.indexOf(':'); return k < 0 ? [l, ''] : [l.slice(0, k).trim(), l.slice(k + 1).trim()]; });
 function write(e: Exercise, f: Fields): Exercise {
   const v = (k: Word) => { const x = f[k]?.v; return typeof x === 'string' ? x : null; }, w = wordsOf(e), t = (k: Word) => v(k) ?? w[k], g = e.guide, care = v('care'), cut = care === null ? null : /^([^.\n]{1,80})\.\s+([\s\S]+)$/.exec(care);
   const guide: Guide = { errors: errorsOf(t('errors')), care: care === null ? g?.care ?? '' : cut?.[1] ?? '', why: care === null ? g?.why ?? '' : cut?.[2] ?? care, prime: t('prime').replace(/\.\s*$/, ''), assist: g?.assist ?? '', setup: t('setup'), motion: t('motion'), feel: t('feel') };
   const some = guide.errors.length || [guide.why, guide.care, guide.prime, guide.setup, guide.motion, guide.feel].some(Boolean);
-  return { ...e, cue: [t('cue1'), t('cue2')].filter(Boolean), ...(some ? { guide } : {}) };
+  return { ...e, cue: [t('cue1'), t('cue2')].filter(Boolean), lines: [t('cue1'), t('cue2')], ...(some ? { guide } : {}) };
 }
 /** Bài có sẵn đúng như trong mã nguồn, chưa kể phần người dùng sửa. */
 export const original = (id: string) => LIB.get(id) ?? null;

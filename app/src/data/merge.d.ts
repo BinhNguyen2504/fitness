@@ -5,3 +5,4 @@ export function stamp(now: number, seen?: number): number;
 export function alive(s: Pick<SetLog, 'x'>): boolean;
 export function shown<I>(s: { fin: number; items: I[] }): I[];
 export function mergePlan(old: Plan | null, mine: Plan, theirs: Plan): Plan;
+export const settle: (kind: string, mine: { data: any; deleted?: boolean }, theirs: { data: any; deleted?: boolean }) => { data: any; deleted?: boolean };
