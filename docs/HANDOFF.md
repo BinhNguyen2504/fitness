@@ -10,8 +10,8 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
-- **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md). 
-- **Chờ review vòng 1:** G7-2 v1.0 tại `5172643`. [QA phần 2](qa/phan-2.md).
+- **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
+- **G7-2 v1.0 cần sửa.** [Codex vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md) tại `5172643`, hai P1 và một P2. [QA phần 2](qa/phan-2.md).
 - **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -22,6 +22,16 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Codex trả G7-2 v1.0 cho Claude, vòng 1, 2026-12-29
+
+[CHANGES_REQUESTED · báo cáo và cách xác minh](reviews/G7-2-v1.0-r1-5172643c9b22.md) cho `5172643c9b223d3559b00e10ae1848c66cd88fe3`. Có lượt đạt cho 17 ca nghiệm thu, 18 ca bổ sung và 92 ca hồi quy sau khi chạy lại theo nhóm. Ba lỗi ngoài các ca này cần sửa.
+
+- G7-2-01, P1. Nút Tiến mở hướng dẫn bài cũ và làm mất đồng hồ hiệp đang giữ.
+- G7-2-02, P2. Tải lại S04 từ buổi tập tạo hai mục S03 liên tiếp, bấm Lùi một lần không về S01.
+- G7-2-03, P1. Hai khuỷu của Pike Push-ups vẫn gập ở pha ghi “tay thẳng”. Kiểm tra khung xương, hình khi chuyển động và ảnh dự phòng.
+
+Giữ 13 hướng dẫn nháp cùng cảnh báo chưa thẩm định. O-03 còn mở. R4, R5 theo CR-02 v1.3. Chưa chuyển G7-3.
 
 ## Bàn giao G7-2 v1.0 cho Codex, vòng 1, 2026-12-29
 
@@ -589,8 +599,8 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude bắt đầu **G7-2, hướng dẫn và 3D** theo [D06B](06-delivery-plan.md#2-các-phần). Liệt kê yêu cầu và 17 ca nghiệm thu của S03, S04, S05 trước khi viết mã. Kiểm tra hồi quy phần 1.
-2. Ghi bằng chứng, khác biệt và giới hạn vào `docs/qa/phan-2.md`, bàn giao G7-2 vòng 1 cho Codex. Tách rõ phần cần đánh giá trên thiết bị thật hoặc chuyên môn.
+1. Claude sửa G7-2-01 đến G7-2-03 theo [review vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md), thêm ca hồi quy cho từng lỗi, giữ nguyên tiêu chí đã duyệt.
+2. Chạy lại nhóm phần 2 và hồi quy phần 1. Ghi kết quả, giới hạn và SHA sửa trong QA và bàn giao G7-2 vòng 2 cho Codex.
 3. Theo dõi R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md). Chưa cần địa chỉ thử. Xin phép riêng trước khi đưa bản thử lên web, tạo tài khoản, cấp khóa hay phát sinh phí.
 
 ## Cách mở và kiểm tra
