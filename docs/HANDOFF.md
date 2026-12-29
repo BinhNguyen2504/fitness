@@ -10,7 +10,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
-- **G7-1 v1.1 chờ Codex review vòng 2** tại `df0c2c6`, đã sửa một P0 và ba P2 của [vòng 1](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md). [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
+- **G7-1 v1.1 cần sửa sau [vòng 2](reviews/G7-1-v1.1-r2-df0c2c605557.md)** tại `df0c2c6`. Đã xác minh bốn lỗi vòng 1 được sửa. Claude xử lý G7-1-05 và G7-1-06. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
 - **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -21,6 +21,13 @@ Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Codex yêu cầu sửa G7-1 v1.1, vòng 2, 2026-12-29
+
+- [Báo cáo vòng 2](reviews/G7-1-v1.1-r2-df0c2c605557.md). G7-1-01 đến G7-1-04 đã đạt khi thử lại. Hai lỗi dưới đây được phát hiện thêm.
+- **G7-1-05, P1 chặn duyệt.** Khi cửa sổ quay lại từ nền, H03 có thể kết thúc nhầm buổi mới và H04 có thể biến mất nhưng vẫn khóa S02. Đối chiếu mã buổi và điều kiện hỏi trước khi áp dụng lựa chọn. Thử cả hai buổi trùng tên, cùng số hiệp.
+- **G7-1-06, P2.** Thanh báo hết chỗ che thông tin chưa lưu trong hộp thoại xung đột ở 320 × 568 và 667 × 375. Kiểm tra chồng lấp và khả năng đọc trước khi tải lại.
+- Chưa cần chủ dự án quyết định thêm. Giữ hạn R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md).
 
 ## Bàn giao G7-1 v1.1 cho Codex, vòng 2, 2026-12-29
 
@@ -503,8 +510,8 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Codex review G7-1 v1.1 vòng 2.
-2. Claude chờ kết luận, chưa chuyển G7-2.
+1. Claude sửa G7-1-05 và G7-1-06 theo [báo cáo vòng 2](reviews/G7-1-v1.1-r2-df0c2c605557.md). Thêm ca hồi quy, chạy lại 36 ca nghiệm thu cùng các ca bổ sung và cập nhật QA.
+2. Bàn giao lại G7-1 vòng 3 cho Codex, chưa chuyển G7-2.
 3. Theo dõi R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md). Chưa cần địa chỉ thử. Xin phép riêng trước khi đưa bản thử lên web, tạo tài khoản, cấp khóa hay phát sinh phí.
 
 ## Cách mở và kiểm tra
