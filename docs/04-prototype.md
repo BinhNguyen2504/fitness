@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Phiên bản | v1.3 |
-| Trạng thái | **Đã duyệt thay** bởi Codex, [vòng 2 trên Chromium](reviews/G4-v1.3-r2-2e6f281f252a.md). Chưa xác nhận iPhone thật |
+| Trạng thái | **Đã duyệt thay** bởi Codex, [vòng 2 trên Chromium](reviews/G4-v1.3-r2-2e6f281f252a.md). Trên iPhone thật mới có P1 và P3, xem [mục 4](#4-việc-cần-thử-trên-iphone-thật) |
 | Căn cứ | [D01 v1.2](01-product.md), [D02 v1.1](02-ux.md), [D03 v1.1](03-ui.md) |
 | Mã nguồn | [prototype/](../prototype/), độc lập với sản phẩm |
 | Bản mở được | [Tập, bản thử](https://claude.ai/artifact/GB93kzLFtEANssMgFsdXoR), chỉ tài khoản chủ dự án mở được |
@@ -88,6 +88,15 @@ Chỉ chủ dự án làm được. Khoảng mười chạm, ghi lại điều t
 | P6 | Nhìn mô hình giải phẫu trong cả buổi | Có dễ chịu không, hay muốn hình ít lộ xương hơn |
 
 Cần kèm mẫu iPhone và phiên bản iOS.
+
+**Kết quả đã có**, bổ sung sau khi D04 v1.3 được duyệt, không đổi nội dung bản thử:
+
+| Mã | Kết quả | Máy | Nguồn |
+|---|---|---|---|
+| P1 | Đạt | iPhone 14 Pro, iOS 27 | Chủ dự án xác nhận ngày 2026-12-29, Codex ghi lại ở [bàn giao](HANDOFF.md#xác-nhận-thử-trên-iphone-thật-2026-12-29) |
+| P3 | Đạt | iPhone 14 Pro, iOS 27 | Như trên |
+
+Đây là nhận xét của người dùng, không có số đo. P2, P4, P5, P6 chưa có kết quả riêng.
 
 ## 5. Chỗ prototype khác tài liệu
 

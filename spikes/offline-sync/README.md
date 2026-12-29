@@ -12,7 +12,7 @@ PLAYWRIGHT=$(npm root -g)/playwright node test.mjs    # hai máy, Chromium và P
 
 Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi xóa, không đụng cơ sở dữ liệu có sẵn.
 
-## Kết quả ngày 2026-12-29, bản v1.4: 27/27 và 68/68 đạt, Chromium
+## Kết quả ngày 2026-12-29, bản v1.5: 30/30 và 75/75 đạt, Chromium
 
 | Tình huống | Kết quả |
 |---|---|
@@ -43,6 +43,10 @@ Cần PostgreSQL 16. Lệnh tự dựng một cơ sở dữ liệu tạm rồi x
 | Tệp đổi đơn vị, từng bên hoặc loại tải, ở buổi đang có hay buổi mới (G6-06) | Từ chối trọn. Hai máy vẫn 8 rep. Chỉ đổi tên thì nạp được |
 | Như trên, so với buổi đang tập, phần chưa ghi, bài vừa tới sau lúc xem trước | Từ chối trọn |
 | Như trên, máy chưa đồng bộ nên chưa biết | Bản trên máy chủ không đổi, mục khác vẫn gửi |
+| Máy có 8 rep, tệp có mục cùng mã nhưng trống và thuộc bài khác, tính theo giây hoặc rep. Và chiều ngược lại (G6-09) | Từ chối trọn lúc xem trước và lúc nạp. Hai máy, máy chủ y như trước, kể cả sau khi tải lại và đồng bộ. Tệp gốc vẫn nạp được ở hai máy, hồ sơ mới và tài khoản trống |
+| Như trên, dữ liệu trái nhau tới sau lúc xem trước (G6-09) | Giao dịch so lại và hủy trọn, mục khác trong tệp cũng không vào |
+| Mục trống cùng bài, cùng cách tính: lấy bản trống rồi lấy lại bản 8 rep | Hai máy và máy chủ về 8 rep |
+| Thay bài chưa có hiệp, bài mới có mã mục mới. Lấy bản sao lưu cũ rồi mới, hai vòng | Nạp được cả hai, hai máy thấy đúng như tệp |
 | Nạp tệp sai khi mất mạng rồi có mạng lại: buổi mới cùng mã bài, hoặc cùng buổi khác mã mục, trùng hay không trùng mã hiệp, có dấu xóa. Sáu dạng tệp, hai thứ tự đồng bộ, tải lại (G6-06) | Máy chủ và máy kia còn đúng một hiệp 8 rep. Máy nạp tệp nêu đúng mục phải xử lý, buổi độc lập vẫn gửi. Xuất từ máy kia rồi nạp vào tài khoản trống vẫn đúng một hiệp |
 | Như trên, đăng nhập lại với kho trống | Có bản đúng và buổi độc lập |
 | Hai máy cùng sửa một buổi, bản trộn trái với bài đang có trên một máy | Mục đó nằm lại, không đè sửa của ai, bản sao lưu vẫn nạp được |
@@ -124,6 +128,19 @@ Hai mươi ba lớp ở v1.4, cũng trên bản sao. Bỏ lớp nào cũng có c
 | So với máy | Bản trộn, bản mới kèm trong trả lời trễ, dòng kéo về, buổi đang tập, trừ chính nó, bỏ qua bản mới hơn ứng dụng ở hai chiều |
 | Vị trí kéo và báo lỗi | Dừng trước dòng chưa nhận, dừng trước mục bị từ chối, đọc tiếp trang sau, báo dòng chưa nhận, bỏ danh sách cũ mỗi lượt |
 | Bảng `docs` | So với mọi tài liệu, so trong chính buổi, chỉ cùng tài khoản, chỉ cùng số cấu trúc, mã hiệp trùng, mã mục trùng |
+
+Tám cách phá ở v1.5 cho G6-09, trên bản sao, cách nào cũng có ca hỏng:
+
+| Phá | Ca hỏng |
+|---|---|
+| Không so mục trống, như mã cũ | Một ca quy tắc, năm ca trình duyệt |
+| Chỉ cần một bên trống là cho qua | Như trên |
+| Chỉ so khi tệp có hiệp | Một ca quy tắc, ba ca trình duyệt |
+| Chỉ so khi máy có hiệp | Một ca quy tắc, ba ca trình duyệt |
+| Chặn cả khi hai bên đều trống | Hai ca quy tắc |
+| So cách tính mà không so mã bài | Một ca quy tắc, ba ca trình duyệt |
+| Bước gộp không tự chặn | Một ca quy tắc |
+| Không so lại trong giao dịch ghi | Hai ca trình duyệt |
 
 Bộ ngẫu nhiên cũng tìm ra một lỗi thật trong bản viết đầu: bỏ bài chưa có hiệp ngay lúc trộn làm ba máy có thể ra kết quả khác nhau. Nay chỉ ẩn lúc hiển thị (`shown`).
 

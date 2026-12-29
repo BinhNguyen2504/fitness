@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.4, đi cùng D06A v1.4. So với v1.3 chỉ cập nhật CR-02 đã chọn A |
+| Phiên bản | v1.5, đi cùng D06A v1.5. So với v1.4 chỉ cập nhật kết quả P1, P3 |
 | Trạng thái | **Chờ duyệt**, cùng [kiến trúc](06-architecture.md) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [Kiến trúc](06-architecture.md), [D05 v1.4](screens/README.md), [truy vết](05-traceability.md) |
@@ -72,7 +72,7 @@ Mỗi ca của D05 nằm ở phần đầu tiên có đủ mọi thứ ca đó c
 
 Làm được bất cứ lúc nào, càng sớm càng tốt vì có thể đổi hướng 3D:
 
-1. Thử bản bấm được theo [danh sách P1 đến P6](04-prototype.md#4-việc-cần-thử-trên-iphone-thật), cho biết mẫu iPhone và phiên bản iOS.
+1. Thử tiếp P2, P4, P5, P6 trong [danh sách](04-prototype.md#4-việc-cần-thử-trên-iphone-thật). P1, P3 và mẫu máy đã có, không chặn G6.
 2. Trả lời O-01 và O-02 ở [bảng truy vết](05-traceability.md#6-còn-mở).
 
 Trước phần 5: tạo project Supabase miễn phí, tạo một tài khoản đăng nhập, tắt đăng ký mới. Hướng dẫn từng bước sẽ có khi tới phần đó. Trước phần 7: cho phép đưa ứng dụng lên địa chỉ công khai.
@@ -81,7 +81,7 @@ Trước phần 5: tạo project Supabase miễn phí, tạo một tài khoản 
 
 | Mã | Cần gì từ chủ dự án | Chặn gì |
 |---|---|---|
-| R3, 3D | Kết quả P1 và P3 trên iPhone thật | Đóng G6, tức là toàn bộ phần 1 trở đi |
+| R3, 3D | Không còn. P1 và P3 đạt trên iPhone 14 Pro, iOS 27, chủ dự án xác nhận ngày 2026-12-29 | Đã gỡ. G6 còn chờ Codex duyệt |
 | [CR-02](changes/CR-02-thu-iphone-that.md) | Cho phép địa chỉ thử và cung cấp kết quả R4, R5 trên iPhone đã cài PWA | Duyệt G7-1 theo phương án A |
 | O-01, O-02 | Hình giải phẫu, tư thế và dụng cụ | Phần 6 |
 

@@ -70,7 +70,8 @@ export function takeFile(kind, cur, file, now) {
   const fin = Math.max(cur.fin, file.fin) + 2, sets = (l) => new Map(l.flatMap((i) => i.done.map((s) => [s.id, s]))), C = sets(cur.items), F = sets(file.items);
   const flip = (s, want) => (alive(s) === want ? s.x : s.x + 1);
   const items = file.items.map((i) => ({ ...i, fin: i.fin === file.fin ? fin : fin - 1, done: i.done.map((s) => { const c = C.get(s.id); return { ...s, ed: stamp(now, Math.max(s.ed, c?.ed || 0)), x: flip(c && c.x > s.x ? c : s, alive(s)) }; }) }));
-  // Hiệp chỉ có ở bản đang có thì thành đã xóa, để bản cũ ở máy khác không đưa nó trở lại.
-  for (const i of cur.items) { const gone = i.done.filter((s) => !F.has(s.id)).map((s) => ({ ...s, x: flip(s, false) })); if (!gone.length) continue; const t = items.find((j) => j.id === i.id); if (t) t.done = [...t.done, ...gone].sort(byPlace); else items.push({ ...i, done: gone }); }
+  // Hiệp chỉ có ở bản đang có thì thành đã xóa, để bản cũ ở máy khác không đưa nó trở lại. Dấu xóa phải ở lại đúng bài của nó:
+  // gắn sang bài khác thì mọi máy sẽ từ chối chính tệp gốc (G6-09). clash đã chặn trước, đây là lớp thứ hai.
+  for (const i of cur.items) { const gone = i.done.filter((s) => !F.has(s.id)).map((s) => ({ ...s, x: flip(s, false) })); if (!gone.length) continue; const t = items.find((j) => j.id === i.id); if (t && !same([t.ex, t.calc], [i.ex, i.calc])) throw new Error('hiệp đã ghi thuộc bài khác'); if (t) t.done = [...t.done, ...gone].sort(byPlace); else items.push({ ...i, done: gone }); }
   return { ...file, fin, items: items.sort(byPlace) };
 }

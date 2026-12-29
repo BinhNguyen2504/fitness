@@ -46,17 +46,19 @@ export function size(v, deep = 0) {
 export const fits = (data) => size(data) < MAX;
 
 // Cách tính cố định theo mã bài (D05 mục 2). Mỗi tài liệu cho biết vài điều không được đổi:
-// mã bài có cách tính nào, mục đã ghi thuộc bài nào, và hiệp đã ghi nằm ở mục nào.
+// mã bài có cách tính nào, mục thuộc bài nào, và hiệp đã ghi nằm ở mục nào. Phần tử thứ ba là true khi mục chưa có hiệp:
+// hai bên đều chưa có thì khác bài cũng được, còn một bên có hiệp, kể cả hiệp đã xóa, thì phải cùng bài (G6-09).
 const facts = (d) => {
   if (d.kind === 'exercise') return d.data?.calc ? [[`bài ${d.id}`, d.data.calc]] : [];
   if (d.kind !== 'session' || !Array.isArray(d.data?.items)) return [];
-  return d.data.items.filter((i) => i?.calc).flatMap((i) => { const own = [i.id, i.ex, i.calc], done = Array.isArray(i.done) ? i.done : []; return [[`bài ${i.ex}`, i.calc], ...(done.length ? [[`mục ${d.id}/${i.id}`, own]] : []), ...done.map((s) => [`hiệp ${d.id}/${s.id}`, own])]; });
+  return d.data.items.filter((i) => i?.calc).flatMap((i) => { const own = [i.id, i.ex, i.calc], done = Array.isArray(i.done) ? i.done : []; return [[`bài ${i.ex}`, i.calc], [`mục ${d.id}/${i.id}`, own, !done.length], ...done.map((s) => [`hiệp ${d.id}/${s.id}`, own])]; });
 };
 // Điều đầu tiên trong tệp trái với chính tệp đó hoặc với known, null nếu không có. known là tài liệu trên máy, buổi đang tập,
 // và bài có sẵn của ứng dụng ở dạng { kind: 'exercise', id, data: { calc } }. Mục đã xóa vẫn được so.
 export function clash(docs, known = []) {
-  const F = new Map(); for (const d of docs) for (const [k, v] of facts(d)) { const t = JSON.stringify(v); if (F.has(k) && F.get(k) !== t) return k; F.set(k, t); }
-  for (const d of known) for (const [k, v] of facts(d)) if (F.has(k) && F.get(k) !== JSON.stringify(v)) return k;
+  const F = new Map(), odd = ([k, v, empty]) => { const f = F.get(k); return f && f.t !== JSON.stringify(v) && !(f.empty && empty); };
+  for (const d of docs) for (const x of facts(d)) { if (odd(x)) return x[0]; F.set(x[0], { t: JSON.stringify(x[1]), empty: x[2] }); }
+  for (const d of known) for (const x of facts(d)) if (odd(x)) return x[0];
   return null;
 }
 

@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.4, sửa theo [review v1.3 vòng 3](reviews/G6-v1.3-r3-7216e7c49225.md), chu kỳ thứ hai |
-| Trạng thái | **Chờ duyệt**. Phần chờ chủ dự án ở [mục 13](#13-điều-kiện-đóng-g6) |
+| Phiên bản | v1.5, sửa theo [review v1.4 vòng 1](reviews/G6-v1.4-r1-17a22ad0a628.md), chu kỳ thứ hai |
+| Trạng thái | **Chờ duyệt**. Điều kiện đóng cổng ở [mục 13](#13-điều-kiện-đóng-g6) |
 | Ngày | 2026-12-29 |
 | Căn cứ | [D01 v1.2](01-product.md), [D05 v1.4](screens/README.md), thử nghiệm [3D](../spikes/3d-body/README.md) và [đồng bộ](../spikes/offline-sync/README.md) |
 | Đi cùng | [Kế hoạch triển khai](06-delivery-plan.md) |
@@ -43,7 +43,7 @@ flowchart LR
 
 | Phương án | Ưu | Nhược |
 |---|---|---|
-| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử [55 tình huống](../spikes/offline-sync/README.md) và 23 ca quy tắc trộn, kiểm tra tệp. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
+| **A. Kho IndexedDB, tự viết phần gửi và kéo (chọn)** | Đã thử [75 tình huống](../spikes/offline-sync/README.md) và 30 ca quy tắc trộn, kiểm tra tệp. Ít mã, không thêm dịch vụ | Tự chịu trách nhiệm kiểm thử |
 | B. Chỉ dùng Supabase trực tiếp | Ít mã nhất | Mất mạng là không ghi được, trái YC-31 |
 | C. Dịch vụ đồng bộ bên thứ ba | Có sẵn nhiều tính năng | Thêm một nơi giữ dữ liệu và thêm giới hạn miễn phí |
 
@@ -99,6 +99,8 @@ Khóa chính là `owner, kind, id`. Lệnh SQL đã chạy thử ở [schema.sql
 | `override` | Như trên. Khôi phục bản gốc là đặt mọi ô về trống, không xóa tài liệu | Khôi phục cũng là một lần sửa có giờ |
 | `settings` | Tạ và dây đang có, mỗi ô kèm giờ sửa | Đếm ngược, âm báo, giữ sáng là của từng máy, không gửi |
 | `plan` | Tên, máy sửa cuối, danh sách mục có mã | So theo giá trị từng trường |
+
+**Mã mục không đổi bài.** Thay bài khi chưa có hiệp nào vẫn là thay tại chỗ trên màn hình (S03), nhưng trong dữ liệu bài mới phải nhận **mã mục mới**, có mục gốc trỏ về mục cũ theo D05 mục 2. Thay về bài gốc thì dùng lại mã gốc. Bản thử `prototype/` đang giữ nguyên mã khi thay tại chỗ, nên G7 không chép phần này. Nếu giữ mã cũ, bản sao lưu tải trước lúc thay sẽ trái với buổi đã tập và bị từ chối cả tệp ở [mục 8.1](#81-kiểm-tra-tệp-trước-khi-nạp), dù người dùng không làm gì sai.
 
 **Ảnh** của bài tự thêm ở kho tệp riêng của Supabase, đường dẫn `mã tài khoản/mã ảnh`, không công khai. Mặc định kho [từ chối mọi thao tác](https://supabase.com/docs/guides/storage/security/access-control) cho tới khi có quy tắc, nên cần hai quy tắc: thêm và đọc, chỉ trong thư mục của mình. Một mã ảnh không bao giờ đổi nội dung, sửa ảnh là mã mới, nên ảnh không có xung đột. Ảnh được gửi **trước** tài liệu bài dẫn tới nó. Phần này chưa thử, vì cần Supabase thật.
 
@@ -250,6 +252,7 @@ Buổi tập diễn ra khi ứng dụng đang mở trên kệ, nên giới hạn
 
 - Giờ sửa mới. Hiệp nào đổi giữa còn và đã xóa thì tăng số lần.
 - Mục thuộc khung cuối của tệp nhận số kết thúc mới. Mục đã rời khung, chỉ còn để giữ dấu xóa, nhận số nhỏ hơn một đơn vị, nên không hiện lại dù xuất rồi nạp nhiều vòng.
+- Hiệp chỉ có ở bản đang có thì thành đã xóa, và dấu xóa **ở lại đúng bài của nó**. Mục cùng mã trong tệp thuộc bài khác thì bước gộp báo lỗi, không gắn dấu xóa sang.
 - Ô chữ chỉ có ở bản đang có thì về `null` kèm giờ mới. Bỏ trống ô thì bản cũ ở máy kia sẽ đưa nó trở lại.
 
 ### 8.1 Kiểm tra tệp trước khi nạp
@@ -261,7 +264,7 @@ Mọi bước dưới đây xong **trước** lệnh ghi đầu tiên, và chạ
 3. Từng mục chỉ có trên máy: chỉ nhận bản nháp và câu hỏi lưu plan. Tệp có buổi đang tập thì bị từ chối.
 4. Từng ảnh: mã, loại, và giải mã được.
 5. **Cách tính trong tệp phải khớp nhau.** Mỗi mã bài chỉ có một cách tính, tính trên bài tự thêm và mọi bản chép trong buổi, kể cả mục đã xóa. Khác tên thì được.
-6. **So với máy**, kể cả mục chỉ có trong tệp: cùng mã bài phải cùng cách tính với bài, buổi đã tập, phần chưa ghi và buổi đang tập trên máy. Mục cùng mã trong cùng buổi phải thuộc cùng bài, cùng cách tính. Hiệp cùng mã còn phải nằm ở **cùng mục**.
+6. **So với máy**, kể cả mục chỉ có trong tệp: cùng mã bài phải cùng cách tính với bài, buổi đã tập, phần chưa ghi và buổi đang tập trên máy. Mục cùng mã trong cùng buổi phải thuộc cùng bài, cùng cách tính, khi **ít nhất một bên có hiệp**, kể cả hiệp đã xóa. Hai chiều như nhau, và áp dụng cả khi hai bài cùng tính bằng rep. Hai bên đều chưa có hiệp thì không có gì để gắn nhầm nên cho qua. Hiệp cùng mã còn phải nằm ở **cùng mục**.
 
 Bước 6 chạy lại ngay trong giao dịch ghi, theo dữ liệu lúc đó. Hai điều phải làm ở G7 vì mã thử chưa có:
 
@@ -297,19 +300,19 @@ Với Vercel Hobby, vượt giới hạn thì phần lớn trường hợp [ph�
 | Hình ảnh | So với mockup D03 ở 390×844, 375×667, 1440×900, chữ lớn |
 | Máy thật | Danh sách ngắn mỗi phần, chủ dự án thực hiện |
 
-Mỗi lớp bảo vệ dữ liệu phải có ca hỏng khi bỏ lớp đó đi. Ở mã thử đã làm vậy với 7 lớp ở v1.1, 16 lớp ở v1.2, 28 lớp ở v1.3 và 23 lớp ở v1.4, xem [README](../spikes/offline-sync/README.md#phá-thử).
+Mỗi lớp bảo vệ dữ liệu phải có ca hỏng khi bỏ lớp đó đi. Ở mã thử đã làm vậy với 7 lớp ở v1.1, 16 lớp ở v1.2, 28 lớp ở v1.3, 23 lớp ở v1.4 và 8 cách phá ở v1.5, xem [README](../spikes/offline-sync/README.md#phá-thử).
 
 ## 11. Khả thi của yêu cầu bắt buộc
 
 | Yêu cầu | Bằng chứng | Còn thiếu |
 |---|---|---|
-| 3D trong ứng dụng, YC-14 đến YC-16 | Sáu động tác chạy với mô hình 0,77 MB, mở đóng 10 lần | Độ mượt và nhiệt trên iPhone. Bốn động tác chưa dựng |
+| 3D trong ứng dụng, YC-14 đến YC-16 | Sáu động tác chạy với mô hình 0,77 MB, mở đóng 10 lần | P1 đạt trên iPhone, chủ dự án xác nhận. Nhiệt khi tập cả buổi chưa đo. Bốn động tác chưa dựng |
 | Mất mạng, YC-31 | Tắt máy chủ, tắt đột ngột, mất trả lời, dịch vụ dừng, phiên hết hạn, ghi hỏng khi đang tập đều giữ đủ hiệp | Safari trên iPhone. Hết chỗ lưu mới giả lập |
 | Đồng bộ, YC-25 | Hai máy sửa cùng plan, buổi, bài, và hội tụ sau khi nơi lưu mất dữ liệu. Postgres thật, Chromium | Supabase thật, ảnh |
 | Quyền riêng, YC-34 | Quy tắc quyền, so chủ khi đăng nhập lại | Đăng nhập Supabase thật, mới giả lập |
 | Bài tự thêm, YC-32 | Cách tính không đổi được ở bảng, khi nạp tệp, khi trộn và khi kéo về, ở cả bài và buổi | So với thư viện có sẵn khi nạp, làm ở G7 |
 | Đọc được trên kệ, YC-13 | Chỉ có mockup | Thử P2 trên máy thật |
-| Đồng hồ, YC-07, YC-08 | Giả lập khóa máy, mở lại | P3 và âm báo cùng nhạc trên iPhone |
+| Đồng hồ, YC-07, YC-08 | Giả lập khóa máy, mở lại | P3 đạt trên iPhone, chủ dự án xác nhận. Còn âm báo cùng nhạc, thử cuối G7-1 |
 
 Các yêu cầu còn lại chạy được trong [bản thử](04-prototype.md) trên Chromium, trừ những chỗ bản thử chưa có ở [D05 mục 5](05-traceability.md#5-chỗ-tài-liệu-khác-bản-thử). Những chỗ đó là giao diện và ghi trên máy, không cần công nghệ mới.
 
@@ -319,7 +322,7 @@ Nếu 3D không mượt trên iPhone: giảm độ phân giải khung và số h
 
 | Mã | Rủi ro | Xử lý |
 |---|---|---|
-| R3 | Đồng hồ khi khóa máy hoặc sang ứng dụng khác | **Thử trước khi đóng G6**, bằng P3 |
+| R3 | Đồng hồ khi khóa máy hoặc sang ứng dụng khác | Đã thử bằng P3 trên iPhone thật, đạt theo xác nhận của chủ dự án. Chưa thử riêng việc sang ứng dụng khác |
 | R4, R5 | Âm báo làm ngắt nhạc, màn hình tự tắt | Thử trên iPhone thật cuối G7-1 trước khi duyệt phần 1 theo [CR-02, phương án A](changes/CR-02-thu-iphone-that.md). Cần phép riêng cho địa chỉ thử |
 | R6 | Supabase tạm dừng | Mục 8 |
 | R7 | Mất mạng, hai thiết bị | Đã thử trên Chromium và Postgres. Thử lại trên iPhone ở phần 5 |
@@ -329,15 +332,29 @@ Nếu 3D không mượt trên iPhone: giảm độ phân giải khung và số h
 
 ## 13. Điều kiện đóng G6
 
-Cần kiểm tra lại các điểm kỹ thuật trong [review vòng 3](reviews/G6-v1.3-r3-7216e7c49225.md) và đối chiếu kết quả thiết bị thật dưới đây. [CR-02](changes/CR-02-thu-iphone-that.md) đã chốt A, chuyển riêng R4 và R5 sang cuối G7-1.
+Cần Codex kiểm tra lại G6-09 trong [review v1.4 vòng 1](reviews/G6-v1.4-r1-17a22ad0a628.md). Phần thiết bị thật đã có kết quả. [CR-02](changes/CR-02-thu-iphone-that.md) đã chốt A, chuyển riêng R4 và R5 sang cuối G7-1.
 
-| Việc | Vì sao bắt buộc | Cần gì | Nếu kết quả không tốt |
-|---|---|---|---|
-| **P1 và P3** trên iPhone thật, kèm mẫu máy và phiên bản iOS (M-07) | D01 ghi R3 thử trước G6. 3D là phần chính của S03 | Mở [bản thử](04-prototype.md#4-việc-cần-thử-trên-iphone-thật), hai thao tác | P1: giảm độ phân giải khung và số hình mỗi giây, rồi giảm số đỉnh, thử lại. P3: đồng hồ đã tính từ giờ bắt đầu, nên sai là lỗi phải sửa trước khi viết mã |
+| Ca | Vì sao bắt buộc | Kết quả ngày 2026-12-29 |
+|---|---|---|
+| **P1**, 3D Weighted Pull-ups trong Upper 1 | 3D là phần chính của S03 | Đạt |
+| **P3**, đồng hồ nghỉ sau khi khóa màn hình rồi mở lại | D01 ghi R3 thử trước G6 | Đạt |
 
-Trong lúc chờ, không tạo mã trong `app/`. O-01 và O-02 chỉ chặn phần 6 của kế hoạch, không chặn G6.
+Máy thử là **iPhone 14 Pro, iOS 27** (M-07). Đây là kết quả định tính do **chủ dự án** cung cấp, Codex ghi lại trong [bàn giao](HANDOFF.md#xác-nhận-thử-trên-iphone-thật-2026-12-29). Claude và Codex không trực tiếp thử, và không có số đo. Kết quả thuộc về [bản thử](04-prototype.md#4-việc-cần-thử-trên-iphone-thật), nên sản phẩm phải thử lại ở phần 1 và 2.
 
-## 14. Thay đổi ở v1.4
+Trước khi G6 được duyệt, không tạo mã trong `app/`. O-01 và O-02 chỉ chặn phần 6 của kế hoạch, không chặn G6.
+
+## 14. Thay đổi ở v1.5
+
+Theo [review v1.4 vòng 1](reviews/G6-v1.4-r1-17a22ad0a628.md).
+
+| Phát hiện | Xử lý | Bằng chứng |
+|---|---|---|
+| G6-09, lấy mục trống của bài khác thì dấu xóa bị gắn sang bài đó, rồi mọi máy từ chối tệp gốc | Mục 8.1 bước 6, so cả mục trống, lúc xem trước và trong giao dịch ghi | `clash` ở `check.js`. Một ca quy tắc, năm ca trên trình duyệt |
+| Như trên, lớp thứ hai | Mục 8, dấu xóa ở lại đúng bài | `takeFile` ở `merge.js`, một ca quy tắc |
+| Tìm thêm: thay bài tại chỗ mà giữ mã mục thì bản sao lưu cũ hợp lệ cũng bị từ chối | Mục 3.2, bài mới nhận mã mục mới | Một ca quy tắc, một ca hai máy qua lại hai vòng |
+| Kết quả P1, P3 | Mục 11, 12, 13 | Chủ dự án xác nhận |
+
+## 15. Thay đổi ở v1.4
 
 Theo [review v1.3 vòng 3](reviews/G6-v1.3-r3-7216e7c49225.md).
 
@@ -351,7 +368,7 @@ Theo [review v1.3 vòng 3](reviews/G6-v1.3-r3-7216e7c49225.md).
 
 **Cần câu chữ ở D05 khi làm phần 5**, D06 không sửa D05: S12 khi có mục không gửi được hoặc chưa nhận được, và H01 khi Giữ cả hai bị vượt mức.
 
-## 15. Thay đổi ở v1.3
+## 16. Thay đổi ở v1.3
 
 Theo [review vòng 2](reviews/G6-v1.2-r2-566daa0fa989.md).
 
@@ -364,7 +381,7 @@ Theo [review vòng 2](reviews/G6-v1.2-r2-566daa0fa989.md).
 
 Một mục bị từ chối nằm lại thì S12 vẫn đếm nó trong “mục chờ gửi”. D05 chưa có câu riêng cho trường hợp này và cho mục quá lớn lúc xem trước. D06 không sửa D05. Đề nghị quyết câu chữ khi làm phần 5.
 
-## 16. Thay đổi ở v1.2
+## 17. Thay đổi ở v1.2
 
 | Phát hiện | Xử lý | Bằng chứng |
 |---|---|---|
@@ -376,7 +393,7 @@ Một mục bị từ chối nằm lại thì S12 vẫn đếm nó trong “mụ
 | G6-05, S07-9 xếp trước khi có S10 | [Kế hoạch mục 3](06-delivery-plan.md#3-ca-nghiệm-thu-theo-phần) | `check_trace.py` nay báo lỗi với cách xếp cũ |
 | Thứ tự phần 6 | [Kế hoạch mục 2](06-delivery-plan.md#2-các-phần) | |
 
-## 17. Thay đổi ở v1.1
+## 18. Thay đổi ở v1.1
 
 | Vấn đề ở bản nháp v1.0 | Xử lý | Bằng chứng |
 |---|---|---|
