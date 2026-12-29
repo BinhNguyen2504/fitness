@@ -11,7 +11,7 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
 - **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai.
 - **Đã duyệt thay G7-1 v1.2.** [Codex xác minh vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md) tại `fc4020c`. [QA phần 1](qa/phan-1.md) · [Mã](../app/README.md).
-- **G7-2 v1.1 chờ Codex review vòng 2** tại `05fc0f1`, sửa theo [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md). [QA phần 2](qa/phan-2.md).
+- **G7-2 v1.1 cần sửa G7-2-04 (L-Sit Dips).** Ba lỗi cũ đã đóng. Codex [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md) tại `05fc0f1`, sửa theo [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md). [QA phần 2](qa/phan-2.md).
 - **[CR-02 v1.3](changes/CR-02-thu-iphone-that.md)** thay các mốc cũ bên dưới. Hoãn R4, R5 trên iPhone đến trước lần tập thật đầu tiên, muộn nhất trong G7-7. Chưa cần địa chỉ thử.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
@@ -636,8 +636,8 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Claude sửa G7-2-01 đến G7-2-03 theo [review vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md), thêm ca hồi quy cho từng lỗi, giữ nguyên tiêu chí đã duyệt.
-2. Chạy lại nhóm phần 2 và hồi quy phần 1. Ghi kết quả, giới hạn và SHA sửa trong QA và bàn giao G7-2 vòng 2 cho Codex.
+1. Claude sửa G7-2-04 theo [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md), đồng bộ hướng dẫn và pha 3D.
+2. Chạy lại nghiệm thu và hồi quy cả ba lỗi cũ, bàn giao G7-2 vòng 3.
 3. Theo dõi R4, R5 theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md). Chưa cần địa chỉ thử. Xin phép riêng trước khi đưa bản thử lên web, tạo tài khoản, cấp khóa hay phát sinh phí.
 
 ## Cách mở và kiểm tra
