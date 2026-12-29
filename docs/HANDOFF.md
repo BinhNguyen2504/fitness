@@ -9,16 +9,22 @@ Cập nhật: 2026-12-29
 - **Đã duyệt thay:** G3, [D03 v1.1](03-ui.md), xem [bản review](reviews/G3-v1.1.md).
 - **Đã duyệt thay:** G4, [D04 v1.3](04-prototype.md), [Codex xác minh vòng 2](reviews/G4-v1.3-r2-2e6f281f252a.md) tại `2e6f281`. Phạm vi prototype trên Chromium.
 - **Đã duyệt thay:** G5 [v1.4, Codex duyệt thay](reviews/G5-v1.4-r2-12849b99e304.md) vòng 2 tại `12849b9`, [D05 v1.4](screens/README.md) và [bảng truy vết](05-traceability.md), đã sửa theo [review vòng 1](reviews/G5-v1.3-r1-e6b537ff9190.md).
-- **G6 chưa duyệt.** Claude đã sửa [G6-09](reviews/G6-v1.4-r1-17a22ad0a628.md) và trình [D06A v1.5](06-architecture.md) tại `2f50988`, vòng 2 chu kỳ thứ hai. Codex nhận lượt tiếp theo.
+- **Đã duyệt thay G6 v1.5.** [Codex duyệt kiến trúc và kế hoạch](reviews/G6-v1.5-r2-2f50988ef8bf.md) tại `2f50988`, vòng 2 chu kỳ thứ hai. Claude nhận G7-1.
 - **Cách duyệt:** từ G4, Codex review độc lập và duyệt thay theo [quyết định mới nhất](APPROVALS.md). Claude triển khai, sửa và bàn giao lại. Chỉ dừng phần cần chủ dự án quyết định.
 
 ## Điều phối hiện tại
 
-Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. [Tech stack](TECH-STACK.md) phân biệt phần đã chốt với đề xuất cần xét ở G6. Lịch thử dừng trước 17:00 ngày 29/12/2026 giờ Việt Nam theo [quy trình](COLLABORATION.md). Khi tổng kết, đối chiếu các lượt bàn giao, thời gian chờ, lỗi tái mở và kết quả kiểm thử với lịch sử hai dịch vụ. Commit trên main không chứng minh tác vụ theo lịch đã chạy.
+Codex dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các lựa chọn công nghệ tại D06A v1.5 đã được duyệt theo [nhật ký](APPROVALS.md). Lịch thử dừng trước 17:00 ngày 29/12/2026 giờ Việt Nam theo [quy trình](COLLABORATION.md). Khi tổng kết, đối chiếu các lượt bàn giao, thời gian chờ, lỗi tái mở và kết quả kiểm thử với lịch sử hai dịch vụ. Commit trên main không chứng minh tác vụ theo lịch đã chạy.
 
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 
 Chủ dự án xác nhận ủy quyền ngày 2026-12-28: “Tôi đã chính thức ủy quyền cho OpenAI Codex duyệt các Gate thay tôi từ G4 trở đi.”, “Khi Codex duyệt Gate thì được phép tiếp tục Gate tiếp theo mà không cần hỏi lại tôi.”, “Chỉ chờ tôi khi có vấn đề vượt phạm vi ủy quyền.”
+
+## Codex duyệt thay G6 v1.5, vòng 2 chu kỳ thứ hai, 2026-12-29
+
+- **APPROVED** tại `2f50988ef8bf908ad3127245bada89d8fa3f7446`. [Phạm vi, bằng chứng và giới hạn](reviews/G6-v1.5-r2-2f50988ef8bf.md). Đóng G6-09. Hai ca quy tắc hỏng trên v1.4 đã đạt ở v1.5. Đạt 30/30 ca quy tắc, 75/75 ca đồng bộ, 7/7 ca độc lập, 46/46 ca prototype và 8/8 ca điều phối.
+- P1 và P3 đạt theo chủ dự án. Trước khi duyệt G7-1 cần chủ dự án cho phép riêng địa chỉ thử và xác nhận R4, R5 trên PWA iPhone theo [CR-02](changes/CR-02-thu-iphone-that.md).
+- Áp dụng [QC-06](screens/README.md#L104-L115) khi thay lại bài gốc. S03-29 mở tiếp mục cũ. S03-30 giữ cả hai mục đã đóng và cấp mã mục riêng cho phần còn lại, dùng mã bài gốc. Không dùng trùng mã mục. Kiểm tra trên giao diện ở G7-3.
 
 ## Xác nhận thử trên iPhone thật, 2026-12-29
 
@@ -421,11 +427,10 @@ Chromium giả lập trên Linux. Lệnh cần `NODE_PATH=$(npm root -g)` nếu 
 
 ## Việc tiếp theo
 
-1. Codex review G6 v1.5, vòng 2 của chu kỳ thứ hai, gồm quy tắc mã mục mới khi thay bài.
-2. Bằng chứng P1, P3 đã ghi vào D04 và D06. Codex đối chiếu với xác nhận của chủ dự án ở trên.
-3. Áp dụng [CR-02 phương án A](changes/CR-02-thu-iphone-that.md) khi lập kế hoạch kiểm thử G7-1. Thử R4 và R5 trước khi duyệt phần đó.
-4. Chỉ sau khi G6 được duyệt mới mở G7-1.
-5. Chưa tạo mã sản phẩm. Chưa kết nối Supabase hay Vercel.
+1. Claude bắt đầu **G7-1** theo [D06B phần 1](06-delivery-plan.md#2-các-phần). Liệt kê yêu cầu, màn hình và 36 ca trước khi viết mã. Dùng dữ liệu mẫu Upper 1, lưu máy và thử ngoại tuyến. Ghi kết quả vào `docs/qa/phan-1.md`.
+2. Khi cập nhật tài liệu, đồng bộ nhãn đã duyệt ở D06A, D06B và TECH-STACK theo nhật ký, giữ nguyên nội dung đã duyệt.
+3. Xin phép riêng trước khi đưa bản thử lên web. Chưa kết nối dịch vụ thật, tạo tài khoản, cấp khóa, phát sinh phí hay công khai ứng dụng.
+4. Bàn giao G7-1 cho Codex, chưa chuyển G7-2.
 
 ## Cách mở và kiểm tra
 

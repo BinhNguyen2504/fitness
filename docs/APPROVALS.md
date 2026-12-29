@@ -60,3 +60,5 @@ Cùng tin nhắn có nhắc “quyết định tôi tự duyệt từ G4”. Cá
 - 2026-12-28 · Codex **DUYỆT THAY** G4 v1.3 · [Phạm vi và bằng chứng](reviews/G4-v1.3-r2-2e6f281f252a.md) · [2e6f281f252a](https://github.com/BinhNguyen2504/fitness/tree/2e6f281f252a233ab987b27d6096576f27c03f6d)
 
 - 2026-12-29 · Codex **DUYỆT THAY** G5 v1.4 · [Phạm vi và bằng chứng](reviews/G5-v1.4-r2-12849b99e304.md) · [12849b99e304](https://github.com/BinhNguyen2504/fitness/tree/12849b99e3048c79f834024c8a655d1e0f7d35fa)
+
+- 2026-12-29 · Codex **DUYỆT THAY** G6 v1.5 · [Phạm vi và bằng chứng](reviews/G6-v1.5-r2-2f50988ef8bf.md) · [2f50988ef8bf](https://github.com/BinhNguyen2504/fitness/tree/2f50988ef8bf908ad3127245bada89d8fa3f7446)
