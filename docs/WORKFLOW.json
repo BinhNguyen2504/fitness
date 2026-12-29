@@ -2,7 +2,7 @@
   "gate": "G7-1",
   "version": "v1.2",
   "round": 3,
-  "status": "READY_FOR_REVIEW",
+  "status": "APPROVED",
   "target_commit": "fc4020cff281470662d1d7d3f7d6ad8cb5843015",
-  "report": null
+  "report": "docs/reviews/G7-1-v1.2-r3-fc4020cff281.md"
 }
