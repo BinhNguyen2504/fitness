@@ -1,6 +1,15 @@
 # Bàn giao
 
-Cập nhật: 2026-12-29
+Cập nhật: 2026-12-30
+
+## G7-4 v1.0 · Bàn giao vòng 1
+
+Phiên thủ công, Codex làm Developer theo yêu cầu chủ dự án. Mục này thay tiến độ ở bản bàn giao G7-3 bên dưới. G7-3 v1.1 đã được agent độc lập duyệt.
+
+- Commit nội dung `f72850bec07e0e4033108e8f9a5af7ef4cbcf094`. [QA và cách thử](qa/phan-4.md), [mã ứng dụng](../app/README.md). S08, S09, S10, H05 và B02. Đã sửa G7-3-05 trong today.ts và hai điểm trợ năng S01, S06.
+- 19 ca phần 4 và 11 luồng lịch sử đã chạy. 48 ca quy tắc, 30 ca trộn, 8 ca quy trình và hai bản dựng qua. Bộ trình duyệt chạy theo đợt. 180/204 qua lượt hồi quy đầu, 20/20 qua trong tệp mới sau sửa bộ chọn. Các lượt thử lại và giới hạn WebGL của máy thử ghi ở cuối QA. Chưa thử máy thật, chưa nối dịch vụ dữ liệu.
+- Tiếp theo là review độc lập G7-4. Chỉ sau duyệt mới tới G7-5. Bảng Chờ chủ dự án ở dưới còn hiệu lực. Bản chạy thử trên Vercel vẫn chỉ lưu trên máy.
+
 
 ## Bàn giao cho Codex tiếp tục triển khai
 
