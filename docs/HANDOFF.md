@@ -16,7 +16,7 @@ Cập nhật 2026-12-29, sau khi G7-3 được duyệt. Chủ dự án nhờ Cod
 | G7-3 v1.1 | Soạn buổi, đổi bài, 38 ca | Đã duyệt |
 | **G7-4** | **Lịch sử và tiến bộ, 19 ca** | **Việc tiếp theo, chưa có mã, không vướng gì** |
 | G7-5 | Đăng nhập, đồng bộ, sao lưu, 34 ca | Chưa làm. Có sẵn quy tắc trộn, SQL và project Supabase |
-| G7-6 | 3D cho bốn bài còn lại của Upper 1 | Chưa làm, chờ O-01, O-02 |
+| G7-6 | 3D cho bốn bài còn lại của Upper 1 | Chưa làm, chờ O-02. Đổi toàn bộ hình sang kiểu 2 theo [CR-03](changes/CR-03-hinh-co-the.md) |
 | G7-7 | Bản thật trên Vercel, thử iPhone | Chưa làm. Mới có bản chạy thử |
 | G8 | Nghiệm thu bản đầu | Chưa làm |
 
@@ -47,13 +47,14 @@ Làm lần lượt, phần trước được duyệt mới sang phần sau. Danh
 | Việc | Chặn gì |
 |---|---|
 | Tắt đăng ký mới và tạo một tài khoản đăng nhập trên Supabase | Bước nối thật của G7-5. Mã và thử với Postgres trên máy làm trước được |
-| O-01: chủ dự án muốn hình **vẫn thấy nhóm cơ nhưng bớt giải phẫu**. Đang chờ chọn kiểu trong [bản thử](../spikes/3d-skin/README.md). Chưa chọn thì không dựng hình mới theo kiểu cũ | G7-6 |
 | O-02: tư thế xoay vai, đẩy vai, dụng cụ Skin The Cat | G7-6 |
 | R4, R5 trên iPhone theo [QA phần 1 mục 5.2](qa/phan-1.md): âm báo cùng nhạc, giữ sáng màn hình | Lần tập thật đầu tiên, muộn nhất G7-7 |
 | O-03: người có chuyên môn xem nội dung kỹ thuật và hình 3D | Bỏ dòng “chưa được thẩm định”. Kèm câu hỏi độ rộng tay của Archer |
 | Cho phép phát hành bản thật | G7-7 |
 
 Ngoài ra luôn phải hỏi trước khi phát sinh chi phí, tạo tài khoản, cấp khóa, thao tác có thể mất dữ liệu, hoặc đổi điều đã chốt ở G1.
+
+O-01 đã có câu trả lời ngày 2026-12-29: **kiểu 2, có da và nét cơ nhẹ**, theo [CR-03](changes/CR-03-hinh-co-the.md). Các chỗ cũ ghi O-01 còn mở không còn hiệu lực. Đến G7-6 mới đổi, G7-4 và G7-5 dùng hình hiện có. Chưa ghi vào APPROVALS vì công cụ không cho Developer sửa tệp đó trước khi bàn giao.
 
 Chủ dự án đã cho cài kỹ năng ngoài nếu thấy đáng. Đã thêm **accessibility** và **supabase**, lý do và giới hạn ở [bản đề xuất](SKILL-PROPOSALS.md). Quét bằng axe-core trên các màn hình chính của v0.3.0 ra hai điểm nhỏ, nên sửa cùng G7-4: S06 không có tiêu đề `h1`, và nhãn đọc của nút buổi ở S01 không khớp nguyên văn chữ đang hiện.
 

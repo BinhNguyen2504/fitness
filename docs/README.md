@@ -26,7 +26,7 @@ Tệp điều phối:
 
 - [Cách tách agent review độc lập](REVIEW-AGENT.md), cho Claude và Codex
 - [Đề xuất kỹ năng ngoài](SKILL-PROPOSALS.md), đã cài accessibility và supabase
-- [Bản thử hình cơ thể bớt giải phẫu](../spikes/3d-skin/README.md), chờ chủ dự án chọn
+- [CR-03 v1.0, hình cơ thể có da và nét cơ nhẹ, làm trong G7-6](changes/CR-03-hinh-co-the.md), kèm [bản thử](../spikes/3d-skin/README.md)
 - [Quy trình bàn giao và review](COLLABORATION.md), [trạng thái](WORKFLOW.json), [checklist review](REVIEW-CHECKLIST.md)
 - [Nhật ký duyệt](APPROVALS.md)
 - [Bàn giao giữa các phiên](HANDOFF.md)

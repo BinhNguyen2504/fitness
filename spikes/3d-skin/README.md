@@ -1,6 +1,6 @@
 # Thử hình cơ thể bớt giải phẫu (O-01)
 
-Bản thử ngày 2026-12-29, chưa phải mã sản phẩm và chưa được duyệt. Chủ dự án muốn hình vẫn thấy nhóm cơ nhưng bớt giải phẫu. Đang chờ chọn một kiểu trong [ảnh so sánh](so-sanh.webp).
+Bản thử ngày 2026-12-29, chưa phải mã sản phẩm và chưa được review. Chủ dự án muốn hình vẫn thấy nhóm cơ nhưng bớt giải phẫu. Cùng ngày, chủ dự án chọn **kiểu 2**. Yêu cầu khi làm thật ở [CR-03](../../docs/changes/CR-03-hinh-co-the.md).
 
 ![Ba kiểu hình](so-sanh.webp)
 
@@ -17,7 +17,7 @@ Lớp da dựng từ chính mô hình hiện có, nên dùng lại khung xương
 - Mới xem ảnh tĩnh ở bốn tư thế, chưa xem suốt chuyển động và chưa thử trên iPhone.
 - Cơ nằm sâu gần như không ra tới mặt da: cơ trám, cơ tròn lớn, một phần cơ gấp ngón. Cần tô theo vùng, không theo từng cấu trúc.
 - Da kéo giãn ở nách khi giơ tay. Bàn chân kiểu 3 còn sứt.
-- Nếu đổi kiểu, phải dựng lại mọi ảnh bài và ảnh nhóm cơ, sửa D03 bằng một yêu cầu thay đổi, rồi review.
+- Phải dựng lại mọi ảnh bài và ảnh nhóm cơ, rồi review.
 
 ## Chạy lại
 
