@@ -2,7 +2,7 @@
   "gate": "G7-2",
   "version": "v1.2",
   "round": 3,
-  "status": "READY_FOR_REVIEW",
+  "status": "NEED_OWNER",
   "target_commit": "cbb916cd58e0a18871f4a54fe2aa3a678d91455c",
-  "report": null
+  "report": "docs/reviews/G7-2-v1.2-r3-cbb916cd58e0.md"
 }

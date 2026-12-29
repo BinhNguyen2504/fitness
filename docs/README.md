@@ -15,7 +15,7 @@ Căn cứ phát triển là phiên bản **đã duyệt có hiệu lực**. Bả
 Báo cáo QA theo phần:
 
 - [Phần 1, G7-1 v1.2](qa/phan-1.md), [đã duyệt thay vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md), [vòng 2](reviews/G7-1-v1.1-r2-df0c2c605557.md), [vòng 1](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md). Mã ở [app/](../app/README.md)
-- [Phần 2, G7-2 v1.2](qa/phan-2.md), chờ review vòng 3, [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md), [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md)
+- [Phần 2, G7-2 v1.2](qa/phan-2.md), [vòng 3, chờ chủ dự án chọn](reviews/G7-2-v1.2-r3-cbb916cd58e0.md), [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md), [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md)
 
 Tệp điều phối:
 
