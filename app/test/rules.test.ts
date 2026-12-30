@@ -426,3 +426,16 @@ test('G7-4-02: S03 trả hiệp cho bài thay trước khi chốt, S10 chỉ s�
     assert.equal(R.doneSets(ended),n-1);
   }
 });
+
+test('G7-4-06: con trỏ hiệp cuối cũ không được khôi phục hiệp đã xóa', () => {
+  const first = rep(R.startSession('u1', plan(I('a','wpu',2,6,8)), look, [], T0), 7, T0);
+  const a = rep(R.goOn(first, [], null), 11, T0 + S);
+  const saved = structuredClone(R.finish(a, T0 + 2*S));
+  saved.items[0]!.done[1]!.x = 1;
+  const live = R.reopen(a, saved);
+  assert.equal(live.last, null);
+  assert.equal(live.phase, 'work');
+  const stale = { ...live, last: a.last };
+  assert.deepEqual(R.undo(stale, []), stale);
+  assert.equal(R.doneSets(stale.s), 1);
+});

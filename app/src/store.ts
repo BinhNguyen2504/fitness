@@ -6,7 +6,7 @@ import type { Live, Photo, Session } from './types.ts';
 
 export type Write =
   | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean }
-  | { store: 'local' | 'meta' | 'img'; k: string; v: unknown }; // v là undefined thì xóa
+  | { store: 'local' | 'meta' | 'img'; k: string; v: unknown; expect?: Session }; // v là undefined thì xóa
 // Kết quả của giao dịch, không ghi cờ hỏi lại vào tài liệu.
 export type Resolution = Extract<Write, { store: 'docs' }> & { blocked?: 'active' | 'changed' | 'last' };
 interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown }
@@ -39,7 +39,8 @@ async function tx<T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectSt
 }
 
 // Mọi lệnh ghi đều đi qua một bộ nhớ tạm (QC-10). Mỗi khóa giữ bản mới nhất, và chỉ rời đi khi giao dịch chứa nó đã xong.
-const wait = new Map<string, { store: string; k: string; v: unknown }>();
+type Pending = { store: string; k: string; v: unknown; expect?: Session };
+const wait = new Map<string, Pending>();
 let heard: (merged: Resolution[]) => void = () => {};
 export const onSettle = (f: typeof heard) => { heard = f; };
 export const pending = () => wait.size;
@@ -73,10 +74,10 @@ async function flush() {
   }
   return changes;
 }
-function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k: string; v: unknown }][], merged: Map<string, Resolution>, stop: (e: unknown) => void) {
+function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged: Map<string, Resolution>, stop: (e: unknown) => void) {
   // Đặt lệnh đọc trước các lệnh ghi, để thấy buổi đang tập ngay trước giao dịch.
   const live = now.some(([n]) => n.startsWith('docs|session/')) ? s('local').get('live') : null;
-  for (const [, { store, k, v }] of now) {
+  for (const [, { store, k, v, expect }] of now) {
     const o = s(store);
     if (store === 'docs') o.get(k).onsuccess = (e) => {
       try {
@@ -88,8 +89,20 @@ function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k:
           const active = (live?.result?.data as Live | undefined)?.id === row.id;
           const data = row.data as Session;
           const ending = now.some(([n]) => n === LIVE) && data.fin > (c.data as Session).fin;
+          // Từ chối xóa không được làm mất những sửa đổi khác đang chờ cùng khóa.
           const refuse = (blocked: Resolution['blocked']) => {
-            merged.set(k, { store: 'docs', kind: 'session', id: row.id, data: c.data, deleted: c.deleted, blocked });
+            const saved = c.data as Session;
+            const prev = new Map(saved.items.flatMap(i => i.done.map(x => [x.id,x.x] as const)));
+            const edits: Session = { ...data, items: data.items.map(i => ({ ...i, done: i.done.map(x => {
+              const old = prev.get(x.id);
+              return old !== undefined && x.x > old && x.x % 2 ? { ...x, x: old } : x;
+            }) })) };
+            const kept = settle('session', { data: edits }, c).data;
+            if (!same(kept, saved)) {
+              if (!fits(kept)) throw new Error('Buổi sau khi trộn quá lớn');
+              o.put({ ...row, data: kept, deleted: false, base: c.base, dirty: true, old: c.dirty ? c.old : saved }, k);
+            }
+            merged.set(k, { store: 'docs', kind: 'session', id: row.id, data: kept, deleted: false, blocked });
           };
           // H05 chỉ xác nhận bản đã xem. Khi tập tiếp, buổi đã rời lịch sử.
           // CR-01 (kết thúc lại khi không còn hiệp) là lệnh riêng từ S03.
@@ -124,7 +137,8 @@ function put(s: (n: string) => IDBObjectStore, now: [string, { store: string; k:
         // H05 có thể vừa ghi giữa lúc S08 đọc lại và lúc S03 mở lại.
         const a = (v as { data: Live }).data;
         if (a.s.fin) s('docs').get('session/' + a.id).onsuccess = e => {
-          if ((e.target as IDBRequest<Row | undefined>).result?.deleted) stop(new Clash('buổi đã bị xóa'));
+          const current = (e.target as IDBRequest<Row | undefined>).result;
+          if (current?.deleted || (expect && !same(current?.data, expect))) stop(new Clash('buổi vừa thay đổi'));
         };
       }
       o.put(v, k);
@@ -142,7 +156,10 @@ export async function write(list: Write[]): Promise<{ status: 'ok' | 'wait' | 'c
   for (const w of list) if (w.store === 'docs' && !fits(w.data)) throw new Error('quá lớn');
   for (const w of list) {
     const [k, v] = w.store === 'docs' ? [`${w.kind}/${w.id}`, { kind: w.kind, id: w.id, data: w.data, deleted: !!w.deleted, op: crypto.randomUUID() }] : [w.k, w.v];
-    wait.set(`${w.store}|${k}`, { store: w.store, k, v });
+    const key = `${w.store}|${k}`;
+    // Dấu so sánh chỉ thuộc hàng chờ, giữ qua lần ghi hiệp tiếp theo nếu mở lại chưa xuống kho.
+    const expect = key === LIVE && v && w.store === 'local' ? w.expect ?? wait.get(key)?.expect : undefined;
+    wait.set(key, { store: w.store, k, v, expect });
   }
   const p = flush();
   try {
@@ -167,6 +184,6 @@ export const load = () => late(tx<Loaded>('readonly', (s, out) => {
 }));
 /** Ảnh chỉ đọc khi cần, không nạp cả kho lúc mở. Ảnh còn chờ ghi thì lấy từ bộ nhớ tạm. */
 export const image = (id: string) => { const w = wait.get(`img|${id}`); return w ? Promise.resolve(w.v as Photo | undefined) : late(tx<Photo | undefined>('readonly', (s, out) => { s('img').get(id).onsuccess = (e) => out((e.target as IDBRequest).result); })); };
-export const liveRow = (data: unknown): Write => ({ store: 'local', k: 'live', v: data === undefined ? undefined : { id: 'live', data } });
+export const liveRow = (data: Live | undefined, expect?: Session): Write => ({ store: 'local', k: 'live', expect, v: data === undefined ? undefined : { id: 'live', data } });
 /** Bản nháp hoặc câu hỏi trên máy. data là undefined thì xóa. */
 export const localRow = (k: string, data?: unknown): Write => ({ store: 'local', k, v: data === undefined ? undefined : { id: k, data } });

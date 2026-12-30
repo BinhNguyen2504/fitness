@@ -266,10 +266,15 @@ export const finishOld = queued(async (id: string) => { if (asked('old', id)) aw
 const saved = (docs: Doc[], e: { a: Live; s: Session }) => docs.some((d) => d.kind === 'session' && d.id === e.a.id && !d.deleted && same(d.data, e.s));
 const reopen = async () => {
   const e = S.ended, a = S.live; if (!e) return; const live = R.reopen(e.a, e.s);
-  await commit([...(a ? leave(a, true) : []), store.liveRow(live), store.localRow(`ask:${live.id}`)], { live }); swap({ s: 'tap' });
+  await commit([...(a ? leave(a, true) : []), store.liveRow(live, e.s), store.localRow(`ask:${live.id}`)], { live }); swap({ s: 'tap' });
 };
 export const again = queued(async () => {
-  if (!S.ended) return; await fresh();
+  if (!S.ended) return;
+  if (store.pending()) {
+    await commit([]);
+    if (store.pending()) return toast('Cần lưu buổi trước khi tập tiếp.');
+  }
+  await fresh();
   if (S.newer) return toast('Cần cập nhật ứng dụng.');
   if (!store.pending() && !saved(S.docs, S.ended)) { home(); return toast('Buổi này vừa đổi ở cửa sổ khác.'); }
   if (S.live) return set({ ask: { k: 'again', id: S.live.id } });

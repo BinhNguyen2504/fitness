@@ -1,6 +1,6 @@
 # G7-4 · Lịch sử và tiến bộ
 
-v1.1 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
+v1.3 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
 
 - YC-05, YC-19, YC-20 và phần trên máy của YC-11. S08, S09, S10, B02 và H05.
 - 19 ca gồm S03-17, S07-9, S08-2/3/4/14/15, S09-1/3/4/5/6/7 và S10-1 đến 6.
@@ -107,3 +107,13 @@ Dùng Chromium với hai cửa sổ chung IndexedDB, hủy giao dịch ở một
 - `npm test` qua 49/49 quy tắc, 30/30 ca trộn. Hai bản dựng `npm run build`, `npm run build:thu` thành công. Thư viện 23 bài.
 - `python3 docs/tools/test_workflow.py` qua 8/8. `python3 docs/tools/check_trace.py` qua 144 ca và 17 quy tắc, vẫn liệt kê các ca chưa được dẫn trong bảng.
 - Chạy lại đúng nhóm 67 ca của vòng 2 trên bản dựng `dist`, hai tiến trình qua 34/34 và 33/33. Tổng 88/88 ca trình duyệt đã chọn. Chưa chạy lại toàn bộ 3D, chưa thử Safari, iPhone, VoiceOver hoặc đồng bộ giữa hai thiết bị. Giới hạn WebGL ở v1.0 giữ nguyên.
+
+## Chu kỳ 2 vòng 1 · G7-4 v1.3
+
+Phạm vi trước khi sửa theo G7-4-06/07/08. YC-05, YC-11, YC-19, YC-20. S03, S08, S09, S10, H04, H05, QC-10 và NT-09. Kiểm tra buổi vừa thay đổi khi đang hỏi H04 và giữ số sửa độc lập khi thao tác xóa bị từ chối, cả tự ghi lẫn Thử lại.
+
+- Trước sửa, `JOBS=3 node test/e2e.mjs G7-4-0` trên v1.2 đạt 23/31. Xóa hiệp ở S10 trong lúc H04 mở rồi Hoàn tác làm bộ đếm tăng lên 2. Bản đang chờ 14 rep trở lại 6 khi bị từ chối xóa hiệp khác. Trường hợp H05 một cửa sổ mất cảnh báo và mất số sửa.
+- G7-4-06. Sau sửa cả 6 trường hợp H04 giữ nguyên kho kể cả khi mở lại. Thử xóa hiệp, sửa số và xóa cả buổi, mỗi trường hợp có hoặc không ghi hiệp ở buổi xen. Không chuyển sang bản cũ. Quy tắc riêng kiểm tra không thể Hoàn tác bằng con trỏ tới hiệp đã xóa.
+- G7-4-07. Hai cách Thử lại và quay về trang đều giữ 14 và 6 khi buổi đang tập tiếp, 14 và 11 khi Giữ lại tại H05. Kiểm tra sau khi đóng và mở lại. G7-4-08 đã đổi nhãn phiên bản.
+- Chạy bằng bộ lọc tạm như vòng trước, thêm 10 ca, không đổi bước thử hay hạn chờ. Ba tiến trình Chromium trên dist đạt 33/33, 33/33, 31/32. S02-5 vượt 5 giây khi chờ nút rồi đạt 1/1 khi chạy riêng. Tổng sau thử lại 98/98 ca đã chọn, trong đó nhóm G7-4 qua 31/31 ngay lần đầu.
+- `npm test` đạt 49/49 quy tắc và 30/30 ca trộn. Ca quy tắc G7-4-06 thêm sau chạy riêng qua 1/1. Kiểm tra kiểu, hai bản dựng, quy trình 8/8 và truy vết 144 ca, 17 quy tắc qua, vẫn còn danh sách ca chưa dẫn trong bảng. Chưa chạy toàn bộ WebGL, Safari, iPhone, VoiceOver hoặc hai thiết bị.

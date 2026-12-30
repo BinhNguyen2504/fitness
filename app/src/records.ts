@@ -14,6 +14,8 @@ export const askDelete = (id: string) => {
 export const deleteSession = K.queued(async (id: string) => {
   if (K.s.dlg?.k !== 'deleteSession' || K.s.dlg.id !== id) return;
   const data = K.s.dlg.seen;
+  // Không để xác nhận H05 thay thế bản sửa chưa lưu. Giữ nguyên hộp thoại nếu kho còn lỗi.
+  if (K.s.unsaved && (await K.commit([]) || K.s.unsaved)) return;
   const blocked = await K.commit([{ store: 'docs', kind: 'session', id, data, deleted: true }], { dlg: null });
   if (blocked) return;
   K.toast('');

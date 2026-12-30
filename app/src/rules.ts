@@ -126,7 +126,8 @@ export function rejoin(s: Session, id: string): { s: Session; id: string } {
 /** Bỏ số tạm của bên trái nếu có, không thì bỏ hiệp vừa ghi. */
 export function undo(a: Live, past: Past[]): Live {
   if (a.half) return { ...a, half: null };
-  const l = a.last; if (!l) return a;
+  const l = a.last;
+  if (!l || !canUndo(a)) return a;
   // Hiệp từng nằm trong lịch sử có thể đã tới máy khác, nên phải để lại dấu xóa (QC-10).
   const drop = (done: SetLog[]) => (a.kept.includes(l.set) ? done.map((s) => (s.id === l.set ? { ...s, x: s.x + 1 } : s)) : done.filter((s) => s.id !== l.set));
   let s = patch(a.s, l.item, ({ skip: _, ...i }) => ({ ...i, done: drop(i.done) }));
@@ -155,7 +156,17 @@ export function finish(a: Live, now: number, late = false): Session {
   }) };
 }
 /** Mở lại buổi vừa kết thúc, đúng chỗ đang đứng lúc bấm Kết thúc. */
-export const reopen = (a: Live, s: Session): Live => ({ ...a, s: { ...s, items: shown(s), end: null }, kept: s.items.flatMap((i) => i.done.map((x) => x.id)) });
+export function reopen(a: Live, s: Session): Live {
+  const live: Live = { ...a, s: { ...s, items: shown(s), end: null }, kept: s.items.flatMap(i => i.done.map(x => x.id)) };
+  if (live.last && !canUndo(live)) return { ...live, last: null, phase: 'work', adv: false };
+  return live;
+}
+export function canUndo(a: Live) {
+  const last = a.last;
+  if (!last) return false;
+  const item = a.s.items.find(i => i.id === last.item);
+  return !!item && doneOf(item).at(-1)?.id === last.set && (a.phase !== 'logged' || a.cur === last.item);
+}
 export const minutes = (s: Session) => Math.max(1, Math.round(((s.end ?? s.start) - s.start) / 60_000));
 /** H03: bắt đầu quá 12 giờ, và chưa chọn Tập tiếp trong 12 giờ gần đây. */
 export const isOld = (a: Live, now: number) => now - a.s.start > 12 * HOUR && now - a.calm > 12 * HOUR;
