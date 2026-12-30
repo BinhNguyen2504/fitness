@@ -2,6 +2,15 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.4 · Agent review yêu cầu sửa vòng 2 chu kỳ 2
+
+[Báo cáo và cách tái hiện](reviews/G7-4-v1.4-r2-2d1aee1b0cc6.md) cho commit `2d1aee1b0cc6b56a8de009b636a62cfd203e5926`. Chưa chuyển G7-5.
+
+- 40/40 ca G7-4 có sẵn và 37/37 ca hồi quy đạt, gồm 19 ca phần 4 và 11 luồng mở lại lịch sử.
+- **G7-4-11, P0.** B giữ Enter ở H05 cũ khi A vừa thêm một hiệp và kết thúc. Phím tự lặp xác nhận câu hỏi mới. Nhấn chuột trên câu cũ rồi nhả trên câu mới cũng xóa mất cả buổi 3/3.
+- **G7-4-12, P1.** A mở lại khi hết chỗ, B xóa hiệp đầu ở S10, A kết thúc khi vẫn còn lỗi rồi mở lại lần hai. Bản đang tập lưu cả hiệp đã xóa. Hoàn tác hiệp cuối rồi kết thúc liên tục báo xung đột, kể cả sau tải lại.
+- Developer tái hiện, sửa và thêm ca cho hai lỗi, bàn giao lại G7-4 vòng 3 chu kỳ 2. Giữ nguyên quyết định ngày 30/12/2026 về các phần tiếp theo và các việc chờ xác nhận.
+
 ## G7-4 v1.4 · Bàn giao vòng 2 chu kỳ 2
 
 Commit nội dung `2d1aee1b0cc6b56a8de009b636a62cfd203e5926`. [QA](qa/phan-4.md#chu-kỳ-2-vòng-2--g7-4-v14), [review trước](reviews/G7-4-v1.3-r1-8f0ef6f2e358.md).
