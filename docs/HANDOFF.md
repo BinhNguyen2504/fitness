@@ -2,6 +2,15 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.4 · Bàn giao vòng 2 chu kỳ 2
+
+Commit nội dung `2d1aee1b0cc6b56a8de009b636a62cfd203e5926`. [QA](qa/phan-4.md#chu-kỳ-2-vòng-2--g7-4-v14), [review trước](reviews/G7-4-v1.3-r1-8f0ef6f2e358.md).
+
+- G7-4-09. Xác nhận gắn với đúng đối tượng H05 lúc bấm, không cho lệnh chờ cũ xác nhận thay câu hỏi mới. Kiểm tra bấm đúp khi kho bình thường và chậm.
+- G7-4-10. Quay lại tập tiếp khi hết chỗ, vẫn cảnh báo. Trong giao dịch kiểm tra bản đã lưu hoặc đúng bản kết thúc trong hàng chờ và dấu buổi dở. Thử cả hai thời điểm cửa sổ khác ghi.
+- Quy tắc 50/50, trộn 30/30, quy trình 8/8, truy vết và hai bản dựng qua. Chưa chạy toàn bộ WebGL, Safari, iPhone, đồng bộ hai máy. Các xác nhận của chủ dự án ghi trong bàn giao v1.3 vẫn có hiệu lực.
+- 40/40 ca G7-4 sau khi tách hai thời điểm ghi và 51/51 ca hồi quy liên quan trên Chromium.
+
 ## G7-4 v1.3 · Agent review yêu cầu sửa vòng 1 chu kỳ 2
 
 [Báo cáo và cách tái hiện](reviews/G7-4-v1.3-r1-8f0ef6f2e358.md) cho commit `8f0ef6f2e3582aeaf29599a558804f4d59130acb`. Chưa chuyển G7-5.
