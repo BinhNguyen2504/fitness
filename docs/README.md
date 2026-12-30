@@ -17,7 +17,7 @@ Báo cáo QA theo phần:
 - [Phần 1, G7-1 v1.2](qa/phan-1.md), [đã duyệt thay vòng 3](reviews/G7-1-v1.2-r3-fc4020cff281.md), [vòng 2](reviews/G7-1-v1.1-r2-df0c2c605557.md), [vòng 1](reviews/G7-1-v1.0-r1-3bfd455a7a5b.md). Mã ở [app/](../app/README.md)
 - [Phần 2, G7-2 v1.3](qa/phan-2.md), [đã duyệt thay, vòng 1 chu kỳ thứ hai](reviews/G7-2-v1.3-r1-0c98c81bd58b.md), [v1.2 vòng 3](reviews/G7-2-v1.2-r3-cbb916cd58e0.md), [vòng 2](reviews/G7-2-v1.1-r2-05fc0f133b91.md), [vòng 1](reviews/G7-2-v1.0-r1-5172643c9b22.md)
 - [Phần 3, G7-3 v1.1](qa/phan-3.md), [đã duyệt thay vòng 2](reviews/G7-3-v1.1-r2-84af4ac5aff2.md), [vòng 1](reviews/G7-3-v1.0-r1-f4ba4288914e.md)
-- [Phần 4, G7-4 v1.2](qa/phan-4.md), [vòng 3 chờ chủ dự án](reviews/G7-4-v1.2-r3-bc2083258030.md), [yêu cầu sửa vòng 2](reviews/G7-4-v1.1-r2-447bbee0043b.md), [vòng 1](reviews/G7-4-v1.0-r1-f72850bec07e.md)
+- [Phần 4, G7-4 v1.3](qa/phan-4.md), [yêu cầu sửa vòng 1 chu kỳ 2](reviews/G7-4-v1.3-r1-8f0ef6f2e358.md), [vòng 3 chu kỳ 1](reviews/G7-4-v1.2-r3-bc2083258030.md), [yêu cầu sửa vòng 2](reviews/G7-4-v1.1-r2-447bbee0043b.md), [vòng 1](reviews/G7-4-v1.0-r1-f72850bec07e.md)
 
 Tệp điều phối:
 

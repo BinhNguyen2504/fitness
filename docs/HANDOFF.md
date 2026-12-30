@@ -2,6 +2,15 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.3 · Agent review yêu cầu sửa vòng 1 chu kỳ 2
+
+[Báo cáo và cách tái hiện](reviews/G7-4-v1.3-r1-8f0ef6f2e358.md) cho commit `8f0ef6f2e3582aeaf29599a558804f4d59130acb`. Chưa chuyển G7-5.
+
+- G7-4-01 đến G7-4-07 đạt 31/31 ca trình duyệt. Đã kiểm tra thêm con trỏ Hoàn tác và nhãn QA của G7-4-08.
+- **G7-4-09, P0.** B mở H05 khi buổi có 1/2 hiệp. A tập tiếp đến 2/2 và kết thúc lại. Hai lần bấm Xóa buổi trên cùng câu hỏi cũ ở B làm buổi 2/2 mất khỏi lịch sử. Lệnh thứ hai lấy nhầm bản mới làm bản đã xác nhận.
+- **G7-4-10, P1.** Một cửa sổ, kết thúc khi hết chỗ rồi bấm Quay lại tập tiếp. S08 không cho về S03 khi vẫn còn lỗi ghi. Bản v1.2 cho tập tiếp và ghi đủ hai hiệp sau khi thử lại.
+- Developer tái hiện, sửa và thêm ca cho cả hai lỗi, bàn giao lại G7-4 vòng 2 chu kỳ 2. Giữ nguyên quyết định ngày 30/12/2026 về các phần tiếp theo và các việc chờ xác nhận.
+
 ## G7-4 v1.3 · Bàn giao vòng 1 chu kỳ 2
 
 Commit nội dung `8f0ef6f2e3582aeaf29599a558804f4d59130acb`. [QA](qa/phan-4.md#chu-kỳ-2-vòng-1--g7-4-v13), [báo cáo trước](reviews/G7-4-v1.2-r3-bc2083258030.md).
