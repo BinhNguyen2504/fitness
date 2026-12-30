@@ -1,5 +1,5 @@
 // S10. Luôn ghi trên bản đầy đủ (kể cả dấu xóa), không ghi lên bản đã lọc để hiển thị.
-import { back, kit as K, pastOf } from './app.ts';
+import { back, kit as K, pastOf, type Dlg } from './app.ts';
 import { stamp } from './data/merge.js';
 import { doneSets } from './rules.ts';
 import type { Draft, Session, SetLog } from './types.ts';
@@ -11,11 +11,12 @@ export const askDelete = (id: string) => {
   const seen = find(id);
   if (seen) K.set({ sheet: null, dlg: { k: 'deleteSession', id, seen } });
 };
-export const deleteSession = K.queued(async (id: string) => {
-  if (K.s.dlg?.k !== 'deleteSession' || K.s.dlg.id !== id) return;
-  const data = K.s.dlg.seen;
+// Mỗi lần hiện H05 có một đối tượng riêng. Lệnh chờ từ lần trước không thể xác nhận hộp mới.
+export const deleteSession = K.queued(async (prompt: Extract<Dlg, { k: 'deleteSession' }>) => {
+  if (K.s.dlg !== prompt) return;
+  const { id, seen: data } = prompt;
   // Không để xác nhận H05 thay thế bản sửa chưa lưu. Giữ nguyên hộp thoại nếu kho còn lỗi.
-  if (K.s.unsaved && (await K.commit([]) || K.s.unsaved)) return;
+  if (K.s.unsaved && (await K.commit([]) || K.s.unsaved || K.s.dlg !== prompt)) return;
   const blocked = await K.commit([{ store: 'docs', kind: 'session', id, data, deleted: true }], { dlg: null });
   if (blocked) return;
   K.toast('');

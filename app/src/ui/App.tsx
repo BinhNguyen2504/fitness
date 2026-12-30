@@ -33,7 +33,7 @@ function choicesOf(s: A.State, d: A.Dlg): { title: string; text: string; choices
       const x = A.pastOf(s).find(p => p.id === d.id)?.s;
       if (!x) return null;
       const when = date(x.day, dayOf(Date.now()));
-      return { title: 'Xóa buổi tập này?', text: `${d.changed ? 'Buổi này vừa thay đổi. ' : ''}Các hiệp của ${x.name} ${when === 'hôm nay' ? when : 'ngày ' + when} sẽ mất khỏi lịch sử và kết quả từng bài. Plan không đổi.`, choices: [['Giữ lại', P.closeDlg], ['Xóa buổi', () => deleteSession(d.id)]] };
+      return { title: 'Xóa buổi tập này?', text: `${d.changed ? 'Buổi này vừa thay đổi. ' : ''}Các hiệp của ${x.name} ${when === 'hôm nay' ? when : 'ngày ' + when} sẽ mất khỏi lịch sử và kết quả từng bài. Plan không đổi.`, choices: [['Giữ lại', P.closeDlg], ['Xóa buổi', () => deleteSession(d)]] };
     }
     case 'draft': return { title: d.id ? 'Có bản đang soạn dở' : 'Có buổi mới đang soạn dở', text: '', choices: [['Soạn tiếp', () => P.resumeDraft(d.id)], ['Bỏ bản dở', () => P.dropDraft(d.id, true)]] };
     case 'discard': return { title: 'Bỏ các thay đổi?', text: '', choices: [['Sửa tiếp', P.closeDlg], ['Bỏ thay đổi', P.discard]] };
@@ -71,7 +71,7 @@ export function App() {
     {live && sheet?.k === 'swap' ? <SwapSheet a={live} open={sheet.open} /> : null}
     {live && sheet?.k === 'pick' && !('into' in sheet) ? <PickToday s={s} a={live} item={sheet.item} /> : null}
     {pick ? <PickSheet s={s} title="Thêm bài" has={new Set(pick.p.items.map((i) => i.ex))} pick={P.addTo} close={A.closeSheet} /> : null}
-    {dlg ? <Dialog key={dlg.title} {...dlg} /> : null}
+    {dlg ? <Dialog key={dlg.title} singleClick={s.dlg?.k === 'deleteSession'} {...dlg} /> : null}
     {live && ask ? (() => {
       const id = live.id, n = live.s.name, some = doneSets(live.s) > 0, text = `${doneSets(live.s)}/${allSets(live.s)} hiệp.`;
       if (ask.k === 'old') return <Dialog key={`old ${id}`} title="Buổi này bắt đầu đã lâu" text={`${n} đã xong ${text}`} choices={[['Tập tiếp', () => A.calmOld(id)], [some ? `Kết thúc, lưu ở ${percent(live.s)}%` : 'Bỏ buổi', () => A.finishOld(id)]]} />;

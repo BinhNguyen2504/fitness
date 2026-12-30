@@ -270,10 +270,6 @@ const reopen = async () => {
 };
 export const again = queued(async () => {
   if (!S.ended) return;
-  if (store.pending()) {
-    await commit([]);
-    if (store.pending()) return toast('Cần lưu buổi trước khi tập tiếp.');
-  }
   await fresh();
   if (S.newer) return toast('Cần cập nhật ứng dụng.');
   if (!store.pending() && !saved(S.docs, S.ended)) { home(); return toast('Buổi này vừa đổi ở cửa sổ khác.'); }

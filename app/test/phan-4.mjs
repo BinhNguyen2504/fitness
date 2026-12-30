@@ -289,4 +289,54 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     await d.has('.full','Máy không còn chỗ lưu'); await retry(d,auto); await d.reopen(); await openLatest(d);
     assert.deepEqual((await d.sessions())[0].data.items[0].done.map(x=>x.r),[14,11]); await d.has('.cells','14'); return d;
   });
+
+  for (const slow of [false,true]) for (const added of [false,true]) t(`G7-4-09 chu kỳ 2 bấm đúp H05 ${slow?'kho chậm':'bình thường'}, ${added?'thêm':'sửa'} hiệp`,async () => {
+    const d = await on({docs:[one('wpu',2,{kg:8})]}); await begin(d,'Buổi thử'); await reps(d,1); await stop(d);
+    const w = await two(d); await openLatest(d); await d.tap('Xóa buổi');
+    w.a();
+    if (added) { await d.tap('Quay lại tập tiếp'); await d.tap(/^Không nghỉ/); await reps(d,1); await stop(d); }
+    else { await d.tap('Xong'); await openLatest(d); await edit(d,0,13); }
+    const before = await d.sessions(); w.b();
+    const button = d.page.locator('.dlg button').last();
+    if (slow) {
+      await d.page.evaluate(() => new Promise(resolve => {
+        const db = indexedDB.open('tap',1);
+        db.onsuccess = () => {
+          const t = db.result.transaction('docs','readwrite'), store = t.objectStore('docs');
+          const loop = () => { if (!window.endHold) store.get('wait').onsuccess = loop; };
+          loop(); resolve(); t.oncomplete = () => db.result.close();
+        };
+      }));
+      try { await button.click(); await d.pass(225); await button.click(); }
+      finally { await d.page.evaluate(() => { window.endHold = true; }); }
+    } else await button.click({clickCount:2});
+    await d.has('.dlg','Buổi này vừa thay đổi.'); await d.tap('Giữ lại');
+    await d.reopen(); assert.deepEqual(await d.sessions(),before); await openLatest(d);
+    await d.has('.fin',added?'2/2':'1/2'); return d;
+  });
+  for (const action of ['Thử lại','quay lại','sau kết thúc','xung đột trước','xung đột sau']) t(`G7-4-10 chu kỳ 2 tập tiếp khi hết chỗ, ${action}`,async () => {
+    const d = await on({docs:[one('wpu',3,{kg:8})]}); await begin(d,'Buổi thử'); await log(d,7,8);
+    const before = (await d.db()).live;
+    await fill(d,true); await stop(d); await d.has('.full','Máy không còn chỗ lưu');
+    const other = async () => { const w = await two(d); await d.tap(/^Không nghỉ/); await log(d,9,8); w.a(); };
+    if (action==='xung đột trước') await other();
+    await d.tap('Quay lại tập tiếp');
+    if (action==='xung đột trước') {
+      await d.has('.dlg','Buổi tập vừa đổi ở cửa sổ khác'); await fill(d,false); await d.tap('Tải bản mới nhất');
+      assert.deepEqual((await d.db()).live.s.items[0].done.map(x=>x.r),[7,9]); return d;
+    }
+    await d.has('.prog','1/3'); await d.has('.full','Máy không còn chỗ lưu');
+    await d.tap(/^Không nghỉ/); await log(d,11,3); await d.has('.prog','2/3');
+    if (action==='sau kết thúc') await stop(d);
+    if (action==='xung đột sau') {
+      await other(); await fill(d,false); await d.tap('Thử lại'); await d.has('.dlg','Buổi tập vừa đổi ở cửa sổ khác');
+      await d.has('.dlg','11 rep'); await d.tap('Tải bản mới nhất');
+      assert.deepEqual((await d.db()).live.s.items[0].done.map(x=>x.r),[7,9]); return d;
+    }
+    await retry(d,action==='quay lại');
+    if (action!=='sau kết thúc') await stop(d);
+    await d.has('.fin','67% 2/3'); await d.reopen(); await openLatest(d);
+    const rows = await d.sessions(); assert.equal(rows.length,1); assert.equal(rows[0].id,before.id);
+    assert.deepEqual(rows[0].data.items[0].done.map(x=>[x.r,x.kg]),[[7,8],[11,3]]); return d;
+  });
 }

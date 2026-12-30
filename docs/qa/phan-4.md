@@ -1,6 +1,6 @@
 # G7-4 · Lịch sử và tiến bộ
 
-v1.3 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
+v1.4 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
 
 - YC-05, YC-19, YC-20 và phần trên máy của YC-11. S08, S09, S10, B02 và H05.
 - 19 ca gồm S03-17, S07-9, S08-2/3/4/14/15, S09-1/3/4/5/6/7 và S10-1 đến 6.
@@ -117,3 +117,14 @@ Phạm vi trước khi sửa theo G7-4-06/07/08. YC-05, YC-11, YC-19, YC-20. S03
 - G7-4-07. Hai cách Thử lại và quay về trang đều giữ 14 và 6 khi buổi đang tập tiếp, 14 và 11 khi Giữ lại tại H05. Kiểm tra sau khi đóng và mở lại. G7-4-08 đã đổi nhãn phiên bản.
 - Chạy bằng bộ lọc tạm như vòng trước, thêm 10 ca, không đổi bước thử hay hạn chờ. Ba tiến trình Chromium trên dist đạt 33/33, 33/33, 31/32. S02-5 vượt 5 giây khi chờ nút rồi đạt 1/1 khi chạy riêng. Tổng sau thử lại 98/98 ca đã chọn, trong đó nhóm G7-4 qua 31/31 ngay lần đầu.
 - `npm test` đạt 49/49 quy tắc và 30/30 ca trộn. Ca quy tắc G7-4-06 thêm sau chạy riêng qua 1/1. Kiểm tra kiểu, hai bản dựng, quy trình 8/8 và truy vết 144 ca, 17 quy tắc qua, vẫn còn danh sách ca chưa dẫn trong bảng. Chưa chạy toàn bộ WebGL, Safari, iPhone, VoiceOver hoặc hai thiết bị.
+
+## Chu kỳ 2 vòng 2 · G7-4 v1.4
+
+Phạm vi trước khi sửa G7-4-09/10. YC-05, YC-11, YC-19, YC-20. S03, S08, S10, H04, H05, QC-10. Thử lặp xác nhận khi kho chậm, tập tiếp trong bộ nhớ tạm và xung đột giữa hai cửa sổ.
+
+- Trước sửa, 0/8 ca mới qua trên dist v1.3. Hai lần xác nhận cũ có thể xóa cả hiệp mới hoặc số vừa sửa. Giữ lỗi ghi, bấm Quay lại tập tiếp không vào được S03.
+- Sau sửa, lượt đầu 38/39. Một ca mong xung đột lúc Thử lại trong khi cửa sổ kia đã ghi từ trước khi mở lại nên bị chặn đúng ngay tại S08. Tách hai thứ tự ghi để kiểm tra cả hai. Chạy lại 9/9 ca mới đạt, cộng 31/31 ca cũ là 40/40 ca lỗi G7-4.
+- G7-4-09. Bấm đúp và hai lần bấm cách nhau 225 ms trên đồng hồ mô phỏng khi giữ giao dịch, thử cả thêm và sửa hiệp. Cả bốn trường hợp hiện câu hỏi mới. Giữ lại và mở lại vẫn đủ dữ liệu. Đối chứng bấm xác nhận trên câu mới ở G7-4-03.
+- G7-4-10. Ba cách ghi lại khi hết chỗ gồm Thử lại, quay về trang và Thử lại sau khi kết thúc. Kho và S10 còn đúng một buổi 2/3, 7 rep × 8 kg và 11 rep × 3 kg. Cửa sổ khác ghi trước hoặc sau khi mở lại đều giữ bản 7 và 9 rep, báo xung đột kèm số 11 nếu đã nhập.
+- `npm test` qua 50/50 quy tắc và 30/30 ca trộn. Hai bản dựng qua. Quy trình 8/8, truy vết 144 ca và 17 quy tắc, còn danh sách ca chưa dẫn trong bảng. Chưa thử Safari, iPhone, đồng bộ thật hay toàn bộ WebGL vòng này.
+- Bộ lọc tạm bên ngoài repo chạy trên dist với cùng bước thử và hạn chờ. Hồi quy S03-33, S08, S10, G7-1-01/05/06 qua 51/51. Tổng 91/91 ca trình duyệt đã chọn sau khi tách hai thời điểm xung đột.

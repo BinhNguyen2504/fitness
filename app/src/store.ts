@@ -138,7 +138,11 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
         const a = (v as { data: Live }).data;
         if (a.s.fin) s('docs').get('session/' + a.id).onsuccess = e => {
           const current = (e.target as IDBRequest<Row | undefined>).result;
-          if (current?.deleted || (expect && !same(current?.data, expect))) stop(new Clash('buổi vừa thay đổi'));
+          // S08 có thể chỉ nằm trong hàng chờ. Khi đó chính giao dịch này
+          // ghi cả bản kết thúc và bản dở, vẫn kiểm tra live-rev ở flush.
+          const queued = now.find(([key]) => key === 'docs|session/' + a.id)?.[1].v as Row | undefined;
+          const ownEnd = queued && !queued.deleted && same(queued.data, expect);
+          if (current?.deleted || (expect && !ownEnd && !same(current?.data, expect))) stop(new Clash('buổi vừa thay đổi'));
         };
       }
       o.put(v, k);
