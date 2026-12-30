@@ -59,13 +59,18 @@ export function Sheet({ label, onClose, children, kind }: { label: string; onClo
 }
 
 /** Hộp thoại chỉ đóng bằng lựa chọn. Lựa chọn đầu là lựa chọn an toàn, Esc tương đương nó. */
-export function Dialog({ title, text, choices, singleClick }: { singleClick?: boolean; title: string; text: string; choices: [string, () => void][] }) {
+export function Dialog({ title, text, choices, confirmation }: { confirmation?: string; title: string; text: string; choices: [string, () => void][] }) {
   const box = useTrap(choices[0]![1]);
+  // Giữ nút đã mở hộp để trả tiêu điểm, nhưng thay hẳn các nút trả lời
+  // khi H05 hỏi lại. Nhả chuột hay phím cũ không được xác nhận bản mới.
+  useEffect(() => { if (confirmation) box.current?.focus({ preventScroll: true }); }, [confirmation, box]);
   return <>
     <div className="veil over" />
     <div ref={box} className="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby={text ? 'dlg-p' : undefined} tabIndex={-1}>
       <h2 className="nm" id="dlg-t">{title}</h2>{text ? <p id="dlg-p">{text}</p> : null}<Full />
-      {choices.map(([t, f], n) => <button key={t} className={`btn wide ${n ? '' : 'pri'}`} onClick={e => { if (!singleClick || e.detail < 2) f(); }}>{t}</button>)}
+      {choices.map(([t, f], n) => <button key={(confirmation ?? '') + t} className={`btn wide ${n ? '' : 'pri'}`} onKeyDown={e => {
+        if (confirmation && e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
+      }} onClick={e => { if (!confirmation || e.detail < 2) f(); }}>{t}</button>)}
     </div>
   </>;
 }

@@ -71,7 +71,7 @@ export function App() {
     {live && sheet?.k === 'swap' ? <SwapSheet a={live} open={sheet.open} /> : null}
     {live && sheet?.k === 'pick' && !('into' in sheet) ? <PickToday s={s} a={live} item={sheet.item} /> : null}
     {pick ? <PickSheet s={s} title="Thêm bài" has={new Set(pick.p.items.map((i) => i.ex))} pick={P.addTo} close={A.closeSheet} /> : null}
-    {dlg ? <Dialog key={dlg.title} singleClick={s.dlg?.k === 'deleteSession'} {...dlg} /> : null}
+    {dlg ? <Dialog key={dlg.title} confirmation={s.dlg?.k === 'deleteSession' ? s.dlg.instance : undefined} {...dlg} /> : null}
     {live && ask ? (() => {
       const id = live.id, n = live.s.name, some = doneSets(live.s) > 0, text = `${doneSets(live.s)}/${allSets(live.s)} hiệp.`;
       if (ask.k === 'old') return <Dialog key={`old ${id}`} title="Buổi này bắt đầu đã lâu" text={`${n} đã xong ${text}`} choices={[['Tập tiếp', () => A.calmOld(id)], [some ? `Kết thúc, lưu ở ${percent(live.s)}%` : 'Bỏ buổi', () => A.finishOld(id)]]} />;

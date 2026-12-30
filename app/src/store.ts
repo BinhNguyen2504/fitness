@@ -1,14 +1,14 @@
 // Kho trên máy (D06A mục 3.3). Cấu trúc giữ đúng bản thử đồng bộ đã duyệt ở G6, để phần 5 thêm gửi và kéo mà không phải chuyển đổi.
 import { same, settle } from './data/merge.js';
 import { fits } from './data/check.js';
-import { doneSets } from './rules.ts';
+import { canUndo, doneSets } from './rules.ts';
 import type { Live, Photo, Session } from './types.ts';
 
 export type Write =
   | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean }
   | { store: 'local' | 'meta' | 'img'; k: string; v: unknown; expect?: Session }; // v là undefined thì xóa
 // Kết quả của giao dịch, không ghi cờ hỏi lại vào tài liệu.
-export type Resolution = Extract<Write, { store: 'docs' }> & { blocked?: 'active' | 'changed' | 'last' };
+export type Resolution = Extract<Write, { store: 'docs' }> & { live?: Live; blocked?: 'active' | 'changed' | 'last' };
 interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown }
 
 const STORES = ['docs', 'meta', 'local', 'img'];
@@ -74,10 +74,21 @@ async function flush() {
   }
   return changes;
 }
+function alignLive(a: Live, saved: Session): Live {
+  const merged: Session = settle('session', { data: a.s }, { data: saved }).data;
+  const sets = new Map(merged.items.flatMap(i => i.done.map(x => [x.id,x] as const)));
+  const items = a.s.items.map(i => ({ ...i, done: i.done.map(x => sets.get(x.id) ?? x) }));
+  const live = { ...a, s: { ...a.s, items } };
+  if (live.last && !canUndo(live)) return { ...live, last: null, phase: 'work', adv: false };
+  return live;
+}
 function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged: Map<string, Resolution>, stop: (e: unknown) => void) {
   // Đặt lệnh đọc trước các lệnh ghi, để thấy buổi đang tập ngay trước giao dịch.
   const live = now.some(([n]) => n.startsWith('docs|session/')) ? s('local').get('live') : null;
-  for (const [, { store, k, v, expect }] of now) {
+  // Xử lý tài liệu trước để local/live cũng nhận kết quả trộn nếu mở lại
+  // trong lúc cả lần kết thúc lẫn lần mở đang chờ ghi.
+  const ordered = now.slice().sort(([a],[b]) => Number(a === LIVE) - Number(b === LIVE));
+  for (const [, { store, k, v, expect }] of ordered) {
     const o = s(store);
     if (store === 'docs') o.get(k).onsuccess = (e) => {
       try {
@@ -136,14 +147,30 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
       if (store === 'local' && k === 'live') {
         // H05 có thể vừa ghi giữa lúc S08 đọc lại và lúc S03 mở lại.
         const a = (v as { data: Live }).data;
-        if (a.s.fin) s('docs').get('session/' + a.id).onsuccess = e => {
-          const current = (e.target as IDBRequest<Row | undefined>).result;
-          // S08 có thể chỉ nằm trong hàng chờ. Khi đó chính giao dịch này
-          // ghi cả bản kết thúc và bản dở, vẫn kiểm tra live-rev ở flush.
-          const queued = now.find(([key]) => key === 'docs|session/' + a.id)?.[1].v as Row | undefined;
-          const ownEnd = queued && !queued.deleted && same(queued.data, expect);
-          if (current?.deleted || (expect && !ownEnd && !same(current?.data, expect))) stop(new Clash('buổi vừa thay đổi'));
-        };
+        if (a.s.fin) {
+          const key = 'session/' + a.id;
+          const queued = now.find(([n]) => n === 'docs|' + key)?.[1].v as Row | undefined;
+          s('docs').get(key).onsuccess = e => {
+            try {
+              const current = (e.target as IDBRequest<Row | undefined>).result;
+              const ownEnd = queued && !queued.deleted && same(queued.data, expect);
+              if (current?.deleted || (expect && !ownEnd && !same(current?.data, expect)))
+                return stop(new Clash('buổi vừa thay đổi'));
+              const joint = merged.get(key);
+              if (!ownEnd || !joint || same(joint.data, expect)) {
+                o.put(v,k);
+                return;
+              }
+              if (joint.deleted || joint.blocked) return stop(new Clash('buổi vừa thay đổi'));
+              // Giữ khung và thao tác mới của S03. Chỉ cập nhật số và dấu xóa
+              // theo mã hiệp. Không đưa mục cũ của lịch sử vào danh sách tập.
+              const aligned = alignLive(a, joint.data as Session);
+              joint.live = aligned;
+              o.put({ id: 'live', data: aligned },k);
+            } catch (error) { stop(error); }
+          };
+          continue;
+        }
       }
       o.put(v, k);
     }

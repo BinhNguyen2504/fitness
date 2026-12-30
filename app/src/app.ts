@@ -32,7 +32,7 @@ export interface Edit { key: string; id: string; base: Plan | null; p: Plan; ope
 export interface Form { ex: string | null; own: boolean; was: FormData; d: FormData; err: { name?: string; pics?: string } }
 export interface FormData { name: string; by: 'rep' | 'giây'; side: boolean; load: Load; group: string; words: Record<Word, string>; pics: string[] }
 /** Hộp thoại về plan và bài tập. h01 lấy hai bản từ bản nháp hoặc câu hỏi có khóa key. */
-export type Dlg = { k: 'deleteSession'; id: string; seen: Session; changed?: boolean } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; id: string } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
+export type Dlg = { k: 'deleteSession'; instance: string; id: string; seen: Session; changed?: boolean } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; id: string } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
 /** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
 export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
 export interface State {
@@ -109,6 +109,9 @@ function settled(ended: State['ended'], merged: store.Resolution[]) {
   const row = merged.find(x => x.id === ended.a.id);
   return row && !row.deleted ? { ...ended, s: row.data as Session } : ended;
 }
+function settledLive(live: State['live'], merged: store.Resolution[]) {
+  return merged.find(x => x.id === live?.id)?.live ?? live;
+}
 function handleDeletes(merged: store.Resolution[]) {
   for (const row of merged) {
     if (row.deleted) set({ locals: applyLocals(S.locals, [store.localRow('ask:' + row.id)]) });
@@ -120,7 +123,7 @@ function handleDeletes(merged: store.Resolution[]) {
       toast('Buổi này đang được tập tiếp ở cửa sổ khác. Chưa xóa.');
       void later(reread);
     } else {
-      set({ sheet: null, dlg: { k: 'deleteSession', id: row.id, seen: row.data as Session, changed: row.blocked === 'changed' } });
+      set({ sheet: null, dlg: { k: 'deleteSession', instance: crypto.randomUUID(), id: row.id, seen: row.data as Session, changed: row.blocked === 'changed' } });
     }
   }
 }
@@ -129,6 +132,7 @@ async function commit(w: Write[], next: Partial<State> = {}) {
   if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null, dlg: null }); throw new Clash(); }
   const docs = apply(apply(S.docs, w), merged);
   set({ docs, locals: applyLocals(S.locals, w), unsaved: store.pending() > 0, ...next,
+    live: settledLive(next.live === undefined ? S.live : next.live, merged),
     ended: settled(next.ended === undefined ? S.ended : next.ended, merged) });
   handleDeletes(merged);
   if (r === 'ok') mark();
@@ -152,7 +156,7 @@ function unkept() {
 const keep = (live: Live, next: Partial<State> = {}) => commit([store.liveRow(live)], { live, ...next });
 store.onSettle(merged => {
   if (!S.unsaved) return;
-  set({ docs: apply(S.docs, merged), unsaved: store.pending() > 0, ended: settled(S.ended, merged) });
+  set({ docs: apply(S.docs, merged), live: settledLive(S.live, merged), unsaved: store.pending() > 0, ended: settled(S.ended, merged) });
   handleDeletes(merged);
   if (!S.unsaved) mark();
   if (S.route.s === 'record') leaveStale();

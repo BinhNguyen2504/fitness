@@ -9,7 +9,7 @@ const close = () => { K.set({ sheet: null, dlg: null }); K.lock(); };
 const gone = () => { close(); back(); K.toast('Buổi này đã được xóa trên thiết bị khác.'); };
 export const askDelete = (id: string) => {
   const seen = find(id);
-  if (seen) K.set({ sheet: null, dlg: { k: 'deleteSession', id, seen } });
+  if (seen) K.set({ sheet: null, dlg: { k: 'deleteSession', instance: crypto.randomUUID(), id, seen } });
 };
 // Mỗi lần hiện H05 có một đối tượng riêng. Lệnh chờ từ lần trước không thể xác nhận hộp mới.
 export const deleteSession = K.queued(async (prompt: Extract<Dlg, { k: 'deleteSession' }>) => {

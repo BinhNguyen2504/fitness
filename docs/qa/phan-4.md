@@ -1,6 +1,6 @@
 # G7-4 · Lịch sử và tiến bộ
 
-v1.4 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
+v1.5 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
 
 - YC-05, YC-19, YC-20 và phần trên máy của YC-11. S08, S09, S10, B02 và H05.
 - 19 ca gồm S03-17, S07-9, S08-2/3/4/14/15, S09-1/3/4/5/6/7 và S10-1 đến 6.
@@ -128,3 +128,12 @@ Phạm vi trước khi sửa G7-4-09/10. YC-05, YC-11, YC-19, YC-20. S03, S08, S
 - G7-4-10. Ba cách ghi lại khi hết chỗ gồm Thử lại, quay về trang và Thử lại sau khi kết thúc. Kho và S10 còn đúng một buổi 2/3, 7 rep × 8 kg và 11 rep × 3 kg. Cửa sổ khác ghi trước hoặc sau khi mở lại đều giữ bản 7 và 9 rep, báo xung đột kèm số 11 nếu đã nhập.
 - `npm test` qua 50/50 quy tắc và 30/30 ca trộn. Hai bản dựng qua. Quy trình 8/8, truy vết 144 ca và 17 quy tắc, còn danh sách ca chưa dẫn trong bảng. Chưa thử Safari, iPhone, đồng bộ thật hay toàn bộ WebGL vòng này.
 - Bộ lọc tạm bên ngoài repo chạy trên dist với cùng bước thử và hạn chờ. Hồi quy S03-33, S08, S10, G7-1-01/05/06 qua 51/51. Tổng 91/91 ca trình duyệt đã chọn sau khi tách hai thời điểm xung đột.
+
+## Chu kỳ 2 vòng 3 · G7-4 v1.5
+
+Trước sửa G7-4-11/12. YC-05, YC-11, YC-19, YC-20. S03, S08, S10, H05, QC-10/11/12, CR-01. Thử Enter tự lặp và giữ chuột giữa hai câu hỏi. Dùng hai cửa sổ sửa hoặc xóa trong khi mở lại, kết thúc và mở tiếp khi đang hết chỗ.
+
+- Cả 8 ca mới đều thất bại trên v1.4. Cả 8 đạt trên v1.5. Chạy bằng Chromium với hai trang cùng hồ sơ, đồng hồ mô phỏng và hai tiến trình. Bộ lọc tạm bên ngoài repo, giữ bước thử của bộ gốc và hạn chờ.
+- G7-4-11. Thử Enter tự lặp và hai lần nhấn xuống ở câu cũ, lần nhả chuột cuối ở câu mới. Mỗi ca đều thay đổi buổi hai lần, thêm rồi sửa hiệp. Kiểm tra tiêu điểm không còn trên Xóa buổi, chọn Esc hoặc Giữ lại và mở lại, đủ 7, 16, 8 rep.
+- G7-4-12. Mở lại rồi kết thúc khi đang lỗi ghi. Thử cả lần mở tiếp có chỗ và lần mở tiếp vẫn đầy rồi Thử lại. Cửa sổ khác xóa hiệp đầu, xóa hiệp cuối hoặc sửa 7 thành 16. Hiệp trong local/live và docs/session trùng nhau cả trước và sau khi tải lại. Hoàn tác hiệp duy nhất còn lại rồi kết thúc không giữ buổi rỗng. Không có Hoàn tác khi hiệp cuối đã bị xóa.
+- 53/53 ca trình duyệt đạt trên v1.5, gồm 48 ca G7-4 và S08-8/10, S10-2/4/6. Quy tắc 50/50, trộn 30/30, quy trình 8/8. Kiểm tra kiểu, dựng Vite ra thư mục tạm và build:thu qua. Truy vết 144 ca và 17 quy tắc, còn danh sách ca chưa dẫn. Chưa thử Safari, iPhone, hai thiết bị hay toàn bộ WebGL.
