@@ -1,8 +1,8 @@
 {
   "gate": "G7-4",
-  "version": "v1.4",
-  "round": 2,
-  "status": "CHANGES_REQUESTED",
-  "target_commit": "2d1aee1b0cc6b56a8de009b636a62cfd203e5926",
-  "report": "docs/reviews/G7-4-v1.4-r2-2d1aee1b0cc6.md"
+  "version": "v1.5",
+  "round": 3,
+  "status": "READY_FOR_REVIEW",
+  "target_commit": "b624e4a49a3d9639b2ce8dd6419195aa4424a423",
+  "report": null
 }

@@ -2,6 +2,15 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.5 · Bàn giao vòng 3 chu kỳ 2
+
+Commit nội dung `b624e4a49a3d9639b2ce8dd6419195aa4424a423`. [QA](qa/phan-4.md#chu-kỳ-2-vòng-3--g7-4-v15), [review trước](reviews/G7-4-v1.4-r2-2d1aee1b0cc6.md).
+
+- G7-4-11. H05 tạo mới các nút và đặt lại tiêu điểm mỗi lần hỏi. Chặn tự lặp Enter và Space. Thử cả giữ chuột qua hai lần thay đổi.
+- G7-4-12. Cập nhật các hiệp của buổi dở theo kết quả trộn khi ghi lại cùng bản kết thúc trong hàng chờ. Giữ thao tác mới tại S03. Kiểm tra trực tiếp hai kho và sau mở lại.
+- Tám ca mới từ 0/8 lên 8/8. Chưa thử Safari, iPhone, đồng bộ hai máy và toàn bộ WebGL. Các quyết định ở đầu chu kỳ còn hiệu lực.
+- 53/53 ca trình duyệt đã chọn, 50/50 quy tắc, 30/30 trộn, 8/8 quy trình. Truy vết, kiểm tra kiểu và hai bản dựng qua.
+
 ## G7-4 v1.4 · Agent review yêu cầu sửa vòng 2 chu kỳ 2
 
 [Báo cáo và cách tái hiện](reviews/G7-4-v1.4-r2-2d1aee1b0cc6.md) cho commit `2d1aee1b0cc6b56a8de009b636a62cfd203e5926`. Chưa chuyển G7-5.
