@@ -2,6 +2,19 @@
 
 Cập nhật: 2026-12-30
 
+## G7-4 v1.3 · Bàn giao vòng 1 chu kỳ 2
+
+Commit nội dung `8f0ef6f2e3582aeaf29599a558804f4d59130acb`. [QA](qa/phan-4.md#chu-kỳ-2-vòng-1--g7-4-v13), [báo cáo trước](reviews/G7-4-v1.2-r3-bc2083258030.md).
+
+- G7-4-06. So lại buổi ngay trong giao dịch mở lại, hủy trọn khi khác bản S08, kể cả H04. Không Hoàn tác một hiệp đã bị xóa.
+- G7-4-07. Khi từ chối lệnh xóa, trộn các sửa đổi độc lập và giữ cảnh báo nếu chưa ghi được. H05 không thay thế bản đang chờ lưu. G7-4-08. Sửa phiên bản QA.
+- Kiểm tra trên Chromium và IndexedDB cùng máy, 31/31 ca G7-4 và 67/67 hồi quy sau khi thử lại S02-5. Quy tắc 49 + 1, trộn 30/30. Hai bản dựng, quy trình 8/8 và truy vết 144 ca, 17 quy tắc đạt. Chưa thử máy thật, đồng bộ hai máy và toàn bộ WebGL trong vòng này.
+- Chờ agent độc lập review riêng G7-4. Quyết định về review gộp ở mục kế tiếp còn hiệu lực.
+
+### Cập nhật các việc chờ chủ dự án ngày 30/12/2026
+
+Chủ dự án xác nhận đã tắt đăng ký mới và tạo tài khoản trên Supabase. O-02 đã chốt xoay vai khuỷu sát thân, đẩy vai ngồi, Skin The Cat có cả biến thể vòng và xà. Cho phép chuyển Vercel sang bản thật khi đã kiểm thử và đủ điều kiện an toàn. Cần xác minh kết nối và điều kiện thực tế. Chưa có kết quả R4, R5, NT-23 hay thẩm định O-03. Các thông tin mới này thay các dòng tương ứng trong bảng cũ.
+
 ## Quyết định của chủ dự án ngày 30/12/2026 · Chỉ áp dụng đợt G7 này
 
 Chủ dự án đồng ý phương án đã trao đổi, yêu cầu tiếp tục tới hết G7 trong phiên thủ công. Mở lại G7-4 để sửa theo [báo cáo vòng 3](reviews/G7-4-v1.2-r3-bc2083258030.md), đặt lại số vòng về 0 để lần bàn giao tiếp là vòng 1 chu kỳ mới, tối đa 3 vòng. G7-4 vẫn review riêng.
