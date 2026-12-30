@@ -2,6 +2,12 @@
 
 Cập nhật: 2026-12-30
 
+## Quyết định của chủ dự án ngày 30/12/2026 · Chỉ áp dụng đợt G7 này
+
+Chủ dự án đồng ý phương án đã trao đổi, yêu cầu tiếp tục tới hết G7 trong phiên thủ công. Mở lại G7-4 để sửa theo [báo cáo vòng 3](reviews/G7-4-v1.2-r3-bc2083258030.md), đặt lại số vòng về 0 để lần bàn giao tiếp là vòng 1 chu kỳ mới, tối đa 3 vòng. G7-4 vẫn review riêng.
+
+Sau khi G7-4 được duyệt, làm G7-5, G7-6 và G7-7 theo thứ tự, kiểm thử, ghi QA và push từng phần. Chỉ đợt này gộp ba phần vào một lượt bàn giao và một chu kỳ review độc lập chung, tối đa 3 vòng, mỗi vòng một agent mới. Gồm cả schema.sql. Giữ các điều kiện về dữ liệu, thiết bị, O-02 và quyền phát hành. Dừng ở hết G7. G8 riêng, các đợt khác giữ nguyên quy trình.
+
 ## G7-4 v1.2 · Vòng 3 chờ quyết định của chủ dự án
 
 [NEED_OWNER · Báo cáo và cách tái hiện](reviews/G7-4-v1.2-r3-bc2083258030.md) cho `bc20832580302ad4499e28525ba058f24d5fa6da`. Đã hết ba vòng, còn hai lỗi chặn. Chưa chuyển G7-5.
