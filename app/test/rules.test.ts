@@ -440,6 +440,39 @@ test('G7-4-06: con trỏ hiệp cuối cũ không được khôi phục hiệp �
   assert.equal(R.doneSets(stale.s), 1);
 });
 
+test('F-007: a retained empty item from an older finish is not a concurrent edit', () => {
+  const end = R.finish(live(1), T0);
+  const extra = { ...end.items[0]!, id: 'old', fin: end.fin - 1, done: [] };
+  const saved = { ...end, items: [extra, ...end.items] };
+  assert.ok(R.matchesFinish(end, saved));
+  assert.ok(!R.matchesFinish(end, { ...saved, end: T0 + 1 }));
+  assert.ok(!R.matchesFinish(end, { ...saved, items: [{ ...extra, fin: end.fin }, ...end.items] }));
+  for (const x of [0,1,2]) {
+    const item = { ...extra, done: [set(0, 9, { x })] };
+    assert.ok(!R.matchesFinish(end, { ...saved, items: [item, ...end.items] }));
+  }
+});
+test('F-007: merging a hidden item can retain its old frame, but not change any tombstone', () => {
+  const a = live(1), end = R.finish(a,T0);
+  const swapped = T.swapItem(R.undo(R.reopen(a,end), []), 'b', DIP, GOAL, []);
+  const next = R.finish(swapped,T0+1);
+  const merged = settle('session', { data: next }, { data: end }).data as Session;
+  assert.notDeepEqual(next, merged);
+  assert.ok(R.matchesFinish(next,merged));
+  const hidden = merged.items.find(i => i.id === 'b')!;
+  hidden.done[0]!.x += 2;
+  assert.ok(!R.matchesFinish(next,merged));
+});
+test('F-007: same finish count still requires checking the saved frame on restore', () => {
+  const a = T.swapItem(live(1), 'b', DIP, GOAL, []), end = R.finish(a, T0);
+  const saved = R.finish(R.undo(R.reopen(a,end), []), T0+1);
+  const restore = structuredClone(saved);
+  restore.items.find(i => i.ex === 'lsit')!.done[0]!.x++;
+  const joint = settle('session', { data: restore }, { data: saved }).data;
+  assert.equal(R.holds(saved, joint), false);
+  assert.equal(R.holds(restore, joint), true);
+});
+
 /** Đếm tay, không dùng hàm của sản phẩm: [đã ghi, tổng] của buổi đã kết thúc, như S10 hiện. */
 const tally = (s: Session) => s.items.reduce(([d, t], i) => { const n = i.done.filter((x) => x.x % 2 === 0).length, on = i.fin === s.fin; return on || n ? [d! + n, t! + (i.closed && !on ? n : i.sets)] : [d!, t!]; }, [0, 0]);
 test('G7-4-13: hiệp của mục đã đóng hoặc đã ẩn đổi ở nơi khác thì không trộn, mục đang mở thì trộn', () => {

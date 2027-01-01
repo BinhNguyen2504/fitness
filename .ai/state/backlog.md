@@ -8,7 +8,7 @@ Milestone: the number, `v1` for the owner's remarks in phase 7, or the change re
 | F-001 | 4 | Finish G7-4: fix G7-4-13 and G7-4-14, new review cycle | YC-05, YC-19, YC-20 | M | - | done |
 | F-002 | 4 | Replace two fixed sleeps in app/test/phan-4.mjs; then decide whether e2e_paths can hold app/test | - | S | F-001 | done |
 | F-003 | 4 | Add Playwright to app/package.json with a fixed version; try E2E once by hand on GitHub | - | S | F-001 | done |
-| F-007 | 5 | Fix G7-4-16 (late restore in S10 skips `holds` in `put`, `app/src/store.ts`) and G7-4-17 (false conflict when storage hangs twice), with browser cases from `docs/reviews/G7-4-v1.7-r2-c5f1083f2560.md`. Before any sync code | YC-05, YC-11 | M | F-001 | todo |
+| F-007 | 5 | Fix G7-4-16 (late restore in S10 skips `holds` in `put`, `app/src/store.ts`) and G7-4-17 (false conflict when storage hangs twice), with browser cases from `docs/reviews/G7-4-v1.7-r2-c5f1083f2560.md`. Before any sync code | YC-05, YC-11 | M | F-001 | done |
 | F-008 | 5 | B02 opened from S10: space between "Xóa hiệp này" and "Xong" (now 0 px) | YC-11 | S | F-001 | todo |
 | F-004 | 5 | G7-5a sign in, sign in again, sign out: S11-1 to S11-9. Local Postgres or fakes first, the real project last | YC-31, YC-34 | M | F-007 | todo |
 | F-009 | 5 | G7-5b send, pull, retry and epochs as in D06A 4 to 4.3, with two browser profiles against local Postgres. Review `app/supabase/schema.sql` | YC-25, YC-31 | L | F-004 | todo |

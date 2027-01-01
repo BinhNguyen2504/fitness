@@ -290,14 +290,14 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     assert.deepEqual((await d.sessions())[0].data.items[0].done.map(x=>x.r),[14,11]); await d.has('.cells','14'); return d;
   });
 
-  const holdDB = d => d.page.evaluate(() => new Promise(resolve => {
-        window.endHold = false; const db = indexedDB.open('tap',1);
+  const holdDB = (d, flag = 'endHold') => d.page.evaluate(flag => new Promise(resolve => {
+        window[flag] = false; const db = indexedDB.open('tap',1);
         db.onsuccess = () => {
           const t = db.result.transaction('docs','readwrite'), store = t.objectStore('docs');
-          const loop = () => { if (!window.endHold) store.get('wait').onsuccess = loop; };
+          const loop = () => { if (!window[flag]) store.get('wait').onsuccess = loop; };
           loop(); resolve(); t.oncomplete = () => db.result.close();
         };
-      }));
+      }), flag);
   for (const slow of [false,true]) for (const added of [false,true]) t(`G7-4-09 chu kỳ 2 bấm đúp H05 ${slow?'kho chậm':'bình thường'}, ${added?'thêm':'sửa'} hiệp`,async () => {
     const d = await on({docs:[one('wpu',2,{kg:8})]}); await begin(d,'Buổi thử'); await reps(d,1); await stop(d);
     const w = await two(d); await openLatest(d); await d.tap('Xóa buổi');
@@ -456,9 +456,9 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
 
   const PAIR = plan('p','Buổi thử',[{ex:'pike',sets:3,lo:9,hi:12},{ex:'lsit',sets:3,lo:6,hi:8}]);
   /** Pike 1 hiệp, L-Sit Dips 1 hiệp rồi thay bằng Ring Dips chưa ghi, kết thúc 2/6. B đứng ở S10. */
-  const hidden = async (solo) => {
+  const hidden = async (solo, replace = true) => {
     const d = await on({docs:[PAIR]}); await begin(d,'Buổi thử'); await reps(d,1);
-    await d.tap('Danh sách'); await d.tap(/^L-Sit Dips/); await reps(d,1); await swapTo(d,'Ring Dips'); await stop(d); await d.has('.fin','33% 2/6');
+    await d.tap('Danh sách'); await d.tap(/^L-Sit Dips/); await reps(d,1); if (replace) await swapTo(d,'Ring Dips'); await stop(d); await d.has('.fin','33% 2/6');
     if (solo) return { d }; const w = await two(d); await openLatest(d); return { d, w };
   };
   const undone = async d => { await again(d); await d.tap('Hoàn tác'); await d.has(prog,'1/6'); };
@@ -481,6 +481,35 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     assert.ok(!(await d.text('.record')).includes('L-Sit Dips')); return d;
   };
   const ring = async (d, r) => { await d.tap('Danh sách'); await d.tap(/^Ring Dips/); await log(d,r); };
+  t('F-007 G7-4-16 late S10 restore after another finish cannot inflate the session', async () => {
+    const { d, w } = await hidden();
+    w.a(); await fill(d,true); await undone(d); await fill(d,false);
+    w.b(); await cell(d,1); await d.tap('Xóa hiệp này'); await d.has('.fin','17% 1/6');
+    w.a(); await stop(d); await d.has('.fin','17% 1/6');
+    const before = await d.sessions();
+    w.b(); await d.tap('Hoàn tác'); await d.see('Chưa khôi phục.');
+    assert.deepEqual(await d.sessions(),before);
+    return clean(d,'17% 1/6',[['pike',[9]]]);
+  });
+  for (const replace of [false, true]) t(`F-007 G7-4-17 finish and reopen time out in turn, previous swap: ${replace}`, async () => {
+    const { d } = await hidden(true,replace);
+    await undone(d); await swapTo(d,'Weighted Dips');
+    await d.tap('Danh sách'); await holdDB(d);
+    try {
+      await d.tap('Kết thúc buổi'); await d.sleep(4100); await d.has('.fin','17% 1/6');
+      await holdDB(d,'endSecond');
+      await d.tap('Quay lại tập tiếp');
+      await d.page.evaluate(() => { window.endHold = true; });
+      await d.sleep(4100); await d.has(prog,'1/6');
+      await d.tap('Danh sách'); await d.tap(/^Weighted Dips/);
+      await d.sleep(4100);
+      await d.tap(/^Xong hiệp/);
+    } finally { await d.page.evaluate(() => { window.endHold = window.endSecond = true; }); }
+    await d.has(prog,'2/6');
+    await d.page.waitForSelector('.full',{state:'detached'});
+    await d.reopen(); await d.has(prog,'2/6'); await stop(d);
+    return clean(d,'33% 2/6',[['pike',[9]],['w-dips',[6]]]);
+  });
   for (const at of Object.keys(resolve)) for (const [ends, more] of [[2,true],[2,false],[3,true]]) t(`G7-4-15 một cửa sổ, kết thúc ${ends} lần khi hết chỗ, ${more?'có':'không có'} hiệp mới, ${at}`,async () => {
     const { d } = await hidden(true); await fill(d,true); await undone(d);
     for (let n=0;n<ends;n++) { if (n) await again(d); if (more) await ring(d,5+n); await stop(d); await d.has('.fin',`${more?n+2:1}/6`); }

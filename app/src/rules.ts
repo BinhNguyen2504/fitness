@@ -1,5 +1,5 @@
 // Quy tắc của buổi tập. Hàm thuần: không đọc giờ, kho hay màn hình, nên chạy được trong Node.
-import { alive, settle, shown, stamp } from './data/merge.js';
+import { alive, same, settle, shown, stamp } from './data/merge.js';
 import { DATA_V } from './types.ts';
 import type { Calc, Draft, Exercise, Item, Live, Past, Plan, Rest, Session, SetLog } from './types.ts';
 
@@ -185,6 +185,20 @@ export function adopt(a: Live, saved: Session): Live | null {
   const live: Live = { ...a, s: { ...a.s, items: a.s.items.map((i) => ({ ...i, done: i.done.map((x) => sets.get(x.id)!) })) } };
   if (!holds(a.s, live.s)) return null;
   return live.last && !canUndo(live) ? { ...live, last: null, phase: 'work', adv: false } : live;
+}
+/** Replaying a timed-out finish can retain older, hidden frame metadata.
+ * Compare the entire visible frame and every tombstone. An invisible item
+ * with no sets contributes neither. Never change the persisted session. */
+export function matchesFinish(expected: Session, saved: Session): boolean {
+  if (same(expected, saved)) return true;
+  const snapshot = (s: Session) => {
+    const items = shown(s), visible = new Set(items);
+    const hidden = s.items.filter(i => !visible.has(i) && i.done.length)
+      .map(({ id, ex, calc, done }) => ({ id, ex, calc, done }))
+      .sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    return { ...s, items, hidden };
+  };
+  return same(snapshot(expected), snapshot(saved));
 }
 export function canUndo(a: Live) {
   const last = a.last;

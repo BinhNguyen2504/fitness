@@ -1,7 +1,7 @@
 // Kho trên máy (D06A mục 3.3). Cấu trúc giữ đúng bản thử đồng bộ đã duyệt ở G6, để phần 5 thêm gửi và kéo mà không phải chuyển đổi.
 import { same, settle } from './data/merge.js';
 import { fits } from './data/check.js';
-import { adopt, doneSets, holds } from './rules.ts';
+import { adopt, doneSets, holds, matchesFinish } from './rules.ts';
 import type { Live, Photo, Session } from './types.ts';
 
 export type Write =
@@ -97,12 +97,14 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
           const refuse = (blocked: NonNullable<Resolution['blocked']>) => {
             const undone = new Set<'xóa' | 'khôi phục'>();
             const saved = c.data as Session;
-            const prev = new Map(saved.items.flatMap(i => i.done.map(x => [x.id,x.x] as const)));
+            const prev = new Map(saved.items.flatMap(i => i.done.map(x => [x.id,x] as const)));
             const edits: Session = { ...data, items: data.items.map(i => ({ ...i, done: i.done.map(x => {
               const old = prev.get(x.id);
-              if (old === undefined || x.x <= old || !(x.x % 2 || blocked === 'active' || blocked === 'frame')) return x;
-              if (x.x % 2 !== old % 2) undone.add(x.x % 2 ? 'xóa' : 'khôi phục');
-              return { ...x, x: old };
+              if (!old || x.x <= old.x || !(x.x % 2 || blocked === 'active' || blocked === 'frame')) return x;
+              if (x.x % 2 !== old.x % 2) undone.add(x.x % 2 ? 'xóa' : 'khôi phục');
+              // A rejected restore must not advance the stored edit timestamp.
+              if (!(x.x % 2) && old.x % 2) return old;
+              return { ...x, x: old.x };
             }) })) };
             const kept = settle('session', { data: edits }, c).data;
             if (!same(kept, saved)) {
@@ -126,8 +128,10 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
           let joint: ReturnType<typeof settle>;
           try { joint = settle('session', row, c); } catch (error) { if (ending) return stop(new Clash('không trộn được')); throw error; }
           // G7-4-13. Khung lấy từ lần kết thúc sau cùng. Hiệp nhận thêm làm khung đó sai tổng thì không ghi gì.
-          const saved = c.data as Session, frame = data.fin > saved.fin ? data : saved.fin > data.fin ? saved : null;
-          if (!joint.deleted && frame && !holds(frame, joint.data)) {
+          // S10 may have just read the latest finish. In a tie the stored
+          // frame, not the proposed edit, defines each item's contribution.
+          const saved = c.data as Session, frame = data.fin > saved.fin ? data : saved;
+          if (!joint.deleted && !holds(frame, joint.data)) {
             if (ending) return stop(new Clash('hiệp đã đổi làm sai tổng'));
             return refuse(active ? 'active' : 'frame');
           }
@@ -157,7 +161,7 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
             try {
               const current = (e.target as IDBRequest<Row | undefined>).result;
               const ownEnd = queued && !queued.deleted && same(queued.data, expect);
-              if (current?.deleted || (expect && !ownEnd && !same(current?.data, expect)))
+              if (current?.deleted || (expect && !ownEnd && (!current || !matchesFinish(expect, current.data as Session))))
                 return stop(new Clash('buổi vừa thay đổi'));
               const joint = merged.get(key);
               if (!ownEnd || !joint || same(joint.data, expect)) {
