@@ -20,7 +20,7 @@ Báo cáo QA theo phần:
 - [Phần 4, G7-4 v1.7](qa/phan-4.md), [đã duyệt thay vòng 2 chu kỳ 3](reviews/G7-4-v1.7-r2-c5f1083f2560.md), [yêu cầu sửa vòng 1 chu kỳ 3](reviews/G7-4-v1.6-r1-c908fa6259ad.md), [chờ chủ dự án sau vòng 3 chu kỳ 2](reviews/G7-4-v1.5-r3-b624e4a49a3d.md), [yêu cầu sửa vòng 2 chu kỳ 2](reviews/G7-4-v1.4-r2-2d1aee1b0cc6.md), [yêu cầu sửa vòng 1 chu kỳ 2](reviews/G7-4-v1.3-r1-8f0ef6f2e358.md), [vòng 3 chu kỳ 1](reviews/G7-4-v1.2-r3-bc2083258030.md), [yêu cầu sửa vòng 2](reviews/G7-4-v1.1-r2-447bbee0043b.md), [vòng 1](reviews/G7-4-v1.0-r1-f72850bec07e.md)
 - [Phần 5, G7-5](qa/phan-5.md) và [phần 6, G7-6](qa/phan-6.md), chưa bàn giao. G7-5, G7-6 và G7-7 được review cùng một lượt.
 
-Đóng milestone: [milestone 4](05-release/milestone-4.md), [milestone 5](05-release/milestone-5.md), có ảnh màn hình thật.
+Đóng milestone: [milestone 4](05-release/milestone-4.md), [milestone 5](05-release/milestone-5.md), [milestone 6](05-release/milestone-6.md), có ảnh màn hình thật.
 
 Tệp điều phối:
 

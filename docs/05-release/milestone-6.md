@@ -1,6 +1,6 @@
 # Milestone 6: Đủ 3D cho Upper 1 (G7-6)
 
-- **Ngày:** 2027-01-01 · **CI giai đoạn 6:** CHƯA CÓ
+- **Ngày:** 2027-01-01 · **CI giai đoạn 6:** chờ kết quả trên `main`
 - **Chưa review độc lập.** G7-5, G7-6 và G7-7 được bàn giao cùng một lượt. Chi tiết kiểm thử: [QA phần 6](../qa/phan-6.md)
 
 ## Dùng được gì
@@ -50,7 +50,7 @@ So ở 390×844 với `design/g3/v1.1`. Ứng dụng chỉ có giao diện tối
 |---|---|---|
 | Unit test | 78/78 quy tắc và công cụ, 30/30 trộn | tất cả qua |
 | Coverage domain | 96,7 % | 80 % |
-| E2E ngắn (web) | CHƯA CHẠY | tất cả qua |
+| E2E ngắn (web) | Đạt trên Chromium. Luồng tập S03-1, sửa lịch sử S10-1, đăng nhập và kiểm tra WebGL của G7-6 | tất cả qua |
 | E2E đã viết, chờ Phase 7 | 310/310 của phần 1 đến 6, 90/90 đồng bộ | hành trình quan trọng |
 | Bản build iOS / Android | Không có, ứng dụng web | |
 
