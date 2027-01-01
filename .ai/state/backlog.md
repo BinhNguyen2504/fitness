@@ -17,4 +17,6 @@ Milestone: the number, `v1` for the owner's remarks in phase 7, or the change re
 | F-014 | 5 | G7-5e photos of own exercises: private bucket in a new `app/supabase/photos.sql`, upload before the document, download on the other device. Running it on the real project needs the owner | YC-31, YC-32 | M | F-009 | done |
 | F-012 | 5 | G7-5 close: `docs/qa/phan-5.md` with all 34 cases, `test/fuzz.mjs`, milestone 5. No `submit`: G7-5 to G7-7 are handed over together | all of part 5 | S | F-008, F-010, F-011, F-014 | done |
 | F-005 | 6 | G7-6 all 3D models of Upper 1, body style of CR-03, G7-2-08 and G7-2-09 | YC-14 to YC-16 | L | F-012 | done |
+| F-015 | 6 | Forearm keeps its thickness when it twists, and the pulling forearm of Archer stays out of the chest | CR-03 point 2 | M | F-005 | todo |
+| F-016 | 6 | Skill `build-exercise-3d` and the tools in `app/tools/pose`, asked for by the owner on 2027-01-01 | reuse for new exercises | S | F-015 | todo |
 | F-006 | 7 | G7-7 install from the real address; Vercel deploys only after green CI | YC-13 | M | F-005 | todo |

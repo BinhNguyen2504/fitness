@@ -1,6 +1,6 @@
 # Ứng dụng Tập
 
-Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-architecture.md). Kết quả kiểm thử từng phần: [phần 1](../docs/qa/phan-1.md), [phần 2](../docs/qa/phan-2.md), [phần 3](../docs/qa/phan-3.md), [phần 4](../docs/qa/phan-4.md), [phần 5](../docs/qa/phan-5.md).
+Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-architecture.md). Kết quả kiểm thử từng phần: [phần 1](../docs/qa/phan-1.md), [phần 2](../docs/qa/phan-2.md), [phần 3](../docs/qa/phan-3.md), [phần 4](../docs/qa/phan-4.md), [phần 5](../docs/qa/phan-5.md), [phần 6](../docs/qa/phan-6.md).
 
 | Lệnh | Việc |
 |---|---|
@@ -35,7 +35,7 @@ Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` 
 | `src/update.ts`, `src/sw.js` | Tải trước, chạy khi mất mạng, thay bản mới |
 | `src/device.ts` | Âm báo, giữ màn hình sáng |
 | `src/model.ts` | Khung 3D duy nhất: màn hình nào cần thì mượn, tải chậm, lỗi, Thử lại, dựng lại khi hệ thống thu hồi bộ nhớ đồ họa |
-| `src/three/` | Mã 3D, tải riêng. `rig.js` chép nguyên và `moves.js` chép từ [spikes/3d-body](../spikes/3d-body/), khác tư thế Pike Push-ups, Archer Pull-ups, Tricep extension, hông của L-Sit Dips và khung nhìn ba bài, xem [QA phần 2](../docs/qa/phan-2.md) |
+| `src/three/` | Mã 3D, tải riêng. `rig.js` chép nguyên từ [spikes/3d-body](../spikes/3d-body/). `moves.js` cũng từ đó, đã sửa nhiều tư thế và thêm năm động tác, xem [QA phần 2](../docs/qa/phan-2.md) và [phần 6](../docs/qa/phan-6.md) |
 | `supabase/schema.sql` | Cơ sở dữ liệu, chạy một lần trên project Supabase mới. Chép từ bản thử, thu lại quyền cấp sẵn. `src/remote.ts` gọi ba hàm của nó |
 | `src/sync.ts`, `src/remote.ts`, `src/sync-words.ts` | Gửi và kéo dữ liệu, gọi Data API, chữ của mục Đồng bộ ở S12 |
 | `src/backup.ts`, `src/backup-words.ts`, `src/ui/DataPanel.tsx` | Tạo, kiểm tra, nạp bản sao lưu. Ghi tệp đã giữ hộ những gì để cho đăng xuất |
@@ -44,6 +44,6 @@ Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` 
 | `src/ui/` | Màn hình |
 | `src/exercises/` | Thư viện bài, mỗi bài một tệp. Lúc dựng có kiểm tra đủ hướng dẫn, ảnh, chuyển động |
 
-Hình cơ thể ở S01 ghép từ `body-*.webp` và `body-muscles.json`, dựng bằng `spikes/3d-body/tools/layers.mjs` từ cùng mô hình.
+Mọi ảnh trong `src/assets/img` và `body-muscles.json` dựng từ chính mô hình và động tác của ứng dụng bằng `node tools/images.mjs`. Chạy lại sau khi đổi `moves.js`, mô hình hoặc màu. Mô hình dựng bằng [tools/skin](tools/skin/README.md).
 
-Mô hình `src/assets/body-lite.glb` và hình cơ thể trong `src/assets/img` theo CC BY-SA 4.0, xem [ghi công](../spikes/3d-body/ATTRIBUTION.md). Chữ Archivo theo [SIL OFL 1.1](public/OFL.txt). React, three.js, meshoptimizer: MIT, xem [licenses.txt](public/licenses.txt).
+Mô hình `src/assets/body-skin.glb` và hình cơ thể trong `src/assets/img` theo CC BY-SA 4.0, xem [ghi công](../spikes/3d-body/ATTRIBUTION.md). Chữ Archivo theo [SIL OFL 1.1](public/OFL.txt). React, three.js, meshoptimizer: MIT, xem [licenses.txt](public/licenses.txt).

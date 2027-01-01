@@ -11,6 +11,8 @@
   "group": "Vai",
   "gear": "Tạ đơn",
   "pic": "t-day-vai",
+  "still": "b-day-vai",
+  "move": "day-vai",
   "cue": [
     "Siết bụng, không ưỡn",
     "Đẩy thẳng lên"
@@ -26,7 +28,7 @@
     "why": "Ưỡn lưng khi đẩy dồn lực vào lưng dưới.",
     "prime": "Vai trước, vai giữa",
     "assist": "Tay sau",
-    "setup": "Tư thế đang chờ chủ dự án chốt.",
+    "setup": "Ngồi thẳng trên ghế, hai bàn chân đặt chắc trên sàn. Mỗi tay một tạ, tạ ngang vai.",
     "motion": "Đẩy tạ từ ngang vai lên thẳng tay, thở ra. Hạ chậm.",
     "feel": "Vai trước và tay sau."
   }

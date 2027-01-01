@@ -1,0 +1,14 @@
+{
+  "name": "tap-skin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node dump.mjs && python3 skin.py skinB 7 1.2 && python3 deep.py skinB && node pack.mjs skinB"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0"
+  }
+}

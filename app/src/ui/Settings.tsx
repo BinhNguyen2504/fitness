@@ -31,6 +31,6 @@ export function Settings({ s, desk, account }: { s: A.State; desk: boolean; acco
     {account ?? <Offline />}
     <h2>Giới thiệu</h2>
     <div className="kv"><span>Phiên bản</span><b>{__VERSION__}{A.SAMPLE ? ', chạy thử' : ''}</b></div>
-    <p className="q">Hình cơ thể: Z-Anatomy và MoveAtlas (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>), BodyParts3D © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>). Đã giản lược và tô lại nhóm cơ, hình giữ giấy phép CC BY-SA 4.0. Chữ Archivo: <a href="./OFL.txt">SIL OFL 1.1</a>. Phần mềm: <a href="./licenses.txt">React, three.js, meshoptimizer, MIT</a>.</p>
+    <p className="q">Hình cơ thể: Z-Anatomy và MoveAtlas (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>), BodyParts3D © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>). Đã giản lược, phủ da và tô lại nhóm cơ, hình giữ giấy phép CC BY-SA 4.0. Chữ Archivo: <a href="./OFL.txt">SIL OFL 1.1</a>. Phần mềm: <a href="./licenses.txt">React, three.js, meshoptimizer, MIT</a>.</p>
   </main>;
 }

@@ -11,6 +11,8 @@
   "group": "Vai",
   "gear": "Tạ đơn",
   "pic": "t-xoay-vai",
+  "still": "b-xoay-vai",
+  "move": "xoay-vai",
   "cue": [
     "Khuỷu sát thân",
     "Xoay chậm, tạ nhẹ"
@@ -26,7 +28,7 @@
     "why": "Cơ xoay vai nhỏ, dễ quá tải khi tạ nặng.",
     "prime": "Cơ xoay vai",
     "assist": "Vai sau",
-    "setup": "Tư thế đang chờ chủ dự án chốt.",
+    "setup": "Đứng thẳng, mỗi tay một tạ nhẹ. Khuỷu sát thân, gập vuông góc, cẳng tay hướng ra trước.",
     "motion": "Giữ khuỷu gập vuông góc, xoay cẳng tay ra ngoài rồi về chậm.",
     "feel": "Nóng nhẹ ở mặt sau vai."
   }

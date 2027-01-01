@@ -11,6 +11,8 @@
   "group": "Lưng",
   "gear": "Xà đơn",
   "pic": "t-skin-the-cat",
+  "still": "b-skin-the-cat",
+  "move": "skin-the-cat",
   "cue": [
     "Đi chậm cả vòng",
     "Dừng khi vai căng quá"

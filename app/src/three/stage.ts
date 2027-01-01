@@ -9,11 +9,11 @@ import { createRig, mix } from './rig.js';
 export { loadBody };
 export interface Look { playing: boolean; slow: boolean; muscles: boolean; care: boolean }
 /** Tư thế chính của từng bài, đúng tư thế trong ảnh tĩnh b-*.webp, nên ảnh đổi sang 3D không bị giật. Tính theo phần của cả vòng. */
-const STILL: Record<string, number> = { 'weighted-pull-up': 0.31, 'archer-pull-up': 0.42, 'passive-hang': 0, 'l-sit-dip': 0.3, 'pike-push-up': 0.3, 'ring-triceps-extension': 0.4 };
+const STILL: Record<string, number> = { 'weighted-pull-up': 0.31, 'archer-pull-up': 0.42, 'passive-hang': 0, 'l-sit-dip': 0.3, 'pike-push-up': 0.3, 'ring-triceps-extension': 0.4, 'xoay-vai': 0.45, 'dang-vai': 0.45, 'day-vai': 0.05, 'skin-the-cat': 0.24, 'ring-skin-the-cat': 0.24 };
 const RAD = Math.PI / 180, ease = (t: number) => t * t * (3 - 2 * t);
 const STEEL = new THREE.MeshStandardMaterial({ color: '#c9ccd3', roughness: 0.35, metalness: 0.3 }), DARK = new THREE.MeshStandardMaterial({ color: '#3a3d46', roughness: 0.7 });
 
-/** Dụng cụ của một bài: xà đơn, xà kép, vòng treo, đai tạ, vòng tròn mặt sàn. */
+/** Dụng cụ của một bài: xà đơn, xà kép, vòng treo, đai tạ, tạ đơn, ghế, vòng tròn mặt sàn. */
 function buildKit(move: Move) {
   const all = new THREE.Group(), own: THREE.BufferGeometry[] = [];
   const add = (g: THREE.BufferGeometry, m: THREE.Material, to: THREE.Object3D = all) => { own.push(g); const o = new THREE.Mesh(g, m); to.add(o); return o; };
@@ -27,26 +27,38 @@ function buildKit(move: Move) {
   const rings = move.rings ? [-1, 1].map((x) => {
     const g = new THREE.Group(); all.add(g); add(new THREE.TorusGeometry(0.1, 0.014, 12, 40), STEEL, g).position.y = 0.1; return { x, g, rope: rod(0.007, 1, DARK, g, 8) };
   }) : [];
-  let belt: THREE.Group | null = null;
+  let belt: THREE.Group | null = null; const hang = new THREE.Group(), HANG = 0.43; // tạ đeo tựa vào mặt trước đùi, không chìm vào đùi
   if (move.belt) {
     belt = new THREE.Group(); all.add(belt);
     const loop = add(new THREE.TorusGeometry(0.158, 0.016, 10, 48), DARK, belt); loop.scale.set(1.04, 0.86, 2.1); loop.rotation.x = Math.PI / 2;
-    const bell = new THREE.Group(); bell.position.set(0, -0.43, 0.09); belt.add(bell); rod(0.014, 0.2, STEEL, bell, 16).rotation.z = Math.PI / 2;
+    hang.position.z = 0.09; belt.add(hang); const bell = new THREE.Group(); bell.position.y = -HANG; hang.add(bell); rod(0.014, 0.2, STEEL, bell, 16).rotation.z = Math.PI / 2;
     for (const s of [-1, 1]) {
-      const chain = rod(0.0045, 0.43, STEEL, belt, 8); chain.position.set(s * 0.055, -0.215, 0.09); chain.rotation.z = -s * 0.25;
+      const chain = rod(0.0045, HANG, STEEL, hang, 8); chain.position.set(s * 0.055, -HANG / 2, 0); chain.rotation.z = -s * 0.25;
       const w = rod(0.068, 0.07, DARK, bell, 6); w.rotation.z = Math.PI / 2; w.position.x = s * 0.11;
     }
   }
+  if (move.seat) { const s = add(new THREE.BoxGeometry(0.36, 0.05, 0.34), DARK); s.position.set(0, move.seat - 0.025, -0.03); for (const x of [-0.15, 0.15]) for (const z of [-0.17, 0.11]) rod(0.014, move.seat - 0.05, DARK).position.set(x, (move.seat - 0.05) / 2, z); }
+  // Tạ đơn: cán nằm ngang lòng bàn tay, vuông góc với hướng ngón tay.
+  const bells = move.dumbbells ? [1, -1].map((side) => {
+    const g = new THREE.Group(); all.add(g); rod(0.013, 0.15, STEEL, g, 16); for (const y of [-0.095, 0.095]) rod(0.042, 0.06, DARK, g, 24).position.y = y; return { side, g };
+  }) : [];
   const from = new THREE.Vector3(), dir = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   return {
     all,
-    follow(pose: Pose, hip: THREE.Vector3) {
+    follow(pose: Pose, at: (bone: string) => THREE.Vector3) {
       const [hx, hy, hz] = pose.arms.hand;
       for (const { x, g, rope } of rings) {
         from.set(hx * x, hy, hz); dir.set(hx * x, move.rings![1], move.rings![2]).sub(from); const n = dir.length();
         g.position.copy(from); g.quaternion.setFromUnitVectors(up, dir.normalize()); rope.scale.y = n - 0.2; rope.position.y = 0.2 + (n - 0.2) / 2;
       }
-      belt?.position.set(hip.x, hip.y, hip.z + 0.012);
+      const { hand, fingers, palm } = pose.arms;
+      for (const { side, g } of bells) { dir.fromArray(fingers ?? [0, 1, 0]).cross(from.fromArray(palm ?? [0, 0, 1])).normalize(); dir.y *= side; dir.z *= side; g.position.set(hand[0] * side, hand[1], hand[2]); g.quaternion.setFromUnitVectors(up, dir); }
+      if (belt) {
+        const hip = at('l5'); belt.position.set(hip.x, hip.y, hip.z + 0.012); let most = 0;
+        // Trục đùi cộng bề dày đùi và bán kính tạ là chỗ tạ phải tới. Hai đùi có thể khác nhau, lấy bên nhô hơn.
+        for (const s of ['L', 'R']) { const a = at(`thigh_${s}`), b = at(`leg_${s}`), k = Math.min(1, Math.max(0, (a.y - (hip.y - HANG)) / Math.max(0.01, a.y - b.y))); most = Math.max(most, a.z + (b.z - a.z) * k + 0.158 - belt.position.z - hang.position.z); }
+        hang.rotation.x = -Math.asin(Math.min(0.9, most / HANG));
+      }
     },
     dispose() { all.removeFromParent(); for (const g of own) g.dispose(); },
   };
@@ -82,16 +94,20 @@ export async function createStage(host: HTMLElement, on: { phase: (name: string)
   }
 
   // ---------- vẽ
-  const spine = new THREE.Line3(), at = new THREE.Vector3(), near = new THREE.Vector3(), spot = new THREE.Vector3();
-  /** Khớp nằm sau thân thì không khoanh, để vòng không rơi vào giữa lưng. Thân xấp xỉ bằng ống quanh cột sống. */
-  const behind = (p: THREE.Vector3) => { for (let i = 1; i < 12; i++) { at.lerpVectors(p, cam.position, i * 0.035); spine.closestPointToPoint(at, true, near); if (at.distanceTo(near) < 0.1) return true; } return false; };
+  const spine = new THREE.Line3(), at = new THREE.Vector3(), near = new THREE.Vector3(), spot = new THREE.Vector3(), side = new THREE.Vector3(), eye = new THREE.Vector3();
+  /** Khớp bị thân che thì không khoanh, để vòng không rơi vào giữa lưng. Thân là ống dẹt quanh cột sống: rộng 17 cm mỗi bên, dày 11 cm. Đốt sống thì chỉ khoanh khi nhìn từ phía lưng. */
+  const behind = (p: THREE.Vector3, bone: string) => {
+    eye.subVectors(cam.position, p).normalize(); if (/^[lt]\d/.test(bone)) return eye.dot(near.subVectors(spine.end, spine.start).cross(side).negate()) > 0;
+    for (let d = 0.04; d < 0.8; d += 0.04) { at.copy(p).addScaledVector(eye, d); spine.closestPointToPoint(at, true, near); at.sub(near); const x = at.dot(side); if ((x / 0.17) ** 2 + (at.lengthSq() - x * x) / 0.0121 < 1) return true; }
+    return false;
+  };
   function draw() {
     if (!alive || !shown || !move || !kit) return;
     let i = 0, r = t % total; while (i < move.phases.length - 1 && r >= move.phases[i]![1]) r -= move.phases[i++]![1];
     const u = Math.min(1, r / move.phases[i]![1]), [a, b] = move.track[i]!, x = a + (b - a) * (move.swing ? 0.5 - 0.5 * Math.cos(u * Math.PI * 2) : ease(u)), k = Math.min(move.keys.length - 2, Math.max(0, Math.floor(x)));
-    const pose = mix(move.keys[k]!, move.keys[k + 1]!, x - k); rig.apply(pose); kit.follow(pose, rig.pos('l5')); R.render(scene, cam);
-    spine.set(rig.pos('l3'), rig.pos('t4')); const w = host.clientWidth, h = host.clientHeight;
-    move.care.forEach((n, q) => { const p = rig.pos(n), m = marks[q]!; m.hidden = !look.care || behind(p); spot.copy(p).project(cam); m.style.transform = `translate(${((spot.x + 1) / 2) * w}px,${((1 - spot.y) / 2) * h}px) translate(-50%,-50%)`; });
+    const pose = mix(move.keys[k]!, move.keys[k + 1]!, x - k); rig.apply(pose); kit.follow(pose, rig.pos); R.render(scene, cam);
+    spine.set(rig.pos('l3'), rig.pos('t4')); side.subVectors(rig.pos('arm_L'), rig.pos('arm_R')).normalize(); const w = host.clientWidth, h = host.clientHeight;
+    move.care.forEach((n, q) => { const p = rig.pos(n), m = marks[q]!; m.hidden = !look.care || behind(p, n); spot.copy(p).project(cam); m.style.transform = `translate(${((spot.x + 1) / 2) * w}px,${((1 - spot.y) / 2) * h}px) translate(-50%,-50%)`; });
     if (i !== phase) { phase = i; on.phase(move.phases[i]![0]); }
   }
   // Chỉ chạy vòng lặp khi có gì chuyển động và đang nhìn thấy, để đỡ tốn pin.
@@ -106,7 +122,7 @@ export async function createStage(host: HTMLElement, on: { phase: (name: string)
     if (!alive) return; alive = false; cancelAnimationFrame(raf); watch.disconnect(); document.removeEventListener('visibilitychange', wake); canvas.removeEventListener('webglcontextlost', lost);
     ctl.dispose(); kit?.dispose(); skin.dispose(); body.removeFromParent(); for (const m of marks) m.remove(); R.dispose(); if (!gone) R.forceContextLoss(); canvas.remove();
   }
-  const set = (l: Look) => { look = l; if (move) skin.paint(move.prime, move.assist, l.muscles); draw(); wake(); };
+  const set = (l: Look) => { if (move && l.muscles !== look.muscles) skin.paint(move.prime, move.assist, l.muscles); look = l; draw(); wake(); };
   return {
     set, home, dispose,
     show(next: string, l: Look) {
@@ -120,6 +136,8 @@ export async function createStage(host: HTMLElement, on: { phase: (name: string)
       turned = false; look = l; skin.paint(m.prime, m.assist, l.muscles); fit(); wake();
     },
     hide() { shown = false; },
+    /** Dừng ở một phần của vòng, 0 đến 1. Dùng khi dựng ảnh và khi thử. */
+    seek(part: number) { t = total * part; draw(); },
     /** Xoay bằng bàn phím, tính bằng độ. */
     turn(yaw: number, pitch: number) {
       const s = new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target)); turned = true;

@@ -60,7 +60,7 @@ So S11 với [mockup G5](../../design/g5/v1.1/S11-dang-nhap.webp), S12 và H01 v
 
 ## Giới hạn
 
-- **Chưa nối project Supabase thật.** Đăng nhập, Data API và kho ảnh là giả lập. Chạy `schema.sql` và `photos.sql` trên project thật cần chủ dự án.
+- **Chưa nối project Supabase thật.** Đăng nhập, Data API và kho ảnh là giả lập. Đọc project thật ngày 2027-01-01: bảng, hàm, quyền và quy tắc trùng `schema.sql`, chưa có dữ liệu. `photos.sql` chưa chạy, việc này cần chủ dự án.
 - Chưa thử Safari, VoiceOver, iPhone thật, bảng chia sẻ thật của iOS.
 - Nếu riêng kho ảnh mất tệp còn cơ sở dữ liệu vẫn đủ dòng thì không máy nào tự nhận ra. Máy tạo ảnh và bản sao lưu vẫn còn ảnh.
 - Đang xem S10 mà cửa sổ kia mở lại buổi thì báo nhầm “đã được xóa trên thiết bị khác”. Không mất dữ liệu. D05 chưa có câu cho trường hợp này.

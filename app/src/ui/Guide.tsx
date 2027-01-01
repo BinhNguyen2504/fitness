@@ -36,7 +36,7 @@ function How({ e, edit }: { e: Exercise | null; edit: boolean }) {
     <Part title="Chuẩn bị">{g.setup}</Part>
     <Part title="Chuyển động và nhịp thở">{g.motion}</Part>
     <Part title="Cảm nhận cơ">{g.feel}</Part>
-    {e.own ? null : <p className="src q">{e.edited ? 'Hướng dẫn này đã được bạn sửa. ' : ''}Nội dung chưa được người có chuyên môn thẩm định. Mô hình: Z-Anatomy và BodyParts3D, CC BY-SA 4.0, đã giản lược.</p>}
+    {e.own ? null : <p className="src q">{e.edited ? 'Hướng dẫn này đã được bạn sửa. ' : ''}Nội dung chưa được người có chuyên môn thẩm định. Mô hình: Z-Anatomy và BodyParts3D, CC BY-SA 4.0, đã giản lược và phủ da.</p>}
   </>;
 }
 

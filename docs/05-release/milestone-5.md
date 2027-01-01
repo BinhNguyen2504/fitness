@@ -10,7 +10,7 @@
 - Hai máy cùng sửa một buổi trong plan thì ứng dụng hỏi, nêu đúng máy nào đổi gì. Số liệu đã tập thì tự trộn, không hỏi.
 - Tải và nạp bản sao lưu ở Cài đặt. Ứng dụng không cho đăng xuất khi còn phần chỉ máy này có, trừ khi đã có bản sao lưu giữ hộ.
 
-**Chưa dùng được với tài khoản thật.** Project Supabase thật chưa được dựng bảng và kho ảnh. Việc này cần chủ dự án. Địa chỉ thử vẫn là bản không có đăng nhập.
+**Chưa dùng được với tài khoản thật.** Project Supabase thật đã có bảng, trùng `schema.sql`, còn trống. Kho ảnh của `photos.sql` chưa dựng, việc này cần chủ dự án. Địa chỉ thử vẫn là bản không có đăng nhập.
 
 Cách thử trên máy tính: xem [QA phần 5](../qa/phan-5.md#cách-thử).
 
