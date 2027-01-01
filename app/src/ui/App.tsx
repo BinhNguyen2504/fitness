@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import * as A from '../app.ts';
 import * as P from '../plans.ts';
 import { doneSets, allSets, percent } from '../rules.ts';
@@ -46,7 +46,7 @@ function choicesOf(s: A.State, d: A.Dlg): { title: string; text: string; choices
   }
 }
 
-export function App() {
+export function App({ account }: { account?: ReactNode }) {
   const s = A.useApp(), { desk, xl } = useLayout(), r = s.route;
   if (s.boot === 'loading') return <main className="pg"><Top left={<h1>Hôm nay tập gì?</h1>} /></main>;
   if (s.boot === 'fail') return <main className="pg"><Top left={<h1>Không mở được dữ liệu trên máy</h1>} /><p className="q">Đóng hẳn ứng dụng rồi mở lại. Các buổi đã ghi không bị đổi.</p><button className="btn wide" onClick={() => void A.boot()}>Thử lại</button></main>;
@@ -62,7 +62,7 @@ export function App() {
       {desk ? nav : null}
       {r.s === 'history' ? <History s={s} month={r.month} />
         : r.s === 'record' ? (record ? <RecordView id={record.id} session={record.s} /> : null)
-        : r.s === 'home' ? <Home s={s} desk={desk} /> : r.s === 'plan' ? <PlanView s={s} id={r.id} desk={desk} /> : r.s === 'tap' ? (live ? <Workout s={s} a={live} /> : null) : r.s === 'done' ? (s.ended ? <Finished s={s} e={s.ended} /> : null) : r.s === 'lib' ? <Library s={s} /> : r.s === 'edit' ? (s.edit ? <Editor s={s} e={s.edit} desk={desk} /> : null) : r.s === 'form' ? (s.form ? <ExForm s={s} f={s.form} /> : null) : r.s === 'guide' ? <Guide key={r.ex} s={s} ex={r.ex} tap={!!r.tap} /> : <Settings s={s} desk={desk} />}
+        : r.s === 'home' ? <Home s={s} desk={desk} /> : r.s === 'plan' ? <PlanView s={s} id={r.id} desk={desk} /> : r.s === 'tap' ? (live ? <Workout s={s} a={live} /> : null) : r.s === 'done' ? (s.ended ? <Finished s={s} e={s.ended} /> : null) : r.s === 'lib' ? <Library s={s} /> : r.s === 'edit' ? (s.edit ? <Editor s={s} e={s.edit} desk={desk} /> : null) : r.s === 'form' ? (s.form ? <ExForm s={s} f={s.form} /> : null) : r.s === 'guide' ? <Guide key={r.ex} s={s} ex={r.ex} tap={!!r.tap} /> : <Settings s={s} desk={desk} account={account} />}
       {desk ? null : nav}
     </div>
     {record && num ? <NumSheet s={s} a={record} item={num.item} set={num.set} /> : null}

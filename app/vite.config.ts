@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { connectedConfig } from './src/auth-config.ts';
 
 // TAP_VERSION chỉ để kiểm thử việc thay bản mới.
 const version = process.env.TAP_VERSION ?? (JSON.parse(fs.readFileSync(new URL('package.json', import.meta.url), 'utf8')) as { version: string }).version;
@@ -22,15 +23,19 @@ const precache = (): Plugin => {
   };
 };
 
-/** Chỉ cho gọi tới chính trang (D06A mục 7). 'wasm-unsafe-eval' chỉ mở đường cho bộ giải nén mô hình (WebAssembly), không cho chạy mã dạng chữ. Phần 5 thêm địa chỉ Supabase. Không đặt khi chạy dev vì Vite cần mã nội tuyến. */
-const csp = (): Plugin => ({
+/** Bản kết nối chỉ mở thêm đúng địa chỉ Supabase đã cấu hình. */
+const csp = (origin: string): Plugin => ({
   name: 'tap-csp', apply: 'build',
-  transformIndexHtml: () => [{ tag: 'meta', injectTo: 'head-prepend', attrs: { 'http-equiv': 'Content-Security-Policy', content: "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'" } }],
+  transformIndexHtml: () => [{ tag: 'meta', injectTo: 'head-prepend', attrs: { 'http-equiv': 'Content-Security-Policy', content: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'${origin ? ' ' + origin : ''}; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'` } }],
 });
 
-export default defineConfig(({ mode }) => ({
-  base: './',
-  plugins: [react(), precache(), csp()],
-  define: { __VERSION__: JSON.stringify(version) },
-  build: { target: 'safari16.4', assetsInlineLimit: 0, chunkSizeWarningLimit: 750, outDir: mode === 'thu' ? 'dist-thu' : 'dist' },
-}));
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd());
+  const origin = mode === 'connected' ? connectedConfig(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY).url : '';
+  return {
+    base: './',
+    plugins: [react(), precache(), csp(origin)],
+    define: { __VERSION__: JSON.stringify(version) },
+    build: { target: 'safari16.4', assetsInlineLimit: 0, chunkSizeWarningLimit: 750, outDir: mode === 'thu' ? 'dist-thu' : 'dist' },
+  };
+});

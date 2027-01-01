@@ -13,31 +13,104 @@ export type Resolution = Extract<Write, { store: 'docs' }> & { live?: Live; bloc
 interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown }
 
 const STORES = ['docs', 'meta', 'local', 'img'];
+const ACCOUNT = 'account';
+export interface Account { id: string; email: string; lease: string }
+let databaseName = 'tap', accountLease: string | null = null;
+export const useAccountStore = (scope: string) => { databaseName = `tap:${scope}`; };
+export const trustAccount = (account: Account) => { accountLease = account.lease; };
 const WAIT = 4000; // iOS có lúc treo IndexedDB sau khi ở nền, không để nút bấm chờ mãi
 const late = <T>(p: Promise<T>) => { let t: ReturnType<typeof setTimeout>; return Promise.race([p, new Promise<never>((_, no) => { t = setTimeout(() => no(new Error('kho trên máy không trả lời')), WAIT); })]).finally(() => clearTimeout(t)); };
 
 let db: Promise<IDBDatabase> | null = null;
 const connect = () => (db ??= late(new Promise<IDBDatabase>((ok, no) => {
-  const r = indexedDB.open('tap', 1);
+  const r = indexedDB.open(databaseName, 1);
   r.onupgradeneeded = () => STORES.forEach((s) => r.result.createObjectStore(s));
   r.onsuccess = () => { r.result.onclose = () => { db = null; }; r.result.onversionchange = () => { r.result.close(); db = null; }; ok(r.result); };
   r.onerror = () => no(r.error);
 })).catch((e) => { db = null; throw e; }));
 
 /** Chỉ xong khi giao dịch đã ghi xong. Lỗi ở bất cứ bước nào, kể cả lỗi trong mã, đều hủy trọn giao dịch. */
-async function tx<T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectStore, out: (v: T) => void, stop: (e: unknown) => void) => void): Promise<T> {
+async function tx<T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectStore, out: (v: T) => void, stop: (e: unknown) => void) => void, accountOperation = false, signal?: AbortSignal): Promise<T> {
   const go = async () => {
     const d = await connect();
     return new Promise<T>((ok, no) => {
       const t = d.transaction(STORES, mode, { durability: 'strict' }); let r: T, why: unknown;
-      t.oncomplete = () => ok(r); t.onabort = () => no(why ?? t.error ?? new Error('không ghi được'));
       const stop = (e: unknown) => { why ??= e; try { t.abort(); } catch { /* đã hủy rồi */ } };
-      try { f((n) => t.objectStore(n), (v) => { r = v; }, stop); } catch (e) { stop(e); }
+      const cancel = () => stop(signal?.reason);
+      const cleanup = () => signal?.removeEventListener('abort', cancel);
+      t.oncomplete = () => { cleanup(); ok(r); };
+      t.onabort = () => { cleanup(); no(why ?? t.error ?? new Error('không ghi được')); };
+      if (signal?.aborted) return cancel();
+      signal?.addEventListener('abort', cancel, { once: true });
+      const store = (n: string) => t.objectStore(n);
+      const run = () => { try { f(store, (v) => { r = v; }, stop); } catch (e) { stop(e); } };
+      if (accountOperation || databaseName === 'tap') run();
+      else {
+        const request = store('meta').get(ACCOUNT);
+        request.onsuccess = () => {
+          const account = request.result as Account | undefined;
+          if (accountLease && account?.lease === accountLease) run();
+          else stop(new Error('Phiên lưu dữ liệu trên máy đã đổi'));
+        };
+      }
     });
   };
   // Kết nối bị hệ thống đóng lúc ở nền: mở lại một lần.
   try { return await go(); } catch (e) { if ((e as DOMException)?.name !== 'InvalidStateError') throw e; db = null; return go(); }
 }
+
+export const readAccount = () => late(tx<Account | undefined>('readonly', (s, out) => {
+  const request = s('meta').get(ACCOUNT);
+  request.onsuccess = () => out(request.result);
+}, true));
+
+export const saveAccount = (previous: Account | undefined, id: string, email: string, key: string, session: string, signal: AbortSignal) =>
+  tx<Account | null>('readwrite', (s, out) => {
+    const meta = s('meta'), request = meta.get(ACCOUNT);
+    request.onsuccess = () => {
+      const current = request.result as Account | undefined;
+      if (current?.lease !== previous?.lease || (current && current.id !== id)) return out(null);
+      const next = { id, email, lease: current?.lease ?? crypto.randomUUID() };
+      meta.put(next, ACCOUNT);
+      meta.put(session, key);
+      out(next);
+    };
+  }, true, signal);
+
+/** Supabase's session lives with the account binding, so both disappear in the same transaction. */
+export const sessionStorage = {
+  getItem: (key: string) => late(tx<string | null>('readonly', (s, out) => {
+    const request = s('meta').get(key);
+    request.onsuccess = () => out(request.result ?? null);
+  })),
+  setItem: (key: string, value: string) => late(tx<void>('readwrite', s => { s('meta').put(value, key); })),
+  removeItem: (key: string) => late(tx<void>('readwrite', s => { s('meta').delete(key); })),
+};
+
+export interface SignOutBlockers { live: boolean; pending: number; drafts: number; questions: number; writing: boolean }
+export const signOutBlockers = () => late(tx<SignOutBlockers>('readonly', (s, out) => inspectSignOut(s, out)));
+
+function inspectSignOut(s: (n: string) => IDBObjectStore, done: (value: SignOutBlockers) => void) {
+  const docs = s('docs').getAll(), local = s('local').getAllKeys(), photos = s('img').count();
+  photos.onsuccess = () => {
+    const keys = local.result;
+    const questions = keys.filter(key => String(key).startsWith('ask:')).length;
+    const live = keys.includes('live');
+    done({ live, questions, drafts: keys.length - Number(live) - questions,
+      pending: (docs.result as Row[]).filter(row => row.dirty).length + photos.result, writing: wait.size > 0 });
+  };
+}
+
+export const blocksSignOut = (value: SignOutBlockers) => value.live || value.pending > 0 || value.drafts > 0 || value.questions > 0 || value.writing;
+
+export const clearAccount = (key: string) => tx<{ blockers: SignOutBlockers } | { session: string | undefined }>('readwrite', (s, out) => {
+  const session = s('meta').get(key);
+  inspectSignOut(s, blockers => {
+    if (blocksSignOut(blockers)) return out({ blockers });
+    STORES.forEach(name => s(name).clear());
+    out({ session: session.result });
+  });
+});
 
 // Mọi lệnh ghi đều đi qua một bộ nhớ tạm (QC-10). Mỗi khóa giữ bản mới nhất, và chỉ rời đi khi giao dịch chứa nó đã xong.
 type Pending = { store: string; k: string; v: unknown; expect?: Session };

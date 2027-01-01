@@ -1,5 +1,5 @@
 // S12 — Cài đặt. Dữ liệu và tài khoản ở phần 5.
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import * as A from '../app.ts';
 import { num } from '../fmt.ts';
 import { addLevel, dropLevel, levelError } from '../plans.ts';
@@ -16,7 +16,7 @@ function Levels({ s, k, title }: { s: A.State; k: 'kgs' | 'bands'; title: string
   </section>;
 }
 
-export function Settings({ s, desk }: { s: A.State; desk: boolean }) {
+export function Settings({ s, desk, account }: { s: A.State; desk: boolean; account?: ReactNode }) {
   const d = s.device;
   return <main className="pg set">
     {desk ? <Top left={<h1>Cài đặt</h1>} /> : <Top left={<button className="txt" onClick={A.back}>Quay lại</button>} mid="Cài đặt" />}
@@ -27,6 +27,7 @@ export function Settings({ s, desk }: { s: A.State; desk: boolean }) {
     <div className="fld"><span>Giữ màn hình sáng khi tập</span><Toggle label="Giữ màn hình sáng khi tập" on={d.awake} set={(awake) => A.setDevice({ awake })} /></div>
     <Levels s={s} k="kgs" title="Tạ đang có" />
     <Levels s={s} k="bands" title="Dây đang có" />
+    {account}
     <h2>Giới thiệu</h2>
     <div className="kv"><span>Phiên bản</span><b>{__VERSION__}{A.SAMPLE ? ', chạy thử' : ''}</b></div>
     <p className="q">Hình cơ thể: Z-Anatomy và MoveAtlas (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi">CC BY-SA 4.0</a>), BodyParts3D © The Database Center for Life Science (<a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>). Đã giản lược và tô lại nhóm cơ, hình giữ giấy phép CC BY-SA 4.0. Chữ Archivo: <a href="./OFL.txt">SIL OFL 1.1</a>. Phần mềm: <a href="./licenses.txt">React, three.js, meshoptimizer, MIT</a>.</p>

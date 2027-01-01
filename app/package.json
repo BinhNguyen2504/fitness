@@ -12,10 +12,12 @@
     "types": "tsc --noEmit",
     "build": "npm run lint:data && npm run types && vite build",
     "build:thu": "npm run lint:data && npm run types && vite build --mode thu",
+    "build:connected": "npm run lint:data && npm run types && vite build --mode connected",
     "test": "node --test test/rules.test.ts && node test/merge.test.mjs",
     "test:e2e": "node test/e2e.mjs"
   },
   "dependencies": {
+    "@supabase/auth-js": "2.121.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.188.0"

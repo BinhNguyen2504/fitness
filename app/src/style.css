@@ -39,6 +39,12 @@ a { color: inherit; }
 
 /* trang */
 .pg { padding: calc(var(--t) + 8px) 20px calc(var(--d) + 40px); max-width: 640px; margin: 0 auto; min-height: 100dvh; }
+.signin { max-width: 420px; padding-top: calc(var(--t) + 24px); }
+.signin form { display: grid; gap: 12px; margin-block: 24px; }
+.signin label > input { margin-top: 8px; }
+.signin .password { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.signin .go { min-height: 56px; }
+.signin .go:disabled { opacity: .45; }
 .pg.withgo { padding-bottom: calc(var(--d) + 150px); }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; margin-bottom: 8px; }
 .top > b { font-weight: 600; color: var(--thep); }

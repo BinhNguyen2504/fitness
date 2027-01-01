@@ -6,8 +6,10 @@ Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-archit
 |---|---|
 | `npm ci` | Cài. Cần Node từ 22.18 |
 | `npm run dev` | Chạy khi viết mã |
-| `npm run build` | Bản thật vào `dist/`, không có sẵn buổi nào |
+| `npm run build` | Bản cục bộ vào `dist/`, không có sẵn buổi nào |
 | `npm run build:thu` | Bản chạy thử vào `dist-thu/`, có sẵn Upper 1 là dữ liệu mẫu |
+| `npm run build:connected` | Bản kết nối Supabase vào `dist/`, mở S11 khi máy chưa đăng nhập |
+| `node test/auth.mjs` | Kiểm tra đăng nhập và đăng xuất trên Chromium với dịch vụ giả |
 | `npm test` | Quy tắc của buổi tập, trộn dữ liệu và kiểm tra tệp sao lưu |
 | `npm run test:e2e` | Dựng rồi bấm thử trên Chromium. Thêm chuỗi để lọc: `node test/e2e.mjs S03-5`. Đặt `JOBS=4` để chạy song song |
 | `node test/fuzz.mjs một 250` | Chuỗi thao tác ngẫu nhiên trên ứng dụng và kho thật, khoảng hai phút. `hai` là hai cửa sổ, số thứ ba là hạt giống. Chạy khi đổi cách trộn hoặc ghi buổi tập |
@@ -16,6 +18,8 @@ Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-archit
 Ca của phần 2 đến 4 ở `test/phan-2.mjs`, `test/phan-3.mjs`, `test/phan-4.mjs`. S07-9 đi hết tới S10 trong `test/phan-3.mjs`. Ca có `gl3d` vẽ 3D thật, ca khác tắt WebGL nên cũng là thử đường dự phòng dùng ảnh.
 
 Kiểm thử trình duyệt dùng Playwright ở phiên bản cố định trong `package.json`. Lần đầu chạy `npx playwright install chromium` để tải Chromium đúng bản. Muốn dùng gói Playwright khác thì đặt `PLAYWRIGHT` là đường dẫn gói.
+
+Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` từ môi trường dựng hoặc `.env.connected.local`. Dùng URL HTTPS của project Supabase và khóa công khai bắt đầu bằng `sb_publishable_`. Bản này tách kho với bản cục bộ. Đồng bộ và bản sao lưu đang ở các bước tiếp theo của G7-5. Ca thử đăng nhập tự đặt URL và khóa giả.
 
 | Tệp | Trách nhiệm |
 |---|---|
