@@ -5,7 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { dress, loadBody } from './body.ts';
 import { buildKit } from './kit.ts';
 import { MOVES, type Move } from './moves.js';
-import { createRig, mix } from './rig.js';
+import { bodyRig } from './forearm.ts';
+import { mix } from './rig.js';
 
 export { loadBody };
 export interface Look { playing: boolean; slow: boolean; muscles: boolean; care: boolean }
@@ -19,7 +20,7 @@ export async function createStage(host: HTMLElement, on: { phase: (name: string)
   // Tự xin ngữ cảnh để máy không hỗ trợ thì báo một lỗi gọn, thay vì để three.js in lỗi.
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, powerPreference: 'high-performance' }); if (!context) throw new Error('máy không có WebGL 2');
   const R = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.NeutralToneMapping;
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 30), skin = dress(body); scene.add(body); const rig = createRig(skin.mesh);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 30), skin = dress(body); scene.add(body); const rig = bodyRig(skin.mesh);
   scene.add(new THREE.HemisphereLight('#ffffff', '#30333d', 1.5));
   for (const [x, y, z, i] of [[-2.5, 4, -3, 2.6], [3, 3, 3, 2.4], [3, 1.5, -3, 1.1]] as const) { const l = new THREE.DirectionalLight('#ffffff', i); l.position.set(x, y, z); scene.add(l); }
   const ctl = new OrbitControls(cam, canvas); ctl.enablePan = false; ctl.minPolarAngle = 0.35; ctl.maxPolarAngle = 2.5;

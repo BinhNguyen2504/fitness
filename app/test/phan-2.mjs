@@ -88,10 +88,11 @@ export default function ({ t, on, begin, reps, go, s, ALL, doneOf, total, one, t
   t('S04-9 WPU hai mục trong một buổi: một lần tập đủ ba hiệp, đúng hai kết quả tốt nhất', async () => {
     const d = await on({ docs: [upper(1), session('h', 'u1', 'Upper 1', day(23), 50, [['wpu', [{ r: 7, kg: 8 }]], ['apu', [{ r: 4, l: 4 }]], ['wpu', [{ r: 11, kg: 3 }, { r: 5, kg: 12 }]]])] }); await lib(d, WPU); await d.tap('Kết quả'); assert.equal(await d.page.locator('.kv').count(), 1); assert.deepEqual(await d.page.locator('.kv b > span:not(.sr)').allInnerTexts(), ['7 rep, 8 kg', '11 rep, 3 kg', '5 rep, 12 kg']); await d.has('.two', 'Nhiều rep nhất 11 rep, 3 kg Nặng nhất 5 rep, 12 kg'); return d;
   });
-  t('G7-6 Khớp bị thân che thì không khoanh: khuỷu kéo của Archer nhìn từ sau, lưng dưới của Đẩy vai nhìn từ trước', async () => {
+  t('G7-6 Khớp bị thân che thì không khoanh: khuỷu kéo của Archer khi xoay quanh, lưng dưới của Đẩy vai nhìn từ trước', async () => {
     const d = await on({ docs: ALL, gl3d: true, opt: { ...PHONE, reducedMotion: 'reduce' } }), shown = () => d.page.locator('.care-mark:visible').count(); await d.tap('Thư viện');
-    await d.tap(/^Archer/); await d.see3d(); assert.equal(await shown(), 3); await d.tap('Quay lại'); await d.tap(/^Đẩy vai/); await d.see3d(); assert.equal(await shown(), 2);
-    const box = d.page.locator('.host'); await box.focus(); let most = 0; for (let k = 0; k < 24; k++) { await box.press('ArrowRight'); most = Math.max(most, await shown()); } assert.equal(most, 3, 'xoay ra sau lưng thì thấy vòng ở lưng dưới'); return d;
+    const around = async () => { const box = d.page.locator('.host'), all = []; await box.focus(); for (let k = 0; k < 24; k++) { await box.press('ArrowRight'); all.push(await shown()); } return { first: all[0], few: Math.min(...all), many: Math.max(...all) }; };
+    await d.tap(/^Archer/); await d.see3d(); const a = await around(); assert.equal(a.first, 2, 'xoay một nấc là cả vai và khuỷu tay kéo khuất sau thân'); assert.equal(a.few, 2); assert.equal(a.many, 4);
+    await d.tap('Quay lại'); await d.tap(/^Đẩy vai/); await d.see3d(); assert.equal(await shown(), 2); assert.equal((await around()).many, 3, 'xoay ra sau lưng thì thấy vòng ở lưng dưới'); return d;
   });
   t('S04-10 Tạm dừng, Phát, Chậm 40%, xoay rồi Góc đầu, tắt bật Cẩn thận', async () => {
     const d = await on({ docs: BASE, gl3d: true }); await lib(d, WPU); await d.see3d(); await d.tap('Tạm dừng'); assert.ok(!(await moves(d, 1500))); await d.tap('Phát'); assert.ok(await moves(d));

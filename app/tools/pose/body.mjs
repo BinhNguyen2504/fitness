@@ -4,10 +4,10 @@ import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL }
 import * as T from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 /** APP=<thư mục app khác> để đo một bản khác, ví dụ bản trước khi sửa. */
 export const ROOT = path.resolve(process.env.APP ?? path.join(import.meta.dirname, '../..'));
-const from = (f) => import(pathToFileURL(path.join(ROOT, f)).href), { createRig, mix } = await from('src/three/rig.js'); export const { MOVES } = await from('src/three/moves.js'); export { mix, T }; export const { buildKit } = await from('src/three/kit.ts');
+const from = (f) => import(pathToFileURL(path.join(ROOT, f)).href), { mix } = await from('src/three/rig.js'), { bodyRig } = await from('src/three/forearm.ts'); export const { MOVES } = await from('src/three/moves.js'); export { mix, T }; export const { buildKit } = await from('src/three/kit.ts');
 const file = fs.readFileSync(path.join(ROOT, 'src/assets/body-skin.glb')), gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength), '');
 let mesh; gltf.scene.traverse((o) => { if (o.isSkinnedMesh) mesh = o; });
-const geo = mesh.geometry, tri = geo.index.array, sk = geo.attributes.skinIndex; export const rig = createRig(mesh), COUNT = sk.count;
+const geo = mesh.geometry, tri = geo.index.array, sk = geo.attributes.skinIndex; export const rig = bodyRig(mesh), COUNT = sk.count;
 /** Xương chính của từng đỉnh da. */
 export const main = Array.from({ length: COUNT }, (_, i) => mesh.skeleton.bones[sk.getX(i)].name);
 export const pick = (re) => main.flatMap((n, i) => (re.test(n) ? [i] : []));

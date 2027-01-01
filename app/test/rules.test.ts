@@ -176,9 +176,11 @@ test('3D: tệp chép từ spikes/3d-body còn nguyên, moves.js chỉ khác đ�
 const JOINTS = ['arm', 'ulna', 'hand', 'thigh', 'leg', 'foot'].flatMap((n) => [`${n}_L`, `${n}_R`]).concat('head');
 /** Dựng khung xương thật từ mô hình của sản phẩm, trả về hàm đo tư thế tại một điểm trên dãy mốc. */
 const body = async () => {
-  const [{ GLTFLoader }, { MeshoptDecoder }, { MOVES }, { createRig, mix }, T] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js'), import('../src/three/moves.js'), import('../src/three/rig.js'), import('three')]);
+  const [{ GLTFLoader }, { MeshoptDecoder }, { MOVES }, { mix }, { bodyRig }, T] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js'), import('../src/three/moves.js'), import('../src/three/rig.js'), import('../src/three/forearm.ts'), import('three')]);
   const f = fs.readFileSync(new URL('../src/assets/body-skin.glb', import.meta.url)), g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(f.buffer.slice(f.byteOffset, f.byteOffset + f.byteLength) as ArrayBuffer, '');
-  let found: InstanceType<typeof T.SkinnedMesh> | undefined; g.scene.traverse((o) => { if ((o as InstanceType<typeof T.SkinnedMesh>).isSkinnedMesh) found = o as InstanceType<typeof T.SkinnedMesh>; }); const mesh = found!, rig = createRig(mesh);
+  let found: InstanceType<typeof T.SkinnedMesh> | undefined; g.scene.traverse((o) => { if ((o as InstanceType<typeof T.SkinnedMesh>).isSkinnedMesh) found = o as InstanceType<typeof T.SkinnedMesh>; }); const mesh = found!, w0 = mesh.geometry.attributes.skinWeight!, i0 = mesh.geometry.attributes.skinIndex!;
+  /** Trọng số của từng xương ở một đỉnh. raw là lúc mới tải, trước khi bodyRig chia cẳng tay. */
+  const weights = () => Array.from({ length: w0.count }, (_, i) => { const o: Record<string, number> = {}; for (let k = 0; k < 4; k++) { const n = mesh.skeleton.bones[i0.getComponent(i, k)]!.name; o[n] = (o[n] ?? 0) + w0.getComponent(i, k); } return o; }), raw = weights(), rig = bodyRig(mesh);
   const bone = mesh.geometry.attributes.skinIndex!, skull: number[] = [], foot: number[] = [], trunk: number[] = []; for (let i = 0; i < bone.count; i++) { const n = mesh.skeleton.bones[bone.getX(i)]!.name; if (n === 'head') skull.push(i); else if (/^(toes|hallux|foot)/.test(n)) foot.push(i); if (!/^(arm|ulna|radius|hand|[pmd]\d|mc)/.test(n)) trunk.push(i); }
   const angle = (a: string, b: string, c: string) => (rig.pos(a).sub(rig.pos(b)).angleTo(rig.pos(c).sub(rig.pos(b))) * 180) / Math.PI, both = (f: (s: string) => number) => ['_L', '_R'].map(f);
   const low = (l: number[]) => { const v = new T.Vector3(); let y = 9, z = 0; for (const i of l) { mesh.getVertexPosition(i, v); mesh.localToWorld(v); if (v.y < y) { y = v.y; z = v.z; } } return { y, z }; };
@@ -205,7 +207,7 @@ const body = async () => {
     const joint = Object.fromEntries(JOINTS.map((n) => [n, rig.pos(n)])), miss = both((s) => info[s === '_L' ? 'L' : 'R'].miss);
     const bar = MOVES[id]!.bar, wrist = both((s) => (rig.pos(`hand${s}`).sub(rig.pos(`ulna${s}`)).angleTo(rig.pos(`p3${s}`).sub(rig.pos(`hand${s}`))) * 180) / Math.PI);
     return { joint, miss, wrist, gap: bar ? gap(bar) : 9, chin: low(skull).y, elbow: both((s) => angle(`arm${s}`, `ulna${s}`, `hand${s}`)), knee: both((s) => angle(`thigh${s}`, `leg${s}`, `foot${s}`)), hand: both((s) => rig.pos(`hand${s}`).z), palm: both((s) => rig.pos(`hand${s}`).y), tip: both((s) => rig.pos(`d3${s}`).z), toe: both((s) => rig.pos(`hallux${s}`).z), hip: rig.pos('thigh_L').y, shoulder: rig.pos('arm_L').y, above: both((s) => rig.pos(`arm${s}`).y - rig.pos(`ulna${s}`).y), skull: low(skull), foot: low(foot).y };
-  }, { points, sunk, painted, main });
+  }, { points, sunk, painted, main, mesh, raw, weights });
 };
 
 test('G7-2-03: Pike Push-ups trên khung xương thật. Tay thẳng ở đỉnh, đầu gần chạm sàn phía trước hai tay ở đáy, tay chân không trượt', async () => {
@@ -607,6 +609,33 @@ test('G7-6: người không lọt vào chính mình: hai tay tách nhau, đùi k
   // Giữa cánh tay trên, da không được thòng xa trục xương. Trước khi sửa là hơn 10 cm.
   const p = at('dang-vai', 4).joint, P = at.points(), a = p.arm_L!, u = p.ulna_L!.clone().sub(a), len = u.length(), v = a.clone(); u.normalize(); let most = 0;
   for (let i = 0; i < P.length; i += 3) { v.fromArray(P, i).sub(a); const t = v.dot(u); const off = v.addScaledVector(u, -t).length(); if (t > len * 0.4 && t < len * 0.7 && off < 0.25) most = Math.max(most, off); } assert.ok(most > 0.03 && most < 0.07, `da cách trục cánh tay ${(most * 1000).toFixed(0)} mm`);
+});
+
+test('G7-6: cẳng tay giữ bề dày khi úp bàn tay, tay kéo của Archer không lún vào ngực', async () => {
+  const at = await body(), { MOVES } = await import('../src/three/moves.js');
+  /** Da quanh một khúc cẳng tay (0 là khuỷu, 1 là cổ tay) cách tâm của khúc đó trung bình bao nhiêu mét. */
+  const thick = (id: string, x: number, s: string, part: number) => { const j = at(id, x).joint, P = at.points(), a = j[`ulna_${s}`]!, u = j[`hand_${s}`]!.clone().sub(a), len = u.length(), mid = a.clone().set(0, 0, 0), ring: (typeof a)[] = []; u.normalize(); at.main.forEach((b, i) => { if (!new RegExp(`^(ulna|radius\\d?)_${s}$`).test(b)) return; const v = a.clone().fromArray(P, i * 3).sub(a), t = v.dot(u); if (Math.abs(t / len - part) < 0.05) { v.addScaledVector(u, -t); ring.push(v); mid.add(v); } }); mid.divideScalar(ring.length); return ring.reduce((n, v) => n + v.distanceTo(mid), 0) / ring.length; };
+  const PARTS = [0.3, 0.5, 0.7, 0.85], rest = PARTS.map((p) => thick('stand', 0, 'L', p)); for (const r of rest) assert.ok(r > 0.02, `lúc đứng ${rest}`);
+  for (const [id, m] of Object.entries(MOVES)) for (let n = 0; n < m.keys.length; n++) for (const s of ['L', 'R']) PARTS.forEach((p, k) => { const r = thick(id, n, s, p) / rest[k]!; assert.ok(r > 0.8, `${id}, mốc ${n}, tay ${s}, khúc ${p}: cẳng tay còn ${(r * 100).toFixed(0)}% bề dày`); });
+  const end = MOVES['archer-pull-up']!.keys.length - 1; for (let x = end - 3; x <= end; x += 0.5) { at('archer-pull-up', x); const s = at.sunk(/^(ulna|radius\d?)_L$/); assert.ok(s < 8, `Archer, mốc ${x}: ${s.toFixed(0)}% cẳng tay trong ngực`); }
+});
+
+test('G7-6: da cẳng tay không lật giữa hai khung hình khi bàn tay úp quá nửa vòng', async () => {
+  const at = await body(), { MOVES } = await import('../src/three/moves.js');
+  for (const [id, m] of Object.entries(MOVES)) { const end = m.keys.length - 1, skin = at.main.flatMap((b, i) => (/^(ulna|radius)/.test(b) && i % 5 === 0 ? [i] : [])); let was: number[] | null = null, old: Record<string, { distanceTo(v: unknown): number }> = {}; for (let n = 0; n <= end * 50; n++) { const now = at(id, n / 50).joint, P = Array.from(at.points()), move = was ? Math.max(...['L', 'R'].flatMap((s) => [`ulna_${s}`, `hand_${s}`]).map((j) => old[j]!.distanceTo(now[j]!))) : 0; old = now; if (was) for (const i of skin) { const d = Math.hypot(P[i * 3]! - was[i * 3]!, P[i * 3 + 1]! - was[i * 3 + 1]!, P[i * 3 + 2]! - was[i * 3 + 2]!); assert.ok(d < move * 1.5 + 0.012, `${id}, mốc ${n / 50}: da cẳng tay nhảy ${(d * 1000).toFixed(0)} mm, khớp chỉ đi ${(move * 1000).toFixed(0)} mm`); } was = P; } }
+});
+
+test('G7-6: chia cẳng tay chỉ đổi trọng số của cẳng tay, hai tay xoay đối xứng theo chiều úp', async () => {
+  const at = await body(), fore = /^(ulna|radius\d?)_/, now = at.weights();
+  at.raw.forEach((old, i) => { for (const n of new Set([...Object.keys(old), ...Object.keys(now[i]!)])) if (!fore.test(n)) assert.ok(Math.abs((old[n] ?? 0) - (now[i]![n] ?? 0)) < 0.01, `đỉnh ${i}, ${n}: ${old[n]} thành ${now[i]![n]}`); });
+  at('ring-triceps-extension', 1); const turn = (n: string) => { const q = at.mesh.skeleton.bones.find((b) => b.name === n)!.quaternion; return [q.x, q.y, q.z, q.w]; };
+  for (const k of ['1', '2', '3']) { const [l, r] = [turn(`radius${k}_L`), turn(`radius${k}_R`)]; [l[0]! - r[0]!, l[1]! + r[1]!, l[2]! + r[2]!, l[3]! - r[3]!].forEach((d) => assert.ok(Math.abs(d) < 0.01, `xương ${k}: ${l} và ${r}`)); }
+});
+
+test('G7-6: dựng lại sân khấu trên cùng mô hình thì da và số xương không đổi', async () => {
+  const at = await body(), { bodyRig } = await import('../src/three/forearm.ts'), { MOVES } = await import('../src/three/moves.js'), pose = MOVES['ring-triceps-extension']!.keys[1]!;
+  at('ring-triceps-extension', 1); const before = Array.from(at.points()), bones = at.mesh.skeleton.bones.length, again = bodyRig(at.mesh); assert.equal(at.mesh.skeleton.bones.length, bones);
+  again.apply(pose); at.mesh.updateMatrixWorld(true); at.mesh.skeleton.update(); const now = at.points(); for (let i = 0; i < before.length; i++) assert.ok(Math.abs(before[i]! - now[i]!) < 1e-4, `đỉnh ${i}`);
 });
 
 test('G7-6: nhịp đều, không khựng rồi vọt giữa một giai đoạn, không khớp nào vung quá nhanh', async () => {
