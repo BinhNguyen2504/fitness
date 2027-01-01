@@ -39,11 +39,14 @@ a { color: inherit; }
 
 /* trang */
 .pg { padding: calc(var(--t) + 8px) 20px calc(var(--d) + 40px); max-width: 640px; margin: 0 auto; min-height: 100dvh; }
-.signin { max-width: 420px; padding-top: calc(var(--t) + 24px); }
-.signin form { display: grid; gap: 12px; margin-block: 24px; }
-.signin label > input { margin-top: 8px; }
-.signin .password { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-.signin .go { min-height: 56px; }
+.btn + .q.after { margin: 6px 0 12px; }
+.signin { max-width: 420px; padding-top: calc(var(--t) + clamp(24px, 15vh, 130px)); }
+.signin h1 { font-size: 3.3rem; font-weight: 750; font-stretch: 66%; line-height: 1.1; margin-bottom: 18px; }
+.signin form { display: grid; gap: 16px; margin-block: 28px 20px; }
+.signin label { font-weight: 650; }
+.signin label > input { margin-top: 8px; font-weight: 450; }
+.signin .password { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: -8px; }
+.signin .go { min-height: 64px; }
 .signin .go:disabled { opacity: .45; }
 .pg.withgo { padding-bottom: calc(var(--d) + 150px); }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; margin-bottom: 8px; }

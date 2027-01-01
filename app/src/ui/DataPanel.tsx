@@ -58,7 +58,7 @@ export function useData(sync: Sync | null, reauth: boolean) {
   const panel = <section aria-label="Dữ liệu">
     <h2>Dữ liệu</h2>
     <button className="btn wide" disabled={!!busy} onClick={() => void download()}>Tải bản sao lưu</button>
-    {last === undefined ? null : <p className="q">{lastLine(last, Date.now())}</p>}
+    {last === undefined ? null : <p className="q after">{lastLine(last, Date.now())}</p>}
     {live ? <p className="q">Buổi đang tập chưa nằm trong tệp này.</p> : null}
     <button className="btn wide" disabled={!!busy} onClick={() => file.current?.click()}>Nạp bản sao lưu</button>
     <input ref={file} type="file" accept=".json,application/json" hidden aria-label="Chọn bản sao lưu" onChange={(x) => { const f = x.target.files?.[0]; x.target.value = ''; if (f) void open(f); }} />

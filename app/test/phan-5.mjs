@@ -261,4 +261,16 @@ export default function ({ test, device, person, both, shut, db, url }) {
   test('S09-2: tập xong khi mất mạng: iPhone thấy ngay, máy tính thấy sau khi gửi', async () => {
     const [i, p] = await duo(); await home(i); i.net = false; await begin(i); await reps(i, 2); await stop(i); await i.tap('Xong'); await i.tap('Lịch sử'); await i.page.locator('.past').waitFor(); await p.tap('Lịch sử'); await p.see('Chưa có buổi tập nào.'); i.net = true; await i.nudge(); await i.wait(async () => await i.pending() === 0); await p.nudge(); await p.page.locator('.past').waitFor(); assert.match(await p.page.locator('.past').innerText(), /Upper 1/); await shut(i, p);
   });
+
+  // Không phải ca thử: ANH=<thư mục> node test/sync.mjs "Chụp" để lấy ảnh so với mockup.
+  if (process.env.ANH) test('Chụp S11, S12, H01 ở điện thoại và máy tính', async () => {
+    fs.mkdirSync(process.env.ANH, { recursive: true }); const shot = async (d, n) => { await d.page.waitForTimeout(500); await d.page.evaluate(() => document.fonts.ready); await d.page.screenshot({ animations: 'disabled', path: `${process.env.ANH}/${n}.png` }); };
+    for (const [w, opt] of [[390, { ...PHONE, deviceScaleFactor: 2 }], [1440, { viewport: { width: 1440, height: 900 } }]]) {
+      const who = person(), out = await device(who, { opt, signIn: false }); await out.page.getByRole('textbox', { name: 'Email' }).waitFor(); await shot(out, `S11-${w}`); await out.ctx.close();
+      const d = await device(who, { opt }), p = await device(who); for (const x of [...UPPER, ...OWN]) await p.put(x.kind, x.id, x.data); await both(p, d); await d.settings(); await d.page.evaluate(() => scrollTo(0, 0)); await shot(d, `S12-${w}`); await d.page.evaluate(() => scrollTo(0, 9e3)); await shot(d, `S12-cuoi-${w}`);
+      const f = JSON.parse(await download(d)); f.docs.find((x) => x.id === U1).data.name = 'Upper 1 cũ'; f.docs.push({ kind: 'session', id: 'x', data: past(3), deleted: false }); await feed(d, JSON.stringify(f)); await sheet(d).waitFor(); await shot(d, `S12-nap-${w}`); await sheet(d).getByRole('button', { name: 'Hủy', exact: true }).click();
+      d.net = false; await d.put('session', 'a', past(1)); await d.page.reload(); await d.page.waitForTimeout(1500); await d.settings(); await shot(d, `S12-cho-${w}`); await d.b(OUT).click(); await box(d).waitFor(); await shot(d, `S12-dang-xuat-${w}`); await pick(d, 'Ở lại').click();
+      await d.edit('plan', U1, (x) => { x.items[0].sets = 2; x.by = 'iPhone'; x.dev = 'ip'; }); await p.edit('plan', U1, (x) => { x.items[1].sets = 5; x.by = 'máy tính'; x.dev = 'pc'; }); await p.sync(); d.net = true; await d.sync(); await d.back(); await box(d).waitFor(); await shot(d, `H01-${w}`); await d.ctx.close(); await p.ctx.close();
+    }
+  });
 }

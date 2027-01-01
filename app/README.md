@@ -1,6 +1,6 @@
 # Ứng dụng Tập
 
-Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-architecture.md). Kết quả kiểm thử từng phần: [phần 1](../docs/qa/phan-1.md), [phần 2](../docs/qa/phan-2.md), [phần 3](../docs/qa/phan-3.md), [phần 4](../docs/qa/phan-4.md).
+Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-architecture.md). Kết quả kiểm thử từng phần: [phần 1](../docs/qa/phan-1.md), [phần 2](../docs/qa/phan-2.md), [phần 3](../docs/qa/phan-3.md), [phần 4](../docs/qa/phan-4.md), [phần 5](../docs/qa/phan-5.md).
 
 | Lệnh | Việc |
 |---|---|

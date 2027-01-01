@@ -2,11 +2,11 @@
 
 Overwrite this file, do not append. At most 60 lines.
 
-- **Phase:** 5 (implementation, G7)
+- **Phase:** 6 (close of milestone 5)
 - **Milestone:** 5 (G7-5 sync and backup), started. Milestone 4 is closed: `docs/05-release/milestone-4.md`
-- **Active task:** none. Next is F-012, the close of milestone 5
+- **Active task:** F-012, the close of milestone 5
 - **Blockers:** none for local work. Open for the owner: real iPhone results R4, R5, NT-23 and the assessment O-03
-- **Last CI status:** green at `726892b` (F-010)
+- **Last CI status:** green at `b0bba29` (F-011, F-014)
 - **CI fix attempts:** 0
 
 Turn and version: `docs/WORKFLOW.json`. G7-4 v1.7 is approved, the next gate is G7-5 and the turn is the developer's.

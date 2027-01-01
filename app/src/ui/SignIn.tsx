@@ -32,7 +32,7 @@ export function SignIn({ email: initial, pending, close, done }: {
     <p>{close ? 'Đăng nhập lại để đồng bộ. Dữ liệu trên máy này vẫn còn nguyên.' : 'Đăng nhập một lần trên máy này để thấy plan và lịch sử của bạn.'}</p>
     {close && pending > 0 ? <p className="q">{pending} mục đang chờ gửi</p> : null}
     <form onSubmit={event => void submit(event)}>
-      <label>Email<input className="inp" type="email" name="email" autoComplete="username" autoCapitalize="none" required value={email} onChange={e => setEmail(e.target.value)} readOnly={busy} /></label>
+      <label>Email<input className="inp" type="email" name="email" placeholder="ban@example.com" autoComplete="username" autoCapitalize="none" required value={email} onChange={e => setEmail(e.target.value)} readOnly={busy} /></label>
       <label htmlFor="password">Mật khẩu</label>
       <div className="password">
         <input className="inp" id="password" ref={passwordField} type={shown ? 'text' : 'password'} name="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} readOnly={busy} aria-describedby={error ? 'signin-error' : undefined} />
