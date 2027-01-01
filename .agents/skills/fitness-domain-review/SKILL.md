@@ -3,6 +3,8 @@ name: fitness-domain-review
 description: "Review quy tắc bài tập, set, rep, hai bên, giây, tải, dây, điền sẵn và tiến bộ trong log tập Fitness."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Kiểm tra số liệu và quy tắc tập luyện
 
 Đối chiếu D01 mục 6, D02, CR-01, QC-04 đến QC-08 trong docs/screens/README.md và checklist 03–07. Ghi rõ QC nào mới là dự thảo. Tính kết quả mẫu độc lập trước khi đọc kết quả chương trình.

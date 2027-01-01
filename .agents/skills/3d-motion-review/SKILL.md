@@ -3,6 +3,8 @@ name: 3d-motion-review
 description: "Kiểm tra vòng đời WebGL, chuyển động GLB, tương tác 3D, hiệu năng và giấy phép tài nguyên trong Fitness trên trình duyệt và iPhone."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Kiểm tra 3D từ tệp đến thiết bị
 
 Đọc docs/04-prototype.md, docs/06-delivery-plan.md mục 4, design/ATTRIBUTION.md và checklist 10–12, 15. Dùng exercise-biomechanics cho kiểm tra giải phẫu.

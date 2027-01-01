@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node .ai/core/scripts/ai.mjs hook pre-push "$@"

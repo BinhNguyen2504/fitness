@@ -3,6 +3,8 @@ name: fitness-product-review
 description: "Kiểm tra phạm vi, giá trị thực tế của Upper 1, tính nhất quán giữa yêu cầu, luồng, thiết kế và tiêu chí nghiệm thu ở từng cổng Fitness."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Truy vết từ nhu cầu đến kết quả
 
 Đọc docs/README.md, docs/APPROVALS.md và đúng phiên bản đã duyệt của D01–D03. Dùng docs/05-traceability.md như bản đồ. Xem mục 01, 02 và 22 của checklist.

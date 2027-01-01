@@ -3,6 +3,8 @@ name: exercise-biomechanics
 description: "Đối chiếu cơ sinh học, tên biến thể, dụng cụ, tư thế và chuyển động của bài Upper 1 giữa hướng dẫn, ảnh tĩnh và mô hình 3D."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Kiểm tra động tác theo từng pha
 
 Đọc phụ lục A của docs/01-product.md, docs/data/exercise-sources.md và checklist 08–10. Tìm mã bài trong prototype/src/data.js và chuyển động trong spikes/3d-body/src/moves.js hoặc nguồn sản phẩm tương ứng.

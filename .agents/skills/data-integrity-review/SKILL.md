@@ -3,6 +3,8 @@ name: data-integrity-review
 description: "Kiểm tra tính toàn vẹn lịch sử Fitness khi mất mạng, dùng hai thiết bị, đồng bộ Supabase, xung đột, sao lưu và khôi phục."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Đối chiếu bản ghi qua nhiều trạng thái
 
 Đọc D01 QT-05, QT-11, QT-16, YC-25, YC-31, YC-34, QC-10, docs/06-architecture.md và checklist 16–19. Ghi mô hình lưu trữ thực tế của phiên bản. Tách localStorage ở prototype khỏi IndexedDB và Postgres dự kiến.

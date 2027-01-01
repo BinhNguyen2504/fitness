@@ -3,6 +3,8 @@ name: independent-review
 description: "Điều phối review độc lập repo fitness khi Claude bàn giao, kiểm tra đúng commit, chọn skill theo rủi ro và ghi quyết định G4–G8."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Review cổng của Fitness
 
 Đọc từ gốc Git. Với lịch tự động, kiểm tra giờ dừng thử nghiệm trong AGENTS.md trước cả khi nhận việc và trước khi công bố. Đọc docs/COLLABORATION.md, docs/HANDOFF.md, docs/APPROVALS.md, docs/README.md và phần cổng tương ứng trong MASTER-PROMPT.md. Xác nhận phạm vi ủy quyền mới nhất.

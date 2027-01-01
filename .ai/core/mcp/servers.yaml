@@ -1,0 +1,67 @@
+# Neutral MCP catalogue. Enable servers per project in .ai/project.yaml (mcp.enabled).
+# Secrets are referenced by the NAME of an environment variable. Never write a value here.
+# A server is read-only when it supports that. url_write is used only for servers in mcp.write.
+# Add or replace servers per project in .ai/local/mcp/servers.yaml (same format).
+servers:
+  context7:
+    description: Current documentation of libraries and frameworks
+    source: https://github.com/upstash/context7
+    transport: http
+    url: https://mcp.context7.com/mcp
+
+  playwright:
+    description: Controls a browser to check prototypes and web pages
+    source: https://github.com/microsoft/playwright-mcp
+    transport: stdio
+    command: npx
+    args: ["-y", "@playwright/mcp@latest"]
+
+  github:
+    description: Repositories, issues and Actions runs, for environments without the gh CLI
+    source: https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md
+    transport: http
+    url: https://api.githubcopilot.com/mcp/readonly
+    url_write: https://api.githubcopilot.com/mcp/
+    auth: header
+    header: Authorization
+    header_prefix: "Bearer "
+    env: GITHUB_PERSONAL_ACCESS_TOKEN
+
+  supabase:
+    description: Schema, logs and documentation of one Supabase project
+    source: https://supabase.com/docs/guides/getting-started/mcp
+    transport: http
+    url: https://mcp.supabase.com/mcp?project_ref={project_ref}&read_only=true
+    url_write: https://mcp.supabase.com/mcp?project_ref={project_ref}
+    auth: oauth
+    params: [project_ref]
+
+  figma:
+    description: Reads designs and design tokens from Figma
+    source: https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/
+    transport: http
+    url: https://mcp.figma.com/mcp
+    auth: oauth
+
+  vercel:
+    description: Deployments and logs on Vercel
+    source: https://vercel.com/docs/agent-resources/vercel-mcp
+    transport: http
+    url: https://mcp.vercel.com
+    auth: oauth
+
+  v0:
+    description: Generates user interface drafts with v0
+    source: https://v0.app/docs/api/platform/adapters/mcp-server
+    transport: http
+    url: https://v0.app/api/mcp
+    auth: oauth
+
+  stitch:
+    description: Generates user interface drafts with Google Stitch
+    source: https://github.com/google-labs-code/stitch-skills
+    transport: http
+    url: https://stitch.googleapis.com/mcp
+    auth: header
+    header: X-Goog-Api-Key
+    env: STITCH_API_KEY

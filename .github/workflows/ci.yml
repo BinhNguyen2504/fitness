@@ -1,0 +1,100 @@
+# Runs on every push to main. The push is not blocked; the agent follows the run and fixes it.
+# Order: checks, then E2E (smoke in phase 6, full from phase 8), then production (from phase 8).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Also run the full web E2E suite (from phase 7) and deploy (from phase 8)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+# Concurrency is set per job. For the whole run it would let a new push cancel a deployment in the middle of a migration.
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: ci-check-${{ github.ref }}
+      cancel-in-progress: true
+    outputs:
+      suite: ${{ steps.plan.outputs.suite }}
+      deploy: ${{ steps.plan.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: AI configuration
+        run: node .ai/core/scripts/ai.mjs check
+
+      # --- project setup: filled in phase 4 (toolchain, dependency cache, install) ---
+      - run: npm ci
+        working-directory: app
+      # --- end of project setup ---
+
+      - name: Lint
+        run: node .ai/core/scripts/ai.mjs run lint
+      - name: Type check
+        run: node .ai/core/scripts/ai.mjs run typecheck
+      # From phase 6 this also runs coverage and holds the targets.
+      - name: Full unit tests
+        run: node .ai/core/scripts/ai.mjs test full
+      - name: Decide about E2E and deployment
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ inputs.full && 'workflow_dispatch' || 'push' }}
+        # Compare with the last green run, not with the last push: a run that was cancelled or red has tested nothing.
+        run: |
+          green="$(gh run list --workflow ci.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // ""' || true)"
+          node .ai/core/scripts/ai.mjs ci plan --event "$EVENT" ${green:+--before "$green"} | tee -a "$GITHUB_OUTPUT"
+
+  # See .ai/core/workflow/test-policy.md
+  e2e:
+    needs: check
+    if: needs.check.outputs.suite != ''
+    concurrency:
+      group: ci-e2e-${{ github.ref }}
+      cancel-in-progress: true
+    uses: ./.github/workflows/e2e.yml
+    with:
+      suite: ${{ needs.check.outputs.suite }}
+
+  # See .ai/core/workflow/08-maintenance.md. Secrets for production belong to the environment "production".
+  deploy:
+    needs: [check, e2e]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && needs.check.result == 'success' && needs.check.outputs.deploy == 'true' &&
+      (needs.e2e.result == 'success' || (needs.e2e.result == 'skipped' && needs.check.outputs.suite == ''))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # --- project setup: filled in phase 4 (toolchain, install, names of the production secrets as env) ---
+      # --- end of project setup ---
+      - name: Backup, migrate, deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # An old run that is started again must not put an old version back.
+        run: |
+          green="$(gh run list --workflow ci.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // ""')"
+          node .ai/core/scripts/ai.mjs deploy ${green:+--green "$green"}

@@ -1,0 +1,88 @@
+# Project configuration. Every AI provider and script reads this file.
+# After a change to providers or mcp, run: node .ai/core/scripts/ai.mjs sync
+name: fitness
+# web, mobile (Flutter), ios (Swift)
+product_types: [web]
+platforms: [web]
+
+languages:
+  chat: vi                        # how the agent talks to the owner
+  docs: vi                        # product documents in docs/
+  code: en                        # code, comments, commits, file names
+
+providers: [claude, codex]
+
+mcp:
+  # names from .ai/core/mcp/servers.yaml
+  enabled: []
+  write: []                       # servers the owner allowed to change data; all others are read-only when they support it
+  params:
+    supabase:
+      project_ref: ""
+
+# Phase 4 fills this block. See .ai/core/skills/select-tech-stack/SKILL.md
+stack:
+  summary: "Vite, React 19, TypeScript, three.js, IndexedDB; Supabase from G7-5; see docs/TECH-STACK.md"
+  profiles: [web]                 # files in .ai/core/stacks/ or .ai/local/stacks/
+  tools:                          # checked by "ai doctor"
+    node: ">=22.18"
+
+# A command is one string, or a list that runs in order. "" means: does not apply.
+commands:
+  lint: ["cd app && npm run lint:data", "python3 docs/tools/check_trace.py"]
+  typecheck: "cd app && npm run types"
+  test_affected: "cd app && npm test"      # the whole unit suite takes 10 seconds
+  test_full: ["cd app && npm test", "python3 docs/tools/test_workflow.py"]
+  coverage: "cd app && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage.lcov test/rules.test.ts"
+  e2e_web: "cd app && npm run test:e2e"
+  e2e_smoke: "cd app && node test/e2e.mjs 'S03-1 '"
+  e2e_mobile: ""
+  # Production, from phase 8, only in GitHub Actions and only after E2E is green. In this order:
+  backup: ""                      # required when migrate is set
+  migrate: ""
+  deploy: ""                      # ends with a request to the new version
+
+e2e_paths: []                     # folders with E2E tests, checked for sleeps and unknown test IDs
+e2e_trigger: push                 # from phase 8: push, or manual to save runner minutes
+
+coverage_report: app/coverage.lcov               # LCOV, or JSON of llvm-cov, written by commands.coverage; a list for several parts
+coverage_targets:                 # percent; there is no global target for UI code
+  domain: 80
+coverage_paths:                   # the folders of each target, as the report writes them
+  domain: [src/rules.ts, src/today.ts, src/plan.ts, src/history.ts, src/data]
+
+phase: 5                          # 0 to 8, see .ai/core/workflow/
+milestone: 4
+
+# Dates (YYYY-MM-DD) of the owner's approvals. Only the owner's explicit "yes" in chat allows a value here.
+gates:
+  requirements: 2026-12-28
+  design: 2026-12-28
+  specification: 2026-12-29
+  milestones: [4, 5, 6, 7]               # approved milestones: all of the plan at once, for example [1, 2, 3]
+  product_done: ""                # the owner confirmed that the product is done: mobile E2E may run
+  release: ""                     # the owner accepted v1: phase 8 and the first deployment may start
+
+# Documents that existed before the boilerplate
+documents:
+  docs/00-idea.md: docs/01-product.md
+  docs/01-requirements/prd.md: docs/01-product.md
+  docs/01-requirements/user-stories.md: docs/01-product.md
+  docs/01-requirements/nfr.md: docs/01-product.md
+  docs/01-requirements/glossary.md: docs/01-product.md
+  docs/02-design/flows.md: docs/02-ux.md
+  docs/02-design/design-system.md: docs/03-ui.md
+  docs/02-design/tokens.json: docs/03-ui.md
+  docs/02-design/prototype/index.html: [docs/04-prototype.md, prototype/]
+  docs/03-specs/screens/: docs/screens/
+  docs/03-specs/messages.md: docs/screens/README.md
+  docs/03-specs/data-model.md: docs/06-architecture.md
+  docs/03-specs/architecture.md: docs/06-architecture.md
+  docs/03-specs/test-strategy.md: [docs/06-architecture.md, docs/06-delivery-plan.md]
+  docs/03-specs/traceability.md: docs/05-traceability.md
+  docs/03-specs/accessibility.md: docs/screens/README.md
+  docs/04-plan/roadmap.md: docs/06-delivery-plan.md
+  docs/adr/: docs/TECH-STACK.md
+
+boilerplate:
+  repo: "https://github.com/BinhNguyen2504/ai-product-boilerplate.git"

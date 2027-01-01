@@ -3,6 +3,8 @@ name: fitness-qa
 description: "Lập và chạy kiểm thử độc lập cho Fitness, tái hiện finding, regression prototype G4, truy vết G5, thử nghiệm G6 và nghiệm thu từng phần."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Kiểm thử có thể lặp lại
 
 Từ gốc repo, ghi target SHA, hệ điều hành, trình duyệt, kích thước màn hình, cách dựng và dữ liệu mẫu. Đọc docs/04-prototype.md, docs/05-traceability.md, báo cáo trước và checklist 21. Kiểm tra lệnh trong repo trước khi chạy, dùng bản làm việc sạch. Chọn theo phạm vi.

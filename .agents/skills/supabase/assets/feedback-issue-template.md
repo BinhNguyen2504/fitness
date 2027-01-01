@@ -1,3 +1,5 @@
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 ## What happened
 
 **Task:** <!-- e.g., "Set up MFA on patient records" -->

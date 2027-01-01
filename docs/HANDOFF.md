@@ -210,7 +210,7 @@ Chủ dự án đã cho cài kỹ năng ngoài nếu thấy đáng. Đã thêm *
 
 ## Điều phối hiện tại
 
-Agent review dùng [10 skill review](../.agents/skills/README.md) cùng checklist. Các lựa chọn công nghệ tại D06A v1.5 đã được duyệt theo [nhật ký](APPROVALS.md). Hai lịch tự động đã dừng, việc chạy trong phiên do chủ dự án mở.
+Agent review dùng [10 skill review](REVIEW-SKILLS.md) cùng checklist. Các lựa chọn công nghệ tại D06A v1.5 đã được duyệt theo [nhật ký](APPROVALS.md). Hai lịch tự động đã dừng, việc chạy trong phiên do chủ dự án mở.
 
 Xem [trạng thái](WORKFLOW.json) và [quy trình](COLLABORATION.md). Codex đã kiểm tra lại G4-01 và G4-02, cả hai đạt. Cách xử lý Codex đã quyết: khi cùng một mã bài có nhiều mục trong một buổi, áp dụng QT-08 và QT-13 trên dãy hiệp đã ghi của tất cả các mục đó theo thứ tự trong buổi, giữ thứ tự hiệp từng mục. Đếm liên tục cả ở buổi đang tập khi điền sẵn và so tiến bộ. Tách hai biến thể khác mã. Quy tắc này đã có trong D05 v1.4.
 

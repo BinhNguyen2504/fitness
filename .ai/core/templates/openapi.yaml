@@ -1,0 +1,63 @@
+# Purpose: contract between app and backend. Phase 3. Example values, replace all.
+openapi: 3.1.0
+info:
+  title: Example API
+  version: 0.1.0
+servers:
+  - url: https://api.example.com/v1
+security:
+  - bearer: []
+paths:
+  /habits:
+    post:
+      operationId: createHabit
+      summary: Create a habit
+      x-stories: [US-001]
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: The same key returns the first result and creates nothing new.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/HabitInput' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Habit' }
+        '422': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  responses:
+    Error:
+      description: Request refused
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    HabitInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 60, examples: [Drink water] }
+    Habit:
+      allOf:
+        - $ref: '#/components/schemas/HabitInput'
+        - type: object
+          required: [id, version]
+          properties:
+            id: { type: string, format: uuid }
+            version: { type: integer, description: Send it back with an update. 409 when it is old. }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, description: Code from messages.md, examples: [habit.name.length] }
+        message: { type: string }
+        fields: { type: object, additionalProperties: { type: string } }

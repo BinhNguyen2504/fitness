@@ -3,6 +3,8 @@ name: workout-ux-review
 description: "Review trải nghiệm khi đang tập với iPhone trên kệ, hiển thị số liệu, thao tác chạm, trợ năng và khác biệt giữa mockup, web và PWA."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Thử trong bối cảnh người tập
 
 Dùng docs/02-ux.md, docs/03-ui.md, mockup đúng phiên bản, docs/screens/README.md và checklist 01, 06, 11, 13–15. Chạy trên dữ liệu mẫu. Không giả định thiết bị của người dùng.

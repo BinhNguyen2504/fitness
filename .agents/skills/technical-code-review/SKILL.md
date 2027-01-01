@@ -3,6 +3,8 @@ name: technical-code-review
 description: "Review kiến trúc, mã, phụ thuộc, chi phí, PWA, bảo mật và kế hoạch phát hành của Fitness, đặc biệt khi xét tech stack ở G6."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Review kỹ thuật theo cổng
 
 Đối chiếu MASTER-PROMPT.md, D01 RB-01–07, docs/06-architecture.md, docs/06-delivery-plan.md, docs/changes/CR-02-thu-iphone-that.md và checklist 12, 15, 19–22. Ghi rõ quyết định đã duyệt, đề xuất và phần mới thử nghiệm.

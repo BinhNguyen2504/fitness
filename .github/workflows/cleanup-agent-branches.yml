@@ -1,0 +1,30 @@
+# Some cloud agents cannot delete their temporary branch. This removes branches whose changes are all on main.
+name: Clean up agent branches
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: |
+          git fetch --quiet origin '+refs/heads/*:refs/remotes/origin/*'
+          limit=$(( $(date +%s) - 86400 ))
+          git for-each-ref --format='%(refname:lstrip=3) %(committerdate:unix)' refs/remotes/origin/claude refs/remotes/origin/codex refs/remotes/origin/land |
+          while read -r branch date; do
+            # "git cherry" marks commits that are not on main with +. It also recognises rebased commits.
+            if [ "$date" -gt "$limit" ]; then echo "keep   $branch (newer than one day)"
+            elif [ -n "$(git rev-list --merges "origin/main..origin/$branch")" ] || git cherry origin/main "origin/$branch" | grep -q '^+'; then echo "keep   $branch (has changes that are not on main)"
+            else echo "delete $branch"; git push --quiet origin --delete "$branch"
+            fi
+          done

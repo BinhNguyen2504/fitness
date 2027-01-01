@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.ai/core/scripts/ai.mjs\" hook session-start",
+            "commandWindows": "powershell -NoProfile -Command \"node (Join-Path (git rev-parse --show-toplevel) '.ai/core/scripts/ai.mjs') hook session-start\"",
+            "timeout": 60,
+            "statusMessage": "Reading project state"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -6,6 +6,8 @@ metadata:
   version: "0.1.2"
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Supabase
 
 ## Core Principles

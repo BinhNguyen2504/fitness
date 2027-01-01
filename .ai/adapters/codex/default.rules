@@ -1,0 +1,61 @@
+# These commands need the network or write to .git, which the sandbox blocks.
+# Hooks and tests started by "git commit" also run outside the sandbox. The owner accepted this in ADR 0001.
+# A rule matches only the start of a command. So "git push" is not allowed here: a flag at its end could rewrite main.
+prefix_rule(
+    pattern = ["git", "add"],
+    decision = "allow",
+    match = ["git add -A"],
+)
+prefix_rule(
+    pattern = ["git", "commit", "-m"],
+    decision = "allow",
+    match = ["git commit -m message"],
+    not_match = ["git commit -n -m message", "git commit --amend"],
+)
+prefix_rule(
+    pattern = ["git", "commit", ["--no-verify", "-n"]],
+    decision = "forbidden",
+    justification = "The pre-commit checks are part of the workflow. Fix the cause instead.",
+    match = ["git commit --no-verify -m message", "git commit -n -m message"],
+)
+prefix_rule(
+    pattern = ["git", "pull", "--rebase"],
+    decision = "allow",
+    match = ["git pull --rebase", "git pull --rebase origin main"],
+    not_match = ["git pull"],
+)
+prefix_rule(
+    pattern = ["node", ".ai/core/scripts/ai.mjs", "push"],
+    decision = "allow",
+    match = ["node .ai/core/scripts/ai.mjs push"],
+)
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease", "--no-verify"]],
+    decision = "forbidden",
+    justification = "main is never rewritten. Use: node .ai/core/scripts/ai.mjs push",
+    match = ["git push --force origin main"],
+)
+prefix_rule(
+    pattern = ["git", "push", "origin", ["main", "HEAD:main"]],
+    decision = "forbidden",
+    justification = "Use: node .ai/core/scripts/ai.mjs push. It rebases, runs the hooks and never rewrites main.",
+    match = ["git push origin main", "git push origin HEAD:main --force"],
+    not_match = ["git push origin --delete topic"],
+)
+prefix_rule(
+    pattern = ["gh", "run", ["list", "view", "watch"]],
+    decision = "allow",
+    match = ["gh run list --branch main"],
+    not_match = ["gh run delete 1"],
+)
+prefix_rule(
+    pattern = ["node", ".ai/core/scripts/ai.mjs", "setup"],
+    decision = "allow",
+    match = ["node .ai/core/scripts/ai.mjs setup"],
+)
+prefix_rule(
+    pattern = ["node", ".ai/core/scripts/ai.mjs", "ci", ["status", "watch", "logs"]],
+    decision = "allow",
+    match = ["node .ai/core/scripts/ai.mjs ci watch"],
+    not_match = ["node .ai/core/scripts/ai.mjs sync"],
+)

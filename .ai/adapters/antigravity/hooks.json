@@ -1,0 +1,11 @@
+{
+  "project-state": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ../.ai/core/scripts/ai.mjs hook session-start --format antigravity",
+        "timeout": 60
+      }
+    ]
+  }
+}

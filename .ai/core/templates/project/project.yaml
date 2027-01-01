@@ -1,0 +1,72 @@
+# Project configuration. Every AI provider and script reads this file.
+# After a change to providers or mcp, run: node .ai/core/scripts/ai.mjs sync
+name: {{name}}
+# web, mobile (Flutter), ios (Swift)
+product_types: [{{types}}]
+platforms: [{{platforms}}]
+
+languages:
+  chat: vi                        # how the agent talks to the owner
+  docs: vi                        # product documents in docs/
+  code: en                        # code, comments, commits, file names
+
+providers: [{{providers}}]
+
+mcp:
+  # names from .ai/core/mcp/servers.yaml
+  enabled: [{{mcp}}]
+  write: []                       # servers the owner allowed to change data; all others are read-only when they support it
+  params:
+    supabase:
+      project_ref: ""
+
+# Phase 4 fills this block. See .ai/core/skills/select-tech-stack/SKILL.md
+stack:
+  summary: ""
+  profiles: []                    # files in .ai/core/stacks/ or .ai/local/stacks/
+  tools:                          # checked by "ai doctor"
+    node: ">=20"
+
+# A command is one string, or a list that runs in order. "" means: does not apply.
+commands:
+  lint: ""
+  typecheck: ""
+  test_affected: ""               # unit tests that depend on the change; runs before every commit
+  test_full: ""                   # all unit tests; runs in GitHub Actions
+  coverage: ""                    # unit tests with coverage; writes coverage_report
+  e2e_web: ""
+  e2e_smoke: ""                   # at most 5 web journeys; runs at each milestone close
+  e2e_mobile: ""
+  # Production, from phase 8, only in GitHub Actions and only after E2E is green. In this order:
+  backup: ""                      # required when migrate is set
+  migrate: ""
+  deploy: ""                      # ends with a request to the new version
+
+e2e_paths: [e2e]                  # folders with E2E tests, checked for sleeps and unknown test IDs
+e2e_trigger: push                 # from phase 8: push, or manual to save runner minutes
+
+coverage_report: ""               # LCOV, or JSON of llvm-cov, written by commands.coverage; a list for several parts
+coverage_targets:                 # percent; there is no global target for UI code
+  domain: 80
+coverage_paths:                   # the folders of each target, as the report writes them
+  domain: []
+
+phase: 0                          # 0 to 8, see .ai/core/workflow/
+milestone: 0
+
+# Dates (YYYY-MM-DD) of the owner's approvals. Only the owner's explicit "yes" in chat allows a value here.
+gates:
+  requirements: ""
+  design: ""
+  specification: ""
+  milestones: []                  # approved milestones: all of the plan at once, for example [1, 2, 3]
+  product_done: ""                # the owner confirmed that the product is done: mobile E2E may run
+  release: ""                     # the owner accepted v1: phase 8 and the first deployment may start
+
+# Only for a project that had documents of its own before the boilerplate: where they are, one path or a list.
+# documents:
+#   docs/01-requirements/prd.md: docs/product.md
+#   docs/03-specs/screens/: docs/screens/
+
+boilerplate:
+  repo: "{{repo}}"

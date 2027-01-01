@@ -3,6 +3,8 @@ name: exercise-safety
 description: "Đánh giá bằng chứng cho hướng dẫn kỹ thuật, cảnh báo, giới hạn chuyên môn và rủi ro khi người dùng tập theo nội dung Fitness."
 ---
 
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # Review an toàn và căn cứ
 
 Đọc D01 mục 8 (R2, R9, R10), docs/data/exercise-sources.md, S04 và checklist 08–12. Chỉ dùng nội dung công khai hoặc dữ liệu mẫu, không truyền thông tin sức khỏe cá nhân ra ngoài.

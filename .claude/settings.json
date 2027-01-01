@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git pull --rebase)",
+      "Bash(git pull --rebase origin main)",
+      "Bash(node .ai/core/scripts/ai.mjs push)",
+      "Bash(gh run list *)",
+      "Bash(gh run view *)",
+      "Bash(node .ai/core/scripts/ai.mjs sync)",
+      "Bash(node .ai/core/scripts/ai.mjs check)",
+      "Bash(node .ai/core/scripts/ai.mjs setup)",
+      "Bash(node .ai/core/scripts/ai.mjs doctor)",
+      "Bash(node .ai/core/scripts/ai.mjs test *)",
+      "Bash(node .ai/core/scripts/ai.mjs run *)",
+      "Bash(node .ai/core/scripts/ai.mjs ci *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(git commit -n *)",
+      "Bash(git commit * -n)",
+      "Bash(git commit * -n *)",
+      "Bash(git push *--force*)",
+      "Bash(git push *--no-verify*)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git push * +*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.ai/core/scripts/ai.mjs\" hook session-start",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

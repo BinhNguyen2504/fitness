@@ -1,3 +1,5 @@
+<!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
+
 # WCAG 2.2 Quick Reference
 
 ## Success criteria by level
