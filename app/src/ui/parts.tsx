@@ -61,8 +61,10 @@ export function Sheet({ label, onClose, children, kind }: { label: string; onClo
 }
 
 /** Hộp thoại chỉ đóng bằng lựa chọn. Lựa chọn đầu là lựa chọn an toàn, Esc tương đương nó. */
-export function Dialog({ title, text, choices, confirmation }: { confirmation?: string; title: string; text: string; choices: [string, () => void][] }) {
-  const box = useTrap(choices[0]![1]);
+export function Dialog({ title, text, choices, confirmation, hold }: { confirmation?: string; /** Hộp tự mở khi dữ liệu về, có thể ngay dưới ngón tay: nửa giây đầu chưa nhận trả lời. */ hold?: boolean; title: string; text: string; choices: [string, () => void][] }) {
+  const now = confirmation ?? title, [seen, setSeen] = useState(''), early = !!hold && seen !== now;
+  useEffect(() => { const t = setTimeout(() => setSeen(now), 500); return () => clearTimeout(t); }, [now]);
+  const box = useTrap(() => { if (!early) choices[0]![1](); });
   // Giữ nút đã mở hộp để trả tiêu điểm, nhưng thay hẳn các nút trả lời
   // khi H05 hỏi lại. Nhả chuột hay phím cũ không được xác nhận bản mới.
   useEffect(() => { if (confirmation) box.current?.focus({ preventScroll: true }); }, [confirmation, box]);
@@ -70,9 +72,9 @@ export function Dialog({ title, text, choices, confirmation }: { confirmation?: 
     <div className="veil over" />
     <div ref={box} className="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby={text ? 'dlg-p' : undefined} tabIndex={-1}>
       <h2 className="nm" id="dlg-t">{title}</h2>{text ? <p id="dlg-p">{text}</p> : null}<Full />
-      {choices.map(([t, f], n) => <button key={(confirmation ?? '') + t} className={`btn wide ${n ? '' : 'pri'}`} onKeyDown={e => {
+      {choices.map(([t, f], n) => <button key={(confirmation ?? '') + t} className={`btn wide ${n ? '' : 'pri'}`} aria-disabled={early || undefined} onKeyDown={e => {
         if (confirmation && e.repeat && (e.key === 'Enter' || e.key === ' ')) e.preventDefault();
-      }} onClick={e => { if (!confirmation || e.detail < 2) f(); }}>{t}</button>)}
+      }} onClick={e => { if (!early && (!confirmation || e.detail < 2)) f(); }}>{t}</button>)}
     </div>
   </>;
 }

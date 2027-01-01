@@ -6,12 +6,13 @@ import { DATA_V } from './types.ts';
 import type { Live, Photo, Session } from './types.ts';
 
 export type Write =
-  /** seen: bản mà màn hình đã đọc trước khi người dùng sửa (R14). */
-  | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean; seen?: Seen }
+  /** seen: bản mà màn hình đã đọc trước khi người dùng sửa (R14). answers: bản của nơi lưu mà người dùng đã thấy khi trả lời H01. */
+  | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean; seen?: Seen; answers?: Remote }
   | { store: 'local' | 'meta' | 'img'; k: string; v: unknown; expect?: Session }; // v là undefined thì xóa
 // Kết quả của giao dịch, không ghi cờ hỏi lại vào tài liệu.
+// blocked 'asked': câu trả lời H01 cho bản không còn là bản đang có, nên không ghi.
 // blocked 'frame': buổi vừa được tập tiếp và kết thúc lại với khung khác. undone: việc bị bỏ, để báo đúng.
-export type Resolution = Extract<Write, { store: 'docs' }> & { live?: Live; blocked?: 'active' | 'changed' | 'last' | 'frame'; undone?: string };
+export type Resolution = Extract<Write, { store: 'docs' }> & { live?: Live; blocked?: 'active' | 'changed' | 'last' | 'frame' | 'asked'; undone?: string };
 export interface Seen { base: number; data: unknown; deleted: boolean }
 /** Bản của nơi lưu, kèm số phiên bản. */
 export interface Remote { version: number; data: unknown; deleted: boolean }
@@ -125,7 +126,8 @@ export const clearAccount = (key: string) => tx<{ blockers: SignOutBlockers } | 
 });
 
 // Mọi lệnh ghi đều đi qua một bộ nhớ tạm (QC-10). Mỗi khóa giữ bản mới nhất, và chỉ rời đi khi giao dịch chứa nó đã xong.
-type Pending = { store: string; k: string; v: unknown; expect?: Session; seen?: Seen };
+/** after: các bản đã chờ ghi cùng chỗ kể từ câu trả lời H01. Có nó thì đây là lần sửa sau câu trả lời, không phải chính câu trả lời. */
+type Pending = { store: string; k: string; v: unknown; expect?: Session; seen?: Seen; answers?: Remote; after?: unknown[] };
 const wait = new Map<string, Pending>();
 let heard: (merged: Resolution[]) => void = () => {};
 export const onSettle = (f: typeof heard) => { heard = f; };
@@ -169,7 +171,7 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
   // Xử lý tài liệu trước để local/live cũng nhận kết quả trộn nếu mở lại
   // trong lúc cả lần kết thúc lẫn lần mở đang chờ ghi.
   const ordered = now.slice().sort(([a],[b]) => Number(a === LIVE) - Number(b === LIVE));
-  for (const [, { store, k, v, expect, seen }] of ordered) {
+  for (const [, { store, k, v, expect, seen, answers, after }] of ordered) {
     const o = s(store);
     if (store === 'docs') o.get(k).onsuccess = (e) => {
       try {
@@ -235,6 +237,17 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
           if (!fits(value.data)) throw new Error('Buổi sau khi trộn quá lớn');
           merged.set(k, { store: 'docs', kind: 'session', id: row.id, data: value.data, deleted: value.deleted });
         }
+        let stale = false;
+        if (c && answers) {
+          const at = c.theirs, off = !at || at.version !== answers.version || !same([at.data, at.deleted, c.data, !!c.deleted], [answers.data, answers.deleted, seen?.data, !!seen?.deleted]);
+          // Lần sửa sau câu trả lời thì không được bỏ. Câu trả lời đã xuống kho trễ thì ghi tiếp lên nó, còn không thì để lần gửi tới hỏi lại.
+          if (off && after) stale = true;
+          else if (off) {
+            merged.set(k, { store: 'docs', kind: row.kind, id: row.id, data: c.data, deleted: !!c.deleted, blocked: 'asked' }); return;
+          }
+          // Chọn đúng bản của nơi lưu thì không có gì để gửi. Gửi lại sẽ thành một bản mới, và máy kia bị hỏi về chính bản của nó.
+          else if (same([row.data, !!row.deleted], [at.data, at.deleted])) { o.put({ kind: row.kind, id: row.id, op: c.op, data: at.data, deleted: at.deleted, base: at.version, dirty: false } as Row, k); return; }
+        }
         let from: Partial<Row> = { base: c?.base || 0, old: c?.dirty ? c.old : c?.data, ...(c?.dirty ? { sent: c.sent, apart: c.apart } : {}) };
         // R14. Dữ liệu của máy khác có thể vừa về, sau lúc màn hình đọc. Bài, hướng dẫn, tạ và dây trộn theo từng ô.
         if (c && FIELDS.has(row.kind)) {
@@ -242,8 +255,11 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
           if (!fits(joint.data)) from = { base: 0, old: seen?.data };
           else if (!same([joint.data, !!joint.deleted], [row.data, row.deleted])) { value = joint; merged.set(k, { store: 'docs', kind: row.kind, id: row.id, data: joint.data, deleted: !!joint.deleted }); }
         }
+        // Đã trả lời H01: lần gửi tới thay đúng bản đã thấy. Nơi lưu có bản mới hơn nữa thì hỏi lại.
+        if (answers && c && stale) { if (c.theirs || c.base !== answers.version || !after!.some((d) => same(d, c.data))) from = { base: 0, old: answers.data, apart: true }; }
+        else if (answers) from = { base: c ? answers.version : 0, old: answers.data };
         // Plan không tự trộn. Ghi như thể chưa từng thấy bản vừa về: bản đó vẫn nguyên ở nơi lưu, và lần gửi tới sẽ hỏi H01.
-        if (c && row.kind === 'plan' && seen && c.base !== seen.base && !same([c.data, !!c.deleted], [seen.data, seen.deleted])) from = { base: 0, old: seen.data, apart: true };
+        else if (c && row.kind === 'plan' && seen && c.base !== seen.base && !same([c.data, !!c.deleted], [seen.data, seen.deleted])) from = { base: 0, old: seen.data, apart: true };
         o.put({ ...value, ...from, dirty: true } as Row, k);
       } catch (error) { stop(error); }
     };
@@ -299,7 +315,7 @@ export async function write(list: Write[]): Promise<{ status: 'ok' | 'wait' | 'c
     // Lần ghi trước chưa xuống kho thì bản gốc vẫn là bản mà lần đó đã thấy.
     const before = wait.get(key), seen = w.store === 'docs' ? (before ? before.seen : w.seen) : undefined;
     if (!prior.has(key)) prior.set(key, before);
-    wait.set(key, { store: w.store, k, v, expect, seen });
+    wait.set(key, { store: w.store, k, v, expect, seen, ...(w.store === 'docs' && (w.answers ? { answers: w.answers } : before?.answers ? { answers: before.answers, after: [...before.after ?? [], (before.v as Row).data] } : {})) });
   }
   for (let dropped = false; ;) {
     const p = flush();

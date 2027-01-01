@@ -1,5 +1,5 @@
 // Hành động của phần 3: soạn buổi (S06), đổi bài hôm nay (B01b, B03), lưu lại vào plan (S08, S01, H01), bài tự thêm (S07), tạ và dây (S12).
-import { isNewer, kit, look, NEWER, title, pastOf, planOf, plansOf, dirty, gear, openSheet, closeSheet, type Dlg, type Edit, type FormData, type State } from './app.ts';
+import { askH01, askQueue, isNewer, kit, refresh, sameAsk, look, NEWER, title, pastOf, planOf, plansOf, dirty, gear, openSheet, closeSheet, type Dlg, type Edit, type FormData, type State } from './app.ts';
 import { fits } from './data/check.js';
 import { same, stamp } from './data/merge.js';
 import { sentence } from './plan.ts';
@@ -58,7 +58,7 @@ export const saveEdit = queued(async () => {
   const cur = planOf(kit.s, e.id), done = `Đã lưu ${p.name}.`;
   if (!e.base) { if (await putPlan(e.id, { ...p, made: lastMade() }, [localRow(e.key)])) leaveEdit(done); return; }
   if (cur && (P.samePlan(cur, e.base) || P.samePlan(cur, p))) { if (await putPlan(e.id, { ...p, made: cur.made }, [localRow(e.key)])) leaveEdit(done); return; }
-  await commit([localRow(e.key, { v: DATA_V, id: e.id, base: e.base, p, asked: true } satisfies Sketch)], { dlg: { k: cur ? 'h01' : 'gone', key: e.key } });
+  await commit([localRow(e.key, { v: DATA_V, id: e.id, base: e.base, p, asked: true } satisfies Sketch)]); askH01(e.key);
 });
 /** Hủy, và nút lùi của trình duyệt: có thay đổi thì hỏi. */
 export const cancel = () => { if (dirty(kit.s)) set({ dlg: { k: 'discard' }, sheet: null }); else kit.up(1); };
@@ -83,7 +83,7 @@ const answer = async (key: string, yes: boolean) => {
   const q = kit.s.locals[key] as Question | undefined; if (yes) await kit.fresh(); if (yes && q && isNewer(kit.s, q.plan)) return toast(NEWER);
   const cur = q && planOf(kit.s, q.plan); if (!q || !cur) return answered(key, [], '');
   if (!yes) return answered(key, [], '');
-  if (!P.samePlan(cur, q.base) && !P.samePlan(cur, q.mine)) return set({ dlg: { k: 'h01', key } });
+  if (!P.samePlan(cur, q.base) && !P.samePlan(cur, q.mine)) return askH01(key);
   if (!fits(q.mine)) return toast('Buổi này quá dài để lưu. Bỏ bớt bài rồi thử lại.');
   await answered(key, [planRow(q.plan, { ...q.mine, made: cur.made })], saved(q.mine));
 };
@@ -92,10 +92,38 @@ export const reply = queued(answer);
 /** Nút Xong của S08. */
 export const finishWith = guarded(async (id: string, yes: boolean) => { const key = `ask:${id}`; if (kit.s.locals[key]) await answer(key, yes); else kit.home(); });
 
+/** Một lần lưu còn trong hàng gửi mà nơi lưu đã có bản khác (nguồn 3 của H01). Chỉ nhận câu trả lời cho đúng hai bản mà hộp thoại đang nêu. */
+const settleQueue = queued(async (q: Extract<Dlg, { k: 'queue' }>, how: 'both' | 'theirs' | 'mine') => {
+  if (kit.s.dlg !== q) return; await kit.fresh(); if (kit.s.dlg !== q) return;
+  const { id, seen } = q, t = seen.theirs!, d = kit.s.docs.find((x) => x.kind === 'plan' && x.id === id); if (!d?.theirs) return set({ dlg: null });
+  if (!sameAsk(d, seen)) return askQueue(d, true); // cửa sổ khác vừa trả lời rồi sửa tiếp, hoặc máy kia vừa gửi bản nữa
+  const mine = d.data as Plan, cur = t.data as Plan, p = how === 'both' ? P.both(rootOf(d.old as Plan | undefined, mine, cur), mine, cur) : mine;
+  if (how !== 'theirs' && !d.deleted && !fits(p)) return toast('Buổi này quá dài để lưu. Bỏ bớt bài rồi thử lại.');
+  if (how === 'both' && !p.items.length) return toast('Giữ cả hai thì buổi không còn bài nào. Chọn một trong hai bản.');
+  const w = { ...(how === 'theirs' ? { store: 'docs', kind: 'plan', id, data: t.data, deleted: t.deleted } : planRow(id, p, d.deleted)), answers: t, seen: { base: d.base ?? 0, data: d.data, deleted: !!d.deleted } } as Extract<Write, { store: 'docs' }>;
+  if (await commit([w], { dlg: null })) return; refresh();
+  said(how !== 'theirs' && !d.deleted ? `Đã lưu ${p.name}.` : w.deleted ? `Đã xóa ${cur.name}.` : '');
+});
+/** Không còn bản gốc chung, ví dụ sau khi nơi lưu dựng lại: coi như mỗi bên thêm những bài bên kia không có, để không bài nào bị bỏ nhầm. */
+const rootOf = (old: Plan | undefined, mine: Plan, cur: Plan): Plan => old ?? { ...cur, items: cur.items.filter((i) => mine.items.some((m) => m.id === i.id)) };
+export function h01Queue(q: Extract<Dlg, { k: 'queue' }>): Choices | null { const c = queueWords(q); return c && warned(c, q.changed); }
+function queueWords(q: Extract<Dlg, { k: 'queue' }>): Choices | null {
+  const d = q.seen, t = d.theirs; if (!t) return null;
+  const mine = d.data as Plan, cur = t.data as Plan, pick = (how: 'both' | 'theirs' | 'mine') => () => settleQueue(q, how), base = rootOf(d.old as Plan | undefined, mine, cur);
+  if (t.deleted) return { title: 'Buổi này đã bị xóa ở nơi khác', text: 'Phần bạn đã sửa vẫn còn trên máy này.', choices: [['Giữ buổi này với phần tôi sửa', pick('mine')], ['Xóa buổi', pick('theirs')]] };
+  // Bản ở nơi lưu cũng của máy này, ví dụ sau khi nơi lưu lấy lại bản cũ: không máy nào khác đã sửa.
+  if (!d.deleted && cur.dev === kit.s.me) return ask3(`${cur.name} ở nơi lưu khác với máy này`, 'Ở nơi lưu', sentence(P.diffPlan(base, cur, look)), 'Trên máy này', sentence(P.diffPlan(base, mine, look)), 'Chỉ giữ bản ở nơi lưu', 'Chỉ giữ bản máy này', pick);
+  const away = machines(cur);
+  if (d.deleted) return { title: `${cur.name} vừa được sửa trên ${away[0]}`, text: `Trên ${away[0]}: ${sentence(P.diffPlan(base, cur, look)) || 'không đổi bài nào'}.\nTrên ${away[1]}: đã xóa buổi này.`, choices: [[`Giữ bản ${away[0]}`, pick('theirs')], ['Xóa buổi', pick('mine')]] };
+  return between(cur, base, mine, away, `Trên ${away[1]}`, pick);
+}
+
 /** Hai bản đang hỏi ở H01. */
-function sides(key: string) { const l = kit.s.locals[key]; if (!l) return null; const q = l as Question, d = l as Sketch, edit = key.startsWith('draft'), id = edit ? d.id : q.plan, mine = edit ? d.p : q.mine, base = l && (l as { base: Plan | null }).base, cur = planOf(kit.s, id); return base ? { id, edit, base, mine, cur } : null; }
-export const choose = queued(async (key: string, how: 'both' | 'theirs' | 'mine') => {
+function sides(key: string, seen?: Plan) { const l = kit.s.locals[key]; if (!l) return null; const q = l as Question, d = l as Sketch, edit = key.startsWith('draft'), id = edit ? d.id : q.plan, mine = edit ? d.p : q.mine, base = l && (l as { base: Plan | null }).base, cur = seen ?? planOf(kit.s, id); return base ? { id, edit, base, mine, cur } : null; }
+export const choose = queued(async (q: Extract<Dlg, { k: 'h01' }>, how: 'both' | 'theirs' | 'mine') => {
+  if (kit.s.dlg !== q) return; await kit.fresh(); if (kit.s.dlg !== q) return; const { key } = q;
   const x = sides(key); if (!x?.cur) return set({ dlg: null }); const { id, edit, base, mine, cur } = x;
+  if (!same(cur, q.seen)) return askH01(key, true); // máy khác hoặc cửa sổ khác vừa ghi bản chưa ai xem
   const p = how === 'both' ? P.both(base, mine, cur) : how === 'mine' ? { ...mine, made: cur.made } : null;
   if (p && !fits(p)) return toast('Buổi này quá dài để lưu. Bỏ bớt bài rồi thử lại.');
   if (p && !p.items.length) return toast('Giữ cả hai thì buổi không còn bài nào. Chọn một trong hai bản.');
@@ -108,12 +136,19 @@ export const keepGone = queued(async (key: string, yes: boolean) => {
   await commit([...(yes ? [planRow(d.id, d.p)] : []), localRow(key)], { dlg: null }); set({ edit: null }); if (kit.s.route.s !== 'home') kit.home(); if (yes) said(`Đã lưu ${d.p.name}.`);
 });
 export const changesOf = (q: Question) => P.diffPlan(q.base, q.mine, look);
+const warned = (c: Choices, changed?: boolean): Choices => (changed ? { ...c, text: `Buổi này vừa thay đổi.\n${c.text}` } : c);
+type Choices = { title: string; text: string; choices: [string, () => void][] };
+/** Gọi tên máy kia và máy này. */
+const machines = (cur: Plan): [string, string] => (cur.by === KIND || !cur.by ? ['máy khác', 'máy này'] : [cur.by, KIND]);
+const ask3 = (title: string, a: string, theirs: string, b: string, ours: string, two: string, three: string, pick: (how: 'both' | 'theirs' | 'mine') => () => void): Choices => ({ title, text: `${a}: ${theirs || 'không đổi bài nào'}.\n${b}: ${ours || 'không đổi bài nào'}.`, choices: [['Giữ cả hai thay đổi', pick('both')], [two, pick('theirs')], [three, pick('mine')]] });
+const between = (cur: Plan, base: Plan, mine: Plan, [they, me]: [string, string], b: string, pick: (how: 'both' | 'theirs' | 'mine') => () => void) => ask3(`${cur.name} vừa được sửa trên ${they}`, `Trên ${they}`, sentence(P.diffPlan(base, cur, look)), b, sentence(P.diffPlan(base, mine, look)), `Chỉ giữ bản ${they}`, `Chỉ giữ bản ${me}`, pick);
 /** Tiêu đề, nội dung và ba lựa chọn của H01, theo nơi đã sửa plan (bảng ở S06). */
-export function h01(key: string): { title: string; text: string; choices: [string, () => void][] } | null {
-  const x = sides(key); if (!x?.cur) return null; const { cur, base, mine, edit } = x, n = cur.name, theirs = sentence(P.diffPlan(base, cur, look)), ours = sentence(P.diffPlan(base, mine, look));
-  const make = (title: string, a: string, b: string, two: string, three: string) => ({ title, text: `${a}: ${theirs || 'không đổi bài nào'}.\n${b}: ${ours}.`, choices: [['Giữ cả hai thay đổi', () => choose(key, 'both')], [two, () => choose(key, 'theirs')], [three, () => choose(key, 'mine')]] as [string, () => void][] });
-  if (!cur.dev || cur.dev === kit.s.me) return edit ? make(`${n} đã được sửa trong lúc bạn soạn`, 'Plan vừa sửa', 'Bản đang soạn', 'Chỉ giữ plan vừa sửa', 'Chỉ giữ bản đang soạn') : make(`${n} đã được sửa trong lúc bạn tập`, 'Plan vừa sửa', 'Hôm nay khi tập', 'Chỉ giữ plan vừa sửa', 'Chỉ giữ thay đổi hôm nay');
-  const [they, me] = cur.by === KIND ? ['máy khác', 'máy này'] : [cur.by, KIND]; return make(`${n} vừa được sửa trên ${they}`, `Trên ${they}`, `${edit || me !== 'iPhone' ? 'Trên' : 'Hôm nay trên'} ${me}`, `Chỉ giữ bản ${they}`, `Chỉ giữ bản ${me}`);
+export function h01(q: Extract<Dlg, { k: 'h01' }>): Choices | null { const c = h01Words(q); return c && warned(c, q.changed); }
+function h01Words(q: Extract<Dlg, { k: 'h01' }>): Choices | null {
+  const { key } = q, x = sides(key, q.seen); if (!x?.cur) return null; const { cur, base, mine, edit } = x, n = cur.name, pick = (how: 'both' | 'theirs' | 'mine') => () => choose(q, how);
+  const here = (title: string, b: string, three: string) => ask3(title, 'Plan vừa sửa', sentence(P.diffPlan(base, cur, look)), b, sentence(P.diffPlan(base, mine, look)), 'Chỉ giữ plan vừa sửa', three, pick);
+  if (!cur.dev || cur.dev === kit.s.me) return edit ? here(`${n} đã được sửa trong lúc bạn soạn`, 'Bản đang soạn', 'Chỉ giữ bản đang soạn') : here(`${n} đã được sửa trong lúc bạn tập`, 'Hôm nay khi tập', 'Chỉ giữ thay đổi hôm nay');
+  const names = machines(cur), me = names[1]; return between(cur, base, mine, names, `${edit || me !== 'iPhone' ? 'Trên' : 'Hôm nay trên'} ${me}`, pick);
 }
 
 // ---------- B01b, B03: đổi bài hôm nay

@@ -2,6 +2,7 @@
 // Tệp này không biết đăng nhập hay giao diện: app.ts và ConnectedApp đưa vào qua Host và Link.
 import { ledger, fits } from './data/check.js';
 import { same, settle } from './data/merge.js';
+import { samePlan } from './plan.ts';
 import { holds } from './rules.ts';
 import { transaction, type Remote, type Row } from './store.ts';
 import { DATA_V } from './types.ts';
@@ -46,6 +47,8 @@ interface Pulled { epoch: string; rows: (Remote & { kind: string; id: string; se
 const key = (x: { kind: string; id: string }) => `${x.kind}/${x.id}`;
 const versionOf = (data: unknown) => (data as { v?: number }).v ?? 0;
 const clean = (r: Remote) => ({ base: r.version, data: r.data, deleted: r.deleted, dirty: false, old: undefined, theirs: undefined, sent: undefined, apart: undefined });
+/** Plan giống nhau khi cùng tên và cùng các dòng. Mỗi máy tự ghi tên máy vào plan, nên so cả tài liệu thì hai bản giống hệt vẫn bị hỏi. */
+const join: typeof settle = (kind, mine, theirs) => (kind === 'plan' && (mine.deleted && theirs.deleted || !!mine.deleted === !!theirs.deleted && samePlan(mine.data, theirs.data)) ? theirs : settle(kind, mine, theirs));
 const isDoc = (r: Partial<Remote>) => typeof r.version === 'number' && typeof r.deleted === 'boolean' && !!r.data && typeof r.data === 'object';
 
 /** Cách tính của mọi thứ đang có trên máy, kể cả buổi đang tập, trừ một mục. Bản mới hơn ứng dụng có thể ghi theo dạng khác nên không so. */
@@ -130,7 +133,7 @@ class Pass {
         if (active) { this.later = true; return c; } // kết thúc buổi rồi mới trộn, để không đổi hiệp ngay dưới tay người đang tập
         if (c.sent?.some((d) => same([d.data, d.deleted], [r.data, r.deleted]))) { next = 'send'; return { ...c, base: r.version, old: r.data, sent: undefined, apart: undefined }; }
         let s: ReturnType<typeof settle> | null;
-        try { s = settle(x.kind, c, r); } catch { no = new Refused('calc'); return c; }
+        try { s = join(x.kind, c, r); } catch { no = new Refused('calc'); return c; }
         if (!s) return { ...c, theirs: { version: r.version, data: r.data, deleted: r.deleted } };
         if (!fits(s.data)) { no = new Refused('big'); return c; }
         if (!fit(s.data)) { no = new Refused('calc'); return c; }
@@ -167,7 +170,8 @@ class Pass {
               const k = key(r), c = have.get(k), newer = versionOf(r.data) > DATA_V, put = (row: Row) => { s('docs').put(row, k); this.changed = true; };
               if (newer) this.outdated = true;
               if (c?.dirty && this.refused.has(k)) later(r.seq); // bỏ bản đang nằm lại đi thì phải nhận được dòng này
-              if (c?.theirs && r.version > c.theirs.version && !newer) { put(settle(r.kind, c, r) ? { ...c, ...clean(r) } : { ...c, theirs: { version: r.version, data: r.data, deleted: r.deleted } }); continue; }
+              if (c?.theirs && r.version > c.theirs.version && !newer) { put(join(r.kind, c, r) ? { ...c, ...clean(r) } : { ...c, theirs: { version: r.version, data: r.data, deleted: r.deleted } }); continue; }
+              if (newer && c?.dirty && r.version > c.base) later(r.seq); // trả lời H01 xong vẫn phải gặp lại bản này
               if (c && (c.dirty || r.version <= c.base)) continue;
               if (r.kind === 'session' && now?.id === r.id) { this.later = true; later(r.seq); continue; } // đang được tập tiếp: kết thúc rồi mới nhận
               if (!newer && b.odd(r) !== null) { this.held.set(k, { kind: r.kind, id: r.id, data: r.data, reason: 'calc' }); later(r.seq); continue; }

@@ -18,6 +18,18 @@
 - **A write based on an older version than the stored one** is marked `apart`, so a push that finishes meanwhile does not turn it into a follow-up edit.
 - **Confirming a deletion** is valid only for the version in the question. If it changed, the question comes again and says so.
 
+## The H01 question from the send queue (F-010)
+
+- It opens on S01 only, also when the data arrives while the user is already there. An open question of another kind comes first. During a session it waits.
+- The dialog holds the exact two versions it names. If either changes, it becomes a new question that says so. An answer is written only if the stored row still holds those two versions.
+- A dialog that can open by itself ignores answers for half a second, so a tap meant for the screen below does not choose. QC-01 does not list H01. *
+- Choosing the other device's version stores it as synced and sends nothing. Otherwise the other device would be asked about its own version.
+- Two plans with the same name and rows, or both deleted, count as equal. `by`, `dev` and `made` are not compared.
+- No common base, for example after the server was rebuilt: "Giữ cả hai" keeps every exercise of both sides. After a rebuild the other device is asked too. *
+- If the server version came from this same device, the text says "ở nơi lưu" and not "máy khác". *
+- The question after "Lưu" in S06 and after a workout follows the same rule: it is tied to the version it names.
+- An edit saved while the answer before it is still waiting for storage is never dropped. If the answer no longer fits, the next send asks again.
+
 ## Schema review
 
 `app/supabase/schema.sql` ran on PostgreSQL 16: grants, row-level security, security invoker, repeated operations and epochs behave as specified. Gap: no storage bucket for photos, now task F-014. Until then a stored photo blocks sign-out, so none is lost.

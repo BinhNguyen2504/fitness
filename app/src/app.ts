@@ -32,7 +32,7 @@ export interface Edit { key: string; id: string; base: Plan | null; p: Plan; ope
 export interface Form { ex: string | null; own: boolean; was: FormData; d: FormData; err: { name?: string; pics?: string } }
 export interface FormData { name: string; by: 'rep' | 'giây'; side: boolean; load: Load; group: string; words: Record<Word, string>; pics: string[] }
 /** Hộp thoại về plan và bài tập. h01 lấy hai bản từ bản nháp hoặc câu hỏi có khóa key. */
-export type Dlg = { k: 'deleteSession'; instance: string; id: string; seen: Session; changed?: boolean } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; instance: string; id: string; seen: Plan; base: number; changed?: boolean } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
+export type Dlg = { k: 'deleteSession'; instance: string; id: string; seen: Session; changed?: boolean } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; instance: string; id: string; seen: Plan; base: number; changed?: boolean } | { k: 'h01'; instance: string; key: string; seen: Plan; changed?: boolean } | { k: 'gone'; key: string } | { k: 'queue'; instance: string; id: string; seen: Doc; changed?: boolean } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
 /** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
 export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
 export interface State {
@@ -126,6 +126,7 @@ function handleDeletes(merged: store.Resolution[]) {
   for (const row of merged) {
     if (row.deleted) set({ locals: applyLocals(S.locals, [store.localRow('ask:' + row.id)]) });
     if (!row.blocked) continue;
+    if (row.blocked === 'asked') { void later(reread); continue; } // tend hỏi lại theo bản đang có
     toast('');
     if (row.blocked === 'active') {
       set({ dlg: null, sheet: null });
@@ -232,8 +233,28 @@ addEventListener('popstate', (e) => {
 
 /** S06 hoặc S07 có thay đổi chưa lưu. */
 export const dirty = (s: State) => (s.route.s === 'edit' && !!s.edit && !samePlan(s.edit.p, s.edit.base ?? { v: 1, name: '', by: '', made: 0, items: [] })) || (s.route.s === 'form' && !!s.form && !same(s.form.d, s.form.was));
+/** Hỏi về đúng hai bản đang có. Bản nào đổi thì là câu hỏi khác, để lần chạm đang dở không trả lời cho bản chưa ai đọc. */
+export const askQueue = (d: Doc, changed = false) => set({ dlg: { k: 'queue', instance: crypto.randomUUID(), id: d.id, seen: d, changed } });
+/** Plan mà bản nháp hoặc câu hỏi này nói tới. */
+const askedPlan = (key: string) => { const l = S.locals[key] as Sketch | Question | undefined; return l && planOf(S, 'plan' in l ? l.plan : l.id); };
+export const askH01 = (key: string, changed = false) => { const seen = askedPlan(key); set({ dlg: seen ? { k: 'h01', instance: crypto.randomUUID(), key, seen, changed } : S.locals[key] && key.startsWith('draft') ? { k: 'gone', key } : null }); };
+/** Ở S01: bỏ câu hỏi không còn gì để hỏi, hỏi lại khi bản đang hỏi đã đổi, rồi mở câu còn chờ. Chạy theo nhịp đồng hồ, vì câu hỏi có thể phải chờ một hộp thoại khác đóng. */
+function tend() {
+  const d = S.dlg;
+  if (d?.k === 'queue') {
+    const x = S.docs.find((y) => y.kind === 'plan' && y.id === d.id);
+    if (!x?.theirs) set({ dlg: null }); else if (x !== d.seen && !sameAsk(x, d.seen)) askQueue(x, true);
+  } else if (d?.k === 'h01' || d?.k === 'gone') {
+    const cur = askedPlan(d.key);
+    if (!S.locals[d.key] || !!cur !== (d.k === 'h01')) set({ dlg: null }); else if (d.k === 'h01' && cur !== d.seen && !same(cur, d.seen)) askH01(d.key, true);
+  }
+  if (!S.dlg && !S.sheet && !S.ask && !S.clash) checkDraft();
+}
+export const sameAsk = (a: Doc, b: Doc) => same([a.data, !!a.deleted, a.theirs], [b.data, !!b.deleted, b.theirs]);
 /** Đã bấm Lưu ở S06, gặp H01 mà đóng ứng dụng, hoặc plan của bản nháp đã bị xóa ở nơi khác: hỏi khi về S01. */
-function checkDraft() { const d = Object.entries(S.locals).find(([k, v]) => k.startsWith('draft:') && !isNewer(S, (v as Sketch).id) && ((v as Sketch).asked || !planOf(S, (v as Sketch).id))); if (d && !S.dlg) set({ dlg: { k: planOf(S, (d[1] as Sketch).id) ? 'h01' : 'gone', key: d[0] } }); }
+function checkDraft() { const d = Object.entries(S.locals).find(([k, v]) => k.startsWith('draft:') && !isNewer(S, (v as Sketch).id) && ((v as Sketch).asked || !planOf(S, (v as Sketch).id))); if (S.dlg) return; if (d) return askH01(d[0]);
+  const q = S.docs.find((x) => x.kind === 'plan' && x.theirs); if (q) askQueue(q); // lần lưu còn trong hàng gửi, nơi lưu đã có bản khác
+}
 export const back = () => (here > 0 ? history.back() : show({ s: 'home' }));
 export const openPlan = (id: string) => push({ s: 'plan', id });
 /** Thẻ và thanh trái: đổi thẻ không làm dài thêm đường quay lại. */
@@ -349,6 +370,7 @@ const beats = new Set<() => void>();
 export const useNow = () => useSyncExternalStore((f) => { beats.add(f); return () => beats.delete(f); }, () => prev);
 function beat() {
   const from = document.hidden ? 0 : prev, now = Date.now(), a = S.live, u = S.run; prev = now;
+  if (S.boot === 'ok' && S.route.s === 'home' && !busy && !document.hidden) tend();
   if (u?.step === 'count') {
     const left = (t: number) => Math.ceil(S.device.count - (t - u.at) / 1000);
     if (left(now) <= 0) { if (now - from < 1500) sound('go'); void later(() => S.run === u && holdFrom(u.at + S.device.count * 1000, u.rest)); }
@@ -366,7 +388,7 @@ function beat() {
 const DEVICE: Device = { count: 5, sound: true, awake: true };
 async function read() {
   const l = await store.load(), live = l.live as Live | undefined, newer = !!live && live.v > DATA_V;
-  return { docs: l.docs.map(({ kind, id, data, deleted, dirty, base, theirs }) => ({ kind, id, data, deleted, dirty, base, ...(theirs ? { theirs } : {}) })) as Doc[], live: newer ? null : live ?? null, newer, me: (l.me as string | undefined) ?? '',
+  return { docs: l.docs.map(({ kind, id, data, deleted, dirty, base, theirs, old }) => ({ kind, id, data, deleted, dirty, base, ...(theirs ? { theirs, old } : {}) })) as Doc[], live: newer ? null : live ?? null, newer, me: (l.me as string | undefined) ?? '',
     locals: Object.fromEntries(l.locals.filter((x) => (x.data as { v: number }).v <= DATA_V).map((x) => [x.id, x.data])) as State['locals'], device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev };
 }
 type Got = Awaited<ReturnType<typeof read>>;
@@ -392,7 +414,7 @@ let missed = false;
 const reread = async () => {
   if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (occupied()) { missed = true; return; }
   const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.locals, S.locals) && same(l.device, S.device)) return store.trust(l.rev);
-  take(l, { sheet: null }); leaveStale();
+  take(l, { sheet: null }); leaveStale(); if (S.route.s === 'home') tend();
 };
 /** Kho vừa nhận dữ liệu từ máy khác. */
 export const refresh = () => { void later(reread); };

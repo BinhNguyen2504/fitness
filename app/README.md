@@ -11,7 +11,7 @@ Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-archit
 | `npm run build:connected` | Bản kết nối Supabase vào `dist/`, mở S11 khi máy chưa đăng nhập |
 | `node test/auth.mjs` | Kiểm tra đăng nhập và đăng xuất trên Chromium với dịch vụ giả |
 | `npm test` | Quy tắc của buổi tập, trộn dữ liệu và kiểm tra tệp sao lưu |
-| `node test/sync.mjs` | Đồng bộ trên Chromium với Postgres thật chạy `supabase/schema.sql`, đăng nhập và Data API giả lập. Cần PostgreSQL 16 trở lên ở `/usr/lib/postgresql`. Thêm chuỗi để lọc, `JOBS=4` để chạy song song |
+| `node test/sync.mjs` | Đồng bộ trên Chromium với Postgres thật chạy `supabase/schema.sql`, đăng nhập và Data API giả lập. Gồm cả các ca hai máy ở `test/phan-5.mjs`. Cần PostgreSQL 16 trở lên ở `/usr/lib/postgresql`. Thêm chuỗi để lọc, `JOBS=4` để chạy song song |
 | `npm run test:e2e` | Dựng rồi bấm thử trên Chromium. Thêm chuỗi để lọc: `node test/e2e.mjs S03-5`. Đặt `JOBS=4` để chạy song song |
 | `node test/fuzz.mjs một 250` | Chuỗi thao tác ngẫu nhiên trên ứng dụng và kho thật, khoảng hai phút. `hai` là hai cửa sổ, số thứ ba là hạt giống. Chạy khi đổi cách trộn hoặc ghi buổi tập |
 | `node test/shots.mjs <thư mục>` | Chụp màn hình từ `dist/` để so với mockup, 3D vẽ thật bằng phần mềm nên mất vài phút. Thêm `3` hoặc `4` ở cuối để chỉ chụp phần tương ứng |

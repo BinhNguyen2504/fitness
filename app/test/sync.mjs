@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 import { cloud, ORIGIN } from './cloud.mjs';
 import * as R from '../src/rules.ts';
-import { chromium, serve, upper } from './lib.mjs';
+import { chromium, GL, serve, upper } from './lib.mjs';
+import phan5 from './phan-5.mjs';
 
 process.env.VITE_SUPABASE_URL = ORIGIN; process.env.VITE_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_sync_test';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
@@ -21,23 +22,32 @@ if (jobs > 1) {
   const codes = await Promise.all(Array.from({ length: jobs }, (_, k) => new Promise((ok) => spawn(process.execPath, [fileURLToPath(import.meta.url), ...process.argv.slice(2)], { stdio: 'inherit', env: { ...process.env, JOBS: '1', BUILT: out, PART: `${k}/${jobs}` } }).on('exit', ok))));
   await main.stop(); process.exit(codes.some(Boolean) ? 1 : 0);
 }
-const db = await cloud(), web = await serve(out), browser = await chromium.launch();
+const db = await cloud(), web = await serve(out), browser = await chromium.launch({ args: GL });
 
 let people = 0;
 const person = () => { const n = ++people, id = `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`; db.users[`p${n}@example.test`] = id; return { id, email: `p${n}@example.test` }; };
 /** Một máy của tài khoản who, đã đăng nhập và đang ở S12. */
-async function device(who, { opt = { viewport: { width: 1100, height: 760 } }, signIn = true } = {}) {
-  const ctx = await browser.newContext({ ...opt, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', serviceWorkers: 'block' }), d = { ctx, net: true, errors: [] };
+async function device(who, { opt = { viewport: { width: 1100, height: 760 } }, signIn = true, full = false } = {}) {
+  const ctx = await browser.newContext({ ...opt, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', serviceWorkers: full ? 'allow' : 'block' }), d = { ctx, net: true, errors: [] };
   await db.attach(ctx, () => !d.net);
+  // full: có 3D và bộ tải trước như máy thật. Các ca khác không vẽ 3D, vì máy thử vẽ bằng phần mềm rất chậm.
+  if (!full) await ctx.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, ...a) { return k === 'webgl2' ? null : g.call(this, k, ...a); }; });
   const page = d.page = await ctx.newPage(); page.setDefaultTimeout(6000); page.on('pageerror', (e) => d.errors.push(String(e)));
   d.b = (name) => page.getByRole('button', { name, exact: true });
   d.see = (t) => page.getByText(t, { exact: false }).first().waitFor();
+  /** Chạm như người dùng, sau 1 giây khóa chạm của QC-01. */
+  d.tap = async (name) => { const x = (name instanceof RegExp ? page.getByRole('button', { name }) : d.b(name)).first(); await x.waitFor(); await page.waitForTimeout(1050); await x.click(); }; // khóa tính từ lúc nút hiện ra, không phải từ lúc ca thử gọi
+  d.back = async () => { await page.waitForTimeout(100); await page.goBack(); };
+  /** Có mạng lại hoặc quay lại ứng dụng: đồng bộ mà không rời màn hình đang mở. */
+  d.nudge = () => page.evaluate(() => dispatchEvent(new Event('online')));
+  /** Nhận một tài liệu từ máy khác mà không rời màn hình đang mở. */
+  d.pull = async (kind, id, ok, deleted = false) => { await d.nudge(); await d.wait(async () => { const r = await d.row(kind, id); return r && !!r.deleted === deleted && (!ok || ok(r.data)); }); await page.waitForTimeout(300); };
   d.login = async (email, pass = 'dung') => { await page.getByRole('textbox', { name: 'Email' }).fill(email); await page.locator('#password').fill(pass); await page.locator('#password').press('Enter'); };
   d.settings = async () => { if (!await page.getByRole('heading', { name: 'Đồng bộ', exact: true }).isVisible()) await d.b('Cài đặt').click(); };
   d.panel = async () => (await page.locator('section[aria-label="Đồng bộ"]').innerText()).replace(/\s+/g, ' ');
   d.idle = async () => { await page.waitForFunction(() => { const s = document.querySelector('section[aria-label="Đồng bộ"]'); return s && !s.innerText.includes('Đang gửi'); }); return d.panel(); };
   /** Đồng bộ một lượt trọn vẹn sau khi mọi lượt đang chạy đã xong, trả về chữ của mục Đồng bộ. */
-  d.sync = async () => { await d.settings(); await d.idle(); await d.b('Gửi ngay').click(); await page.waitForTimeout(30); return d.idle(); };
+  d.sync = async () => { await d.settings(); await d.idle(); await d.b('Gửi ngay').click(); await page.waitForTimeout(30); const t = await d.idle(); if (!/mục chờ gửi/.test(t)) return t; await page.waitForTimeout(80); return d.idle(); }; // chạm đúng lúc một lượt đang chạy thì lượt của lần chạm này nối ngay sau
   d.wait = async (f, ...a) => { for (const end = Date.now() + 6000; ; ) { const v = await f(...a); if (v) return v; if (Date.now() > end) throw new Error(`đợi quá lâu: ${f}`); await page.waitForTimeout(40); } };
   // Chuỗi mã, không dùng new Function: chính sách nội dung của trang chặn nó, và phải giữ chính sách đó khi thử.
   const idb = (f, arg = null) => page.evaluate(`new Promise((ok, no) => { const a = ${JSON.stringify(arg)}, r = indexedDB.open(${JSON.stringify(`tap:${ORIGIN}`)}); r.onerror = () => no(r.error); r.onsuccess = () => { const db = r.result, t = db.transaction(['docs', 'meta', 'local', 'img'], 'readwrite'), box = {}, s = (n) => t.objectStore(n); t.oncomplete = () => { db.close(); ok(box.v); }; t.onabort = () => { db.close(); no(t.error ?? new Error('hủy')); }; ${f} }; })`);
@@ -287,6 +297,8 @@ test('Xóa plan trên màn hình cũ trong lúc đang gửi: vẫn hỏi, không
   try { const hit = x.page.waitForRequest((r) => r.url().endsWith('push_doc')); await x.page.evaluate(() => dispatchEvent(new Event('online'))); await hit; await x.b('Xóa').click(); await x.wait(async () => (await x.row('plan', plan.id)).deleted); assert.equal((await x.row('plan', plan.id)).apart, true); await x.wait(async () => (await x.row('plan', plan.id)).theirs); } finally { db.rpc = rpc; }
   const r = (await db.rows(who.id))[0]; assert.deepEqual([r.deleted, r.data.items[0].kg, r.data.items[0].sets], [false, 11, 7]); await shut(x, y);
 });
+
+phan5({ test, device, person, both, shut, db, url: web.url });
 
 const only = process.argv[2]; let bad = 0, n = 0;
 for (const [name, f] of T.filter(([x]) => !only || x.includes(only)).filter((_, k) => k % parts === part)) { n++; Object.assign(db, { down: false, drop: 0, downAfter: 0, afterInfo: null, beforePull: null, beforeLogout: null }); try { await f(); console.log('ĐẠT', name); } catch (e) { bad++; console.log('HỎNG', name, '\n', String(e?.stack ?? e).slice(0, 1200)); } }

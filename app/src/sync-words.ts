@@ -35,6 +35,8 @@ const nameOf = (l: Left, exercise: (id: string) => string | undefined) => {
   if (l.kind === 'plan') return (l.data as Plan).name;
   return l.kind === 'settings' ? 'Tạ và dây' : exercise(l.id) ?? (l.data as { f?: { name?: { v?: unknown } } }).f?.name?.v ?? 'Một bài tập';
 };
+/** Plan chờ trả lời H01. */
+export const askLine = (name: string, gone: boolean) => `${name} đã ${gone ? 'bị xóa' : 'được sửa'} ở máy khác. Mở Tập để chọn bản giữ lại.`;
 /** Mỗi mục nằm lại một dòng, nói rõ chiều nào và vì sao. */
 export const leftLines = (s: Status, exercise: (id: string) => string | undefined) => [
   ...s.refused.map((l) => `${nameOf(l, exercise)} chưa gửi được: ${WHY[l.reason]}.`),
