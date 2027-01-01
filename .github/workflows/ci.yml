@@ -51,6 +51,7 @@ jobs:
         run: node .ai/core/scripts/ai.mjs test full
       - name: Decide about E2E and deployment
         id: plan
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ inputs.full && 'workflow_dispatch' || 'push' }}
@@ -69,6 +70,29 @@ jobs:
     uses: ./.github/workflows/e2e.yml
     with:
       suite: ${{ needs.check.outputs.suite }}
+
+  # Vercel waits for this job before assigning the production domain.
+  release-check:
+    needs: [check, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require checks and any scheduled E2E suite
+        shell: bash
+        env:
+          CI_CANCELLED: ${{ cancelled() }}
+          CHECK_RESULT: ${{ needs.check.result }}
+          E2E_SUITE: ${{ needs.check.outputs.suite }}
+          E2E_RESULT: ${{ needs.e2e.result }}
+        run: |
+          test "$CI_CANCELLED" = false
+          test "$CHECK_RESULT" = success
+          if [ -n "$E2E_SUITE" ]; then
+            test "$E2E_RESULT" = success
+          else
+            test "$E2E_RESULT" = skipped
+          fi
 
   # See .ai/core/workflow/08-maintenance.md. Secrets for production belong to the environment "production".
   deploy:

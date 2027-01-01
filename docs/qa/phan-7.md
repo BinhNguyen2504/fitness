@@ -1,0 +1,23 @@
+# QA phần 7 · G7-7
+
+Mục tiêu là cài bản kết nối từ địa chỉ thật và chỉ phát hành khi CI của cùng commit đã đạt. Ca nghiệm thu theo [kế hoạch phần 7](../06-delivery-plan.md#3-ca-nghiệm-thu-theo-phần). Cách thiết lập và quay lui ở [hướng dẫn Vercel](../05-release/vercel.md).
+
+## Kiểm tra trong repo
+
+- Với bộ nhớ đầy, bộ tải trước giữ các tệp đã lưu và giãn lần thử tự động lên tối đa 30 phút. Khi chỉ có lỗi mạng, khoảng chờ tối đa là một phút. Khi đã có chỗ, người dùng có thể bấm **Tải ngay** để thử liền. Ca `app/test/update.test.mjs` chạy logic bộ tải trước và logic đặt lịch với bộ nhớ và giờ giả lập.
+- GitHub Actions có `release-check` làm tín hiệu cho Vercel. Ca nào có E2E thì tín hiệu chờ E2E đạt. Ca nào không có E2E theo cấu hình thì tín hiệu dựa vào kết quả `check`.
+- Hai bản `build:thu` và `build:connected` dựng được. Bản kết nối dùng cấu hình thử. Bộ điều kiện `release-check` qua 8 tổ hợp trạng thái, bộ lập kế hoạch E2E qua 6 tình huống trên máy.
+- Địa chỉ bản thử trả HTTP 200 và có manifest `standalone`. [Bản thử](https://fitness-nine-pink.vercel.app)
+
+## Nghiệm thu trên địa chỉ thật
+
+| Ca | Cần kiểm tra | Kết quả |
+|---|---|---|
+| S03-24 | Cài ứng dụng, tập ngoại tuyến, sau đó mở lại mạng và thấy đúng một buổi đủ hiệp trên máy thứ hai | Chờ Supabase, Vercel và iPhone thật |
+| S11-1 | Máy mới vào màn hình đăng nhập và sau đăng nhập vào được màn hình chính | Chờ bản kết nối trên Vercel |
+| S11-2, S11-5 | Tài khoản khác và máy chưa đăng nhập chỉ có quyền theo đặc tả | Chờ kiểm chứng trên Supabase thật với tài khoản thử |
+| S12-10 | Có bản mới giữa buổi, bản cũ vẫn dùng được đến cuối buổi, lần mở phù hợp sau đó có bản mới và giữ đủ hiệp | Chờ hai bản phát hành để so |
+| R4, R5, NT-23 | Âm báo khi đang nghe nhạc, giữ sáng và đọc tên bài, hiệp, đồng hồ từ vị trí tập | Chờ chủ dự án thử trên iPhone đã cài PWA |
+| O-03 | Thẩm định kỹ thuật động tác và vùng cẩn thận | Chờ người có chuyên môn |
+
+Chưa chuyển `app/vercel.json` sang `build:connected`. Cần kiểm tra `photos.sql`, hai biến Vercel, tín hiệu `release-check` và quy tắc gán địa chỉ trước khi phát hành lần đầu. G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.

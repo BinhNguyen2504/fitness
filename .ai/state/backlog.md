@@ -19,4 +19,4 @@ Milestone: the number, `v1` for the owner's remarks in phase 7, or the change re
 | F-005 | 6 | G7-6 all 3D models of Upper 1, body style of CR-03, G7-2-08 and G7-2-09 | YC-14 to YC-16 | L | F-012 | done |
 | F-015 | 6 | Forearm keeps its thickness when it twists, and the pulling forearm of Archer stays out of the chest | CR-03 point 2 | M | F-005 | done |
 | F-016 | 6 | Skill `build-exercise-3d` and the tools in `app/tools/pose`, asked for by the owner on 2027-01-01 | reuse for new exercises | S | F-005 | done |
-| F-006 | 7 | G7-7 install from the real address; Vercel deploys only after green CI | YC-13 | M | F-005 | todo |
+| F-006 | 7 | G7-7 install from the real address; Vercel deploys only after green CI. Repo work ready. Await Supabase and Vercel configuration, first release approval, and iPhone results | YC-13 | M | F-005 | blocked |

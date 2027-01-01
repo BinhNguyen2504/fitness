@@ -4,19 +4,19 @@ Overwrite this file, do not append. At most 60 lines.
 
 - **Phase:** 5 (implementation, G7)
 - **Milestone:** 7 (G7-7, installation from the production address). Milestone 6 is closed in `docs/05-release/milestone-6.md`.
-- **Active task:** none. F-006 is next.
-- **Blockers:** none for local work. Open for the owner: real iPhone results R4, R5, NT-23 and the assessment O-03
-- **Last CI status:** green at `0dda5b2`, including the milestone 6 smoke suite
+- **Active task:** none. F-006 (G7-7) is blocked on the real release and iPhone verification. The release check, precache fix, and runbook are ready in the repo.
+- **Blockers:** no project access in this Cloud session for Supabase or Vercel. The owner needs to authorize `photos.sql` and the first connected release. Real iPhone results R4, R5, NT-23 and expert assessment O-03 are pending.
+- **Last CI status:** green at `8f32e0e` before the F-006 changes. The milestone 6 smoke suite was green at `0dda5b2`.
 - **CI fix attempts:** 0
 
 Turn and version: `docs/WORKFLOW.json`. G7-4 v1.7 is approved, the next gate is G7-5 and the turn is the developer's.
 
-Only one developer at a time: the remote refuses `ai claim`, so copies cannot see each other. The ref `refs/claims/F-013` on the remote is an old leftover of Codex and means nothing.
+The remote accepted `ai claim F-006` from Codex Cloud. The ref `refs/claims/F-013` on the remote is an old leftover and unrelated to F-006.
 
 G7-5, G7-6 and G7-7 are built in order and handed over together in one review cycle (owner's decision of 2026-12-30, `docs/HANDOFF.md`).
 
 ## Next 3 actions
 
-1. Claim F-006 and finish the code and release instructions. GitHub identifies the Vercel project and links to the public trial at `https://fitness-nine-pink.vercel.app`.
-2. Verify the real Supabase and Vercel configuration with the owner. `photos.sql` and the first production publish require their permission.
-3. Hand over G7-5 to G7-7 together after G7-7 is built.
+1. Reclaim F-006 when access and approval are available. In `docs/05-release/vercel.md`, verify the real bucket, both production variables, and `release-check` on the address the owner will use. Confirm the first connected release with the owner before switching `app/vercel.json`.
+2. Record the production test results in `docs/qa/phan-7.md` and close F-006 and milestone 7 once the criteria pass.
+3. Hand over G7-5 to G7-7 together after G7-7 is built. Stop at the end of G7.

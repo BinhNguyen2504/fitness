@@ -38,12 +38,20 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: plan
+        shell: bash
         env:
           # With a suite, CI or a person asked for exactly that suite. Without one, this is the schedule.
           EVENT: ${{ inputs.suite && 'workflow_dispatch' || 'schedule' }}
           SUITE: ${{ inputs.suite || 'web' }}
         run: |
-          node .ai/core/scripts/ai.mjs ci plan --event "$EVENT" --suite "$SUITE" | tee -a "$GITHUB_OUTPUT"
+          plan="$(node .ai/core/scripts/ai.mjs ci plan --event "$EVENT" --suite "$SUITE")"
+          if [ "$EVENT" = workflow_dispatch ] && { [ "$SUITE" = web ] || [ "$SUITE" = smoke ]; }; then
+            if ! grep -Fxq "suite=$SUITE" <<< "$plan"; then
+              echo "The requested $SUITE suite is not enabled for this phase." >&2
+              exit 1
+            fi
+          fi
+          echo "$plan" >> "$GITHUB_OUTPUT"
 
   web:
     needs: plan
