@@ -1,6 +1,6 @@
 # Milestone 6: Đủ 3D cho Upper 1 (G7-6)
 
-- **Ngày:** 2027-01-01 · **CI giai đoạn 6:** chờ kết quả trên `main`
+- **Ngày:** 2027-01-01 · **CI giai đoạn 6:** [đạt ở `0dda5b2`](https://github.com/BinhNguyen2504/fitness/actions/runs/53147087158)
 - **Chưa review độc lập.** G7-5, G7-6 và G7-7 được bàn giao cùng một lượt. Chi tiết kiểm thử: [QA phần 6](../qa/phan-6.md)
 
 ## Dùng được gì
