@@ -103,7 +103,12 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
   });
   t('S10-6 Xóa hiệp 4 Pike, Hoàn tác cùng mã và vị trí', async () => {
     const d = await history(ALL,23), pike = entry(d,'Pike Push-ups'), get = async () => (await d.sessions()).find(p=>p.data.day===day(23)).data.items.find(i=>i.ex==='pike').done;
-    const before = await get(); await d.tap(pike.locator('.tile').last()); await d.tap('Xóa hiệp này'); await d.has('.fin','96% 24/25'); assert.match(await pike.innerText(),/3\/4/); assert.equal((await get())[3].x,1);
+    const before = await get(); await d.tap(pike.locator('.tile').last());
+    const remove = d.b('Xóa hiệp này'), save = d.b('Xong');
+    await remove.scrollIntoViewIfNeeded();
+    const [scrollBox, saveBox] = await Promise.all([d.page.locator('.num-sheet .scr').boundingBox(), save.boundingBox()]);
+    assert.ok(scrollBox && saveBox && saveBox.y - scrollBox.y - scrollBox.height >= 7.5, 'History actions need an 8px gap');
+    await d.tap(remove); await d.has('.fin','96% 24/25'); assert.match(await pike.innerText(),/3\/4/); assert.equal((await get())[3].x,1);
     await d.tap('Hoàn tác'); await d.has('.fin','100% 25/25'); const after = await get(); assert.equal(after[3].x,2); assert.deepEqual(after.map(({ed,x,...v})=>v),before.map(({ed,x,...v})=>v)); return d;
   });
   t('S09 tháng trống, qua năm, lùi giữ vị trí, desktop 960', async () => {

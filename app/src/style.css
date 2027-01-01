@@ -176,6 +176,7 @@ select.chip.on { background: var(--phan); }
 .sheet .wide { flex: none; }
 .away { height: 104px; flex: none; }
 .num-sheet .q { margin-bottom: 10px; }
+.num-sheet .scr:has(> .wide) { margin-bottom: 8px; }
 .mini { display: block; height: 5px; border-radius: 3px; background: var(--vien); overflow: hidden; margin-top: 5px; max-width: 150px; }
 .exr.cur { box-shadow: inset 0 0 0 2.5px var(--phan); border-radius: 16px; padding: 6px 12px 6px 6px; border-color: transparent; }
 .exr.ok :is(.tx, img) { opacity: .6; }
