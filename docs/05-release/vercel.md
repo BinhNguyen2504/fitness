@@ -2,7 +2,7 @@
 
 Repo GitHub đang nối với [dự án fitness trên Vercel](https://vercel.com/binh-nguyens-projects-c35563fc/fitness). Địa chỉ của bản thử là [fitness-nine-pink.vercel.app](https://fitness-nine-pink.vercel.app). Kiểm tra **Root Directory** đang là `app`. Kiến trúc cài đặt và quyền truy cập nằm ở mục 5 và 7 của [D06A](../06-architecture.md).
 
-Chủ dự án cần xác nhận trước khi chạy [photos.sql](../../app/supabase/photos.sql) trên Supabase thật và phát hành bản kết nối lần đầu. Xác nhận `schema.sql` đã có, tài khoản đã được tạo và đăng ký mới đã tắt. Chạy `photos.sql` để tạo kho ảnh riêng tư rồi kiểm tra lại quyền đọc và thêm ảnh của từng tài khoản.
+Supabase thật đã có `schema.sql` và [photos.sql](../../app/supabase/photos.sql), kiểm tra ngày 2027-01-01 ở [QA phần 7](../qa/phan-7.md). Trước khi phát hành bản kết nối lần đầu, cần có tài khoản, tắt đăng ký mới và được chủ dự án xác nhận.
 
 Ngày 2027-01-01 project `fitness` chưa có tài khoản nào và đăng ký mới còn mở. Trên Supabase, mở đúng project `fitness` rồi vào **Authentication**:
 
