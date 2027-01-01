@@ -79,7 +79,7 @@ Dụng cụ là các trường của bài: `bar` (độ cao xà, 2.25), `bars`, 
 | `src/exercises/<bài>.json` | `move`, `still`, `pic`. Giữ nguyên `id` và `calc` của bài đã có: lịch sử tập dựa vào đó |
 | `src/three/stage.ts` | `STILL`: thời điểm đại diện. Ảnh tĩnh và 3D cùng dùng, nên đổi là dựng lại ảnh |
 | `tools/images.mjs` | Một dòng `big`, một dòng `thumb` |
-| `test/rules.test.ts` | Danh sách bài thêm trong ca so với bản thử, số bài có 3D (hai ca đếm), và một ca mới cho lời ghi của bài |
+| `test/body.test.ts` | Danh sách bài thêm trong ca so với bản thử, số bài có 3D (hai ca đếm), và một ca mới cho lời ghi của bài |
 | `test/phan-2.mjs` | Ca đếm số bài, số bài có 3D, và danh sách của S05-3 |
 
 ## Không được
