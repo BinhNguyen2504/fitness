@@ -1,6 +1,6 @@
 # G7-4 · Lịch sử và tiến bộ
 
-v1.6 · Chờ duyệt · 2027-01-01 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
+v1.7 · Chờ duyệt · 2027-01-01 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
 
 - YC-05, YC-19, YC-20 và phần trên máy của YC-11. S08, S09, S10, B02 và H05.
 - 19 ca gồm S03-17, S07-9, S08-2/3/4/14/15, S09-1/3/4/5/6/7 và S10-1 đến 6.
@@ -169,7 +169,7 @@ Linux x86_64, 4 lõi, Node 22.24.0, Chromium headless qua Playwright. Hai trang 
 
 - 23 ca trình duyệt mới. Trước sửa 4/23, đúng bốn ca đối chứng. Sau sửa 23/23. Mỗi ca bị chặn so nguyên nội dung kho trước, trong lúc hỏi, sau khi tải lại và sau khi mở lại ứng dụng.
 - `JOBS=4 node test/e2e.mjs`, toàn bộ bộ thử gồm các ca WebGL, 295/295 ngay lượt đầu, không chạy lại ca nào.
-- `npm test` 52/52 quy tắc, 30/30 trộn. Hai ca quy tắc mới, một ca chạy 4.000 cặp cửa sổ sửa ngẫu nhiên với hạt giống cố định và đếm số hiệp độc lập với mã sản phẩm. Một cửa sổ thì không bao giờ bị chặn. Chỉ sửa số, hoặc chỉ xóa hiệp ở mục đang mở, thì không bị chặn.
+- `npm test` 52/52 quy tắc, 30/30 trộn. Hai ca quy tắc mới, một ca chạy 4.000 cặp cửa sổ sửa ngẫu nhiên với hạt giống cố định và đếm số hiệp độc lập với mã sản phẩm. Một cửa sổ thì không bị chặn, nhưng ca này chỉ kết thúc lại một lần trước khi trộn nên chưa thấy G7-4-15, xem vòng 2. Chỉ sửa số, hoặc chỉ xóa hiệp ở mục đang mở, thì không bị chặn.
 - Cố ý bỏ hoặc nới từng điều kiện của `holds` và `adopt`, năm chỗ, chỗ nào cũng có ca hỏng.
 - `npm run types`, hai bản dựng thường và thử, dữ liệu 23 bài, `check_trace.py` 144 ca và 17 quy tắc, `test_workflow.py` 8/8 đều qua. Danh sách ca chưa dẫn trong bảng vẫn còn.
 
@@ -181,3 +181,38 @@ Linux x86_64, 4 lõi, Node 22.24.0, Chromium headless qua Playwright. Hai trang 
 
 - Khi bị chặn, hiệp chưa lưu của cửa sổ này còn trong bộ nhớ và được liệt kê cho tới khi bấm Tải bản mới nhất. Bấm xong thì phần đó mất, như G7-1-06 và G7-4-10. Nếu buổi đã nằm trong lịch sử thì không thêm lại được các hiệp đó vào buổi.
 - Chưa thử Safari, VoiceOver, iPhone thật, hai thiết bị qua máy chủ. R4, R5, NT-23 và O-03 vẫn chờ.
+
+## Chu kỳ 3 vòng 2 · G7-4 v1.7
+
+Sửa G7-4-15 theo [review vòng 1 chu kỳ 3](../reviews/G7-4-v1.6-r1-c908fa6259ad.md). YC-05, YC-19, QC-06, QC-10. S03, S08, S09, S10.
+
+### Nguyên nhân gốc của G7-4-15
+
+Hoàn tác hiệp của bài đã thay để lại mục đóng chỉ còn dấu xóa trong buổi đang tập. Kết thúc thì mục đó vào lịch sử, nhưng mở lại thì bỏ nó ra. Kho bình thường đã có dấu nên không sao. Khi hết chỗ, dấu chỉ nằm trong bản đang chờ ghi, và lần kết thúc sau thay hẳn bản đó. Dấu mất, hiệp đã Hoàn tác sống lại lúc trộn.
+
+### Cách sửa
+
+- `reopen` là phép ngược của `finish`: giữ mọi mục đã đóng, kể cả mục chỉ còn dấu xóa. Mỗi lần kết thúc vì thế luôn chứa đủ dấu của các lần trước, dù bao nhiêu lần chưa ghi được. S03, B01 và B01b đã không hiện loại mục này từ trước.
+- Mục chưa đóng mà đã rời khung thì vẫn bỏ ra. Loại này chỉ tới từ nơi khác, kho đã có.
+- Không trộn bản mới với bản đang chờ ở hàng ghi. Trộn trước `holds` có thể đưa thay đổi của cửa sổ khác vào khung mà không qua điều kiện chặn của G7-4-13. `store.ts` và `holds` không đổi.
+
+### Kiểm tra
+
+Cùng máy và cách chạy như vòng 1.
+
+- 10 ca trình duyệt mới, chỉ mở một cửa sổ. Trước sửa 0/10, sau sửa 10/10. Kết thúc hai và ba lần khi hết chỗ, có và không có hiệp mới, ghi bằng Thử lại, về lại trang, và mở tiếp khi có chỗ. Thêm ca một bài. So S08, kho, S09 và S10 trước và sau khi mở lại. Các ca này cũng là đối chứng không có cửa sổ kia cho ca G7-4-13 “sau khi kết thúc lần nữa”, ca đó vẫn chặn.
+- `JOBS=4 node test/e2e.mjs`, toàn bộ bộ thử gồm các ca WebGL, 305/305 ngay lượt đầu.
+- `npm test` 54/54 quy tắc, 30/30 trộn. Hai ca quy tắc mới, một ca chạy 4.000 buổi một cửa sổ, kết thúc hai đến bốn lần trước khi ghi được. Bỏ từng nửa của điều kiện mới trong `reopen` thì có ca hỏng.
+- Chuỗi ngẫu nhiên gọi thẳng hàm của ứng dụng trong trang thật, IndexedDB thật, không bấm qua giao diện, tệp thử ngoài repo:
+
+| | Bản v1.6 | Bản v1.7 |
+|---|---|---|
+| Một cửa sổ | 500 chuỗi, 6 lần tự chặn, 1 lần mất dấu xóa khỏi kho | 750 chuỗi gồm đúng 500 chuỗi đó, 0 |
+| Hai cửa sổ | 250 chuỗi, 2 lần mất dấu xóa khỏi kho | 1.750 chuỗi, 0 sai tổng, 0 hiệp mất hay sống lại, 0 kẹt sau khi tải lại |
+
+- Ở nhóm hai cửa sổ, phép đếm không phân biệt được chặn đúng với chặn nhầm. Trong các lượt đầu có ba lần trang thử bị tải lại ngay lúc mở nên lượt đó dừng. Hai lần chưa chặn service worker, một lần đã chặn. Chạy lại đúng các hạt giống đó thì qua, chưa rõ nguyên nhân của lần thứ ba.
+- `npm run types`, hai bản dựng, dữ liệu 23 bài, `check_trace.py` 144 ca và 17 quy tắc, `test_workflow.py` đều qua. Danh sách ca chưa dẫn trong bảng vẫn còn.
+
+### Giới hạn
+
+Như vòng 1. Chưa thử Safari, VoiceOver, iPhone thật, hai thiết bị qua máy chủ. R4, R5, NT-23 và O-03 vẫn chờ.

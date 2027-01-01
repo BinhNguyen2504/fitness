@@ -454,10 +454,10 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
 
   const PAIR = plan('p','Buổi thử',[{ex:'pike',sets:3,lo:9,hi:12},{ex:'lsit',sets:3,lo:6,hi:8}]);
   /** Pike 1 hiệp, L-Sit Dips 1 hiệp rồi thay bằng Ring Dips chưa ghi, kết thúc 2/6. B đứng ở S10. */
-  const hidden = async () => {
+  const hidden = async (solo) => {
     const d = await on({docs:[PAIR]}); await begin(d,'Buổi thử'); await reps(d,1);
     await d.tap('Danh sách'); await d.tap(/^L-Sit Dips/); await reps(d,1); await swapTo(d,'Ring Dips'); await stop(d); await d.has('.fin','33% 2/6');
-    const w = await two(d); await openLatest(d); return { d, w };
+    if (solo) return { d }; const w = await two(d); await openLatest(d); return { d, w };
   };
   const undone = async d => { await again(d); await d.tap('Hoàn tác'); await d.has(prog,'1/6'); };
   const flip = async d => { await cell(d,1); await d.tap('Xóa hiệp này'); await d.has('.fin','17% 1/6'); await d.tap('Hoàn tác'); await d.has('.fin','33% 2/6'); };
@@ -469,6 +469,26 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     else if (at==='sau khi kết thúc lần nữa') { await again(d); await stop(d); await fill(d,false); await d.tap('Thử lại'); }
     else await leave(d,at==='Thử lại');
     await blocked(d,before,'33% 2/6',more && 'Chưa lưu: Ring Dips 8 rep.'); return d;
+  });
+  // G7-4-15. Một cửa sổ, hết chỗ, kết thúc nhiều lần. Dấu xóa của hiệp đã Hoàn tác chỉ nằm trong bản đang chờ ghi.
+  const resolve = { 'Thử lại': async d => { await fill(d,false); await d.tap('Thử lại'); }, 'về lại trang': async d => { await fill(d,false); await wake(d); }, 'mở tiếp': async d => { await fill(d,false); await again(d); await stop(d); } };
+  const clean = async (d, fin, want) => {
+    await d.page.waitForSelector('.full',{state:'detached'}); assert.equal(await d.page.locator('.dlg').count(),0); await d.has('.fin',fin);
+    const check = async () => { const l = await d.sessions(); assert.equal(l.length,1); assert.deepEqual(l[0].data.items.map(i=>[i.ex,i.done.filter(x=>!(x.x%2)).map(x=>x.r)]).filter(([,l])=>l.length),want); };
+    await check(); await d.reopen(); await check(); await d.tap('Lịch sử'); await d.has('.past',fin.split(' ')[1]); await d.tap(d.page.locator('.past').first()); await d.has('.fin',fin);
+    assert.ok(!(await d.text('.record')).includes('L-Sit Dips')); return d;
+  };
+  const ring = async (d, r) => { await d.tap('Danh sách'); await d.tap(/^Ring Dips/); await log(d,r); };
+  for (const at of Object.keys(resolve)) for (const [ends, more] of [[2,true],[2,false],[3,true]]) t(`G7-4-15 một cửa sổ, kết thúc ${ends} lần khi hết chỗ, ${more?'có':'không có'} hiệp mới, ${at}`,async () => {
+    const { d } = await hidden(true); await fill(d,true); await undone(d);
+    for (let n=0;n<ends;n++) { if (n) await again(d); if (more) await ring(d,5+n); await stop(d); await d.has('.fin',`${more?n+2:1}/6`); }
+    await resolve[at](d); const k = more ? ends : 0;
+    return clean(d,`${Math.round((k+1)/6*100)}% ${k+1}/6`,[['pike',[9]],...(k?[['ring-dips',Array.from({length:k},(_,n)=>5+n)]]:[])]);
+  });
+  t('G7-4-15 một bài, thay bài sau khi Hoàn tác, kết thúc hai lần khi hết chỗ', async () => {
+    const d = await on({docs:[one('lsit',3,{lo:5})]}); await begin(d,'Buổi thử'); await reps(d,1); await stop(d); await d.has('.fin','33% 1/3');
+    await fill(d,true); await again(d); await d.tap('Hoàn tác'); await swapTo(d,'Ring Dips'); await ring(d,6); await stop(d); await again(d); await ring(d,7); await stop(d);
+    await resolve['Thử lại'](d); return clean(d,'67% 2/3',[['ring-dips',[6,7]]]);
   });
   for (const ended of [false,true]) t(`G7-4-13 khôi phục chờ ghi ở S10, cửa sổ kia ${ended?'đã kết thúc lại':'đang tập tiếp'}`,async () => {
     const { d, w } = await hidden(); await fill(d,true); await flip(d); await edit(d,0,12);

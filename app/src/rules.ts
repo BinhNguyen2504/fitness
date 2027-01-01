@@ -156,9 +156,12 @@ export function finish(a: Live, now: number, late = false): Session {
     return sets ? { ...i, fin, sets } : { ...i, fin: fin - 1 };
   }) };
 }
-/** Mở lại buổi vừa kết thúc, đúng chỗ đang đứng lúc bấm Kết thúc. */
+/**
+ * Mở lại buổi vừa kết thúc, đúng chỗ đang đứng lúc bấm Kết thúc. Là phép ngược của finish, nên giữ cả mục đóng chỉ còn dấu xóa.
+ * G7-4-15. Khi hết chỗ, dấu đó có thể chưa vào kho. Bỏ nó ra thì lần kết thúc sau thay bản đang chờ và hiệp đã Hoàn tác sống lại.
+ */
 export function reopen(a: Live, s: Session): Live {
-  const live: Live = { ...a, s: { ...s, items: shown(s), end: null }, kept: s.items.flatMap(i => i.done.map(x => x.id)) };
+  const see = new Set(shown(s)), live: Live = { ...a, s: { ...s, items: s.items.filter((i) => i.closed || see.has(i)), end: null }, kept: s.items.flatMap(i => i.done.map(x => x.id)) };
   if (live.last && !canUndo(live)) return { ...live, last: null, phase: 'work', adv: false };
   return live;
 }

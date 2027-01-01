@@ -489,3 +489,42 @@ test('G7-4-13: 4.000 lần hai cửa sổ sửa ngẫu nhiên, đã trộn thì 
   }
   for (const [k, v] of Object.entries(seen)) assert.ok(v >= 100, `${k} ${v}`);
 });
+test('G7-4-15: mở lại là phép ngược của kết thúc, giữ cả mục chỉ còn dấu xóa', () => {
+  const b = T.swapItem(live(1), 'b', DIP, GOAL, []), one = R.finish(b, T0), undone = R.undo(R.reopen(b, one), []), two = R.finish(undone, T0 + 1), back = R.reopen(undone, two), three = R.finish(back, T0 + 2);
+  const dead = (s: Session) => s.items.flatMap((i) => i.done.filter((x) => x.x % 2).map((x) => [i.ex, x.id, x.x]));
+  assert.equal(dead(two).length, 1); assert.deepEqual(dead(back.s), dead(two)); assert.deepEqual(dead(three), dead(two)); assert.deepEqual(back.s.items.map((i) => i.id), undone.s.items.map((i) => i.id));
+  assert.deepEqual(tally(three), [0, 7]); assert.deepEqual(tally(settle('session', { data: three }, { data: one }).data as Session), [0, 7]);
+  // Mục chưa đóng mà đã rời khung chỉ tới từ nơi khác, như tệp sao lưu, và kho đã có. Đưa vào buổi thì nó thành một bài phải tập.
+  const other = structuredClone(two); other.items.push({ ...structuredClone(other.items[0]!), id: 'ngoài', fin: two.fin - 1, closed: undefined, done: [{ id: 'cũ', n: 0, r: 5, kg: 0, band: 0, at: T0, ed: T0, x: 1 }] });
+  assert.equal(R.reopen(undone, other).s.items.some((i) => i.id === 'ngoài'), false); assert.equal(R.allSets(R.reopen(undone, other).s), 7);
+});
+test('G7-4-15: 4.000 buổi ngẫu nhiên một cửa sổ, kết thúc nhiều lần rồi mới ghi được, không bao giờ bị chặn', () => {
+  let seed = 415; const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); }, seen = { late: 0, dead: 0, again: 0 };
+  const step = (a: Live, k: number): Live => {
+    const open = R.open(a.s), i = open[rnd(open.length)]!;
+    switch (rnd(9)) {
+      case 0: case 1: case 2: return R.full(i) ? a : R.record(R.openItem(a, i.id, []), { r: 1 + rnd(9), kg: 0, band: 0 }, T0 + k);
+      case 3: case 4: return R.undo(a, []);
+      case 5: case 6: return T.swapItem(a, i.id, [DIP, PULL, look('lsit')][rnd(3)]!, GOAL, []);
+      case 7: return T.moveItem(a, i.id, rnd(open.length), []);
+      default: return rnd(2) ? T.setSets(a, i.id, 1 + rnd(4)) : T.skipItem(a, i.id, true, []);
+    }
+  };
+  const sets = (s: Session) => s.items.flatMap((i) => i.done.filter((x) => x.x % 2 === 0).map((x) => [i.ex, x.id, x.r].join())).sort();
+  for (let n = 0; n < 4000; n++) {
+    let a = live(rnd(3)), k = 0; for (let m = 2 + rnd(8); m > 0; m--) a = step(a, ++k); if (!R.doneSets(a.s)) continue;
+    let end = R.finish(a, T0 + ++k), store = end, missed = 0;
+    for (let round = 2 + rnd(3); round > 0; round--) {
+      a = R.reopen(a, end); assert.equal(R.holds(end, a.s), true);
+      // Có chỗ ngay lúc mở lại: bản đang chờ vào kho, buổi đang tập nhận kết quả trộn.
+      if (!rnd(4)) { const joint = settle('session', { data: end }, { data: store }).data as Session; assert.equal(R.holds(end, joint), true); const next = R.adopt(a, joint); assert.ok(next); assert.deepEqual(sets(next.s), sets(a.s)); store = joint; missed = 0; seen.again++; }
+      if (rnd(2)) a = R.undo(a, []); for (let m = rnd(5); m > 0; m--) a = step(a, ++k);
+      if (!R.doneSets(a.s)) break; end = R.finish(a, T0 + ++k); missed++;
+    }
+    if (!R.doneSets(a.s)) continue;
+    const joint = settle('session', { data: end }, { data: store }).data as Session;
+    assert.equal(R.holds(end, joint), true, `buổi ${n} tự chặn`); assert.deepEqual(sets(joint), sets(a.s)); assert.deepEqual(tally(joint), [R.doneSets(a.s), R.allSets(a.s)]);
+    if (missed > 1) { seen.late++; if (store.items.some((i) => i.done.some((x) => x.x % 2 === 0 && !sets(joint).some((y) => y.includes(x.id))))) seen.dead++; }
+  }
+  for (const [k, v] of Object.entries(seen)) assert.ok(v >= 300, `${k} ${v}`);
+});
