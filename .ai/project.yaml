@@ -51,8 +51,8 @@ coverage_targets:                 # percent; there is no global target for UI co
 coverage_paths:                   # the folders of each target, as the report writes them
   domain: [src/rules.ts, src/today.ts, src/plan.ts, src/history.ts, src/data]
 
-phase: 6                          # 0 to 8, see .ai/core/workflow/
-milestone: 5
+phase: 5                          # 0 to 8, see .ai/core/workflow/
+milestone: 6
 
 # Dates (YYYY-MM-DD) of the owner's approvals. Only the owner's explicit "yes" in chat allows a value here.
 gates:

@@ -2,11 +2,11 @@
 
 Overwrite this file, do not append. At most 60 lines.
 
-- **Phase:** 6 (close of milestone 5)
-- **Milestone:** 5 (G7-5 sync and backup), started. Milestone 4 is closed: `docs/05-release/milestone-4.md`
-- **Active task:** F-012, the close of milestone 5
+- **Phase:** 5 (implementation, G7)
+- **Milestone:** 6 (G7-6, 3D of Upper 1). Milestone 5 is closed: `docs/05-release/milestone-5.md`
+- **Active task:** none. Next is F-005
 - **Blockers:** none for local work. Open for the owner: real iPhone results R4, R5, NT-23 and the assessment O-03
-- **Last CI status:** green at `b0bba29` (F-011, F-014)
+- **Last CI status:** green at `b421cd0` in phase 6
 - **CI fix attempts:** 0
 
 Turn and version: `docs/WORKFLOW.json`. G7-4 v1.7 is approved, the next gate is G7-5 and the turn is the developer's.
@@ -17,6 +17,6 @@ G7-5, G7-6 and G7-7 are built in order and handed over together in one review cy
 
 ## Next 3 actions
 
-1. F-012 closes milestone 5. No `submit` before G7-7 is built.
-2. F-005 (G7-6): the skin model, both pull-ups and the four new moves.
-3. F-006 (G7-7). The real Supabase project (`schema.sql`, `photos.sql`) and production need the owner.
+1. F-005 (G7-6): the skin model, both pull-ups and the four new moves.
+2. F-006 (G7-7). The real Supabase project (`schema.sql`, `photos.sql`) and production need the owner.
+3. Hand over G7-5 to G7-7 together. No `submit` before G7-7 is built.

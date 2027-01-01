@@ -15,6 +15,6 @@ Milestone: the number, `v1` for the owner's remarks in phase 7, or the change re
 | F-010 | 5 | G7-5c two devices: H01 and the remaining cases of S01, S02, S03, S06 to S10 in D06B 3, row 5 | YC-01, YC-03, YC-11, YC-21 to YC-25, YC-29, YC-31 to YC-33 | L | F-009 | done |
 | F-011 | 5 | G7-5d backup, restore and storage state in S12: S12-3 to S12-9, S12-11 | YC-25, YC-34 | M | F-009 | done |
 | F-014 | 5 | G7-5e photos of own exercises: private bucket in a new `app/supabase/photos.sql`, upload before the document, download on the other device. Running it on the real project needs the owner | YC-31, YC-32 | M | F-009 | done |
-| F-012 | 5 | G7-5 close: `docs/qa/phan-5.md` with all 34 cases, `test/fuzz.mjs`, milestone 5. No `submit`: G7-5 to G7-7 are handed over together | all of part 5 | S | F-008, F-010, F-011, F-014 | doing |
-| F-005 | 6 | G7-6 all 3D models of Upper 1, body style of CR-03, G7-2-08 and G7-2-09 | YC-14 to YC-16 | L | F-012 | doing |
+| F-012 | 5 | G7-5 close: `docs/qa/phan-5.md` with all 34 cases, `test/fuzz.mjs`, milestone 5. No `submit`: G7-5 to G7-7 are handed over together | all of part 5 | S | F-008, F-010, F-011, F-014 | done |
+| F-005 | 6 | G7-6 all 3D models of Upper 1, body style of CR-03, G7-2-08 and G7-2-09 | YC-14 to YC-16 | L | F-012 | done |
 | F-006 | 7 | G7-7 install from the real address; Vercel deploys only after green CI | YC-13 | M | F-005 | todo |

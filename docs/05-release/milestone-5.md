@@ -1,6 +1,6 @@
 # Milestone 5: Đồng bộ và sao lưu (G7-5)
 
-- **Ngày:** 2027-01-01 · **CI giai đoạn 6:** đang chờ
+- **Ngày:** 2027-01-01 · **CI giai đoạn 6:** [xanh](https://github.com/BinhNguyen2504/fitness/actions/runs/53125181909) tại `b421cd0`
 - **Chưa review độc lập.** G7-5, G7-6 và G7-7 được bàn giao cùng một lượt. Chi tiết kiểm thử: [QA phần 5](../qa/phan-5.md)
 
 ## Dùng được gì
@@ -53,7 +53,7 @@ So ở 390×844 và 1440×900. Ứng dụng chỉ có giao diện tối.
 |---|---|---|
 | Unit test | 66/66 quy tắc, 30/30 trộn | tất cả qua |
 | Coverage domain | 96,7 % | 80 % |
-| E2E ngắn (web) | Đạt trên máy: S03-1, S10-1, đăng nhập | tất cả qua |
+| E2E ngắn (web) | 3/3: S03-1, S10-1, đăng nhập. Đạt trên máy và trên CI | tất cả qua |
 | E2E đã viết, chờ Phase 7 | 309/309 của phần 1 đến 4, 90/90 đồng bộ | hành trình quan trọng |
 | Bản build iOS / Android | Không có, ứng dụng web | |
 
