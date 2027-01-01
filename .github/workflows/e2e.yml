@@ -58,7 +58,7 @@ jobs:
       # --- project setup: filled in phase 4 (dependencies, browser, test database) ---
       - run: npm ci
         working-directory: app
-      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium
         working-directory: app
       # --- end of project setup ---
       - if: needs.plan.outputs.suite == 'web'

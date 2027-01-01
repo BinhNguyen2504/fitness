@@ -14,7 +14,7 @@ Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-archit
 
 Ca của phần 2 đến 4 ở `test/phan-2.mjs`, `test/phan-3.mjs`, `test/phan-4.mjs`. S07-9 đi hết tới S10 trong `test/phan-3.mjs`. Ca có `gl3d` vẽ 3D thật, ca khác tắt WebGL nên cũng là thử đường dự phòng dùng ảnh.
 
-Kiểm thử trình duyệt cần Playwright và Chromium. Không cài chung thì đặt `PLAYWRIGHT` là đường dẫn gói.
+Kiểm thử trình duyệt dùng Playwright ở phiên bản cố định trong `package.json`. Lần đầu chạy `npx playwright install chromium` để tải Chromium đúng bản. Muốn dùng gói Playwright khác thì đặt `PLAYWRIGHT` là đường dẫn gói.
 
 | Tệp | Trách nhiệm |
 |---|---|

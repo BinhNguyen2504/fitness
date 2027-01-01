@@ -35,7 +35,7 @@ commands:
   test_full: ["cd app && npm test", "python3 docs/tools/test_workflow.py"]
   coverage: "cd app && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage.lcov test/rules.test.ts"
   e2e_web: "cd app && npm run test:e2e"
-  e2e_smoke: "cd app && node test/e2e.mjs 'S03-1 '"
+  e2e_smoke: ["cd app && node test/e2e.mjs 'S03-1 '", "cd app && node test/e2e.mjs 'S10-1 '"]
   e2e_mobile: ""
   # Production, from phase 8, only in GitHub Actions and only after E2E is green. In this order:
   backup: ""                      # required when migrate is set
@@ -51,7 +51,7 @@ coverage_targets:                 # percent; there is no global target for UI co
 coverage_paths:                   # the folders of each target, as the report writes them
   domain: [src/rules.ts, src/today.ts, src/plan.ts, src/history.ts, src/data]
 
-phase: 5                          # 0 to 8, see .ai/core/workflow/
+phase: 6                          # 0 to 8, see .ai/core/workflow/
 milestone: 4
 
 # Dates (YYYY-MM-DD) of the owner's approvals. Only the owner's explicit "yes" in chat allows a value here.
