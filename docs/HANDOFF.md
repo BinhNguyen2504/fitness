@@ -2,6 +2,15 @@
 
 Cập nhật: 2027-01-01
 
+## G7-4 v1.7 · Agent review duyệt thay vòng 2 chu kỳ 3
+
+[APPROVED · Báo cáo và bằng chứng](reviews/G7-4-v1.7-r2-c5f1083f2560.md) cho commit `c5f1083f2560276cb72069ee710198d20490a78a`. Cổng kế tiếp là G7-5.
+
+- G7-4-15 đã hết. Toàn bộ bộ thử trình duyệt 305/305 khi máy rảnh. 1.400 chuỗi ngẫu nhiên một cửa sổ, 0 lần tự chặn.
+- **G7-4-16, P2, không chặn. Sửa trong G7-5, trước khi bật đồng bộ.** Hoàn tác ở S10 đến sau khi cửa sổ kia vừa kết thúc lại thì tổng thành 2/7, vì điều kiện chặn không chạy khi hai bản có cùng số lần kết thúc.
+- **G7-4-17, P2, không chặn.** Kho treo hai lần liền nhau, mỗi lần quá 4 giây, thì một cửa sổ vẫn bị báo nhầm là đổi ở cửa sổ khác và mất hiệp vừa ghi. Nên sửa cùng G7-4-16.
+- Developer làm G7-5, G7-6, G7-7 theo quyết định ngày 30/12/2026. R4, R5, NT-23 và O-03 vẫn chờ chủ dự án.
+
 ## G7-4 v1.7 · Bàn giao vòng 2 chu kỳ 3
 
 Commit nội dung `c5f1083f2560276cb72069ee710198d20490a78a`. [QA](qa/phan-4.md#chu-kỳ-3-vòng-2--g7-4-v17), [review trước](reviews/G7-4-v1.6-r1-c908fa6259ad.md), [quyết định kỹ thuật](../.ai/state/decisions/2027-01-01-g7-4-merge-gate.md).

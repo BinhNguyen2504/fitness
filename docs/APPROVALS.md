@@ -103,3 +103,5 @@ Mỗi phần cần kết luận riêng theo [quy trình phối hợp](COLLABORAT
 - 2026-12-29 · Agent review **DUYỆT THAY** G7-2 v1.3 · [Phạm vi và bằng chứng](reviews/G7-2-v1.3-r1-0c98c81bd58b.md) · [0c98c81bd58b](https://github.com/BinhNguyen2504/fitness/tree/0c98c81bd58bd39f47383ab50006236d22f202dc)
 
 - 2026-12-29 · Agent review **DUYỆT THAY** G7-3 v1.1 · [Phạm vi và bằng chứng](reviews/G7-3-v1.1-r2-84af4ac5aff2.md) · [84af4ac5aff2](https://github.com/BinhNguyen2504/fitness/tree/84af4ac5aff2a56294022ecd6c045be245fc95c5)
+
+- 2027-01-01 · Agent review **DUYỆT THAY** G7-4 v1.7 · [Phạm vi và bằng chứng](reviews/G7-4-v1.7-r2-c5f1083f2560.md) · [c5f1083f2560](https://github.com/BinhNguyen2504/fitness/tree/c5f1083f2560276cb72069ee710198d20490a78a)
