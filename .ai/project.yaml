@@ -34,7 +34,7 @@ commands:
   test_affected: "cd app && npm test"      # the whole unit suite takes 10 seconds
   test_full: ["cd app && npm test", "python3 docs/tools/test_workflow.py"]
   coverage: "cd app && node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=coverage.lcov test/rules.test.ts"
-  e2e_web: ["cd app && npm run test:e2e", "cd app && node test/auth.mjs"]
+  e2e_web: ["cd app && npm run test:e2e", "cd app && node test/auth.mjs", "cd app && JOBS=2 node test/sync.mjs"]
   e2e_smoke: ["cd app && node test/e2e.mjs 'S03-1 '", "cd app && node test/e2e.mjs 'S10-1 '", "cd app && node test/auth.mjs"]
   e2e_mobile: ""
   # Production, from phase 8, only in GitHub Actions and only after E2E is green. In this order:

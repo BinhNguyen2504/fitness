@@ -11,6 +11,7 @@ Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-archit
 | `npm run build:connected` | Bản kết nối Supabase vào `dist/`, mở S11 khi máy chưa đăng nhập |
 | `node test/auth.mjs` | Kiểm tra đăng nhập và đăng xuất trên Chromium với dịch vụ giả |
 | `npm test` | Quy tắc của buổi tập, trộn dữ liệu và kiểm tra tệp sao lưu |
+| `node test/sync.mjs` | Đồng bộ trên Chromium với Postgres thật chạy `supabase/schema.sql`, đăng nhập và Data API giả lập. Cần PostgreSQL 16 trở lên ở `/usr/lib/postgresql`. Thêm chuỗi để lọc, `JOBS=4` để chạy song song |
 | `npm run test:e2e` | Dựng rồi bấm thử trên Chromium. Thêm chuỗi để lọc: `node test/e2e.mjs S03-5`. Đặt `JOBS=4` để chạy song song |
 | `node test/fuzz.mjs một 250` | Chuỗi thao tác ngẫu nhiên trên ứng dụng và kho thật, khoảng hai phút. `hai` là hai cửa sổ, số thứ ba là hạt giống. Chạy khi đổi cách trộn hoặc ghi buổi tập |
 | `node test/shots.mjs <thư mục>` | Chụp màn hình từ `dist/` để so với mockup, 3D vẽ thật bằng phần mềm nên mất vài phút. Thêm `3` hoặc `4` ở cuối để chỉ chụp phần tương ứng |
@@ -35,7 +36,8 @@ Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` 
 | `src/device.ts` | Âm báo, giữ màn hình sáng |
 | `src/model.ts` | Khung 3D duy nhất: màn hình nào cần thì mượn, tải chậm, lỗi, Thử lại, dựng lại khi hệ thống thu hồi bộ nhớ đồ họa |
 | `src/three/` | Mã 3D, tải riêng. `rig.js` chép nguyên và `moves.js` chép từ [spikes/3d-body](../spikes/3d-body/), khác tư thế Pike Push-ups, Archer Pull-ups, Tricep extension, hông của L-Sit Dips và khung nhìn ba bài, xem [QA phần 2](../docs/qa/phan-2.md) |
-| `supabase/schema.sql` | Cơ sở dữ liệu, chạy một lần trên project Supabase mới. Chép từ bản thử, thu lại quyền cấp sẵn. Ứng dụng chưa gọi tới, chờ phần 5 |
+| `supabase/schema.sql` | Cơ sở dữ liệu, chạy một lần trên project Supabase mới. Chép từ bản thử, thu lại quyền cấp sẵn. `src/remote.ts` gọi ba hàm của nó |
+| `src/sync.ts`, `src/remote.ts`, `src/sync-words.ts` | Gửi và kéo dữ liệu, gọi Data API, chữ của mục Đồng bộ ở S12 |
 | `vercel.json` | Vercel dựng bản chạy thử. Root Directory của project phải là `app` |
 | `src/ui/` | Màn hình |
 | `src/exercises/` | Thư viện bài, mỗi bài một tệp. Lúc dựng có kiểm tra đủ hướng dẫn, ảnh, chuyển động |

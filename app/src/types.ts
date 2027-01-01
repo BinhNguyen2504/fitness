@@ -150,5 +150,5 @@ export interface Run { step: 'count' | 'hold'; at: number; rest: Rest | null }
 
 /** Cài đặt của riêng máy này. */
 export interface Device { count: number; sound: boolean; awake: boolean }
-export interface Doc<T = unknown> { kind: string; id: string; data: T; deleted?: boolean; dirty?: boolean }
+export interface Doc<T = unknown> { kind: string; id: string; data: T; deleted?: boolean; dirty?: boolean; /** Phiên bản gốc đã đồng bộ, lúc màn hình đọc. */ base?: number; /** Bản mới hơn ở nơi lưu, chờ trả lời H01. */ theirs?: { version: number; data: T; deleted: boolean } }
 export interface Past { id: string; s: Session }

@@ -1,5 +1,5 @@
 // Hành động của phần 3: soạn buổi (S06), đổi bài hôm nay (B01b, B03), lưu lại vào plan (S08, S01, H01), bài tự thêm (S07), tạ và dây (S12).
-import { kit, look, title, pastOf, planOf, plansOf, dirty, gear, openSheet, closeSheet, type Dlg, type Edit, type FormData, type State } from './app.ts';
+import { isNewer, kit, look, NEWER, title, pastOf, planOf, plansOf, dirty, gear, openSheet, closeSheet, type Dlg, type Edit, type FormData, type State } from './app.ts';
 import { fits } from './data/check.js';
 import { same, stamp } from './data/merge.js';
 import { sentence } from './plan.ts';
@@ -54,6 +54,7 @@ function ready(): Plan | null { const e = kit.s.edit; if (!e) return null; const
 const leaveEdit = (t = '') => { set({ edit: null, dlg: null }); kit.up(1); said(t); };
 export const saveEdit = queued(async () => {
   if (kit.s.dlg || !ready()) return; await kit.fresh(); const e = kit.s.edit, p = ready(); if (!e || !p) return;
+  if (isNewer(kit.s, e.id)) return toast(NEWER);
   const cur = planOf(kit.s, e.id), done = `Đã lưu ${p.name}.`;
   if (!e.base) { if (await putPlan(e.id, { ...p, made: lastMade() }, [localRow(e.key)])) leaveEdit(done); return; }
   if (cur && (P.samePlan(cur, e.base) || P.samePlan(cur, p))) { if (await putPlan(e.id, { ...p, made: cur.made }, [localRow(e.key)])) leaveEdit(done); return; }
@@ -65,10 +66,13 @@ export const discard = queued(async () => { const e = kit.s.edit; if (e) await c
 export const closeDlg = () => { set({ dlg: null }); kit.lock(); };
 /** Nhân bản đúng nội dung đang thấy: ở S01 là plan đã lưu, ở S06 là bản đang sửa. */
 export const duplicate = queued(async (id: string) => { const p = kit.s.route.s === 'edit' ? ready() : planOf(kit.s, id); if (!p) return; const c = P.copyPlan(p); if (await putPlan(crypto.randomUUID(), { ...c, made: lastMade() }, [])) said(`Đã tạo ${c.name}.`); });
-export const askDelete = (id: string) => set({ dlg: { k: 'del', id } });
-export const deletePlan = queued(async (id: string) => {
-  const p = planOf(kit.s, id), at = kit.s.route.s; if (!p) return set({ dlg: null });
-  await commit([planRow(id, p, true), localRow(keyOf(id)), ...Object.entries(kit.s.locals).filter(([k, v]) => k.startsWith('ask:') && (v as Question).plan === id).map(([k]) => localRow(k))], { dlg: null });
+/** Hộp thoại giữ bản đang thấy, vì bản của máy khác có thể về trong lúc đang hỏi. */
+export const askDelete = (id: string, changed = false) => { const d = plansOf(kit.s).find((x) => x.id === id); if (d) set({ dlg: { k: 'del', instance: crypto.randomUUID(), id, seen: d.data, base: d.base ?? 0, changed } }); };
+export const deletePlan = queued(async (q: Extract<Dlg, { k: 'del' }>) => {
+  if (kit.s.dlg !== q) return; // chạm đúp: lần chạm sau không được trả lời thay cho câu hỏi vừa hiện lại
+  const { id } = q, p = planOf(kit.s, id), at = kit.s.route.s; if (!p) return set({ dlg: null });
+  if (!same(p, q.seen)) return askDelete(id, true); // chưa ai xem bản này, nên hỏi lại
+  await commit([{ ...planRow(id, p, true), seen: { base: q.base, data: q.seen, deleted: false } } as Write, localRow(keyOf(id)), ...Object.entries(kit.s.locals).filter(([k, v]) => k.startsWith('ask:') && (v as Question).plan === id).map(([k]) => localRow(k))], { dlg: null });
   if (at === 'edit') { set({ edit: null }); kit.home(); } said(`Đã xóa ${p.name}.`);
 });
 
@@ -76,7 +80,7 @@ export const deletePlan = queued(async (id: string) => {
 const answered = async (key: string, w: Write[], t: string) => { await commit([...w, localRow(key)], { dlg: null }); if (kit.s.route.s !== 'home') kit.home(); said(t); };
 const saved = (p: Plan) => `Đã lưu thay đổi vào ${p.name}.`;
 const answer = async (key: string, yes: boolean) => {
-  const q = kit.s.locals[key] as Question | undefined; if (yes) await kit.fresh();
+  const q = kit.s.locals[key] as Question | undefined; if (yes) await kit.fresh(); if (yes && q && isNewer(kit.s, q.plan)) return toast(NEWER);
   const cur = q && planOf(kit.s, q.plan); if (!q || !cur) return answered(key, [], '');
   if (!yes) return answered(key, [], '');
   if (!P.samePlan(cur, q.base) && !P.samePlan(cur, q.mine)) return set({ dlg: { k: 'h01', key } });
@@ -158,12 +162,13 @@ export const saveForm = queued(async () => {
   // Bản đã xóa vẫn giữ giờ của từng ô, để lần sửa mới luôn mới hơn.
   const old = (kit.s.docs.find((x) => x.kind === kind && x.id === id)?.data as { f: Fields } | undefined)?.f ?? {}, gone = kit.s.docs.some((x) => x.kind === kind && x.id === id && x.deleted), out: Fields = {};
   for (const [k, c] of Object.entries(old)) out[k] = gone ? { v: null, ed: stamp(now, c.ed) } : c;
-  const put = (k: string, v: unknown, before: unknown) => { if (f.ex && same(v, before)) return; out[k] = { v, ed: stamp(now, old[k]?.ed) }; };
+  const put = (k: string, v: unknown, before: unknown) => { if (f.ex && !gone && same(v, before)) return; out[k] = { v, ed: stamp(now, old[k]?.ed) }; };
   if (own) { put('name', name, was.name); put('group', d.group, was.group); put('pics', d.pics, was.pics); }
   const base = own ? null : wordsOf(original(id)!);
   // Bài có sẵn: chữ trùng bản gốc thì bỏ dấu sửa, để phần đó theo bản cập nhật sau này.
-  for (const k of WORDS) { const v = text(d.words[k]); if (base) { const cur = typeof old[k]?.v === 'string' && !gone ? old[k]!.v : null, want = v === text(base[k]) ? null : v; if (want !== cur) out[k] = { v: want, ed: stamp(now, old[k]?.ed) }; } else put(k, v, was.words[k]); }
-  const data = own ? { v: DATA_V, calc: f.ex ? docOf<{ calc: Calc }>(kit.s.docs, 'exercise', id)!.calc : [d.by, d.side, d.load], f: out } : { v: DATA_V, f: out };
+  // Chỉ ghi ô đã sửa trong biểu mẫu này. Ô khác có thể vừa nhận chữ của máy khác trong lúc biểu mẫu đang mở.
+  for (const k of WORDS) { const v = text(d.words[k]); if (base) { if (!gone && v === text(was.words[k])) continue; const cur = typeof old[k]?.v === 'string' && !gone ? old[k]!.v : null, want = v === text(base[k]) ? null : v; if (want !== cur) out[k] = { v: want, ed: stamp(now, old[k]?.ed) }; } else put(k, v, was.words[k]); }
+  const data = own ? { v: DATA_V, calc: f.ex ? (kit.s.docs.find((x) => x.kind === 'exercise' && x.id === id)!.data as { calc: Calc }).calc : [d.by, d.side, d.load], f: out } : { v: DATA_V, f: out };
   if (!fits(data)) return toast('Phần chữ quá dài để lưu. Rút ngắn rồi thử lại.');
   await commit([{ store: 'docs', kind, id, data }, ...d.pics.filter((x) => fresh.has(x)).map((x): Write => ({ store: 'img', k: x, v: fresh.get(x) })), ...was.pics.filter((x) => !d.pics.includes(x)).map((x): Write => ({ store: 'img', k: x, v: undefined }))]);
   fresh.clear(); set({ form: null }); if (f.ex) { kit.up(1); said('Đã lưu hướng dẫn.'); } else { kit.swap({ s: 'guide', ex: id }); said(`Đã lưu ${name}.`); }

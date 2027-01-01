@@ -37,7 +37,7 @@ function choicesOf(s: A.State, d: A.Dlg): { title: string; text: string; choices
     }
     case 'draft': return { title: d.id ? 'Có bản đang soạn dở' : 'Có buổi mới đang soạn dở', text: '', choices: [['Soạn tiếp', () => P.resumeDraft(d.id)], ['Bỏ bản dở', () => P.dropDraft(d.id, true)]] };
     case 'discard': return { title: 'Bỏ các thay đổi?', text: '', choices: [['Sửa tiếp', P.closeDlg], ['Bỏ thay đổi', P.discard]] };
-    case 'del': return { title: `Xóa ${A.planOf(s, d.id)?.name ?? 'buổi này'}?`, text: 'Buổi này không còn trong danh sách. Lịch sử đã tập vẫn giữ.', choices: [['Giữ lại', P.closeDlg], ['Xóa', () => P.deletePlan(d.id)]] };
+    case 'del': return { title: `Xóa ${A.planOf(s, d.id)?.name ?? 'buổi này'}?`, text: `${d.changed ? 'Buổi này vừa thay đổi. ' : ''}Buổi này không còn trong danh sách. Lịch sử đã tập vẫn giữ.`, choices: [['Giữ lại', P.closeDlg], ['Xóa', () => P.deletePlan(d)]] };
     case 'h01': return P.h01(d.key);
     case 'gone': return { title: 'Buổi này đã bị xóa ở nơi khác', text: 'Phần bạn đang sửa vẫn còn trên máy này.', choices: [['Giữ buổi này với phần tôi sửa', () => P.keepGone(d.key, true)], ['Xóa buổi', () => P.keepGone(d.key, false)]] };
     case 'restore': return { title: 'Bỏ phần bạn đã sửa?', text: '', choices: [['Giữ phần đã sửa', P.closeDlg], ['Khôi phục', () => P.restore(d.ex)]] };
@@ -71,7 +71,7 @@ export function App({ account }: { account?: ReactNode }) {
     {live && sheet?.k === 'swap' ? <SwapSheet a={live} open={sheet.open} /> : null}
     {live && sheet?.k === 'pick' && !('into' in sheet) ? <PickToday s={s} a={live} item={sheet.item} /> : null}
     {pick ? <PickSheet s={s} title="Thêm bài" has={new Set(pick.p.items.map((i) => i.ex))} pick={P.addTo} close={A.closeSheet} /> : null}
-    {dlg ? <Dialog key={dlg.title} confirmation={s.dlg?.k === 'deleteSession' ? s.dlg.instance : undefined} {...dlg} /> : null}
+    {dlg ? <Dialog key={dlg.title} confirmation={s.dlg && 'instance' in s.dlg ? s.dlg.instance : undefined} {...dlg} /> : null}
     {live && ask ? (() => {
       const id = live.id, n = live.s.name, some = doneSets(live.s) > 0, text = `${doneSets(live.s)}/${allSets(live.s)} hiệp.`;
       if (ask.k === 'old') return <Dialog key={`old ${id}`} title="Buổi này bắt đầu đã lâu" text={`${n} đã xong ${text}`} choices={[['Tập tiếp', () => A.calmOld(id)], [some ? `Kết thúc, lưu ở ${percent(live.s)}%` : 'Bỏ buổi', () => A.finishOld(id)]]} />;

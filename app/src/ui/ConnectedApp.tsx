@@ -1,12 +1,14 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import * as auth from '../auth.ts';
 import * as store from '../store.ts';
-import { run, useApp } from '../app.ts';
+import { flush, refresh, run, useApp, whenSaved } from '../app.ts';
+import { remote } from '../remote.ts';
+import { createSync, type Sync } from '../sync.ts';
+import { queued } from '../sync-words.ts';
 import { App } from './App.tsx';
 import { Dialog } from './parts.tsx';
 import { SignIn } from './SignIn.tsx';
-
-const count = (pending: number) => `${pending} mục chờ gửi`;
+import { SyncPanel } from './SyncPanel.tsx';
 
 export function ConnectedApp() {
   const authState = useSyncExternalStore(auth.subscribe, auth.snapshot);
@@ -16,10 +18,19 @@ export function ConnectedApp() {
   const [confirm, setConfirm] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [blockers, setBlockers] = useState<store.SignOutBlockers | null>(null);
+  const [sync, setSync] = useState<Sync | null>(null), wasReauth = useRef(false);
   const dataPending = app.docs.filter(doc => doc.dirty).length;
 
   useEffect(() => { void auth.start(); }, []);
-  useEffect(() => { if (authState.start === 'app') run(); }, [authState.start]);
+  useEffect(() => {
+    if (authState.start !== 'app') return;
+    run();
+    const { url, key } = auth.service!, started = createSync(remote(url, key, auth.accessToken), { flush, changed: refresh }, url);
+    whenSaved(started.saved); setSync(started); void started.now();
+    return () => { whenSaved(() => {}); started.stop(); };
+  }, [authState.start]);
+  // Signing in again, here or in another window, sends the queue.
+  useEffect(() => { if (wasReauth.current && !authState.reauth) void sync?.now(); wasReauth.current = authState.reauth; }, [authState.reauth, sync]);
   useEffect(() => {
     const back = () => setReauth(false);
     addEventListener('popstate', back);
@@ -65,23 +76,19 @@ export function ConnectedApp() {
   if (authState.start === 'sign-in') return <SignIn email="" pending={0} done={() => {}} />;
   if (reauth) return <SignIn email={authState.email} pending={dataPending} close={closeReauth} done={() => { setNotice('Đã đăng nhập lại.'); closeReauth(); }} />;
 
-  const account = <section aria-label="Tài khoản">
-    <h2>Dữ liệu và tài khoản</h2>
+  const account = <>{sync ? <SyncPanel sync={sync} reauth={authState.reauth} signIn={openReauth} /> : null}<section aria-label="Tài khoản">
+    <h2>Tài khoản</h2>
     <p className="q">{authState.email}</p>
-    {authState.reauth ? <>
-      <p>Cần đăng nhập lại để đồng bộ{dataPending ? ` · ${count(dataPending)}` : ''}</p>
-      <button className="btn" onClick={openReauth}>Đăng nhập lại</button>
-    </> : dataPending > 0 ? <p>{count(dataPending)}</p> : null}
     <button className="btn wide" onClick={() => void askSignOut()}>Đăng xuất</button>
     {notice ? <p role="status">{notice}</p> : null}
-  </section>;
+  </section></>;
 
   const dismiss = () => { setConfirm(false); setBlockers(null); };
   return <>
     <div inert={confirm || !!blockers || leaving}><App account={account} /></div>
     {blockers ? <Dialog title="Chưa thể đăng xuất" text={[
       blockers.live && 'Kết thúc buổi đang tập trước khi đăng xuất.',
-      blockers.pending > 0 && `Còn ${count(blockers.pending)}.`,
+      blockers.pending > 0 && `Còn ${queued(blockers.pending)}.`,
       blockers.drafts > 0 && `Còn ${blockers.drafts} bản nháp chưa lưu.`,
       blockers.questions > 0 && `Còn ${blockers.questions} thay đổi chưa trả lời.`,
       blockers.writing && 'Máy đang còn thay đổi chưa lưu.',

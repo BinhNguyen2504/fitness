@@ -2,15 +2,24 @@
 import { same, settle } from './data/merge.js';
 import { fits } from './data/check.js';
 import { adopt, doneSets, holds, matchesFinish } from './rules.ts';
+import { DATA_V } from './types.ts';
 import type { Live, Photo, Session } from './types.ts';
 
 export type Write =
-  | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean }
+  /** seen: bản mà màn hình đã đọc trước khi người dùng sửa (R14). */
+  | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean; seen?: Seen }
   | { store: 'local' | 'meta' | 'img'; k: string; v: unknown; expect?: Session }; // v là undefined thì xóa
 // Kết quả của giao dịch, không ghi cờ hỏi lại vào tài liệu.
 // blocked 'frame': buổi vừa được tập tiếp và kết thúc lại với khung khác. undone: việc bị bỏ, để báo đúng.
 export type Resolution = Extract<Write, { store: 'docs' }> & { live?: Live; blocked?: 'active' | 'changed' | 'last' | 'frame'; undone?: string };
-interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown }
+export interface Seen { base: number; data: unknown; deleted: boolean }
+/** Bản của nơi lưu, kèm số phiên bản. */
+export interface Remote { version: number; data: unknown; deleted: boolean }
+/**
+ * base: phiên bản gốc đã đồng bộ, 0 là chưa. op: mã của lần ghi. old: bản gốc chung để trộn. theirs: bản mới hơn ở nơi lưu, chờ trả lời H01.
+ * sent: những bản plan đã gửi mà chưa nhận được trả lời. apart: lần ghi dựa trên bản cũ hơn bản trong kho (R14), phải hỏi H01 chứ không được nối vào bản vừa gửi.
+ */
+export interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown; theirs?: Remote; sent?: { data: unknown; deleted: boolean }[]; apart?: boolean }
 
 const STORES = ['docs', 'meta', 'local', 'img'];
 const ACCOUNT = 'account';
@@ -58,6 +67,9 @@ async function tx<T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectSt
   // Kết nối bị hệ thống đóng lúc ở nền: mở lại một lần.
   try { return await go(); } catch (e) { if ((e as DOMException)?.name !== 'InvalidStateError') throw e; db = null; return go(); }
 }
+
+/** Cho sync.ts. Cùng quy tắc giao dịch và cùng hạn chờ với mọi lệnh khác của kho. */
+export const transaction = <T>(mode: IDBTransactionMode, f: (s: (n: string) => IDBObjectStore, out: (v: T) => void, stop: (e: unknown) => void) => void) => late(tx<T>(mode, f));
 
 export const readAccount = () => late(tx<Account | undefined>('readonly', (s, out) => {
   const request = s('meta').get(ACCOUNT);
@@ -113,7 +125,7 @@ export const clearAccount = (key: string) => tx<{ blockers: SignOutBlockers } | 
 });
 
 // Mọi lệnh ghi đều đi qua một bộ nhớ tạm (QC-10). Mỗi khóa giữ bản mới nhất, và chỉ rời đi khi giao dịch chứa nó đã xong.
-type Pending = { store: string; k: string; v: unknown; expect?: Session };
+type Pending = { store: string; k: string; v: unknown; expect?: Session; seen?: Seen };
 const wait = new Map<string, Pending>();
 let heard: (merged: Resolution[]) => void = () => {};
 export const onSettle = (f: typeof heard) => { heard = f; };
@@ -121,9 +133,12 @@ export const pending = () => wait.size;
 
 // Hai cửa sổ của cùng ứng dụng dùng chung một kho. Mỗi lần ghi hoặc bỏ buổi đang tập đều đổi dấu ở meta/live-rev.
 // Dấu trong kho không phải do cửa sổ này đọc hay đặt nghĩa là cửa sổ khác đã ghi sau đó: hủy trọn giao dịch, không đè lên.
+const FIELDS = new Set(['exercise', 'override', 'settings']);
 const LIVE = 'local|live', REV = 'live-rev';
 let known = new Set<unknown>([undefined]);
 class Clash extends Error {}
+/** Dòng đang có do bản ứng dụng mới hơn ghi (QC-17). Không ghi đè, vì bản này không hiểu hết nội dung đó. */
+class Newer extends Error { readonly key: string; constructor(key: string) { super('dữ liệu của bản ứng dụng mới hơn'); this.key = key; } }
 /** Màn hình đã nhận bản đọc được kèm dấu này. Không tự nhận lúc đọc: lần đọc quá hạn chờ vẫn có thể xong sau, khi màn hình còn giữ bản cũ. */
 export const trust = (rev: unknown) => { known = new Set([rev]); };
 
@@ -154,7 +169,7 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
   // Xử lý tài liệu trước để local/live cũng nhận kết quả trộn nếu mở lại
   // trong lúc cả lần kết thúc lẫn lần mở đang chờ ghi.
   const ordered = now.slice().sort(([a],[b]) => Number(a === LIVE) - Number(b === LIVE));
-  for (const [, { store, k, v, expect }] of ordered) {
+  for (const [, { store, k, v, expect, seen }] of ordered) {
     const o = s(store);
     if (store === 'docs') o.get(k).onsuccess = (e) => {
       try {
@@ -162,6 +177,7 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
         // G7-4-01. Lệnh ghi có thể đã nằm trong hàng đợi từ trước khi cửa sổ
         // kia sửa hoặc kết thúc lại. Đọc, trộn và ghi trong cùng giao dịch.
         let value = row;
+        if (c && ((c.data as { v?: number }).v ?? 0) > DATA_V) return stop(row.kind === 'session' ? new Clash('dữ liệu của bản ứng dụng mới hơn') : new Newer(`docs|${k}`));
         if (c && row.kind === 'session') {
           const active = (live?.result?.data as Live | undefined)?.id === row.id;
           const data = row.data as Session;
@@ -219,7 +235,16 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
           if (!fits(value.data)) throw new Error('Buổi sau khi trộn quá lớn');
           merged.set(k, { store: 'docs', kind: 'session', id: row.id, data: value.data, deleted: value.deleted });
         }
-        o.put({ ...value, base: c?.base || 0, dirty: true, old: c?.dirty ? c.old : c?.data }, k);
+        let from: Partial<Row> = { base: c?.base || 0, old: c?.dirty ? c.old : c?.data, ...(c?.dirty ? { sent: c.sent, apart: c.apart } : {}) };
+        // R14. Dữ liệu của máy khác có thể vừa về, sau lúc màn hình đọc. Bài, hướng dẫn, tạ và dây trộn theo từng ô.
+        if (c && FIELDS.has(row.kind)) {
+          const joint = { ...row, ...settle(row.kind, row, c) };
+          if (!fits(joint.data)) from = { base: 0, old: seen?.data };
+          else if (!same([joint.data, !!joint.deleted], [row.data, row.deleted])) { value = joint; merged.set(k, { store: 'docs', kind: row.kind, id: row.id, data: joint.data, deleted: !!joint.deleted }); }
+        }
+        // Plan không tự trộn. Ghi như thể chưa từng thấy bản vừa về: bản đó vẫn nguyên ở nơi lưu, và lần gửi tới sẽ hỏi H01.
+        if (c && row.kind === 'plan' && seen && c.base !== seen.base && !same([c.data, !!c.deleted], [seen.data, seen.deleted])) from = { base: 0, old: seen.data, apart: true };
+        o.put({ ...value, ...from, dirty: true } as Row, k);
       } catch (error) { stop(error); }
     };
     else if (v === undefined) o.delete(k);
@@ -263,24 +288,35 @@ export const held = () => [...wait].filter(([n]) => ours(n)).map(([, w]) => (w.v
 export const drop = () => { for (const n of [...wait.keys()]) if (ours(n) || n.startsWith('local|ask:')) wait.delete(n); };
 
 /** Ghi trọn cùng một giao dịch, gồm cả phần còn thiếu từ trước. 'wait' là chưa ghi được, 'clash' là cửa sổ khác đã ghi buổi đang tập: cả hai đều để phần đó trong bộ nhớ tạm. */
-export async function write(list: Write[]): Promise<{ status: 'ok' | 'wait' | 'clash'; merged: Resolution[] }> {
+export async function write(list: Write[]): Promise<{ status: 'ok' | 'wait' | 'clash' | 'newer'; merged: Resolution[]; /** Một lệnh ghi treo từ trước đã bị bỏ vì dữ liệu do bản mới hơn ghi. */ dropped?: boolean }> {
   for (const w of list) if (w.store === 'docs' && !fits(w.data)) throw new Error('quá lớn');
+  const prior = new Map<string, Pending | undefined>();
   for (const w of list) {
     const [k, v] = w.store === 'docs' ? [`${w.kind}/${w.id}`, { kind: w.kind, id: w.id, data: w.data, deleted: !!w.deleted, op: crypto.randomUUID() }] : [w.k, w.v];
     const key = `${w.store}|${k}`;
     // Dấu so sánh chỉ thuộc hàng chờ, giữ qua lần ghi hiệp tiếp theo nếu mở lại chưa xuống kho.
     const expect = key === LIVE && v && w.store === 'local' ? w.expect ?? wait.get(key)?.expect : undefined;
-    wait.set(key, { store: w.store, k, v, expect });
+    // Lần ghi trước chưa xuống kho thì bản gốc vẫn là bản mà lần đó đã thấy.
+    const before = wait.get(key), seen = w.store === 'docs' ? (before ? before.seen : w.seen) : undefined;
+    if (!prior.has(key)) prior.set(key, before);
+    wait.set(key, { store: w.store, k, v, expect, seen });
   }
-  const p = flush();
-  try {
-    const merged = await late(p);
-    return { status: wait.size ? 'wait' : 'ok', merged };
-  } catch (e) {
-    // Giao dịch có thể hoàn tất sau hạn chờ của giao diện.
-    void p.then(heard, () => {});
-    console.warn('Chưa ghi được xuống máy', e);
-    return { status: e instanceof Clash ? 'clash' : 'wait', merged: [] };
+  for (let dropped = false; ;) {
+    const p = flush();
+    try {
+      const merged = await late(p);
+      return { status: wait.size ? 'wait' : 'ok', merged, dropped };
+    } catch (e) {
+      // Giao dịch có thể hoàn tất sau hạn chờ của giao diện.
+      void p.then(heard, () => {});
+      if (e instanceof Newer && !prior.has(e.key) && wait.delete(e.key)) { dropped = true; continue; } // lỗi của lệnh cũ, không được kéo lệnh này theo
+      if (e instanceof Newer) { // bỏ trọn lệnh này, để bản nháp và câu hỏi đi kèm còn nguyên, và để nó không chặn những lệnh ghi sau
+        for (const [key, was] of prior) if (was) wait.set(key, was); else wait.delete(key);
+        wait.delete(e.key); return { status: 'newer', merged: [] };
+      }
+      console.warn('Chưa ghi được xuống máy', e);
+      return { status: e instanceof Clash ? 'clash' : 'wait', merged: [], dropped };
+    }
   }
 }
 

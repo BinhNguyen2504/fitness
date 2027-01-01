@@ -109,7 +109,7 @@ try {
   await refreshRequest;
   await button(page, 'Đăng nhập lại').waitFor();
   assert.ok(refreshes > 0);
-  await waitText(page, 'Cần đăng nhập lại để đồng bộ · 1 mục chờ gửi');
+  await waitText(page, 'Cần đăng nhập lại để đồng bộ, 1 mục chờ gửi');
   const second = await context.newPage();
   await second.goto(server.url);
   await button(second, 'Cài đặt').click();

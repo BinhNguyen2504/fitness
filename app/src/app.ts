@@ -32,7 +32,7 @@ export interface Edit { key: string; id: string; base: Plan | null; p: Plan; ope
 export interface Form { ex: string | null; own: boolean; was: FormData; d: FormData; err: { name?: string; pics?: string } }
 export interface FormData { name: string; by: 'rep' | 'giây'; side: boolean; load: Load; group: string; words: Record<Word, string>; pics: string[] }
 /** Hộp thoại về plan và bài tập. h01 lấy hai bản từ bản nháp hoặc câu hỏi có khóa key. */
-export type Dlg = { k: 'deleteSession'; instance: string; id: string; seen: Session; changed?: boolean } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; id: string } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
+export type Dlg = { k: 'deleteSession'; instance: string; id: string; seen: Session; changed?: boolean } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; instance: string; id: string; seen: Plan; base: number; changed?: boolean } | { k: 'h01'; key: string } | { k: 'gone'; key: string } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
 /** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
 export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
 export interface State {
@@ -102,7 +102,17 @@ const queued = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => { 
 export const questions = (s: State) => Object.entries(s.locals).filter((x): x is [string, Question] => x[0].startsWith('ask:') && !!planOf(s, (x[1] as Question).plan)).sort((a, b) => a[1].at - b[1].at);
 
 const applyLocals = (l: State['locals'], w: Write[]) => { const ch = w.filter((x) => x.store === 'local' && x.k !== 'live') as { k: string; v?: { data: unknown } }[]; if (!ch.length) return l; const n = { ...l }; for (const { k, v } of ch) if (v) n[k] = v.data; else delete n[k]; return n; };
-const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted, dirty: true }]), docs);
+const apply = (docs: Doc[], w: Write[]) => w.reduce((l, x) => (x.store !== 'docs' ? l : [...l.filter((d) => d.kind !== x.kind || d.id !== x.id), { kind: x.kind, id: x.id, data: x.data, deleted: !!x.deleted, dirty: true, base: docOf(l, x)?.base }]), docs);
+const docOf = (l: Doc[], x: { kind: string; id: string }) => l.find((d) => d.kind === x.kind && d.id === x.id);
+/** Kèm bản mà màn hình đang giữ, để kho biết dữ liệu của máy khác có vừa về hay không (R14). */
+const withSeen = (w: Write[]): Write[] => w.map((x) => { const d = x.store === 'docs' && docOf(S.docs, x); return d && !('seen' in x && x.seen) ? { ...x, seen: { base: d.base ?? 0, data: d.data, deleted: !!d.deleted } } as Write : x; });
+/** QC-17. */
+export const NEWER = 'Phần này đã được sửa bằng bản ứng dụng mới hơn. Cập nhật ứng dụng rồi sửa lại.';
+/** Plan còn đó nhưng do bản ứng dụng mới hơn ghi: không hiện được, và không phải là đã bị xóa. */
+export const isNewer = (s: State, id: string) => s.docs.some((d) => d.kind === 'plan' && d.id === id && !d.deleted && (d.data as Plan).v > DATA_V);
+let onSaved = () => {};
+/** ConnectedApp gắn phần đồng bộ vào đây. Bản chỉ lưu trên máy không có. */
+export const whenSaved = (f: () => void) => { onSaved = f; };
 // S08 so với bản đầy đủ đã ghi, gồm cả mục ẩn còn cần khi trộn.
 function settled(ended: State['ended'], merged: store.Resolution[]) {
   if (!ended) return null;
@@ -131,14 +141,16 @@ function handleDeletes(merged: store.Resolution[]) {
   }
 }
 async function commit(w: Write[], next: Partial<State> = {}) {
-  const { status: r, merged } = await store.write(w); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
+  const late = S.unsaved, { status: r, merged, dropped } = await store.write(withSeen(w)); // không ghi được thì vẫn đi tiếp, phần đó nằm trong bộ nhớ tạm và có thanh báo
   if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null, dlg: null }); throw new Clash(); }
+  if (r === 'newer') { set({ unsaved: store.pending() > 0 }); toast(NEWER); void later(reread); throw new Clash(); }
   const docs = apply(apply(S.docs, w), merged);
   set({ docs, locals: applyLocals(S.locals, w), unsaved: store.pending() > 0, ...next,
     live: settledLive(next.live === undefined ? S.live : next.live, merged),
     ended: settled(next.ended === undefined ? S.ended : next.ended, merged) });
   handleDeletes(merged);
-  if (r === 'ok') mark();
+  if (dropped) { toast(NEWER); void later(reread); } // một lệnh ghi treo từ trước bị từ chối, lệnh này vẫn được ghi
+  if (r === 'ok') { mark(); if (late || w.some((x) => x.store === 'docs')) onSaved(); }
   // Xóa từ H05 tự điều hướng. Khi Thử lại gặp dấu xóa từ nơi khác, rời S10 ngay.
   if (merged.length && S.route.s === 'record' && !w.some(x => x.store === 'docs' && x.kind === 'session' && x.deleted)) leaveStale();
   return merged.some(x => x.blocked);
@@ -221,7 +233,7 @@ addEventListener('popstate', (e) => {
 /** S06 hoặc S07 có thay đổi chưa lưu. */
 export const dirty = (s: State) => (s.route.s === 'edit' && !!s.edit && !samePlan(s.edit.p, s.edit.base ?? { v: 1, name: '', by: '', made: 0, items: [] })) || (s.route.s === 'form' && !!s.form && !same(s.form.d, s.form.was));
 /** Đã bấm Lưu ở S06, gặp H01 mà đóng ứng dụng, hoặc plan của bản nháp đã bị xóa ở nơi khác: hỏi khi về S01. */
-function checkDraft() { const d = Object.entries(S.locals).find(([k, v]) => k.startsWith('draft:') && ((v as Sketch).asked || !planOf(S, (v as Sketch).id))); if (d && !S.dlg) set({ dlg: { k: planOf(S, (d[1] as Sketch).id) ? 'h01' : 'gone', key: d[0] } }); }
+function checkDraft() { const d = Object.entries(S.locals).find(([k, v]) => k.startsWith('draft:') && !isNewer(S, (v as Sketch).id) && ((v as Sketch).asked || !planOf(S, (v as Sketch).id))); if (d && !S.dlg) set({ dlg: { k: planOf(S, (d[1] as Sketch).id) ? 'h01' : 'gone', key: d[0] } }); }
 export const back = () => (here > 0 ? history.back() : show({ s: 'home' }));
 export const openPlan = (id: string) => push({ s: 'plan', id });
 /** Thẻ và thanh trái: đổi thẻ không làm dài thêm đường quay lại. */
@@ -347,13 +359,14 @@ function beat() {
     for (const m of R.crossed(a.rest.at, R.marks(a.rest), from, now)) { sound('mark'); set({ say: `Đã nghỉ đủ ${clock(m)}.` }); }
   }
   for (const f of beats) f();
+  if (missed && !occupied()) { missed = false; void later(reread); }
 }
 
 // ---------- mở ứng dụng và quay lại từ nền
 const DEVICE: Device = { count: 5, sound: true, awake: true };
 async function read() {
   const l = await store.load(), live = l.live as Live | undefined, newer = !!live && live.v > DATA_V;
-  return { docs: l.docs.map(({ kind, id, data, deleted, dirty }) => ({ kind, id, data, deleted, dirty })) as Doc[], live: newer ? null : live ?? null, newer, me: (l.me as string | undefined) ?? '',
+  return { docs: l.docs.map(({ kind, id, data, deleted, dirty, base, theirs }) => ({ kind, id, data, deleted, dirty, base, ...(theirs ? { theirs } : {}) })) as Doc[], live: newer ? null : live ?? null, newer, me: (l.me as string | undefined) ?? '',
     locals: Object.fromEntries(l.locals.filter((x) => (x.data as { v: number }).v <= DATA_V).map((x) => [x.id, x.data])) as State['locals'], device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev };
 }
 type Got = Awaited<ReturnType<typeof read>>;
@@ -372,11 +385,19 @@ export async function boot() {
   const d = r.s === 'home' ? 0 : r.s === 'tap' ? 1 : here, n = d - here; here = d; if (n) history.go(n); else stamp(r); show(r);
 }
 /** Cửa sổ khác của cùng ứng dụng có thể vừa ghi. Đang có việc dở trên màn hình này thì giữ bản này. */
+/** S08 đang hỏi H04 thì vẫn phải xét lại câu hỏi. */
+const occupied = () => !!(S.run || S.sheet || (S.ended && !S.ask));
+/** Có dữ liệu mới mà lúc đó đang dở tay. Nhịp đồng hồ đọc lại ngay khi rảnh. */
+let missed = false;
 const reread = async () => {
-  if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (S.run || S.sheet || (S.ended && !S.ask)) return; // S08 đang hỏi H04 thì vẫn phải xét lại câu hỏi
+  if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (occupied()) { missed = true; return; }
   const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.locals, S.locals) && same(l.device, S.device)) return store.trust(l.rev);
   take(l, { sheet: null }); leaveStale();
 };
+/** Kho vừa nhận dữ liệu từ máy khác. */
+export const refresh = () => { void later(reread); };
+/** Ghi nốt phần chưa ghi được. false là vẫn còn. */
+export const flush = async () => { if (store.pending() && !S.clash) await later(() => store.pending() ? commit([]) : undefined); return !store.pending(); };
 /** Sau khi báo cửa sổ khác đã ghi: bỏ phần chưa ghi của buổi tập ở đây, dùng bản trong kho. S08 chỉ ở lại khi buổi đó thật sự đã lưu. */
 export const reload = queued(async () => {
   if (!S.clash) return; const l = await read(), e = S.ended; store.drop();

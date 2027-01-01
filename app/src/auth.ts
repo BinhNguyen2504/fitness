@@ -1,4 +1,4 @@
-import { AuthClient, navigatorLock, type AuthError, type Session } from '@supabase/auth-js';
+import { AuthClient, isAuthApiError, isAuthSessionMissingError, navigatorLock, type AuthError, type Session } from '@supabase/auth-js';
 import { connectedConfig } from './auth-config.ts';
 import * as store from './store.ts';
 
@@ -16,7 +16,6 @@ const wrongAccount = 'Dữ liệu trên máy này thuộc tài khoản khác. Đ
 let account: store.Account | undefined;
 let client: InstanceType<typeof AuthClient> | undefined;
 let releaseWindow: (() => Promise<void>) | undefined;
-let expires: ReturnType<typeof setTimeout> | undefined;
 let loggedIn = false;
 const changes = connected ? new BroadcastChannel(`${key}:changed`) : null;
 let state: { start: 'loading' | 'sign-in' | 'app' | 'error'; email: string; reauth: boolean } =
@@ -37,17 +36,17 @@ const makeClient = (options: Partial<ConstructorParameters<typeof AuthClient>[0]
   ...options,
 });
 
-function receive(session: Session | null) {
-  clearTimeout(expires);
-  const remaining = (session?.expires_at ?? 0) * 1000 - Date.now();
-  const valid = !!account && session?.user.id === account.id && remaining > 0;
-  if (valid) expires = setTimeout(() => receive(null), remaining);
-  patch({ reauth: !valid });
-}
+const ours = (session: Session | null) => !!account && session?.user.id === account.id;
+const receive = (session: Session | null) => patch({ reauth: !ours(session) });
+/** Only the service can end a session. Losing the network while the access token is old must not ask for a password. */
+const ended = (error: AuthError | null) => !error || isAuthSessionMissingError(error) || (isAuthApiError(error) && error.status >= 400 && error.status < 500 && error.status !== 429);
 
 function openClient() {
   client = makeClient({ storageKey: key, storage: store.sessionStorage, lock: navigatorLock });
-  client.onAuthStateChange((_event, session) => receive(session));
+  client.onAuthStateChange((event, session) => {
+    if (session || event === 'SIGNED_OUT') receive(session);
+    else setTimeout(refresh); // INITIAL_SESSION is also null when the refresh only failed on the network
+  });
 }
 
 // While another app window can have writes in memory, this window cannot clear the shared store.
@@ -134,8 +133,18 @@ export async function signIn(email: string, password: string, signal: AbortSigna
 }
 
 const refresh = () => {
-  void client?.getSession().then(({ data }) => receive(data.session), () => {});
+  void client?.getSession().then(({ data, error }) => { if (data.session || ended(error)) receive(data.session); }, () => {});
 };
+/** Access token for the sync client. null means that the owner has to sign in again. A network failure throws. */
+export async function accessToken(renew: boolean): Promise<string | null> {
+  if (!client) return null;
+  const { data, error } = await (renew ? client.refreshSession() : client.getSession());
+  if (ours(data.session)) return data.session!.access_token;
+  if (!data.session && !ended(error)) throw error;
+  patch({ reauth: true });
+  return null;
+}
+export const service = config;
 changes?.addEventListener('message', refresh);
 addEventListener('online', refresh);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
