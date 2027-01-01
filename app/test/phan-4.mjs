@@ -111,6 +111,10 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     await d.tap(remove); await d.has('.fin','96% 24/25'); assert.match(await pike.innerText(),/3\/4/); assert.equal((await get())[3].x,1);
     await d.tap('Hoàn tác'); await d.has('.fin','100% 25/25'); const after = await get(); assert.equal(after[3].x,2); assert.deepEqual(after.map(({ed,x,...v})=>v),before.map(({ed,x,...v})=>v)); return d;
   });
+  t('S10 hai lần lùi gần như cùng lúc không thoát khỏi ứng dụng', async () => {
+    const d = await history([make(23,[wpu([7,8])])],23); await d.b('Lịch sử').first().evaluate((x) => { x.click(); x.click(); });
+    await d.has('.month','Tháng 12/2026'); await d.page.waitForTimeout(300); assert.ok(d.page.url().startsWith('http'), d.page.url()); await d.tap(/^23 tháng/); await d.tap('Lịch sử'); await d.has('.month','Tháng 12/2026'); return d;
+  });
   t('S09 tháng trống, qua năm, lùi giữ vị trí, desktop 960', async () => {
     const p = make(1,[wpu([8,8])]); p.data.day='2025-12-31';
     const d = await history([p,...HISTORY,...UPPER]); await d.page.setViewportSize({width:960,height:700}); await d.tap('Tháng trước'); await d.has('main','Tháng này không có buổi nào.');

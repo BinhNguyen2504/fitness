@@ -207,7 +207,10 @@ function show(r: Route, y = 0) {
 const stamp = (r: Route) => history.replaceState({ r, d: here } satisfies Spot, '');
 function push(r: Route) { scrolls.set(here, scrollY); here++; history.pushState({ r, d: here } satisfies Spot, ''); show(r); }
 function swap(r: Route) { stamp(r); show(r); }
-const home = () => { if (here > 0) history.go(-here); else show({ s: 'home' }, scrolls.get(0)); };
+/** Trình duyệt lùi chậm hơn một nhịp. Hai lần lùi gần như cùng lúc, ví dụ chạm Quay lại đúng khi buổi đang xem vừa bị cửa sổ kia mở lại, sẽ thoát khỏi ứng dụng. Chưa lùi xong thì lần sau bỏ qua. */
+let leaving = 0;
+const retreat = (n: number) => { if (Date.now() - leaving < 1000) return; leaving = Date.now(); history.go(-n); };
+const home = () => { if (here > 0) retreat(here); else show({ s: 'home' }, scrolls.get(0)); };
 /** Hướng dẫn mở từ S03 chỉ đúng với buổi và bài đang tập, vì nút Về hiệp lấy số từ đó. */
 const fits = (r: Route) => r.s === 'guide' && !!r.tap && r.tap === S.live?.id && r.ex === R.current(S.live).ex;
 /** Màn hình cần dữ liệu không còn nữa thì về S01, riêng hướng dẫn mở từ S03 thì về S03 nếu còn buổi dở. */
@@ -217,12 +220,13 @@ const valid = (r: Route | undefined): Route => {
   return !r || (r.s === 'tap' && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) || (r.s === 'edit' && !S.edit) || (r.s === 'form' && !S.form) ? { s: 'home' } : r;
 };
 /** Màn hình đang hiện không còn đúng với dữ liệu vừa đọc thì rời đi. Trả về true nếu có rời. */
-const leaveStale = () => { const r = valid(S.route); if (r === S.route) return false; if (S.route.s === 'record') { toast('Buổi này đã được xóa trên thiết bị khác.'); history.back(); } else if (r.s === 'tap') history.back(); else home(); return true; };
+const leaveStale = () => { const r = valid(S.route); if (r === S.route) return false; if (S.route.s === 'record') { toast('Buổi này đã được xóa trên thiết bị khác.'); retreat(1); } else if (r.s === 'tap') retreat(1); else home(); return true; };
 /**
  * Mục phía trước còn lại trong lịch sử có thể đã cũ. Nút Tiến chỉ tới được màn hình còn đúng. Ở S03 thì chỉ tới được hướng dẫn của bài đang tập, và không khi đang đếm hay đang giữ.
  * Không tới được thì đưa trình duyệt về mục cũ, màn hình và đồng hồ không đổi gì.
  */
 addEventListener('popstate', (e) => {
+  leaving = 0;
   const st = e.state as Spot | null, d = st?.d ?? 0; if (S.boot !== 'ok') { here = d; return; }
   if (d === here) return stamp(S.route); // vừa được đưa về đúng mục của màn hình đang hiện
   if (d < here && dirty(S)) { history.go(here - d); return set({ dlg: { k: 'discard' }, sheet: null }); } // giống nút Hủy (QC-16)
@@ -255,7 +259,7 @@ export const sameAsk = (a: Doc, b: Doc) => same([a.data, !!a.deleted, a.theirs],
 function checkDraft() { const d = Object.entries(S.locals).find(([k, v]) => k.startsWith('draft:') && !isNewer(S, (v as Sketch).id) && ((v as Sketch).asked || !planOf(S, (v as Sketch).id))); if (S.dlg) return; if (d) return askH01(d[0]);
   const q = S.docs.find((x) => x.kind === 'plan' && x.theirs); if (q) askQueue(q); // lần lưu còn trong hàng gửi, nơi lưu đã có bản khác
 }
-export const back = () => (here > 0 ? history.back() : show({ s: 'home' }));
+export const back = () => (here > 0 ? retreat(1) : show({ s: 'home' }));
 export const openPlan = (id: string) => push({ s: 'plan', id });
 /** Thẻ và thanh trái: đổi thẻ không làm dài thêm đường quay lại. */
 const tab = (r: Route) => { if (S.route.s === r.s) return; if (here > 0) swap(r); else push(r); };
@@ -436,7 +440,7 @@ document.addEventListener('visibilitychange', () => {
 const free = () => S.boot === 'ok' && S.route.s === 'home' && !S.live && !S.unsaved && !S.clash && !S.sheet && !S.ask && !S.dlg && !busy;
 const idle = () => { if (free()) update.take(free); };
 /** Cho plans.ts: phần soạn buổi, đổi bài và bài tự thêm nằm riêng ở đó. */
-export const kit = { get s() { return S; }, set, commit, keep, queued, guarded, push, swap, home, toast, lock, fresh, /** Lùi n màn hình. */ up: (n: number) => (here >= n ? history.go(-n) : home()) };
+export const kit = { get s() { return S; }, set, commit, keep, queued, guarded, push, swap, home, toast, lock, fresh, /** Lùi n màn hình. */ up: (n: number) => (here >= n ? retreat(n) : home()) };
 export function run() {
   document.addEventListener('click', () => { if (S.device.sound) wakeSound(); }, true);
   setInterval(beat, 200);
