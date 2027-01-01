@@ -2,6 +2,16 @@
 
 Cập nhật: 2027-01-01
 
+## G7-4 v1.6 · Bàn giao vòng 1 chu kỳ 3
+
+Commit nội dung `c908fa6259ada49f4b1960cced6b940e72c15e20`. [QA](qa/phan-4.md#chu-kỳ-3-vòng-1--g7-4-v16), [review trước](reviews/G7-4-v1.5-r3-b624e4a49a3d.md), [quyết định kỹ thuật](../.ai/state/decisions/2027-01-01-g7-4-merge-gate.md).
+
+- G7-4-13. Mọi lần trộn vào khung của buổi dở đi qua một điều kiện chung. Mỗi mục phải góp đúng số hiệp như trước và không mục nào vượt số hiệp đã định. Không đạt thì hủy cả giao dịch, giữ nguyên kho và liệt kê phần chưa lưu. Áp dụng cho ghi lại ở S08, mở lại khi còn lỗi ghi, mở lại từ S08 và khôi phục đến muộn từ S10.
+- G7-4-14. H05 mở từ B02 giữ nơi mở ban đầu, Esc và Giữ lại trả tiêu điểm về ô hiệp trên S10.
+- 23 ca trình duyệt mới, trước sửa 4/23, sau sửa 23/23. Toàn bộ bộ thử trình duyệt 295/295, gồm WebGL. Quy tắc 52/52, trộn 30/30, quy trình 8/8. Truy vết, kiểm tra kiểu và hai bản dựng qua.
+- Giới hạn. Sau khi bấm Tải bản mới nhất, phần chưa lưu của cửa sổ đó mất, như G7-1-06 và G7-4-10. Hộp thoại liệt kê trước khi bấm.
+- Chưa thử Safari, VoiceOver, iPhone thật, đồng bộ hai máy qua máy chủ. R4, R5, NT-23 và O-03 vẫn chờ chủ dự án.
+
 ## Chủ dự án mở chu kỳ 3 cho G7-4 ngày 01/01/2027
 
 Lời nguyên văn:
