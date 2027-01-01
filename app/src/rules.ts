@@ -1,5 +1,5 @@
 // Quy tắc của buổi tập. Hàm thuần: không đọc giờ, kho hay màn hình, nên chạy được trong Node.
-import { alive, shown, stamp } from './data/merge.js';
+import { alive, settle, shown, stamp } from './data/merge.js';
 import { DATA_V } from './types.ts';
 import type { Calc, Draft, Exercise, Item, Live, Past, Plan, Rest, Session, SetLog } from './types.ts';
 
@@ -23,8 +23,9 @@ export const inOrder = (s: Session): Item[] => [...s.items].sort(byPlace);
 export const open = (s: Session) => inOrder(s).filter((i) => !i.closed);
 export const full = (i: Item) => doneOf(i).length >= i.sets;
 export const doneSets = (s: Session) => s.items.reduce((n, i) => n + doneOf(i).length, 0);
-/** Mục đã đóng chỉ góp đúng số hiệp đã ghi, phần còn lại đã chuyển sang bài thay. */
-export const allSets = (s: Session) => s.items.reduce((n, i) => n + (i.closed && (s.end === null || i.fin !== s.fin) ? doneOf(i).length : i.sets), 0);
+/** Suất của một mục trong tổng. Mục đã đóng chỉ góp đúng số hiệp đã ghi, phần còn lại đã chuyển sang bài thay. */
+const share = (s: Session, i: Item) => (i.closed && (s.end === null || i.fin !== s.fin) ? doneOf(i).length : i.sets);
+export const allSets = (s: Session) => s.items.reduce((n, i) => n + share(s, i), 0);
 export const percent = (s: Session) => Math.round((doneSets(s) / Math.max(1, allSets(s))) * 100);
 export const doneItems = (s: Session) => open(s).filter(full).length;
 /** Bài kế tiếp: chưa đủ hiệp, không bị bỏ qua, gần nhất phía sau, hết thì quay lại từ đầu. */
@@ -160,6 +161,27 @@ export function reopen(a: Live, s: Session): Live {
   const live: Live = { ...a, s: { ...s, items: shown(s), end: null }, kept: s.items.flatMap(i => i.done.map(x => x.id)) };
   if (live.last && !canUndo(live)) return { ...live, last: null, phase: 'work', adv: false };
   return live;
+}
+/**
+ * G7-4-13. now là was sau khi nhận hiệp từ nơi khác. Chỉ an toàn khi mỗi mục vẫn góp đúng suất cũ và không mục nào thừa hiệp.
+ * Suất của mục đã đóng nằm một phần ở bài thay, nên xóa hay khôi phục hiệp của nó ở nơi khác làm tổng sai mà từng hiệp vẫn đúng.
+ * Buổi đã kết thúc thì suất đã chốt, xóa bớt không sao, chỉ không được tăng.
+ */
+export function holds(was: Session, now: Session): boolean {
+  const old = new Map(was.items.map((i) => [i.id, i])), ids = new Set(now.items.map((i) => i.id)), ended = now.end !== null;
+  const part = (s: Session, i: Item) => (s.end !== null && i.fin !== s.fin && !doneOf(i).length ? 0 : share(s, i)); // mục không hiện thì không góp
+  return now.items.every((i) => {
+    const o = old.get(i.id), before = o ? part(was, o) : 0, after = part(now, i), n = doneOf(i).length;
+    return (ended ? after <= before : after === before) && ((i.closed && !ended) || n <= Math.max(i.sets, o ? doneOf(o).length : 0));
+  }) && (ended || was.items.every((i) => ids.has(i.id) || !part(was, i)));
+}
+/** Đưa các hiệp đã đổi trong lịch sử vào buổi đang tập, giữ khung và thao tác mới của S03. Không an toàn thì trả về null, người gọi phải chặn. */
+export function adopt(a: Live, saved: Session): Live | null {
+  const all = (settle('session', { data: a.s }, { data: saved }).data as Session).items.flatMap((i) => i.done), sets = new Map(all.map((x) => [x.id, x]));
+  const mine = new Set(a.s.items.flatMap((i) => i.done.map((x) => x.id))); if (all.some((x) => alive(x) && !mine.has(x.id))) return null;
+  const live: Live = { ...a, s: { ...a.s, items: a.s.items.map((i) => ({ ...i, done: i.done.map((x) => sets.get(x.id)!) })) } };
+  if (!holds(a.s, live.s)) return null;
+  return live.last && !canUndo(live) ? { ...live, last: null, phase: 'work', adv: false } : live;
 }
 export function canUndo(a: Live) {
   const last = a.last;

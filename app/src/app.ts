@@ -120,8 +120,11 @@ function handleDeletes(merged: store.Resolution[]) {
     if (row.blocked === 'active') {
       set({ dlg: null, sheet: null });
       if (S.route.s === 'record' && S.route.id === row.id) back();
-      toast('Buổi này đang được tập tiếp ở cửa sổ khác. Chưa xóa.');
+      toast(`Buổi này đang được tập tiếp ở cửa sổ khác. Chưa ${row.undone ?? 'xóa'}.`);
       void later(reread);
+    } else if (row.blocked === 'frame') {
+      set({ sheet: null });
+      toast(`Buổi này vừa được tập tiếp ở cửa sổ khác. Chưa ${row.undone}.`);
     } else {
       set({ sheet: null, dlg: { k: 'deleteSession', instance: crypto.randomUUID(), id: row.id, seen: row.data as Session, changed: row.blocked === 'changed' } });
     }
@@ -140,15 +143,17 @@ async function commit(w: Write[], next: Partial<State> = {}) {
   if (merged.length && S.route.s === 'record' && !w.some(x => x.store === 'docs' && x.kind === 'session' && x.deleted)) leaveStale();
   return merged.some(x => x.blocked);
 }
-/** Mã các hiệp cửa sổ này biết chắc đã nằm trong kho. */
-const kept = new Set<string>();
-const mark = () => { for (const s of [S.live?.s, S.ended?.s]) for (const i of s?.items ?? []) for (const x of i.done) kept.add(x.id); };
+/** Số của từng hiệp mà cửa sổ này biết chắc đã nằm trong kho. */
+const kept = new Map<string, string>();
+const numbers = (x: Draft) => [x.r, x.l, x.kg, x.band].join();
+const marked = new WeakSet<Session>(); // dữ liệu không sửa tại chỗ, nên mỗi bản chỉ cần xem một lần
+const mark = () => { for (const s of [...pastOf({ ...S, live: null }).map((p) => p.s), S.live?.s, S.ended?.s]) if (s && !marked.has(s)) { marked.add(s); for (const i of s.items) for (const x of i.done) kept.set(x.id, numbers(x)); } };
 /** Kết quả đã làm ở cửa sổ này mà chưa vào kho, viết cho người đọc. */
 function unkept() {
   const out = new Map<string, string>();
   for (const v of store.held() as (Live | Session | undefined)[]) {
     const s = v && ('s' in v ? v.s : v); if (!s) continue;
-    for (const i of R.inOrder(s)) for (const x of R.doneOf(i)) if (!kept.has(x.id)) out.set(x.id, `${title(i)} ${result(i.calc, x)}`);
+    for (const i of R.inOrder(s)) for (const x of R.doneOf(i)) if (kept.get(x.id) !== numbers(x)) out.set(x.id, `${title(i)} ${result(i.calc, x)}`);
     if ('s' in v! && v.half && (S.unsaved || v.half.l !== S.live?.half?.l)) out.set('half', `${title(R.current(v))} trái ${v.half.l} giây`);
   }
   return [...out.values()];
@@ -270,6 +275,8 @@ export const finishOld = queued(async (id: string) => { if (asked('old', id)) aw
 const saved = (docs: Doc[], e: { a: Live; s: Session }) => docs.some((d) => d.kind === 'session' && d.id === e.a.id && !d.deleted && same(d.data, e.s));
 const reopen = async () => {
   const e = S.ended, a = S.live; if (!e) return; const live = R.reopen(e.a, e.s);
+  // Hiệp của bài đã thay vừa bị xóa ở nơi khác: mở lại thì tổng sai, nên để nguyên trong lịch sử (G7-4-13).
+  if (!R.holds(e.s, live.s)) { home(); return toast('Buổi này vừa đổi ở cửa sổ khác.'); }
   await commit([...(a ? leave(a, true) : []), store.liveRow(live, e.s), store.localRow(`ask:${live.id}`)], { live }); swap({ s: 'tap' });
 };
 export const again = queued(async () => {

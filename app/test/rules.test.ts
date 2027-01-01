@@ -5,7 +5,7 @@ import test from 'node:test';
 import * as R from '../src/rules.ts';
 import * as F from '../src/fmt.ts';
 import { readBackup } from '../src/data/check.js';
-import type { Calc, Exercise, Live, Past, Plan, PlanItem, SetLog } from '../src/types.ts';
+import type { Calc, Exercise, Live, Past, Plan, PlanItem, Session, SetLog } from '../src/types.ts';
 
 const T0 = new Date(2026, 11, 28, 18, 0).getTime(), S = 1000;
 const LIB: Record<string, Calc> = { wpu: ['rep', false, 'đeo'], apu: ['rep', true, 'dây'], hang: ['giây', false, 'không'], plank: ['giây', true, 'không'], lsit: ['rep', false, 'dây'] };
@@ -438,4 +438,54 @@ test('G7-4-06: con trỏ hiệp cuối cũ không được khôi phục hiệp �
   const stale = { ...live, last: a.last };
   assert.deepEqual(R.undo(stale, []), stale);
   assert.equal(R.doneSets(stale.s), 1);
+});
+
+/** Đếm tay, không dùng hàm của sản phẩm: [đã ghi, tổng] của buổi đã kết thúc, như S10 hiện. */
+const tally = (s: Session) => s.items.reduce(([d, t], i) => { const n = i.done.filter((x) => x.x % 2 === 0).length, on = i.fin === s.fin; return on || n ? [d! + n, t! + (i.closed && !on ? n : i.sets)] : [d!, t!]; }, [0, 0]);
+test('G7-4-13: hiệp của mục đã đóng hoặc đã ẩn đổi ở nơi khác thì không trộn, mục đang mở thì trộn', () => {
+  const a = R.record(T.swapItem(live(1), 'b', DIP, GOAL, []), { r: 5, kg: 0, band: 0 }, T0), one = R.finish(a, T0), back = R.reopen(a, one), two = R.finish(back, T0 + 1);
+  assert.deepEqual(tally(one), [2, 7]);
+  const at = (ex: string, f: (x: SetLog) => void) => { const s = structuredClone(one); f(s.items.find((i) => i.ex === ex)!.done[0]!); return s; }, join = (s: Session) => settle('session', { data: two }, { data: s }).data as Session;
+  const gone = join(at('lsit', (x) => { x.x = 1; })); assert.deepEqual(tally(gone), [1, 7]); assert.equal(R.holds(two, gone), true); assert.equal(R.adopt(back, gone), null);
+  assert.equal(R.holds(gone, R.reopen(back, gone).s), false); assert.equal(R.holds(one, back.s), true);
+  const fix = R.adopt(back, join(at('lsit', (x) => { x.r = 9; x.ed++; })))!; assert.equal(fix.s.items.find((i) => i.ex === 'lsit')!.done[0]!.r, 9); assert.equal(R.allSets(fix.s), 7);
+  const less = R.adopt(back, join(at('ring', (x) => { x.x = 1; })))!; assert.equal(R.doneSets(less.s), 1); assert.equal(R.allSets(less.s), 7); assert.equal(less.last, null);
+  // Hoàn tác ở S03 đã trả suất cho bài thay, nơi khác xóa rồi khôi phục đúng hiệp đó.
+  const b = T.swapItem(live(1), 'b', DIP, GOAL, []), end = R.finish(b, T0), undone = R.finish(R.undo(R.reopen(b, end), []), T0 + 1), twice = structuredClone(end); twice.items.find((i) => i.ex === 'lsit')!.done[0]!.x = 2;
+  const extra = settle('session', { data: undone }, { data: twice }).data as Session; assert.deepEqual(tally(undone), [0, 7]); assert.deepEqual(tally(extra), [1, 8]); assert.equal(R.holds(undone, extra), false); assert.equal(R.adopt(R.reopen(R.undo(R.reopen(b, end), []), undone), extra), null);
+  // Hoàn tác hiệp cuối của bài đang mở rồi ghi hiệp khác cho đủ. Khôi phục hiệp cũ thì thành 4/3.
+  const c = live(3), full = R.finish(c, T0), other = R.finish(rep(R.undo(R.reopen(c, full), []), 9, T0 + 2), T0 + 3), old = structuredClone(full); old.items.find((i) => i.ex === 'lsit')!.done[2]!.x = 2;
+  const over = settle('session', { data: other }, { data: old }).data as Session; assert.deepEqual(tally(over), [4, 7]); assert.equal(R.holds(other, over), false); assert.equal(R.adopt(R.reopen(c, other), over), null);
+});
+test('G7-4-13: 4.000 lần hai cửa sổ sửa ngẫu nhiên, đã trộn thì mọi màn hình cùng một số, không thì chặn', () => {
+  let seed = 413; const rnd = (n: number) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor((seed / 2147483648) * n); }, seen = { ok: 0, stop: 0, mixed: 0, halt: 0 };
+  const step = (a: Live, k: number): Live => {
+    const open = R.open(a.s).filter((i) => !R.full(i)); const i = open[rnd(Math.max(1, open.length))];
+    switch (rnd(6)) {
+      case 0: case 1: case 2: return i ? R.record(R.openItem(a, i.id, []), { r: 1 + rnd(9), kg: 0, band: 0 }, T0 + k) : a;
+      case 3: return R.undo(a, []);
+      case 4: return i ? T.swapItem(a, i.id, [DIP, PULL, look('lsit')][rnd(3)]!, GOAL, []) : a;
+      default: return i ? T.setSets(a, i.id, 1 + rnd(4)) : a;
+    }
+  };
+  for (let n = 0; n < 4000; n++) {
+    let a = live(rnd(3)); for (let k = 2 + rnd(8); k > 0; k--) a = step(a, k); if (!R.doneSets(a.s)) continue;
+    const base = R.finish(a, T0 + 100); a = R.reopen(a, base); assert.equal(R.holds(base, a.s), true); if (rnd(2)) a = R.undo(a, []);
+    for (let k = rnd(4); k > 0; k--) a = step(a, 200 + k);
+    const mine = R.finish(a, T0 + 300); assert.equal(R.holds(mine, settle('session', { data: mine }, { data: base }).data), true, 'một cửa sổ thì không bao giờ bị chặn');
+    // Mở lại lần hai khi chưa ghi được, tập thêm. Cửa sổ kia sửa bản cũ: 0 chỉ đổi số, 1 chỉ xóa ở mục còn mở, 2 gì cũng có.
+    const from = R.reopen(a, mine); a = from; for (let k = rnd(3); k > 0; k--) a = step(a, 400 + k);
+    const mode = [0, 1, 2, 2, 2, 2][rnd(6)]!, theirs = structuredClone(base), openNow = new Set(a.s.items.filter((i) => !i.closed && from.s.items.some((x) => x.id === i.id && !x.closed)).map((i) => i.id));
+    for (const i of theirs.items) for (const x of i.done) { if (x.x % 2 || rnd(2)) continue; if (mode === 0 || (mode === 2 && !rnd(3))) { x.r = 50 + rnd(9); x.ed = T0 + 500; } else if (mode === 2 || openNow.has(i.id)) x.x += 1 + (mode === 2 ? rnd(2) : 0); }
+    const dead = new Set(mine.items.flatMap((i) => i.done.filter((x) => x.x % 2).map((x) => x.id))); if (mode === 2 && rnd(2)) for (const i of theirs.items) for (const x of i.done) if (dead.has(x.id)) x.x = 2;
+    const joint = settle('session', { data: mine }, { data: theirs }).data as Session, safe = R.holds(mine, joint), [done, all] = tally(joint);
+    if (!safe) { seen.halt++; assert.equal(mode, 2); continue; }
+    assert.equal(all, tally(mine)[1]); assert.ok(done! <= all!);
+    const next = R.adopt(a, joint); if (!next) { seen.stop++; assert.equal(mode, 2); continue; }
+    seen.ok++; if (mode === 2) seen.mixed++;
+    const final = settle('session', { data: R.finish(next, T0 + 600) }, { data: joint }).data as Session;
+    assert.equal(R.allSets(next.s), R.allSets(a.s)); assert.deepEqual(tally(final), [R.doneSets(next.s), R.allSets(next.s)]); assert.ok(R.doneSets(next.s) <= R.allSets(next.s));
+    for (const i of a.s.items) for (const x of i.done) assert.ok(final.items.find((j) => j.id === i.id)!.done.some((y) => y.id === x.id));
+  }
+  for (const [k, v] of Object.entries(seen)) assert.ok(v >= 100, `${k} ${v}`);
 });

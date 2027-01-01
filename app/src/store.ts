@@ -1,14 +1,15 @@
 // Kho trên máy (D06A mục 3.3). Cấu trúc giữ đúng bản thử đồng bộ đã duyệt ở G6, để phần 5 thêm gửi và kéo mà không phải chuyển đổi.
 import { same, settle } from './data/merge.js';
 import { fits } from './data/check.js';
-import { canUndo, doneSets } from './rules.ts';
+import { adopt, doneSets, holds } from './rules.ts';
 import type { Live, Photo, Session } from './types.ts';
 
 export type Write =
   | { store: 'docs'; kind: string; id: string; data: unknown; deleted?: boolean }
   | { store: 'local' | 'meta' | 'img'; k: string; v: unknown; expect?: Session }; // v là undefined thì xóa
 // Kết quả của giao dịch, không ghi cờ hỏi lại vào tài liệu.
-export type Resolution = Extract<Write, { store: 'docs' }> & { live?: Live; blocked?: 'active' | 'changed' | 'last' };
+// blocked 'frame': buổi vừa được tập tiếp và kết thúc lại với khung khác. undone: việc bị bỏ, để báo đúng.
+export type Resolution = Extract<Write, { store: 'docs' }> & { live?: Live; blocked?: 'active' | 'changed' | 'last' | 'frame'; undone?: string };
 interface Row { kind: string; id: string; data: unknown; deleted: boolean; base: number; dirty: boolean; op: string; old?: unknown }
 
 const STORES = ['docs', 'meta', 'local', 'img'];
@@ -74,14 +75,6 @@ async function flush() {
   }
   return changes;
 }
-function alignLive(a: Live, saved: Session): Live {
-  const merged: Session = settle('session', { data: a.s }, { data: saved }).data;
-  const sets = new Map(merged.items.flatMap(i => i.done.map(x => [x.id,x] as const)));
-  const items = a.s.items.map(i => ({ ...i, done: i.done.map(x => sets.get(x.id) ?? x) }));
-  const live = { ...a, s: { ...a.s, items } };
-  if (live.last && !canUndo(live)) return { ...live, last: null, phase: 'work', adv: false };
-  return live;
-}
 function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged: Map<string, Resolution>, stop: (e: unknown) => void) {
   // Đặt lệnh đọc trước các lệnh ghi, để thấy buổi đang tập ngay trước giao dịch.
   const live = now.some(([n]) => n.startsWith('docs|session/')) ? s('local').get('live') : null;
@@ -101,19 +94,22 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
           const data = row.data as Session;
           const ending = now.some(([n]) => n === LIVE) && data.fin > (c.data as Session).fin;
           // Từ chối xóa không được làm mất những sửa đổi khác đang chờ cùng khóa.
-          const refuse = (blocked: Resolution['blocked']) => {
+          const refuse = (blocked: NonNullable<Resolution['blocked']>) => {
+            const undone = new Set<'xóa' | 'khôi phục'>();
             const saved = c.data as Session;
             const prev = new Map(saved.items.flatMap(i => i.done.map(x => [x.id,x.x] as const)));
             const edits: Session = { ...data, items: data.items.map(i => ({ ...i, done: i.done.map(x => {
               const old = prev.get(x.id);
-              return old !== undefined && x.x > old && x.x % 2 ? { ...x, x: old } : x;
+              if (old === undefined || x.x <= old || !(x.x % 2 || blocked === 'active' || blocked === 'frame')) return x;
+              if (x.x % 2 !== old % 2) undone.add(x.x % 2 ? 'xóa' : 'khôi phục');
+              return { ...x, x: old };
             }) })) };
             const kept = settle('session', { data: edits }, c).data;
             if (!same(kept, saved)) {
               if (!fits(kept)) throw new Error('Buổi sau khi trộn quá lớn');
               o.put({ ...row, data: kept, deleted: false, base: c.base, dirty: true, old: c.dirty ? c.old : saved }, k);
             }
-            merged.set(k, { store: 'docs', kind: 'session', id: row.id, data: kept, deleted: false, blocked });
+            merged.set(k, { store: 'docs', kind: 'session', id: row.id, data: kept, deleted: false, undone: [...undone].join(' và ') || undefined, blocked: h05 || undone.size ? blocked : undefined });
           };
           // H05 chỉ xác nhận bản đã xem. Khi tập tiếp, buổi đã rời lịch sử.
           // CR-01 (kết thúc lại khi không còn hiệp) là lệnh riêng từ S03.
@@ -122,12 +118,19 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
             if (active) return refuse('active');
             if (!same(data, c.data)) return refuse('changed');
           }
-          // Bản S10 cũ không được xóa một hiệp mà S03 đang dùng để tiếp tục tập.
+          // Bản S10 cũ không được xóa hay khôi phục một hiệp mà S03 đang dùng để tiếp tục tập.
           if (active && !ending && !c.deleted && data.items.some(i => i.done.some(x =>
-            x.x % 2 && (c.data as Session).items.find(j => j.id === i.id)?.done.some(y => y.id === x.id && y.x < x.x)
+            (c.data as Session).items.find(j => j.id === i.id)?.done.some(y => y.id === x.id && y.x < x.x)
           ))) return refuse('active');
           if (ending && c.deleted && !row.deleted) return stop(new Clash('buổi đã bị xóa'));
-          const joint = settle('session', row, c);
+          let joint: ReturnType<typeof settle>;
+          try { joint = settle('session', row, c); } catch (error) { if (ending) return stop(new Clash('không trộn được')); throw error; }
+          // G7-4-13. Khung lấy từ lần kết thúc sau cùng. Hiệp nhận thêm làm khung đó sai tổng thì không ghi gì.
+          const saved = c.data as Session, frame = data.fin > saved.fin ? data : saved.fin > data.fin ? saved : null;
+          if (!joint.deleted && frame && !holds(frame, joint.data)) {
+            if (ending) return stop(new Clash('hiệp đã đổi làm sai tổng'));
+            return refuse(active ? 'active' : 'frame');
+          }
           // Hai lần xóa hiệp khác nhau có thể cùng nhắm vào hiệp cuối.
           if (!joint.deleted && !doneSets(joint.data)) {
             if (ending) return stop(new Clash('các hiệp đã đổi'));
@@ -162,9 +165,9 @@ function put(s: (n: string) => IDBObjectStore, now: [string, Pending][], merged:
                 return;
               }
               if (joint.deleted || joint.blocked) return stop(new Clash('buổi vừa thay đổi'));
-              // Giữ khung và thao tác mới của S03. Chỉ cập nhật số và dấu xóa
-              // theo mã hiệp. Không đưa mục cũ của lịch sử vào danh sách tập.
-              const aligned = alignLive(a, joint.data as Session);
+              let aligned: Live | null = null;
+              try { aligned = adopt(a, joint.data as Session); } catch { /* mâu thuẫn thì cũng chặn */ }
+              if (!aligned) return stop(new Clash('hiệp đã đổi làm sai tổng'));
               joint.live = aligned;
               o.put({ id: 'live', data: aligned },k);
             } catch (error) { stop(error); }

@@ -26,11 +26,13 @@ export function Full() {
   return <div className="full" role="alert"><b>Máy không còn chỗ lưu.{clash ? '' : ' Giải phóng bộ nhớ rồi thử lại.'}</b><span>Đóng ứng dụng lúc này sẽ mất phần chưa lưu.</span>{clash ? null : <button className="btn" onClick={retry}>Thử lại</button>}</div>;
 }
 
+/** Nút đã mở lớp vừa đóng. Lớp mở ngay trong cùng lần vẽ (B02 sang H05) nhận lại, vì nút nằm trong lớp cũ đã mất. */
+let opener: HTMLElement | null = null;
 /** Bẫy tiêu điểm cho bảng trượt và hộp thoại (QC-12): vào trong khi mở, không ra ngoài, đóng thì về nút đã mở nó. */
 function useTrap(onEsc: () => void) {
   const box = useRef<HTMLDivElement>(null), esc = useRef(onEsc); esc.current = onEsc;
   useEffect(() => {
-    const from = document.activeElement as HTMLElement | null, el = box.current!; el.focus({ preventScroll: true });
+    const at = document.activeElement as HTMLElement | null, from = at && at !== document.body ? at : opener, el = box.current!; el.focus({ preventScroll: true });
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { e.preventDefault(); esc.current(); return; }
       if (e.key !== 'Tab') return;
@@ -39,7 +41,7 @@ function useTrap(onEsc: () => void) {
       if (e.shiftKey && (a === l[0] || a === el)) { e.preventDefault(); l.at(-1)!.focus(); } else if (!e.shiftKey && a === l.at(-1)) { e.preventDefault(); l[0]!.focus(); }
     };
     el.addEventListener('keydown', key);
-    return () => { el.removeEventListener('keydown', key); queueMicrotask(() => { if (from?.isConnected) from.focus({ preventScroll: true }); }); };
+    return () => { el.removeEventListener('keydown', key); opener = from; queueMicrotask(() => { opener = null; if (from?.isConnected) from.focus({ preventScroll: true }); }); };
   }, []);
   return box;
 }

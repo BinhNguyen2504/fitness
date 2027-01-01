@@ -1,6 +1,6 @@
 # G7-4 · Lịch sử và tiến bộ
 
-v1.5 · Chờ duyệt · 2026-12-30 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
+v1.6 · Chờ duyệt · 2027-01-01 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
 
 - YC-05, YC-19, YC-20 và phần trên máy của YC-11. S08, S09, S10, B02 và H05.
 - 19 ca gồm S03-17, S07-9, S08-2/3/4/14/15, S09-1/3/4/5/6/7 và S10-1 đến 6.
@@ -137,3 +137,47 @@ Trước sửa G7-4-11/12. YC-05, YC-11, YC-19, YC-20. S03, S08, S10, H05, QC-10
 - G7-4-11. Thử Enter tự lặp và hai lần nhấn xuống ở câu cũ, lần nhả chuột cuối ở câu mới. Mỗi ca đều thay đổi buổi hai lần, thêm rồi sửa hiệp. Kiểm tra tiêu điểm không còn trên Xóa buổi, chọn Esc hoặc Giữ lại và mở lại, đủ 7, 16, 8 rep.
 - G7-4-12. Mở lại rồi kết thúc khi đang lỗi ghi. Thử cả lần mở tiếp có chỗ và lần mở tiếp vẫn đầy rồi Thử lại. Cửa sổ khác xóa hiệp đầu, xóa hiệp cuối hoặc sửa 7 thành 16. Hiệp trong local/live và docs/session trùng nhau cả trước và sau khi tải lại. Hoàn tác hiệp duy nhất còn lại rồi kết thúc không giữ buổi rỗng. Không có Hoàn tác khi hiệp cuối đã bị xóa.
 - 53/53 ca trình duyệt đạt trên v1.5, gồm 48 ca G7-4 và S08-8/10, S10-2/4/6. Quy tắc 50/50, trộn 30/30, quy trình 8/8. Kiểm tra kiểu, dựng Vite ra thư mục tạm và build:thu qua. Truy vết 144 ca và 17 quy tắc, còn danh sách ca chưa dẫn. Chưa thử Safari, iPhone, hai thiết bị hay toàn bộ WebGL.
+
+## Chu kỳ 3 vòng 1 · G7-4 v1.6
+
+Sửa G7-4-13 và G7-4-14 theo [review vòng 3 chu kỳ 2](../reviews/G7-4-v1.5-r3-b624e4a49a3d.md). YC-05, YC-11, YC-19, YC-20. S03, S08, S09, S10, B02, H05, QC-06, QC-10, QC-12.
+
+### Nguyên nhân gốc của G7-4-13
+
+Tổng của buổi đang tập suy ra từ hiệp còn hiệu lực: mục đã đóng góp đúng số hiệp của nó, phần còn lại nằm ở bài thay. Bản cũ chép từng hiệp theo mã vào buổi đang tập rồi coi là đã trộn xong. Xóa hay khôi phục hiệp của mục đã đóng hoặc đã ẩn ở cửa sổ khác làm tổng sai, và không có chỗ nào kiểm tra lại.
+
+### Cách sửa
+
+- Một điều kiện chung `holds` trong `rules.ts`: sau khi nhận hiệp từ nơi khác, mỗi mục vẫn góp đúng suất cũ và không mục nào thừa hiệp. Mọi đường trộn đều qua điều kiện này, không xét riêng từng ca.
+- **Đạt** thì trộn như QC-10, giữ hiệp mới và số mới ở S03.
+- **Không đạt** thì hủy trọn giao dịch, kho giữ nguyên, hiện hộp thoại “Buổi tập vừa đổi ở cửa sổ khác” đã có từ G7-1. Phần “Chưa lưu” nay nêu cả số vừa sửa của hiệp cũ, trước đây chỉ nêu hiệp mới.
+- Lệnh khôi phục chờ ghi ở S10 mà không còn hợp khung thì chỉ bỏ phần đổi trạng thái hiệp, giữ các số đã sửa và báo ngắn.
+- G7-4-14: H05 mở từ B02 nhận lại nút đã mở B02, nên Esc và Giữ lại trả tiêu điểm về đúng ô hiệp.
+
+| Đường trộn | v1.5 | v1.6 |
+|---|---|---|
+| Xóa hiệp của bài đã thay. A Thử lại ở S03, hoặc có chỗ ngay trước khi mở lại | 1/2 | Chặn. Kho không đổi, S09 và S10 giữ 1/3 |
+| Như trên, A Thử lại ở S08 rồi Quay lại tập tiếp. Review chưa nêu | 1/2 | S08 1/3. Không mở lại, “Buổi này vừa đổi ở cửa sổ khác.” |
+| Khôi phục hiệp của mục đã ẩn. A ở S03, hoặc có chỗ trước khi mở lại, hoặc sau khi kết thúc lần nữa | 1/6 rồi 2/7 | Chặn. Kho không đổi, S10 giữ 2/6 |
+| Như trên, A Thử lại ngay ở S08. Review chưa nêu | 2/7 | Chặn, 2/6 |
+| S10 chờ ghi lệnh xóa rồi Hoàn tác, A đã hoàn tác hiệp đó khi tập tiếp. Review chưa nêu | 2/7 | 1/6, số 12 rep sửa ở Pike vẫn vào kho |
+| Sửa số của bài đã thay, hoặc xóa hiệp của bài đang mở, khi A có hiệp mới. Đối chứng | Trộn đúng | Vẫn trộn đúng, không hỏi |
+
+### Kiểm tra
+
+Linux x86_64, 4 lõi, Node 22.24.0, Chromium headless qua Playwright. Hai trang chung hồ sơ, IndexedDB thật, lỗi ghi và đồng hồ mô phỏng.
+
+- 23 ca trình duyệt mới. Trước sửa 4/23, đúng bốn ca đối chứng. Sau sửa 23/23. Mỗi ca bị chặn so nguyên nội dung kho trước, trong lúc hỏi, sau khi tải lại và sau khi mở lại ứng dụng.
+- `JOBS=4 node test/e2e.mjs`, toàn bộ bộ thử gồm các ca WebGL, 295/295 ngay lượt đầu, không chạy lại ca nào.
+- `npm test` 52/52 quy tắc, 30/30 trộn. Hai ca quy tắc mới, một ca chạy 4.000 cặp cửa sổ sửa ngẫu nhiên với hạt giống cố định và đếm số hiệp độc lập với mã sản phẩm. Một cửa sổ thì không bao giờ bị chặn. Chỉ sửa số, hoặc chỉ xóa hiệp ở mục đang mở, thì không bị chặn.
+- Cố ý bỏ hoặc nới từng điều kiện của `holds` và `adopt`, năm chỗ, chỗ nào cũng có ca hỏng.
+- `npm run types`, hai bản dựng thường và thử, dữ liệu 23 bài, `check_trace.py` 144 ca và 17 quy tắc, `test_workflow.py` 8/8 đều qua. Danh sách ca chưa dẫn trong bảng vẫn còn.
+
+### Câu chữ mới, D05 chưa có
+
+“Buổi này vừa được tập tiếp ở cửa sổ khác. Chưa khôi phục.” Câu báo khi đang tập tiếp có thể kết thúc bằng “Chưa khôi phục.” thay cho “Chưa xóa.”
+
+### Giới hạn
+
+- Khi bị chặn, hiệp chưa lưu của cửa sổ này còn trong bộ nhớ và được liệt kê cho tới khi bấm Tải bản mới nhất. Bấm xong thì phần đó mất, như G7-1-06 và G7-4-10. Nếu buổi đã nằm trong lịch sử thì không thêm lại được các hiệp đó vào buổi.
+- Chưa thử Safari, VoiceOver, iPhone thật, hai thiết bị qua máy chủ. R4, R5, NT-23 và O-03 vẫn chờ.

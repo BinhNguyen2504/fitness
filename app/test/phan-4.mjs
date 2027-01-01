@@ -397,4 +397,97 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     }
     return d;
   });
+
+  // Chu kỳ 3. Bản đang tập chỉ nhận thay đổi của lịch sử khi mỗi mục vẫn góp đúng số hiệp như trước.
+  const prog = '.prog', box = 'Buổi tập vừa đổi ở cửa sổ khác';
+  const swapTo = async (d, name) => {
+    await d.tap('Danh sách'); await d.tap('Đổi bài'); await d.tap(d.page.locator('.ei .er1').last());
+    await d.tap('Thay bài'); await d.tap(new RegExp('^' + name)); await d.tap('Xong');
+  };
+  const cell = (d, n) => d.tap(d.page.locator('.cells button').nth(n));
+  const again = async d => { await d.tap('Quay lại tập tiếp'); await d.page.waitForSelector('.tap'); };
+  /** L-Sit Dips 1 hiệp, thay bằng Ring Dips 1 hiệp, kết thúc 2/3. A mở lại và kết thúc lần nữa khi hết chỗ, B sửa ở S10. */
+  const swapped = async (change, more = async () => {}) => {
+    const d = await on({docs:[one('lsit',3,{lo:5})]}); await begin(d,'Buổi thử'); await reps(d,1);
+    await swapTo(d,'Ring Dips'); await reps(d,1); await stop(d); await d.has('.fin','67% 2/3');
+    const w = await two(d); await openLatest(d);
+    w.a(); await fill(d,true); await again(d); w.b(); await change(d);
+    w.a(); await more(d); await stop(d); return { d, w };
+  };
+  /** Ghi lại bằng Thử lại ở S03, hoặc có chỗ ngay trước khi bấm Quay lại tập tiếp. */
+  const leave = async (d, auto) => {
+    if (!auto) await fill(d,false);
+    await d.tap('Quay lại tập tiếp'); if (auto) { await fill(d,false); await d.tap('Thử lại'); }
+  };
+  /** Bị chặn: kho giữ nguyên từng chữ trước và sau khi tải lại, S09 và S10 đúng số. */
+  const blocked = async (d, before, fin, lost) => {
+    await d.has('.dlg',box); if (lost) await d.has('.dlg',lost); else assert.ok(!(await d.text('.dlg')).includes('Chưa lưu'));
+    assert.deepEqual(await d.db(),before); await d.tap('Tải bản mới nhất'); await d.page.waitForSelector('.full',{state:'detached'});
+    assert.deepEqual(await d.db(),before); await d.reopen(); assert.deepEqual(await d.db(),before);
+    await d.tap('Lịch sử'); await d.has('.past',fin.split(' ')[1]); await d.tap(d.page.locator('.past').first()); await d.has('.fin',fin);
+  };
+  const drop0 = async d => { await cell(d,0); await d.tap('Xóa hiệp này'); await d.has('.fin','33% 1/3'); };
+  for (const auto of [true,false]) for (const more of ['','hiệp mới','số mới']) t(`G7-4-13 xóa hiệp của bài đã thay, ${auto?'Thử lại':'mở lại'}${more?', có '+more:''}`,async () => {
+    const { d } = await swapped(drop0,async d => {
+      if (more==='hiệp mới') { await d.tap(/^Không nghỉ/); await log(d,8); }
+      if (more==='số mới') { await d.tap(/^Sửa hiệp 1/); await d.page.getByRole('textbox',{name:'rep',exact:true}).fill('9'); await d.tap('Xong'); }
+    });
+    const before = await d.db(); await leave(d,auto);
+    await blocked(d,before,'33% 1/3',more && `Chưa lưu: Ring Dips ${more==='hiệp mới'?8:9} rep.`); return d;
+  });
+  t('G7-4-13 xóa hiệp của bài đã thay, Thử lại ở S08 rồi tập tiếp', async () => {
+    const { d } = await swapped(drop0); await retry(d,false); await d.has('.fin','33% 1/3');
+    const before = await d.db(); await d.tap('Quay lại tập tiếp'); await d.see('Buổi này vừa đổi ở cửa sổ khác.');
+    assert.deepEqual(await d.db(),before); assert.equal(before.live,null); await openLatest(d); await d.has('.fin','33% 1/3'); return d;
+  });
+  for (const auto of [true,false]) for (const what of ['sửa hiệp của bài đã thay','xóa hiệp của bài đang mở']) t(`G7-4-13 ${what} vẫn trộn được, ${auto?'Thử lại':'mở lại'}`,async () => {
+    const fix = what.startsWith('sửa');
+    const { d } = await swapped(async d => {
+      if (fix) await edit(d,0,4); else { await cell(d,1); await d.tap('Xóa hiệp này'); await d.has('.fin','33% 1/3'); }
+    },async d => { await d.tap(/^Không nghỉ/); await log(d,8); });
+    await leave(d,auto); await d.page.waitForSelector('.full',{state:'detached'});
+    const want = fix ? [[4],[5,8]] : [[5],[8]], logs = s => s.items.map(i => i.done.filter(x=>!(x.x%2)).map(x=>x.r));
+    const check = async () => { await d.has(prog,fix?'3/3':'2/3'); assert.deepEqual(logs((await d.db()).live.s),want); };
+    await check(); await d.reopen(); await check(); await stop(d); await d.has('.fin',fix?'100% 3/3':'67% 2/3');
+    await d.reopen(); await openLatest(d); await d.has('.fin',fix?'100% 3/3':'67% 2/3'); assert.deepEqual(logs((await d.sessions())[0].data),want); return d;
+  });
+
+  const PAIR = plan('p','Buổi thử',[{ex:'pike',sets:3,lo:9,hi:12},{ex:'lsit',sets:3,lo:6,hi:8}]);
+  /** Pike 1 hiệp, L-Sit Dips 1 hiệp rồi thay bằng Ring Dips chưa ghi, kết thúc 2/6. B đứng ở S10. */
+  const hidden = async () => {
+    const d = await on({docs:[PAIR]}); await begin(d,'Buổi thử'); await reps(d,1);
+    await d.tap('Danh sách'); await d.tap(/^L-Sit Dips/); await reps(d,1); await swapTo(d,'Ring Dips'); await stop(d); await d.has('.fin','33% 2/6');
+    const w = await two(d); await openLatest(d); return { d, w };
+  };
+  const undone = async d => { await again(d); await d.tap('Hoàn tác'); await d.has(prog,'1/6'); };
+  const flip = async d => { await cell(d,1); await d.tap('Xóa hiệp này'); await d.has('.fin','17% 1/6'); await d.tap('Hoàn tác'); await d.has('.fin','33% 2/6'); };
+  for (const at of ['Thử lại','mở lại','ở S08','sau khi kết thúc lần nữa']) for (const more of [false,true]) t(`G7-4-13 khôi phục hiệp của mục đã ẩn, ${at}${more?', có hiệp mới':''}`,async () => {
+    const { d, w } = await hidden(); w.a(); await fill(d,true); await undone(d);
+    if (more) { await d.tap('Danh sách'); await d.tap(/^Ring Dips/); await log(d,8); } await stop(d);
+    w.b(); await flip(d); const before = await d.db(); w.a();
+    if (at==='ở S08') { await fill(d,false); await d.tap('Thử lại'); }
+    else if (at==='sau khi kết thúc lần nữa') { await again(d); await stop(d); await fill(d,false); await d.tap('Thử lại'); }
+    else await leave(d,at==='Thử lại');
+    await blocked(d,before,'33% 2/6',more && 'Chưa lưu: Ring Dips 8 rep.'); return d;
+  });
+  for (const ended of [false,true]) t(`G7-4-13 khôi phục chờ ghi ở S10, cửa sổ kia ${ended?'đã kết thúc lại':'đang tập tiếp'}`,async () => {
+    const { d, w } = await hidden(); await fill(d,true); await flip(d); await edit(d,0,12);
+    w.a(); await undone(d); if (ended) await stop(d);
+    w.b(); await retry(d,false); if (ended) { await d.see('Chưa khôi phục.'); await d.has('.fin','17% 1/6'); } w.a(); if (!ended) await stop(d);
+    await d.reopen(); await openLatest(d); await d.has('.fin','17% 1/6');
+    const l = (await d.sessions())[0].data.items; assert.deepEqual(l.flatMap(i=>i.done.map(x=>[i.ex,x.r,x.x%2])),[['pike',12,0],['lsit',6,1]]); return d;
+  });
+
+  for (const key of ['Escape','Enter']) t(`G7-4-14 H05 từ hiệp cuối, ${key==='Enter'?'Giữ lại':'Esc'} trả tiêu điểm về ô hiệp`,async () => {
+    const d = await history([make(23,[wpu([7,8])])],23), { keyboard } = d.page, at = () => d.page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent);
+    const press = async k => { await d.pass(1100); await keyboard.press(k); await d.pass(50); };
+    const tile = d.page.locator('.cells button'), name = await tile.getAttribute('aria-label'); await tile.focus();
+    for (let n=0;n<2;n++) {
+      await press('Enter'); await d.page.waitForSelector('.sheet'); await d.b('Xóa hiệp này').focus(); await press('Enter');
+      await d.has('.dlg','Xóa buổi tập này?'); await d.page.waitForTimeout(50); assert.equal(await d.page.evaluate(() => !!document.activeElement?.closest('.dlg')),true);
+      if (key==='Enter') await d.b('Giữ lại').focus(); await press(key); await d.page.waitForSelector('.dlg',{state:'detached'}); await d.page.waitForTimeout(50); assert.equal(await at(),name);
+    }
+    await d.b('Xóa buổi').focus(); await press('Enter'); await d.page.waitForSelector('.dlg'); await press('Escape'); await d.page.waitForSelector('.dlg',{state:'detached'}); await d.page.waitForTimeout(50); assert.equal(await at(),'Xóa buổi');
+    assert.equal((await d.sessions())[0].data.items[0].done[0].x,0); return d;
+  });
 }
