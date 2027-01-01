@@ -78,15 +78,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Reject a cancelled workflow
+        if: cancelled()
+        run: exit 1
       - name: Require checks and any scheduled E2E suite
         shell: bash
         env:
-          CI_CANCELLED: ${{ cancelled() }}
           CHECK_RESULT: ${{ needs.check.result }}
           E2E_SUITE: ${{ needs.check.outputs.suite }}
           E2E_RESULT: ${{ needs.e2e.result }}
         run: |
-          test "$CI_CANCELLED" = false
           test "$CHECK_RESULT" = success
           if [ -n "$E2E_SUITE" ]; then
             test "$E2E_RESULT" = success

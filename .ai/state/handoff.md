@@ -1,6 +1,6 @@
 # Handoff
 
-- **From:** Codex Cloud · **At:** 2027-01-01 · **CI:** green at `8f32e0e` before F-006. Check the run of the latest commit on `main`.
+- **From:** Codex Cloud · **At:** 2027-01-01 · **CI:** `b917830` failed workflow validation. The cancellation guard is fixed in the following commit. Check the run of the latest commit on `main`.
 
 ## I was doing
 
@@ -10,7 +10,7 @@ Prepared the repo part of F-006. The new `release-check` job waits for E2E when 
 
 ## Exact next step
 
-1. Once the owner grants access and approval, claim F-006 again and follow `docs/05-release/vercel.md`. Start by checking `storage.buckets` and the photo policies against `app/supabase/photos.sql` and verifying the production variables and `release-check` on a trial Vercel deployment.
+1. Once authenticated access is available, claim F-006 again and follow `docs/05-release/vercel.md`. The owner authorized running `app/supabase/photos.sql` if the photo bucket is missing. Start by checking `storage.buckets` and the photo policies and verifying the production variables and `release-check` on a trial Vercel deployment.
 2. Once the conditions are met and the owner approves publishing, change `app/vercel.json` to `build:connected` and `dist`. Record the checks in `docs/qa/phan-7.md` and close F-006.
 3. Hand over G7-5 to G7-7 as one review. Do not submit before G7-7 is built.
 
