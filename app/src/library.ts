@@ -23,6 +23,8 @@ function write(e: Exercise, f: Fields): Exercise {
   const some = guide.errors.length || [guide.why, guide.care, guide.prime, guide.setup, guide.motion, guide.feel].some(Boolean);
   return { ...e, cue: [t('cue1'), t('cue2')].filter(Boolean), lines: [t('cue1'), t('cue2')], ...(some ? { guide } : {}) };
 }
+/** Cách tính của mọi bài có sẵn, để so với tệp sao lưu. */
+export const library = () => [...LIB.values()].map((e) => ({ kind: 'exercise', id: e.id, data: { calc: e.calc } }));
 /** Bài có sẵn đúng như trong mã nguồn, chưa kể phần người dùng sửa. */
 export const original = (id: string) => LIB.get(id) ?? null;
 export function exercise(id: string, docs: Doc[]): Exercise | null {

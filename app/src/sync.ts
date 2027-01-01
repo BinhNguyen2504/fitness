@@ -4,20 +4,26 @@ import { ledger, fits } from './data/check.js';
 import { same, settle } from './data/merge.js';
 import { samePlan } from './plan.ts';
 import { holds } from './rules.ts';
-import { transaction, type Remote, type Row } from './store.ts';
-import { DATA_V } from './types.ts';
+import { EMPTY, UP, image, photosOf, transaction, type Remote, type Row } from './store.ts';
+import { DATA_V, type Photo } from './types.ts';
 import type { Live, Session } from './types.ts';
 
 /** Vì sao cả lượt dừng. auth: phải đăng nhập lại. empty: nơi lưu trống mà máy có dữ liệu. storage: máy còn phần chưa ghi xuống. */
 export type Problem = 'offline' | 'service' | 'auth' | 'empty' | 'storage';
 export class Stop extends Error { readonly why: Problem; constructor(why: Problem) { super(why); this.why = why; } }
-/** Vì sao riêng một mục nằm lại. frame: trộn xong thì tổng số hiệp sai (G7-4-13). */
-export type Reason = 'calc' | 'big' | 'frame' | 'other';
+/** Vì sao riêng một mục nằm lại. frame: trộn xong thì tổng số hiệp sai (G7-4-13). photo: ảnh quá lớn hoặc sai loại. store: kho ảnh không nhận, không phải lỗi của ảnh. */
+export type Reason = 'calc' | 'big' | 'frame' | 'photo' | 'store' | 'other';
 /** Nơi lưu hoặc bước trộn không nhận chính mục này. Mục khác vẫn đi tiếp. */
 export class Refused extends Error { readonly reason: Reason; constructor(reason: Reason) { super(reason); this.reason = reason; } }
 class Moved extends Error {}
 
-export interface Link { call(name: 'sync_info' | 'push_doc' | 'pull_docs', body: object): Promise<unknown> }
+export interface Link {
+  call(name: 'sync_info' | 'push_doc' | 'pull_docs', body: object): Promise<unknown>;
+  /** Ảnh không bao giờ đổi nội dung, nên ảnh đã có ở nơi lưu cũng là gửi xong. */
+  put(photo: Photo): Promise<void>;
+  /** null là nơi lưu không có ảnh này. */
+  get(id: string): Promise<Photo | null>;
+}
 export interface Host {
   /** Ghi nốt phần còn trong bộ nhớ tạm. Trả về false khi vẫn chưa ghi được. */
   flush(): Promise<boolean>;
@@ -60,13 +66,23 @@ function book(docs: Row[], live: Live | undefined, except?: string) {
 }
 const liveOf = (r: IDBRequest) => (r.result as { data: Live } | undefined)?.data;
 
-interface Local { epoch?: string; seq: number; rows: Row[] }
+/** have: ảnh có trên máy. up: ảnh đã ở nơi lưu, kèm đợt lúc gửi. */
+interface Local { epoch?: string; seq: number; rows: Row[]; empty: boolean; have: Set<string>; up: Record<string, string> }
 const local = () => transaction<Local>('readonly', (s, out) => {
-  const r: Local = { seq: 0, rows: [] }; out(r);
+  const r: Local = { seq: 0, rows: [], empty: false, have: new Set(), up: {} }; out(r);
+  s('img').getAllKeys().onsuccess = (e) => { r.have = new Set((e.target as IDBRequest<IDBValidKey[]>).result.map(String)); };
+  s('meta').get(UP).onsuccess = (e) => { r.up = (e.target as IDBRequest).result ?? {}; };
+  s('meta').get(EMPTY).onsuccess = (e) => { r.empty = !!(e.target as IDBRequest).result; };
   s('meta').get('epoch').onsuccess = (e) => { r.epoch = (e.target as IDBRequest).result; };
   s('meta').get('seq').onsuccess = (e) => { r.seq = (e.target as IDBRequest).result ?? 0; };
   s('docs').getAll().onsuccess = (e) => { r.rows = (e.target as IDBRequest).result; };
 });
+/** Nhớ rằng nơi lưu đang trống, để đăng xuất không xóa bản cuối cùng. */
+const mark = (empty: boolean) => transaction<void>('readwrite', (s) => { if (empty) s('meta').put(true, EMPTY); else s('meta').delete(EMPTY); });
+/** Ảnh đã có ở cả hai nơi. photo: ảnh vừa tải về, ghi cùng lúc. */
+const keepPhoto = (id: string, epoch: string, photo?: Photo) => transaction<void>('readwrite', (s) => { if (photo) s('img').put(photo, id); s('meta').get(UP).onsuccess = (e) => { s('meta').put({ ...(e.target as IDBRequest).result, [id]: epoch }, UP); }; });
+/** Ảnh nơi lưu không có, và lúc hỏi. Không hỏi lại ở mọi lượt. */
+const absent = new Map<string, number>(), AGAIN = 600_000;
 const rowOf = (k: string) => transaction<Row | undefined>('readonly', (s, out) => { s('docs').get(k).onsuccess = (e) => out((e.target as IDBRequest).result); });
 
 /** f nhận bản đang có lúc ghi. fit: nội dung đó có khớp cách tính với phần còn lại của máy. active: buổi này đang được tập tiếp. */
@@ -85,11 +101,16 @@ const change = (x: Row, f: (c: Row, fit: (data: unknown) => boolean, active: boo
  * lần sửa vừa ghi. Lần ghi còn chờ giữ nguyên mã, để lần gửi mất trả lời không bị ghi hai lần. Câu hỏi H01 của đợt cũ bị bỏ.
  */
 const rebase = (epoch: string) => transaction<void>('readwrite', (s) => {
-  s('meta').put(epoch, 'epoch'); s('meta').put(0, 'seq');
+  // Dấu đã gửi của ảnh cũng bỏ: nơi lưu mất dữ liệu thì có thể mất cả ảnh, mà mã đợt chỉ đổi từ lần ghi đầu tiên. Ảnh còn ở đó thì gửi lại vẫn tính là xong.
+  // Dấu nơi lưu trống chỉ bỏ cùng lúc với việc đánh dấu chờ gửi, để không có lúc nào máy tưởng mọi thứ đã an toàn.
+  s('meta').put(epoch, 'epoch'); s('meta').put(0, 'seq'); s('meta').delete(UP); s('meta').delete(EMPTY);
   s('docs').getAll().onsuccess = (e) => { for (const x of (e.target as IDBRequest<Row[]>).result) if (x.base > 0 || x.theirs) s('docs').put({ ...x, base: 0, old: undefined, theirs: undefined, sent: undefined, apart: undefined, op: x.dirty ? x.op : crypto.randomUUID(), dirty: true }, key(x)); };
 });
 /** Chính máy này mở đợt mới khi ghi mục đầu tiên. Chỉ nhận đợt đó khi không còn tài liệu nào mang số của đợt cũ, còn thì lần sau so lại toàn bộ. */
-const adopt = (epoch: string) => transaction<void>('readwrite', (s) => { s('docs').getAll().onsuccess = (e) => { if (!(e.target as IDBRequest<Row[]>).result.some((x) => x.base > 0)) s('meta').put(epoch, 'epoch'); }; });
+const adopt = (epoch: string) => transaction<void>('readwrite', (s) => { s('docs').getAll().onsuccess = (e) => { if ((e.target as IDBRequest<Row[]>).result.some((x) => x.base > 0)) return;
+  // Ảnh vừa gửi ngay trước mục đầu tiên thì thuộc luôn đợt này.
+  const was = s('meta').get('epoch'); s('meta').get(UP).onsuccess = (x) => { const up = (x.target as IDBRequest<Record<string, string> | undefined>).result ?? {}; s('meta').put(Object.fromEntries(Object.entries(up).map(([k, v]) => [k, v === was.result ? epoch : v])), UP); s('meta').put(epoch, 'epoch'); };
+}; });
 
 /** Một lượt gửi rồi kéo. */
 class Pass {
@@ -105,21 +126,38 @@ class Pass {
   async run(resend: boolean) {
     const info = await this.link.call('sync_info', {}) as Info; if (typeof info?.epoch !== 'string') throw new Stop('service');
     let mine = await local();
-    if (!resend && info.empty && mine.rows.some((d) => d.base > 0)) throw new Stop('empty');
-    if (resend || mine.epoch !== info.epoch) { await rebase(info.epoch); mine = await local(); }
+    const empty = !resend && info.empty && mine.rows.some((d) => d.base > 0); if (empty) { if (!mine.empty) await mark(true); throw new Stop('empty'); }
+    if (resend || mine.epoch !== info.epoch) { await rebase(info.epoch); mine = await local(); } else if (mine.empty) await mark(false);
     for (const x of mine.rows) if (x.dirty && !x.theirs) {
       try { await this.push(x); } catch (e) { if (!(e instanceof Refused)) throw e; this.refused.set(key(x), { kind: x.kind, id: x.id, data: x.data, reason: e.reason }); }
     }
+    // Bài đã gửi từ trước mà ảnh thì chưa, ví dụ sau khi nạp bản sao lưu hoặc sang đợt mới.
+    for (const x of mine.rows) if (!x.dirty) try { await this.photos(x); } catch (e) { if (!(e instanceof Refused)) throw e; this.refused.set(key(x), { kind: x.kind, id: x.id, data: x.data, reason: e.reason }); }
     await this.pull();
+    await this.fetch();
+  }
+
+  /** Ảnh phải tới nơi trước tài liệu dẫn tới nó, để máy kia không nhận một bài thiếu ảnh. */
+  private async photos(x: Row) {
+    const ids = photosOf(x); if (!ids.length) return;
+    const { epoch, up } = await local();
+    for (const id of ids) if (up[id] !== epoch) { const p = await image(id); if (p) { await this.link.put(p); await keepPhoto(id, epoch!); } }
+  }
+  private async fetch() {
+    const { epoch, rows, have } = await local();
+    for (const id of new Set(rows.flatMap(photosOf))) if (!have.has(id) && !(Date.now() - (absent.get(id) ?? 0) < AGAIN)) {
+      const p = await this.link.get(id); if (p) { await keepPhoto(id, epoch!, p); this.changed = true; } else absent.set(id, Date.now());
+    }
   }
 
   private async push(x: Row) {
     for (let turn = 0; turn < 5; turn++) {
+      await this.photos(x);
       const { epoch } = await local();
       // Nhớ bản plan sắp gửi. Mất trả lời rồi sửa tiếp thì vẫn nhận ra bản ở nơi lưu là của chính máy này, không hỏi H01 với chính mình.
       if (x.kind === 'plan') await change(x, (c) => (c.op === x.op ? { ...c, sent: [...(c.sent ?? []).filter((d) => !same(d, { data: x.data, deleted: !!x.deleted })), { data: x.data, deleted: !!x.deleted }].slice(-5) } : c));
       const r = await this.link.call('push_doc', { p_kind: x.kind, p_id: x.id, p_base: x.base, p_op: x.op, p_data: x.data, p_deleted: !!x.deleted, p_epoch: epoch ?? null }) as Pushed;
-      if ('gone' in r && r.gone) throw new Stop('empty');
+      if ('gone' in r && r.gone) { await mark(true); throw new Stop('empty'); }
       if ('moved' in r && r.moved) throw new Moved();
       if (!('ok' in r) || !isDoc(r)) throw new Stop('service');
       if (r.epoch !== epoch) await adopt(r.epoch);
@@ -227,7 +265,7 @@ export function createSync(link: Link, host: Host, scope: string) {
       if (problem !== 'auth' && problem !== 'empty' && navigator.onLine && !document.hidden) { wait = Math.min(MOST, wait * 2 || FIRST); plan(wait); }
     }).finally(() => { running = null; if (on) { const { busy: _, ...rest } = status; others.postMessage(rest); } if (again) { again = false; if (!status.problem) plan(0); } }));
   }
-  const now = () => { wait = 0; return sync(); };
+  const now = () => { wait = 0; absent.clear(); return sync(); };
   const seen = () => { if (!document.hidden) void now(); };
   const lost = () => patch({ problem: 'offline' });
   addEventListener('online', now); addEventListener('offline', lost); document.addEventListener('visibilitychange', seen);

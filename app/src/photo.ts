@@ -1,5 +1,5 @@
 // Ảnh của bài tự thêm (S07): thu nhỏ, bỏ vị trí chụp, và hiện từ kho trên máy.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { image } from './store.ts';
 import type { Photo } from './types.ts';
 
@@ -16,11 +16,13 @@ export async function readPhoto(file: Blob): Promise<Photo> {
   } finally { URL.revokeObjectURL(url); }
 }
 
-const urls = new Map<string, string>();
+const urls = new Map<string, string>(), waiting = new Set<() => void>(); let round = 0;
+/** Kho vừa có thêm ảnh từ máy khác: chỗ nào đang trống thì đọc lại. */
+export const recheck = () => { round++; for (const f of waiting) f(); };
 export const showPhoto = (p: Photo) => { let u = urls.get(p.id); if (!u) urls.set(p.id, (u = URL.createObjectURL(new Blob([p.bytes], { type: p.type })))); return u; };
 /** Đường dẫn của một ảnh trong kho. undefined khi chưa đọc xong hoặc không có. */
 export function usePhoto(id?: string) {
-  const [, again] = useState(0), url = id ? urls.get(id) : undefined;
-  useEffect(() => { if (!id || urls.has(id)) return; let on = true; image(id).then((p) => { if (p) { showPhoto(p); if (on) again((n) => n + 1); } }).catch((e) => console.warn('Chưa đọc được ảnh', e)); return () => { on = false; }; }, [id]);
+  const [, again] = useState(0), turn = useSyncExternalStore((f) => { waiting.add(f); return () => waiting.delete(f); }, () => round), url = id ? urls.get(id) : undefined;
+  useEffect(() => { if (!id || urls.has(id)) return; let on = true; image(id).then((p) => { if (p) { showPhoto(p); if (on) again((n) => n + 1); } }).catch((e) => console.warn('Chưa đọc được ảnh', e)); return () => { on = false; }; }, [id, turn]);
   return url;
 }

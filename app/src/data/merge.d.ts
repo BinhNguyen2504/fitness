@@ -6,3 +6,5 @@ export function alive(s: Pick<SetLog, 'x'>): boolean;
 export function shown<I>(s: { fin: number; items: I[] }): I[];
 export function mergePlan(old: Plan | null, mine: Plan, theirs: Plan): Plan;
 export const settle: (kind: string, mine: { data: any; deleted?: boolean }, theirs: { data: any; deleted?: boolean }) => { data: any; deleted?: boolean };
+export function text(v: unknown): string;
+export function takeFile(kind: string, here: unknown, file: unknown, now: number): unknown;

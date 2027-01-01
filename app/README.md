@@ -20,7 +20,7 @@ Ca của phần 2 đến 4 ở `test/phan-2.mjs`, `test/phan-3.mjs`, `test/phan-
 
 Kiểm thử trình duyệt dùng Playwright ở phiên bản cố định trong `package.json`. Lần đầu chạy `npx playwright install chromium` để tải Chromium đúng bản. Muốn dùng gói Playwright khác thì đặt `PLAYWRIGHT` là đường dẫn gói.
 
-Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` từ môi trường dựng hoặc `.env.connected.local`. Dùng URL HTTPS của project Supabase và khóa công khai bắt đầu bằng `sb_publishable_`. Bản này tách kho với bản cục bộ. Đồng bộ và bản sao lưu đang ở các bước tiếp theo của G7-5. Ca thử đăng nhập tự đặt URL và khóa giả.
+Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` từ môi trường dựng hoặc `.env.connected.local`. Dùng URL HTTPS của project Supabase và khóa công khai bắt đầu bằng `sb_publishable_`. Bản này tách kho với bản cục bộ. Ca thử đăng nhập tự đặt URL và khóa giả.
 
 | Tệp | Trách nhiệm |
 |---|---|
@@ -38,6 +38,8 @@ Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` 
 | `src/three/` | Mã 3D, tải riêng. `rig.js` chép nguyên và `moves.js` chép từ [spikes/3d-body](../spikes/3d-body/), khác tư thế Pike Push-ups, Archer Pull-ups, Tricep extension, hông của L-Sit Dips và khung nhìn ba bài, xem [QA phần 2](../docs/qa/phan-2.md) |
 | `supabase/schema.sql` | Cơ sở dữ liệu, chạy một lần trên project Supabase mới. Chép từ bản thử, thu lại quyền cấp sẵn. `src/remote.ts` gọi ba hàm của nó |
 | `src/sync.ts`, `src/remote.ts`, `src/sync-words.ts` | Gửi và kéo dữ liệu, gọi Data API, chữ của mục Đồng bộ ở S12 |
+| `src/backup.ts`, `src/backup-words.ts`, `src/ui/DataPanel.tsx` | Tạo, kiểm tra, nạp bản sao lưu. Ghi tệp đã giữ hộ những gì để cho đăng xuất |
+| `supabase/photos.sql` | Kho ảnh riêng của từng tài khoản. Chạy một lần sau `schema.sql` |
 | `vercel.json` | Vercel dựng bản chạy thử. Root Directory của project phải là `app` |
 | `src/ui/` | Màn hình |
 | `src/exercises/` | Thư viện bài, mỗi bài một tệp. Lúc dựng có kiểm tra đủ hướng dẫn, ảnh, chuyển động |

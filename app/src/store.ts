@@ -1,9 +1,9 @@
 // Kho trên máy (D06A mục 3.3). Cấu trúc giữ đúng bản thử đồng bộ đã duyệt ở G6, để phần 5 thêm gửi và kéo mà không phải chuyển đổi.
-import { same, settle } from './data/merge.js';
+import { same, settle, text } from './data/merge.js';
 import { fits } from './data/check.js';
 import { adopt, doneSets, holds, matchesFinish } from './rules.ts';
 import { DATA_V } from './types.ts';
-import type { Live, Photo, Session } from './types.ts';
+import type { Live, Photo, Question, Session } from './types.ts';
 
 export type Write =
   /** seen: bản mà màn hình đã đọc trước khi người dùng sửa (R14). answers: bản của nơi lưu mà người dùng đã thấy khi trả lời H01. */
@@ -100,21 +100,66 @@ export const sessionStorage = {
   removeItem: (key: string) => late(tx<void>('readwrite', s => { s('meta').delete(key); })),
 };
 
-export interface SignOutBlockers { live: boolean; pending: number; drafts: number; questions: number; writing: boolean }
+/** Chỗ ở meta ghi lần tải bản sao lưu gần nhất. Hai chỗ sau do sync.ts ghi: dấu nơi lưu đang trống, và ảnh đã gửi kèm đợt lúc gửi. */
+const BACKUP = 'backup';
+export const EMPTY = 'empty', UP = 'up';
+/** Mã ảnh của một bài tự thêm còn dùng. */
+export const photosOf = (d: { kind: string; data: unknown; deleted?: boolean }) => { const p = d.kind === 'exercise' && !d.deleted ? (d.data as { f: Record<string, { v: unknown } | undefined> }).f['pics']?.v : null; return Array.isArray(p) ? p as string[] : []; };
+/** Bản sao lưu đã tải chứa những gì chỉ có trên máy này: dấu nội dung của tài liệu, nội dung bản nháp và câu hỏi, mã ảnh. */
+export interface Cover { at: number; docs: Record<string, string>; local: Record<string, string>; img: string[] }
+/** Kho, đè bằng phần còn chờ ghi. */
+function over<T>(store: string, entries: [string, T][]) {
+  const m = new Map<string, unknown>(entries);
+  for (const w of wait.values()) if (w.store === store) { if (w.v === undefined) m.delete(w.k); else m.set(w.k, store === 'docs' ? { ...m.get(w.k) as Row, ...w.v as Row, dirty: true } : w.v); }
+  return m as Map<string, T>;
+}
+interface Item { id: string; data: unknown }
+/** Dấu của nội dung, 53 bit. Theo nội dung chứ không theo mã lần ghi: hai cửa sổ trộn vào nhau vẫn có thể giữ nguyên mã. */
+const print = (r: Row) => { const t = text([r.data, !!r.deleted]); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return `${t.length}/${(4294967296 * (2097151 & b) + (a >>> 0)).toString(36)}`; };
+const keyed = (rows: Row[]) => rows.map((r): [string, Row] => [`${r.kind}/${r.id}`, r]), named = <T extends { id: string }>(l: T[]) => l.map((x): [string, T] => [x.id, x]);
+/** Mọi thứ đang có trên máy, kể cả phần chưa ghi được. */
+export const current = () => late(tx<{ docs: Row[]; local: Item[]; photos: string[] }>('readonly', (s, out) => {
+  const docs = s('docs').getAll(), local = s('local').getAll(), img = s('img').getAllKeys();
+  img.onsuccess = () => out({ docs: [...over<Row>('docs', keyed(docs.result)).values()], local: [...over<Item>('local', named(local.result)).values()], photos: [...over('img', img.result.map((k): [string, unknown] => [String(k), k])).keys()] });
+}));
+
+const base64 = (b: ArrayBuffer) => { const u = new Uint8Array(b); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+/** Một tệp JSON, ảnh ở dạng base64. Buổi đang tập dở không nằm trong tệp. Kèm theo là những gì tệp này đã giữ hộ. */
+export const backup = () => late(tx<{ file: string; cover: Cover }>('readonly', (s, out) => {
+  const docs = s('docs').getAll(), local = s('local').getAll(), img = s('img').getAll();
+  img.onsuccess = () => {
+    const d = over<Row>('docs', keyed(docs.result)), l = over<Item>('local', named(local.result)), p = over<Photo>('img', named(img.result)); l.delete('live');
+    out({ file: JSON.stringify({ app: 'tap', v: DATA_V, docs: [...d.values()].map(({ kind, id, data, deleted }) => ({ kind, id, data, deleted: !!deleted })), local: [...l.values()], img: [...p.values()].map((i) => ({ ...i, bytes: base64(i.bytes) })) }),
+      cover: { at: Date.now(), docs: Object.fromEntries([...d].map(([k, r]) => [k, print(r)])), local: Object.fromEntries([...l].map(([k, x]) => [k, text(x.data)])), img: [...p.keys()] } });
+  };
+}));
+export const saveCover = (cover: Cover) => late(tx<void>('readwrite', (s) => { s('meta').put(cover, BACKUP); }));
+export const lastBackup = () => late(tx<number | null>('readonly', (s, out) => { const r = s('meta').get(BACKUP); r.onsuccess = () => out((r.result as Cover | undefined)?.at ?? null); }));
+
+/** Những gì chỉ có trên máy này và chưa nằm trong bản sao lưu đã tải. covered: số mục đã nằm trong đó. */
+export interface SignOutBlockers { live: boolean; pending: number; sessions: number; photos: number; drafts: number; questions: number; covered: number }
 export const signOutBlockers = () => late(tx<SignOutBlockers>('readonly', (s, out) => inspectSignOut(s, out)));
 
 function inspectSignOut(s: (n: string) => IDBObjectStore, done: (value: SignOutBlockers) => void) {
-  const docs = s('docs').getAll(), local = s('local').getAllKeys(), photos = s('img').count();
-  photos.onsuccess = () => {
-    const keys = local.result;
-    const questions = keys.filter(key => String(key).startsWith('ask:')).length;
-    const live = keys.includes('live');
-    done({ live, questions, drafts: keys.length - Number(live) - questions,
-      pending: (docs.result as Row[]).filter(row => row.dirty).length + photos.result, writing: wait.size > 0 });
+  const docs = s('docs').getAll(), local = s('local').getAll(), img = s('img').getAllKeys(), cover = s('meta').get(BACKUP), up = s('meta').get(UP), epoch = s('meta').get('epoch'), empty = s('meta').get(EMPTY);
+  empty.onsuccess = () => {
+    const c = cover.result as Cover | undefined, l = over<Item>('local', named(local.result)), live = l.delete('live');
+    // Nơi lưu đang trống thì mọi tài liệu chỉ còn trên máy này, kể cả mục từng gửi xong.
+    const stored = new Map(keyed(docs.result)), every = [...over<Row>('docs', [...stored])], only = every.filter(([, r]) => r.dirty || empty.result);
+    // Còn chờ ghi mà bản trong kho là bản khác, ví dụ cửa sổ kia vừa lưu: tệp phải chứa cả hai thì mới tính là đã giữ hộ.
+    const safe = (k: string, r: Row) => { const d = c?.docs[k], x = stored.get(k); return d === print(r) && (!x || !(x.dirty || empty.result) || d === print(x)); }, rows = only.filter(([k, r]) => !safe(k, r)).map(([, r]) => r);
+    // Câu hỏi của plan không còn nữa thì không màn hình nào hỏi được, nên không có gì để giữ.
+    for (const [k, x] of l) if (k.startsWith('ask:')) { const p = every.find(([id]) => id === `plan/${(x.data as Question).plan}`); if (!p || p[1].deleted) l.delete(k); }
+    const notes = [...l].filter(([k, x]) => c?.local[k] !== text(x.data)).map(([k]) => k), questions = notes.filter((k) => k.startsWith('ask:')).length;
+    // Ảnh đã ở nơi lưu, hoặc không bài nào dùng nữa, thì không có gì để giữ.
+    const used = new Set(every.flatMap(([, r]) => photosOf(r))), sent = (up.result ?? {}) as Record<string, string>;
+    const all = [...over('img', img.result.map((k): [string, unknown] => [String(k), k])).keys()].filter((k) => used.has(k) && (empty.result || !epoch.result || sent[k] !== epoch.result)), photos = all.filter((k) => !c?.img.includes(k)).length;
+    done({ live, pending: rows.length, sessions: rows.filter((r) => r.kind === 'session').length, photos, drafts: notes.length - questions, questions,
+      covered: only.length - rows.length + l.size - notes.length + all.length - photos });
   };
 }
 
-export const blocksSignOut = (value: SignOutBlockers) => value.live || value.pending > 0 || value.drafts > 0 || value.questions > 0 || value.writing;
+export const blocksSignOut = (v: SignOutBlockers) => v.live || v.pending + v.photos + v.drafts + v.questions > 0;
 
 export const clearAccount = (key: string) => tx<{ blockers: SignOutBlockers } | { session: string | undefined }>('readwrite', (s, out) => {
   const session = s('meta').get(key);
@@ -337,9 +382,10 @@ export async function write(list: Write[]): Promise<{ status: 'ok' | 'wait' | 'c
 }
 
 /** locals: bản nháp và câu hỏi lưu plan, mỗi mục là { id, data } như trong tệp sao lưu. */
-export interface Loaded { docs: Row[]; live: unknown; locals: { id: string; data: unknown }[]; device: unknown; seeded: unknown; me: unknown; rev: unknown }
+export interface Loaded { docs: Row[]; live: unknown; locals: { id: string; data: unknown }[]; device: unknown; seeded: unknown; me: unknown; rev: unknown; /** Mã các ảnh có trên máy. */ photos: string[] }
 export const load = () => late(tx<Loaded>('readonly', (s, out) => {
-  const r: Loaded = { docs: [], live: undefined, locals: [], device: undefined, seeded: undefined, me: undefined, rev: undefined }; out(r);
+  const r: Loaded = { docs: [], live: undefined, locals: [], device: undefined, seeded: undefined, me: undefined, rev: undefined, photos: [] }; out(r);
+  s('img').getAllKeys().onsuccess = (e) => { r.photos = (e.target as IDBRequest<IDBValidKey[]>).result.map(String); };
   s('docs').getAll().onsuccess = (e) => { r.docs = (e.target as IDBRequest).result; };
   s('local').getAll().onsuccess = (e) => { for (const x of (e.target as IDBRequest<Loaded['locals']>).result) if (x.id === 'live') r.live = x.data; else r.locals.push(x); };
   s('meta').get(REV).onsuccess = (e) => { r.rev = (e.target as IDBRequest).result; };

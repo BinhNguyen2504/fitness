@@ -134,7 +134,7 @@ try {
   await button(second, 'Đăng nhập lại').waitFor({ state: 'hidden' });
 
   await button(page, 'Đăng xuất').click();
-  await waitText(page, 'Còn 1 mục chờ gửi.');
+  await waitText(page, 'Còn 1 mục chưa gửi');
   await button(page, 'Ở lại').click();
   await database(page, 'ack');
   await Promise.all([button(page, 'Đăng xuất').click(), button(second, 'Đăng xuất').click()]);

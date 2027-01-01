@@ -220,6 +220,8 @@ select.chip.on { background: var(--phan); }
 .chip.on { background: var(--phan); color: #000; box-shadow: none; }
 .fld { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; }
 .seg { display: flex; background: var(--khung); border-radius: 16px; padding: 3px; min-width: 150px; flex: none; }
+.took { padding: 14px 0; border-bottom: 1px solid var(--khung); }
+.took > * + * { margin-top: 8px; }
 .seg button { flex: 1; text-align: center; font-weight: 600; border-radius: 13px; padding: 0 12px; }
 .seg .on { background: var(--phan); color: #000; }
 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--khung); margin-bottom: 12px; }

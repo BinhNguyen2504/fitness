@@ -14,6 +14,11 @@ do $$ begin create role anon nologin; exception when duplicate_object then null;
 do $$ begin create role authenticated nologin; exception when duplicate_object then null; end $$;
 create schema auth; grant usage on schema auth, public to anon, authenticated;
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claims', true)::json->>'sub', '')::uuid $$;
+create schema storage; grant usage on schema storage to anon, authenticated;
+create table storage.buckets (id text primary key, name text not null unique, public boolean default false, file_size_limit bigint, allowed_mime_types text[]);
+create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets, name text, unique (bucket_id, name));
+alter table storage.objects enable row level security; grant all on storage.objects, storage.buckets to anon, authenticated;
+create function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
 alter default privileges in schema public grant all on tables to anon, authenticated;
 alter default privileges in schema public grant all on sequences to anon, authenticated;
 alter default privileges in schema public grant all on functions to anon, authenticated;`;
@@ -40,9 +45,10 @@ export async function cloud() {
   for (let n = 1; !admin; n++) try { ({ db, stop } = server()); const c = new pg.Client({ ...db, database: 'postgres' }); c.on('error', () => {}); await c.connect(); admin = c; } catch (e) { if (n === 5) throw e; await new Promise((ok) => setTimeout(ok, 1000)); }
   await admin.query(`create database ${name}`); // giữ kết nối này tới lúc dừng, để lần chạy khác biết cụm còn được dùng
   const pool = new pg.Pool({ ...db, database: name, max: 6 }); pool.on('error', () => {});
-  await pool.query(BASE); await pool.query(fs.readFileSync(new URL('../supabase/schema.sql', import.meta.url), 'utf8'));
+  await pool.query(BASE); for (const f of ['schema', 'photos', 'photos']) await pool.query(fs.readFileSync(new URL(`../supabase/${f}.sql`, import.meta.url), 'utf8')); // photos.sql chạy lại được
   /** users: email thành mã tài khoản. down: 503. drop: số lần ghi xong mà mất trả lời. stale: khóa truy cập hoặc tài khoản bị từ chối. revoked: tài khoản không gia hạn được phiên. */
-  const me = { pool, users: {}, down: false, drop: 0, stale: new Set(), revoked: new Set(), pushed: 0, downAfter: 0, afterInfo: null, beforePull: null, beforeLogout: null, calls: [] };
+  // files: nội dung ảnh theo đường dẫn. photosDown: kho tệp trả 503. dropPhoto: số ảnh đã nhận mà mất trả lời.
+  const me = { pool, users: {}, down: false, drop: 0, stale: new Set(), revoked: new Set(), pushed: 0, downAfter: 0, afterInfo: null, beforePull: null, beforeLogout: null, calls: [], files: new Map(), photosDown: false, dropPhoto: 0 };
   const tokens = new Map(); let n = 0;
   const session = (id) => {
     const token = `access-${++n}`; tokens.set(token, id);
@@ -72,6 +78,17 @@ export async function cloud() {
       const d = q.postDataJSON();
       if (url.searchParams.get('grant_type') === 'refresh_token') { const id = d.refresh_token.split('-').slice(2).join('-'); return me.revoked.has(id) ? answer(400, { code: 'refresh_token_not_found', msg: 'Invalid Refresh Token' }) : answer(200, session(id)); }
       const id = me.users[d.email]; return id && d.password === 'dung' ? answer(200, session(id)) : answer(400, { code: 'invalid_credentials', msg: 'Invalid login credentials' });
+    }
+    if (url.pathname.startsWith('/storage/v1/object/')) {
+      const post = q.method() === 'POST', at = url.pathname.replace('/storage/v1/object/', '').replace(/^authenticated\//, ''), [bucket, ...rest] = at.split('/').map(decodeURIComponent), file = rest.join('/'), who = tokens.get(q.headers().authorization?.slice(7));
+      // Kho tệp thật trả mã trong nội dung, còn mã HTTP có thể là 400.
+      const no = (code, error) => answer(400, { statusCode: String(code), error, message: error }); me.calls.push(post ? 'photo' : 'photo_get');
+      if (me.photosDown) return answer(503, { message: 'down' }); if (!who || me.stale.has(who)) return answer(401, { message: 'jwt expired' });
+      if (!post) { const r = await me.as(who, (c) => c.query('select 1 from storage.objects where bucket_id = $1 and name = $2', [bucket, file])); const f = me.files.get(at); return r.rowCount && f ? route.fulfill({ status: 200, headers: { ...headers, 'content-type': f.type }, body: f.body }) : no(404, 'not_found'); }
+      const body = q.postDataBuffer(), type = q.headers()['content-type'], b = (await pool.query('select * from storage.buckets where id = $1', [bucket])).rows[0]; if (!b) return no(404, 'Bucket not found');
+      if (body.length > Number(b.file_size_limit)) return no(413, 'Payload too large'); if (!b.allowed_mime_types.includes(type)) return no(415, 'invalid_mime_type');
+      try { await me.as(who, (c) => c.query('insert into storage.objects (bucket_id, name) values ($1, $2)', [bucket, file])); } catch (e) { return e.code === '23505' ? no(409, 'Duplicate') : no(403, 'Unauthorized'); }
+      me.files.set(at, { type, body }); if (me.dropPhoto) { me.dropPhoto--; return route.abort('connectionreset'); } return answer(200, { Key: at });
     }
     const fn = url.pathname.replace('/rest/v1/rpc/', ''), token = q.headers().authorization?.slice(7), uid = tokens.get(token); me.calls.push(fn);
     if (!ARGS[fn]) return answer(404, { code: 'PGRST202', message: url.pathname });

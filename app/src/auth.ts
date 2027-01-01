@@ -145,6 +145,8 @@ export async function accessToken(renew: boolean): Promise<string | null> {
   return null;
 }
 export const service = config;
+/** Account id of the data on this device. Set once the app is open. */
+export const owner = () => account!.id;
 changes?.addEventListener('message', refresh);
 addEventListener('online', refresh);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });

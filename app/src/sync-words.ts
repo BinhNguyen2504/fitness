@@ -28,12 +28,15 @@ const WHY: Record<Reason, string> = {
   calc: 'cách tính khác với dữ liệu đã có của cùng bài',
   big: 'quá dài để gửi. Rút ngắn rồi gửi lại',
   frame: 'một hiệp được khôi phục ở máy này sau khi buổi đã tập tiếp ở máy khác. Xóa lại hiệp đó rồi gửi lại',
+  photo: 'nơi lưu không nhận một ảnh của bài. Bỏ ảnh đó hoặc chọn ảnh khác',
+  store: 'kho ảnh chưa nhận ảnh của bài này',
   other: 'nơi lưu dữ liệu không nhận nội dung này',
 };
-const nameOf = (l: Left, exercise: (id: string) => string | undefined) => {
+/** Tên một tài liệu, viết cho người đọc. */
+export const nameOf = (l: Pick<Left, 'kind' | 'id' | 'data'>, exercise: (id: string) => string | undefined): string => {
   if (l.kind === 'session') { const s = l.data as Session; return `Buổi ${s.name} ngày ${s.day.split('-').reverse().slice(0, 2).join('/')}`; }
   if (l.kind === 'plan') return (l.data as Plan).name;
-  return l.kind === 'settings' ? 'Tạ và dây' : exercise(l.id) ?? (l.data as { f?: { name?: { v?: unknown } } }).f?.name?.v ?? 'Một bài tập';
+  return l.kind === 'settings' ? 'Tạ và dây' : exercise(l.id) ?? (l.data as { f?: { name?: { v?: string } } }).f?.name?.v ?? 'Một bài tập';
 };
 /** Plan chờ trả lời H01. */
 export const askLine = (name: string, gone: boolean) => `${name} đã ${gone ? 'bị xóa' : 'được sửa'} ở máy khác. Mở Tập để chọn bản giữ lại.`;

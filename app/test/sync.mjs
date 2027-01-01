@@ -55,6 +55,8 @@ async function device(who, { opt = { viewport: { width: 1100, height: 760 } }, s
   d.row = async (kind, id) => (await d.rows()).find((r) => r.kind === kind && r.id === id);
   d.meta = (k) => idb(`s('meta').get(a).onsuccess = (e) => { box.v = e.target.result; };`, k);
   d.locals = () => idb(`s('local').getAll().onsuccess = (e) => { box.v = e.target.result; };`);
+  /** Đọc ảnh trong kho, hoặc ghi khi có bytes. */
+  d.photo = (id, bytes) => (bytes ? idb(`s('img').put({ id: a.id, type: 'image/jpeg', bytes: Uint8Array.from(a.bytes).buffer }, a.id);`, { id, bytes }) : idb(`s('img').get(a).onsuccess = (e) => { box.v = [...new Uint8Array(e.target.result.bytes)]; };`, id));
   d.keep = (id, data) => idb(`s('local').put({ id: a.id, data: a.data }, a.id);`, { id, data });
   /** Ghi như store.ts ghi: giữ phiên bản gốc và bản gốc chung, đặt dấu chờ. */
   d.put = (kind, id, data, deleted = false) => idb(`const k = a.kind + '/' + a.id; s('docs').get(k).onsuccess = (e) => { const c = e.target.result; s('docs').put({ ...a, op: crypto.randomUUID(), base: c?.base ?? 0, dirty: true, old: c?.dirty ? c.old : c?.data, sent: c?.dirty ? c.sent : undefined }, k); };`, { kind, id, data, deleted });
@@ -171,6 +173,14 @@ test('S11-4, S11-6: phiên hết hạn vẫn tập được, sai rồi đúng m�
   await x.b('Gửi ngay').click(); await x.b('Đăng nhập lại').waitFor(); await x.see('Cần đăng nhập lại để đồng bộ'); assert.equal(await x.b('Gửi ngay').count(), 0); assert.equal((await db.rows(who.id)).length, 0);
   await x.page.reload(); await x.settings(); await x.see('Cần đăng nhập lại để đồng bộ, 1 mục chờ gửi'); await x.b('Đăng nhập lại').click(); await x.see('1 mục đang chờ gửi'); await x.login(who.email, 'sai'); await x.see('Email hoặc mật khẩu chưa đúng.'); assert.equal(await x.pending(), 1);
   db.revoked.delete(who.id); db.stale.delete(who.id); await x.login(who.email); await x.see('Đã đăng nhập lại.'); await x.see('Đã đồng bộ lúc'); await y.sync(); assert.equal(await reps(y, 's'), '9'); assert.deepEqual((await x.locals()).map((l) => l.id), ['draft']); assert.equal((await y.locals()).length, 0); await shut(x, y);
+});
+test('S11-7: phiên hết hạn khi đang tập dở: Hủy về S12 vẫn còn mục chờ, đóng hẳn khi S11 đang mở rồi mở lại thì vào đúng hiệp đang tập', async () => {
+  const who = person(), x = await device(who, { opt: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } }); await x.put('plan', plan.id, { ...plan.data, name: 'Upper 2', items: plan.data.items.map((i, n) => (n ? i : { ...i, sets: 4 })) }); await x.sync(); await x.put('session', 's', past([9])); db.revoked.add(who.id); db.stale.add(who.id); await x.b('Gửi ngay').click(); await x.b('Đăng nhập lại').waitFor();
+  await x.back(); await x.tap(/^Upper 2/); await x.tap('Bắt đầu tập'); await x.page.waitForSelector('.tap');
+  for (const n of [1, 2]) { await x.tap(new RegExp(`^Xong hiệp ${n}`)); await x.tap(/^Không nghỉ/); } await x.page.getByRole('button', { name: /^Xong hiệp 3/ }).waitFor();
+  await x.page.reload(); await x.page.getByRole('button', { name: /^Xong hiệp 3/ }).waitFor();
+  await x.page.goBack(); await x.b('Cài đặt').click(); await x.see('Cần đăng nhập lại để đồng bộ, 1 mục chờ gửi'); await x.b('Đăng nhập lại').click(); await x.page.getByRole('textbox', { name: 'Email' }).waitFor(); await x.b('Hủy').click(); await x.see('Cần đăng nhập lại để đồng bộ, 1 mục chờ gửi');
+  await x.b('Đăng nhập lại').click(); await x.page.getByRole('textbox', { name: 'Email' }).waitFor(); await x.page.close(); const page = await x.ctx.newPage(); await page.goto(web.url); await page.getByRole('button', { name: /^Xong hiệp 3/ }).waitFor(); assert.equal(await page.getByRole('textbox', { name: 'Email' }).count(), 0); await x.ctx.close();
 });
 test('S11-8: đăng nhập lại bằng tài khoản khác thì không gửi dòng nào, đúng tài khoản thì gửi', async () => {
   const who = person(), other = person(), x = await device(who); await x.put('session', 's', past([9])); db.revoked.add(who.id); db.stale.add(who.id); await x.b('Gửi ngay').click(); await x.b('Đăng nhập lại').click(); await x.login(other.email); await x.see('Dữ liệu trên máy này thuộc tài khoản khác.');

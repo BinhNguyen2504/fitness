@@ -66,10 +66,12 @@ export interface State {
   newer: boolean;
   /** Đã tải đủ để tập khi mất mạng. */
   ready: boolean | null;
+  /** Ảnh có trên máy. */
+  photos: string[];
 }
 export const SAMPLE = import.meta.env.MODE === 'thu';
 
-let S: State = { boot: 'loading', docs: [], live: null, locals: {}, me: '', edit: null, form: null, dlg: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, lib: NO_FILTER, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null };
+let S: State = { boot: 'loading', docs: [], live: null, locals: {}, me: '', edit: null, form: null, dlg: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, lib: NO_FILTER, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null, photos: [] };
 const subs = new Set<() => void>();
 const set = (p: Partial<State>) => { S = { ...S, ...p }; for (const f of subs) f(); };
 export const useApp = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => S);
@@ -98,6 +100,8 @@ const guarded = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => {
 };
 const queued = <A extends unknown[]>(f: (...a: A) => unknown) => (...a: A) => { void later(() => f(...a)); };
 
+/** Buổi chưa tập được khi mất mạng: thiếu tệp của ứng dụng, hoặc thiếu ảnh của một bài tự thêm trong buổi. */
+export const unready = (s: State, p: Plan) => s.ready === false || p.items.some((i) => exercise(i.ex, s.docs)?.pics?.some((x) => !s.photos.includes(x)));
 /** Câu hỏi lưu plan còn chờ, buổi cũ trước. Plan đã bị xóa thì không hỏi. */
 export const questions = (s: State) => Object.entries(s.locals).filter((x): x is [string, Question] => x[0].startsWith('ask:') && !!planOf(s, (x[1] as Question).plan)).sort((a, b) => a[1].at - b[1].at);
 
@@ -146,7 +150,7 @@ async function commit(w: Write[], next: Partial<State> = {}) {
   if (r === 'clash') { set({ clash: unkept(), run: null, sheet: null, ask: null, dlg: null }); throw new Clash(); }
   if (r === 'newer') { set({ unsaved: store.pending() > 0 }); toast(NEWER); void later(reread); throw new Clash(); }
   const docs = apply(apply(S.docs, w), merged);
-  set({ docs, locals: applyLocals(S.locals, w), unsaved: store.pending() > 0, ...next,
+  set({ docs, locals: applyLocals(S.locals, w), photos: w.reduce((l, x) => (x.store !== 'img' ? l : x.v ? [...new Set([...l, x.k])].sort() : l.filter((k) => k !== x.k)), S.photos), unsaved: store.pending() > 0, ...next,
     live: settledLive(next.live === undefined ? S.live : next.live, merged),
     ended: settled(next.ended === undefined ? S.ended : next.ended, merged) });
   handleDeletes(merged);
@@ -393,7 +397,7 @@ const DEVICE: Device = { count: 5, sound: true, awake: true };
 async function read() {
   const l = await store.load(), live = l.live as Live | undefined, newer = !!live && live.v > DATA_V;
   return { docs: l.docs.map(({ kind, id, data, deleted, dirty, base, theirs, old }) => ({ kind, id, data, deleted, dirty, base, ...(theirs ? { theirs, old } : {}) })) as Doc[], live: newer ? null : live ?? null, newer, me: (l.me as string | undefined) ?? '',
-    locals: Object.fromEntries(l.locals.filter((x) => (x.data as { v: number }).v <= DATA_V).map((x) => [x.id, x.data])) as State['locals'], device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev };
+    locals: Object.fromEntries(l.locals.filter((x) => (x.data as { v: number }).v <= DATA_V).map((x) => [x.id, x.data])) as State['locals'], device: { ...DEVICE, ...(l.device as Partial<Device> | undefined) }, seeded: l.seeded, rev: l.rev, photos: l.photos };
 }
 type Got = Awaited<ReturnType<typeof read>>;
 /** Câu hỏi còn đúng với buổi vừa đọc từ kho không. Không còn thì bỏ, checkOld và lần bấm sau sẽ hỏi lại đúng buổi. */
@@ -417,7 +421,7 @@ const occupied = () => !!(S.run || S.sheet || (S.ended && !S.ask));
 let missed = false;
 const reread = async () => {
   if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (occupied()) { missed = true; return; }
-  const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.locals, S.locals) && same(l.device, S.device)) return store.trust(l.rev);
+  const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.locals, S.locals) && same(l.device, S.device) && same(l.photos, S.photos)) return store.trust(l.rev);
   take(l, { sheet: null }); leaveStale(); if (S.route.s === 'home') tend();
 };
 /** Kho vừa nhận dữ liệu từ máy khác. */

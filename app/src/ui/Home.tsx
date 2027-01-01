@@ -23,7 +23,7 @@ export function Home({ s, desk }: { s: A.State; desk: boolean }) {
     {s.locals['draft'] ? <section className="card"><div><b className="nm">Có buổi mới đang soạn dở</b></div><div className="duo"><button className="btn" onClick={() => P.dropDraft(null, false)}>Bỏ bản dở</button><button className="btn pri" onClick={() => P.resumeDraft(null)}>Soạn tiếp</button></div></section> : null}
     <div className="plans">{plans.map(({ id, data: p }) => {
       const last = past.find((h) => h.s.plan === id), sets = p.items.reduce((n, i) => n + i.sets, 0);
-      const count = `${p.items.length} bài, ${sets} hiệp`, when = last ? `Lần gần nhất ${date(last.s.day, today)}` : 'Chưa tập lần nào', off = s.ready === false ? 'Chưa tải xong để tập khi mất mạng' : '';
+      const count = `${p.items.length} bài, ${sets} hiệp`, when = last ? `Lần gần nhất ${date(last.s.day, today)}` : 'Chưa tập lần nào', off = A.unready(s, p) ? 'Chưa tải xong để tập khi mất mạng' : '';
       const row = <button key={id} className="plan" onClick={() => A.openPlan(id)}>
         <span className="fig">{hasBody(p) ? <Body p={p} /> : p.items[0] ? <Thumb ex={p.items[0].ex} /> : null}</span>
         <span className="tx"><span className="h num">{p.name}</span><span>{count}</span><span className="q">{when}</span>{off ? <span className="q">{off}</span> : null}</span>
