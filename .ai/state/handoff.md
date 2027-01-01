@@ -1,20 +1,33 @@
 # Handoff
 
-- **From:** Codex, cloud · **At:** 2027-01-01 · **CI:** green at `651593d`. Check the F-004 push separately.
+- **From:** Claude Code, cloud · **At:** 2027-01-01 · **CI:** green at `b6f62e8`. Check the run of this commit first.
 
 ## I was doing
 
-F-004. Added a connected build with S11, an IndexedDB account binding, temporary sessions for reauthentication and guarded local sign-out. The Chromium test in `app/test/auth.mjs` covers errors, expiry, cancelling an in-flight sign-in, a different account, two tabs and an unavailable logout endpoint. See `app/README.md` for build and test commands.
+Closing milestone 6. The owner asked to stop here and hand over to Codex. F-005, F-015 and F-016 are done, reviewed and on `main`.
+
+Done for the close, on the code of `b6f62e8`: full suites green (310/310 browser, 90/90 sync), the screens compared with the mockups, six pictures in `docs/05-release/screens/m6-*.png`, the lesson in `lessons-learned.md`, coverage 96.7 %. After that only tests moved: the skeleton tests are now in `app/test/body.test.ts`, unchanged, so that coverage takes seconds.
 
 ## Exact next step
 
-F-009. Review `app/supabase/schema.sql` and the D06A sync contract against local Postgres. Use the G6 spike for evidence. Next wire the sync client to current same-owner sessions, keeping expired sessions and epoch changes from consuming queued data. F-010 and F-011 follow.
+1. Move `.ai/state/drafts/milestone-6.md` to `docs/05-release/milestone-6.md` and link it in `docs/README.md` next to milestone 5. Two cells are open: the smoke run and the CI link.
+2. In `.ai/project.yaml` add one 3D journey to `e2e_smoke`, for example `cd app && node test/e2e.mjs 'G7-6 '` (5 seconds), and set `phase: 6`. Run `ai test e2e --smoke`, commit, `ai push`, wait for green.
+3. Put the CI link into the milestone file, set `phase: 5` and `milestone: 7`, commit, push. Show the owner the pictures without waiting for an answer.
+4. Then F-006.
+
+## Drafts for F-006, in `.ai/state/drafts/`
+
+- `f-006-storage-full.patch`: when the device is full, the app retries the download every 30 minutes at most, not every minute. With one browser case, which passed with the fix and failed without it, on the code of `5229402`. Not reviewed. `git apply --check` passes on this commit.
+- `vercel.md`: the owner's steps for Vercel, meant for `docs/05-release/vercel.md`. The link to QA part 1, section 5.2, is not checked. Vercel's documentation does not say whether the Hobby plan has Deployment Checks.
+- Delete each draft once it is used.
 
 ## Open context
 
-- Keep the full visible frame, every set and tombstone when checking for a concurrent write. Do not merge first and then use the merged frame as the reference for holds.
-- Recheck G7-4-16 with two devices when sync is ready. Two-window fuzz finds wrong totals and missing sets but cannot tell a correct block from a false one.
-- F-007 CI passed. Final fuzz seeds 110719 and 110741 passed 250 sequences each, with 17,566 actions in total.
-- The owner reported disabling Supabase registration and creating an account on 2026-12-30. The app connection is unverified. Work locally first.
-- Auth tests use a fake service. Verify RLS and registration separately. S11-6, S11-8 and S11-9 need two devices and the full sync path. Sign-out while data is pending stays blocked until sync or a verified backup is available.
-- Playwright Chromium installed in this workspace with PLAYWRIGHT_BROWSERS_PATH=/tmp/fitt-pw. No Safari, VoiceOver or physical iPhone checks here.
+- Ask the owner once, in one message with defaults: permission to run `app/supabase/photos.sql` on the real project, the two variables and Deployment Checks on Vercel, the first production publish, and the iPhone results R4, R5 and NT-23.
+- Switch `app/vercel.json` from the trial build to `build:connected` only after both variables exist on Vercel, or the build fails. The owner allowed the move on 2026-12-30 once it is tested and safe.
+- The trial and the real build use separate local databases. Sessions recorded in the trial do not move over. The owner was told.
+- New or changed 3D moves go through the skill `build-exercise-3d`. `rig.js` must stay unchanged; the forearm lives in `app/src/three/forearm.ts`.
+- After the recheck of F-016, three small fixes of its tools were not reviewed again. They have tests in `app/test/tools.test.ts`.
+- Known, kept: in Skin The Cat about 25 % of the thigh skin enters the trunk for a moment.
+- Known, P3: S10 open while another window resumes the session says that it was deleted. D05 has no text for this case.
+- Not verified: Safari, VoiceOver, a real iPhone, the real Supabase project, Vercel.
