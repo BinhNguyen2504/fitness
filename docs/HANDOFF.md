@@ -2,6 +2,14 @@
 
 Cập nhật: 2027-01-01
 
+## G7-4 v1.7 · Bàn giao vòng 2 chu kỳ 3
+
+Commit nội dung `c5f1083f2560276cb72069ee710198d20490a78a`. [QA](qa/phan-4.md#chu-kỳ-3-vòng-2--g7-4-v17), [review trước](reviews/G7-4-v1.6-r1-c908fa6259ad.md), [quyết định kỹ thuật](../.ai/state/decisions/2027-01-01-g7-4-merge-gate.md).
+
+- G7-4-15. Mở lại buổi giữ mọi mục đã đóng, kể cả mục chỉ còn dấu xóa. Lần kết thúc sau luôn chứa đủ dấu của các lần trước. Điều kiện chặn của G7-4-13 và hàng chờ ghi không đổi.
+- 10 ca trình duyệt mới, trước sửa 0/10, sau sửa 10/10. Toàn bộ bộ thử trình duyệt 305/305, gồm WebGL. Quy tắc 54/54, trộn 30/30, quy trình 8/8. Truy vết, kiểm tra kiểu và hai bản dựng qua. Chuỗi ngẫu nhiên một và hai cửa sổ ghi trong QA.
+- Giới hạn như v1.6. Chưa thử Safari, VoiceOver, iPhone thật, đồng bộ hai máy qua máy chủ. R4, R5, NT-23 và O-03 vẫn chờ chủ dự án.
+
 ## G7-4 v1.6 · Agent review yêu cầu sửa vòng 1 chu kỳ 3
 
 [Báo cáo và cách tái hiện](reviews/G7-4-v1.6-r1-c908fa6259ad.md) cho commit `c908fa6259ada49f4b1960cced6b940e72c15e20`. Chưa chuyển G7-5.
