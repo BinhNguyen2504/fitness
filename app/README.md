@@ -10,6 +10,7 @@ Mã sản phẩm, viết mới từ G7-1. Kiến trúc: [D06A](../docs/06-archit
 | `npm run build:thu` | Bản chạy thử vào `dist-thu/`, có sẵn Upper 1 là dữ liệu mẫu |
 | `npm test` | Quy tắc của buổi tập, trộn dữ liệu và kiểm tra tệp sao lưu |
 | `npm run test:e2e` | Dựng rồi bấm thử trên Chromium. Thêm chuỗi để lọc: `node test/e2e.mjs S03-5`. Đặt `JOBS=4` để chạy song song |
+| `node test/fuzz.mjs một 250` | Chuỗi thao tác ngẫu nhiên trên ứng dụng và kho thật, khoảng hai phút. `hai` là hai cửa sổ, số thứ ba là hạt giống. Chạy khi đổi cách trộn hoặc ghi buổi tập |
 | `node test/shots.mjs <thư mục>` | Chụp màn hình từ `dist/` để so với mockup, 3D vẽ thật bằng phần mềm nên mất vài phút. Thêm `3` hoặc `4` ở cuối để chỉ chụp phần tương ứng |
 
 Ca của phần 2 đến 4 ở `test/phan-2.mjs`, `test/phan-3.mjs`, `test/phan-4.mjs`. S07-9 đi hết tới S10 trong `test/phan-3.mjs`. Ca có `gl3d` vẽ 3D thật, ca khác tắt WebGL nên cũng là thử đường dự phòng dùng ảnh.

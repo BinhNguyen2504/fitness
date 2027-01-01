@@ -25,3 +25,4 @@ Where these rules differ from the ones above, these win. Sources: `docs/APPROVAL
 - Skills `accessibility` and `supabase` come from outside: read their `NGUON.md` first. They do not change the approved design or the real Supabase project.
 - Product code is in `app/`. `prototype/` and `spikes/` are evidence, not product.
 - Results of each part: `docs/qa/phan-<n>.md`. `docs/05-release/milestone-<n>.md` links to it and shows its screenshots.
+- After a change to how a session is merged or written (`app/src/rules.ts`, `store.ts`, `app.ts`, sync): in `app/`, run `node test/fuzz.mjs một 250` and `node test/fuzz.mjs hai 250`. Use a new seed as the third argument.
