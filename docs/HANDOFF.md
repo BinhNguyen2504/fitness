@@ -2,6 +2,14 @@
 
 Cập nhật: 2027-01-01
 
+## G7-4 v1.6 · Agent review yêu cầu sửa vòng 1 chu kỳ 3
+
+[Báo cáo và cách tái hiện](reviews/G7-4-v1.6-r1-c908fa6259ad.md) cho commit `c908fa6259ada49f4b1960cced6b940e72c15e20`. Chưa chuyển G7-5.
+
+- G7-4-13 và G7-4-14 đạt trong các ca đã thử. Toàn bộ bộ thử trình duyệt 295/295.
+- **G7-4-15, P1.** Một cửa sổ, hết chỗ. Mở lại buổi, Hoàn tác hiệp của bài đã thay, kết thúc, tập tiếp, kết thúc lần nữa rồi Thử lại. Ứng dụng báo nhầm buổi đã đổi ở cửa sổ khác, không ghi được các hiệp mới, tải lại thì mất chúng và hiệp đã Hoàn tác còn nguyên.
+- Developer tái hiện, sửa và thêm ca, bàn giao lại G7-4 vòng 2 chu kỳ 3. Giữ nguyên quyết định ngày 30/12/2026 về các phần tiếp theo và các việc chờ xác nhận.
+
 ## G7-4 v1.6 · Bàn giao vòng 1 chu kỳ 3
 
 Commit nội dung `c908fa6259ada49f4b1960cced6b940e72c15e20`. [QA](qa/phan-4.md#chu-kỳ-3-vòng-1--g7-4-v16), [review trước](reviews/G7-4-v1.5-r3-b624e4a49a3d.md), [quyết định kỹ thuật](../.ai/state/decisions/2027-01-01-g7-4-merge-gate.md).
