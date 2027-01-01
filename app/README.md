@@ -44,6 +44,6 @@ Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` 
 | `src/ui/` | Màn hình |
 | `src/exercises/` | Thư viện bài, mỗi bài một tệp. Lúc dựng có kiểm tra đủ hướng dẫn, ảnh, chuyển động |
 
-Mọi ảnh trong `src/assets/img` và `body-muscles.json` dựng từ chính mô hình và động tác của ứng dụng bằng `node tools/images.mjs`. Chạy lại sau khi đổi `moves.js`, mô hình hoặc màu. Mô hình dựng bằng [tools/skin](tools/skin/README.md).
+Mọi ảnh trong `src/assets/img` và `body-muscles.json` dựng từ chính mô hình và động tác của ứng dụng bằng `node tools/images.mjs`. Chạy lại sau khi đổi `moves.js`, mô hình hoặc màu. Mô hình dựng bằng [tools/skin](tools/skin/README.md). Thêm hoặc sửa chuyển động của một bài: skill `build-exercise-3d`, đo bằng `node tools/pose/check.mjs <động tác>`.
 
 Mô hình `src/assets/body-skin.glb` và hình cơ thể trong `src/assets/img` theo CC BY-SA 4.0, xem [ghi công](../spikes/3d-body/ATTRIBUTION.md). Chữ Archivo theo [SIL OFL 1.1](public/OFL.txt). React, three.js, meshoptimizer: MIT, xem [licenses.txt](public/licenses.txt).

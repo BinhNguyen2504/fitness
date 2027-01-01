@@ -17,6 +17,6 @@ G7-5, G7-6 and G7-7 are built in order and handed over together in one review cy
 
 ## Next 3 actions
 
-1. F-015 (forearm skin and Archer), F-016 (the skill for new 3D exercises, asked for by the owner), then close milestone 6.
+1. F-015 (forearm skin and Archer), then close milestone 6.
 2. F-006 (G7-7). The real Supabase project matches `schema.sql` (read on 2027-01-01) and has no data. `photos.sql`, the Vercel settings and production need the owner. The Vercel connector does not show the project of this app.
 3. Hand over G7-5 to G7-7 together. No `submit` before G7-7 is built.

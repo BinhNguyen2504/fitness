@@ -101,3 +101,4 @@ Where these rules differ from the ones above, these win. Sources: `docs/APPROVAL
 - Product code is in `app/`. `prototype/` and `spikes/` are evidence, not product.
 - Results of each part: `docs/qa/phan-<n>.md`. `docs/05-release/milestone-<n>.md` links to it and shows its screenshots.
 - After a change to how a session is merged or written (`app/src/rules.ts`, `store.ts`, `app.ts`, sync): in `app/`, run `node test/fuzz.mjs một 250` and `node test/fuzz.mjs hai 250`. Use a new seed as the third argument.
+- A new or changed 3D move (`app/src/three/moves.js`) goes through the skill `build-exercise-3d`. Measure the whole cycle with `node tools/pose/check.mjs`, then look at it. Faults sit between the keys.
