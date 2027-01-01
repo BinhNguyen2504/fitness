@@ -4,6 +4,11 @@ Repo GitHub đang nối với [dự án fitness trên Vercel](https://vercel.com
 
 Chủ dự án cần xác nhận trước khi chạy [photos.sql](../../app/supabase/photos.sql) trên Supabase thật và phát hành bản kết nối lần đầu. Xác nhận `schema.sql` đã có, tài khoản đã được tạo và đăng ký mới đã tắt. Chạy `photos.sql` để tạo kho ảnh riêng tư rồi kiểm tra lại quyền đọc và thêm ảnh của từng tài khoản.
 
+Ngày 2027-01-01 project `fitness` chưa có tài khoản nào và đăng ký mới còn mở. Trên Supabase, mở đúng project `fitness` rồi vào **Authentication**:
+
+1. Mục **Users**, **Add user**, tạo một tài khoản có email, mật khẩu và chọn tự xác nhận email.
+2. Mục **Sign In / Providers**, tắt **Allow new users to sign up**, lưu lại.
+
 ## 1. Chỉ phát hành khi CI xanh
 
 1. Mở project của ứng dụng trên Vercel, **Settings**, **Build and Deployment**, mục **Deployment Checks**.

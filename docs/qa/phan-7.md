@@ -9,6 +9,21 @@ Mục tiêu là cài bản kết nối từ địa chỉ thật và chỉ phát 
 - Hai bản `build:thu` và `build:connected` dựng được. Bản kết nối dùng cấu hình thử. Bộ điều kiện `release-check` qua 8 tổ hợp trạng thái, bộ lập kế hoạch E2E qua 6 tình huống trên máy.
 - Địa chỉ bản thử trả HTTP 200 và có manifest `standalone`. [Bản thử](https://fitness-nine-pink.vercel.app)
 
+## Kiểm tra trên Supabase thật, 2027-01-01
+
+Chỉ đọc, không đổi gì trên project.
+
+| Mục | Kết quả |
+|---|---|
+| Ba bảng của `schema.sql` và quyền theo tài khoản | Có đủ, mục cảnh báo bảo mật của Supabase trống |
+| Chưa đăng nhập mà đọc ba bảng | Bị từ chối cả ba |
+| Bản kết nối dựng với cấu hình thật, đăng nhập bằng tài khoản không có | Tới được Supabase, hiện “Email hoặc mật khẩu chưa đúng.” Chromium, chạy từ máy thử, không phải địa chỉ thật |
+| Kho ảnh `photos` | **Chưa có**, `photos.sql` chưa chạy |
+| Tài khoản đăng nhập | **Chưa có tài khoản nào** |
+| Đăng ký mới | **Đang mở**, trái với ghi chú ngày 2026-12-30 trong `docs/HANDOFF.md` |
+
+Vercel: ở `1ef51ec`, `b917830` và `ca233f7`, trạng thái Vercel trên GitHub báo dựng xong trước khi CI xanh. Trạng thái này không cho biết địa chỉ chính đổi lúc nào, nên chưa kết luận được về Deployment Checks.
+
 ## Nghiệm thu trên địa chỉ thật
 
 | Ca | Cần kiểm tra | Kết quả |
