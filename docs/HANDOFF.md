@@ -1,6 +1,14 @@
 # Bàn giao
 
-Cập nhật: 2026-12-30
+Cập nhật: 2027-01-01
+
+## G7-4 v1.5 · Vòng 3 chu kỳ 2 chờ quyết định của chủ dự án
+
+[NEED_OWNER · Báo cáo và cách tái hiện](reviews/G7-4-v1.5-r3-b624e4a49a3d.md) cho commit `b624e4a49a3d9639b2ce8dd6419195aa4424a423`. Đã hết vòng 3 của chu kỳ 2. G7-5 tiếp tục chờ G7-4.
+
+- **G7-4-13, P1.** Khi mở lại buổi đang lỗi ghi, xóa hiệp của bài đã thay ở cửa sổ khác làm kết quả đổi từ 1/3 thành 1/2. Khôi phục hiệp ở mục đã ẩn thì bản đang tập bỏ sót hiệp, kết thúc lại ghi 2/7 dù buổi có 6 hiệp.
+- **G7-4-14, P2.** Mở H05 từ Xóa hiệp này ở hiệp cuối, bấm Esc làm mất vị trí bàn phím trên S10. Hiệp còn nguyên.
+- Chủ dự án quyết định có mở chu kỳ sửa và review G7-4 mới hay giữ ở điểm dừng. Trình tự và điều kiện cho các phần tiếp theo ở quyết định ngày 30/12/2026 vẫn có hiệu lực khi G7-4 đạt.
 
 ## G7-4 v1.5 · Bàn giao vòng 3 chu kỳ 2
 
