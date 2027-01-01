@@ -352,6 +352,8 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     w.b(); const page = d.page, button = page.locator('.dlg button').last();
     for (let n=0;n<2;n++) {
       if (n) { w.a(); await d.tap('Xong'); await openLatest(d); await edit(d,1,16); w.b(); }
+      // Câu hỏi mới thay hẳn các nút. Nút cũ rời trang là lúc câu mới đã hiện, kể cả khi chữ giống câu trước.
+      const old = await button.elementHandle(), asked = () => page.waitForFunction(e => !e.isConnected, old);
       if (key) {
         await button.focus(); await page.keyboard.down('Enter'); await d.pass(600);
         await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
@@ -362,9 +364,9 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
           await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
           await d.pass(600); await page.mouse.down();
         } finally { await page.evaluate(()=>{window.endHold=true;}); }
-        await page.waitForTimeout(200); await page.mouse.up();
+        await asked(); await page.mouse.up();
       }
-      await d.has('.dlg','Buổi này vừa thay đổi.'); await page.waitForTimeout(100);
+      await asked(); await d.has('.dlg','Buổi này vừa thay đổi.'); await d.pass(100);
       assert.equal((await d.sessions()).length,1); assert.equal(await button.evaluate(e=>document.activeElement===e),false);
     }
     if (key) await page.keyboard.press('Escape'); else await d.tap('Giữ lại');
@@ -499,15 +501,15 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
   });
 
   for (const key of ['Escape','Enter']) t(`G7-4-14 H05 từ hiệp cuối, ${key==='Enter'?'Giữ lại':'Esc'} trả tiêu điểm về ô hiệp`,async () => {
-    const d = await history([make(23,[wpu([7,8])])],23), { keyboard } = d.page, at = () => d.page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent);
+    const d = await history([make(23,[wpu([7,8])])],23), { keyboard } = d.page, back = name => d.page.waitForFunction(n => (document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent) === n, name);
     const press = async k => { await d.pass(1100); await keyboard.press(k); await d.pass(50); };
     const tile = d.page.locator('.cells button'), name = await tile.getAttribute('aria-label'); await tile.focus();
     for (let n=0;n<2;n++) {
       await press('Enter'); await d.page.waitForSelector('.sheet'); await d.b('Xóa hiệp này').focus(); await press('Enter');
-      await d.has('.dlg','Xóa buổi tập này?'); await d.page.waitForTimeout(50); assert.equal(await d.page.evaluate(() => !!document.activeElement?.closest('.dlg')),true);
-      if (key==='Enter') await d.b('Giữ lại').focus(); await press(key); await d.page.waitForSelector('.dlg',{state:'detached'}); await d.page.waitForTimeout(50); assert.equal(await at(),name);
+      await d.has('.dlg','Xóa buổi tập này?'); await d.page.waitForFunction(() => document.activeElement?.closest('.dlg'));
+      if (key==='Enter') await d.b('Giữ lại').focus(); await press(key); await d.page.waitForSelector('.dlg',{state:'detached'}); await back(name);
     }
-    await d.b('Xóa buổi').focus(); await press('Enter'); await d.page.waitForSelector('.dlg'); await press('Escape'); await d.page.waitForSelector('.dlg',{state:'detached'}); await d.page.waitForTimeout(50); assert.equal(await at(),'Xóa buổi');
+    await d.b('Xóa buổi').focus(); await press('Enter'); await d.page.waitForSelector('.dlg'); await press('Escape'); await d.page.waitForSelector('.dlg',{state:'detached'}); await back('Xóa buổi');
     assert.equal((await d.sessions())[0].data.items[0].done[0].x,0); return d;
   });
 }

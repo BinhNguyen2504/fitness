@@ -4,9 +4,9 @@ Overwrite this file, do not append. At most 60 lines.
 
 - **Phase:** 5 (implementation, G7)
 - **Milestone:** 4 (G7-4 history and progress)
-- **Active task:** F-001. The owner opened cycle 3 of G7-4 on 2027-01-01, at most 3 review rounds. Round 1 (v1.6) passed G7-4-13 and G7-4-14 and found G7-4-15 (P1). It is fixed in v1.7, which waits for round 2
+- **Active task:** F-003. G7-4 v1.7 is approved (round 2 of cycle 3), F-001 and F-002 are done
 - **Blockers:** none for F-001. Open for the owner: real iPhone results R4, R5, NT-23 and the assessment O-03
-- **Last CI status:** green at `bdff697`
+- **Last CI status:** green at `12688f6`
 - **CI fix attempts:** 0
 
 Turn and version: `docs/WORKFLOW.json`. Findings: `docs/reviews/G7-4-v1.6-r1-c908fa6259ad.md`. Owner's decision: top of `docs/HANDOFF.md`.
