@@ -2,13 +2,22 @@
 
 Cập nhật: 2027-01-01
 
+## Chủ dự án mở chu kỳ 3 cho G7-4 ngày 01/01/2027
+
+Lời nguyên văn:
+
+> “Tôi, chủ dự án, đồng ý mở chu kỳ 3 cho G7-4, tối đa 3 vòng review. Ghi quyết định này theo đúng quy trình của dự án, rồi sửa G7-4-13 và G7-4-14 kèm test. Với G7-4-13, sửa tận gốc: nếu không trộn được an toàn thì chặn lại và giữ nguyên dữ liệu, không vá từng ca. Sau đó bàn giao cho agent độc lập review.”
+
+- Căn cứ là [báo cáo vòng 3 chu kỳ 2](reviews/G7-4-v1.5-r3-b624e4a49a3d.md). Số vòng đặt lại từ 3 về 0, lượt bàn giao kế tiếp là vòng 1 chu kỳ 3, tối đa 3 vòng. G7-4 vẫn review riêng.
+- Yêu cầu và đặc tả không đổi. Quyết định ngày 30/12/2026 về G7-5 đến G7-7 vẫn có hiệu lực khi G7-4 đạt.
+
 ## G7-4 v1.5 · Vòng 3 chu kỳ 2 chờ quyết định của chủ dự án
 
 [NEED_OWNER · Báo cáo và cách tái hiện](reviews/G7-4-v1.5-r3-b624e4a49a3d.md) cho commit `b624e4a49a3d9639b2ce8dd6419195aa4424a423`. Đã hết vòng 3 của chu kỳ 2. G7-5 tiếp tục chờ G7-4.
 
 - **G7-4-13, P1.** Khi mở lại buổi đang lỗi ghi, xóa hiệp của bài đã thay ở cửa sổ khác làm kết quả đổi từ 1/3 thành 1/2. Khôi phục hiệp ở mục đã ẩn thì bản đang tập bỏ sót hiệp, kết thúc lại ghi 2/7 dù buổi có 6 hiệp.
 - **G7-4-14, P2.** Mở H05 từ Xóa hiệp này ở hiệp cuối, bấm Esc làm mất vị trí bàn phím trên S10. Hiệp còn nguyên.
-- Chủ dự án quyết định có mở chu kỳ sửa và review G7-4 mới hay giữ ở điểm dừng. Trình tự và điều kiện cho các phần tiếp theo ở quyết định ngày 30/12/2026 vẫn có hiệu lực khi G7-4 đạt.
+- Đã hỏi chủ dự án có mở chu kỳ sửa và review G7-4 mới không, [trả lời ở trên](#chủ-dự-án-mở-chu-kỳ-3-cho-g7-4-ngày-01012027). Trình tự và điều kiện cho các phần tiếp theo ở quyết định ngày 30/12/2026 vẫn có hiệu lực khi G7-4 đạt.
 
 ## G7-4 v1.5 · Bàn giao vòng 3 chu kỳ 2
 
