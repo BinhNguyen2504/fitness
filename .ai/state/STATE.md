@@ -4,7 +4,7 @@ Overwrite this file, do not append. At most 60 lines.
 
 - **Phase:** 5 (implementation, G7)
 - **Milestone:** 7 (G7-7, installation from the production address). Milestone 6 is closed in `docs/05-release/milestone-6.md`.
-- **Active task:** none. F-006 (G7-7) is blocked on the real release and iPhone verification. The release check, precache fix, and runbook are ready in the repo.
+- **Active task:** F-006 (G7-7). The owner allowed the first connected release on 2027-01-02, once the release check is measured to hold the address (`docs/APPROVALS.md`).
 - **Blockers:** Supabase is ready (2027-01-02: one confirmed user, registration off, photo bucket). The Vercel connector labelled “fitness and finance” reaches the project `fitness`. Both variables are set for Production. Deployment Checks do not hold the address yet (measured at `ba95359`), and the connector has no tool for them, so the owner must add `release-check` in the Vercel settings. Real iPhone results R4, R5, NT-23 and expert assessment O-03 are pending.
 - **Last CI status:** green at `ba95359`. The `check` and `release-check` jobs passed. Milestone 6 smoke was green at `0dda5b2`.
 - **CI fix attempts:** 0 outstanding. The workflow validation failure at `b917830` was resolved in one follow-up.
