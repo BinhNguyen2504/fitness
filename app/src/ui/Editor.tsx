@@ -2,7 +2,7 @@
 import { tr } from '../i18n.ts';
 import { useEffect, useRef, useState } from 'react';
 import * as A from '../app.ts';
-import { num, spec, unit, unitName, word } from '../fmt.ts';
+import { num, section, spec, unit, unitName, word } from '../fmt.ts';
 import { everyone, names } from '../library.ts';
 import { GROUP, groupAt, NAME, type Box } from '../plan.ts';
 import * as P from '../plans.ts';
@@ -14,8 +14,8 @@ import { BoxStep, Grab, nextBox, NumBox, Thumb, Top, useDrag } from './parts.tsx
 /** Tên nhóm nằm trên bài đầu của nhóm. Đang gõ thì giữ đúng các bài lúc bắt đầu, để gõ ngang qua tên nhóm bên trên không làm hai nhóm nhập làm một. */
 function Group({ items, k, hold }: { items: PlanItem[]; k: number; hold: (id: string | null) => void }) {
   const ids = useRef<string[]>([]), i = items[k]!, [text, setText] = useState<string | null>(null); // đang gõ thì hiện đúng chữ đang gõ
-  return <input className="grpin" aria-label={tr`Tên nhóm ${word(i.sec)}`} maxLength={GROUP} autoComplete="off" placeholder={tr('Bài tập')} value={text ?? word(i.sec)}
-    onFocus={() => { setText(word(i.sec)); ids.current = groupAt(items, k); hold(i.id); }} onChange={(e) => { setText(e.target.value); P.setGroup(ids.current, e.target.value); }} onBlur={(e) => { setText(null); if (!e.target.value.trim()) P.setGroup(ids.current, 'Bài tập'); hold(null); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); nextBox(e.currentTarget); } }} />;
+  return <input className="grpin" aria-label={tr`Tên nhóm ${section(i.sec)}`} maxLength={GROUP} autoComplete="off" placeholder={tr('Bài tập')} value={text ?? section(i.sec)}
+    onFocus={() => { setText(section(i.sec)); ids.current = groupAt(items, k); hold(i.id); }} onChange={(e) => { setText(e.target.value); P.setGroup(ids.current, e.target.value); }} onBlur={(e) => { setText(null); if (!e.target.value.trim()) P.setGroup(ids.current, 'Bài tập'); hold(null); }} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); nextBox(e.currentTarget); } }} />;
 }
 
 function Rows({ s, e, desk }: { s: A.State; e: A.Edit; desk: boolean }) {

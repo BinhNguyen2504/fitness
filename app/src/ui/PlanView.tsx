@@ -1,7 +1,7 @@
 // S02 — Xem buổi.
 import { tr } from '../i18n.ts';
 import * as A from '../app.ts';
-import { spec, word } from '../fmt.ts';
+import { section, spec } from '../fmt.ts';
 import { openEdit } from '../plans.ts';
 import { hueOf } from '../hue.ts';
 import { doneSets, minutes } from '../rules.ts';
@@ -21,7 +21,7 @@ export function PlanView({ s, id, desk }: { s: A.State; id: string; desk: boolea
     </div>
     {p.items.length ? null : <><p>{tr('Buổi này chưa có bài.')}</p><button className="btn wide" onClick={() => openEdit(id)}>{tr('Sửa')}</button></>}
     {p.items.map((i, n) => { const e = A.look(i.ex); return <div key={i.id}>
-      {i.sec !== p.items[n - 1]?.sec ? <h2 className="grp">{word(i.sec)}</h2> : null}
+      {i.sec !== p.items[n - 1]?.sec ? <h2 className="grp">{section(i.sec)}</h2> : null}
       {e ? <button className="exr" onClick={() => A.openGuide(i.ex)}><Thumb ex={i.ex} /><span className="tx"><b>{e.name}</b><span className="q">{spec(e.calc, i)}</span></span></button> : <div className="exr"><Thumb ex={i.ex} /><b>{tr('Bài chưa tải về máy')}</b></div>}
     </div>; })}
     {p.items.length ? <div className="dock">{desk ? <p className="q">{tr('Mở ứng dụng trên iPhone để tập buổi này.')}</p> : <button className="go" onClick={() => A.start(id)}>{tr('Bắt đầu tập')}</button>}</div> : null}

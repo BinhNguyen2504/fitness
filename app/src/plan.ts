@@ -1,7 +1,7 @@
 // Soạn plan (S06) và so hai bản plan (S08, H01). Hàm thuần.
 import { tr } from './i18n.ts';
 import { mergePlan, same } from './data/merge.js';
-import { load, range, unit, word } from './fmt.ts';
+import { load, range, section, unit } from './fmt.ts';
 import { clampTo } from './rules.ts';
 import { shift } from './today.ts';
 import { DATA_V } from './types.ts';
@@ -60,7 +60,7 @@ export function diffPlan(old: Plan, now: Plan, look: (ex: string) => Exercise | 
     if (o.lo !== i.lo || o.hi !== i.hi) out.push(tr`${n}: ${range(o.lo, o.hi)} thành ${range(i.lo, i.hi)} ${unit(c[0], i.hi)}`);
     if (o.kg !== i.kg || o.band !== i.band) { const w = (x: PlanItem) => load(c, x) || (c[2] === 'dây' ? tr('không dây') : tr('không tạ')); out.push(tr`${n}: ${w(o)} thành ${w(i)}`); }
     if (o.r1 !== i.r1 || o.r2 !== i.r2) { const w = (x: PlanItem) => (x.r2 ? range(x.r1, x.r2) : tr('không đặt')); out.push(tr`${n}: nghỉ ${w(o)} thành ${w(i)}${i.r2 ? tr(' giây') : ''}`); }
-    if (o.sec !== i.sec && !moved) groups.add(tr`Đổi nhóm ${word(o.sec)} thành ${word(i.sec)}`);
+    if (o.sec !== i.sec && !moved) groups.add(tr`Đổi nhóm ${section(o.sec)} thành ${section(i.sec)}`);
   }
   for (const i of old.items) if (!N.has(i.id)) out.push(tr`Bỏ ${name(i.ex)}`);
   out.push(...groups); if (moved) out.push(tr('Đổi thứ tự bài')); if (old.name !== now.name) out.push(tr`Đổi tên thành ${now.name}`);

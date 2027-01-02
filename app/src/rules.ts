@@ -80,6 +80,15 @@ export const finds = (name: string, q: string) => { const n = fold(name), k = fo
 
 // ---------- vòng đời của buổi
 export const dayOf = (t: number) => { const d = new Date(t), p = (n: number) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+/** Thứ Hai của tuần chứa ngày này, dạng YYYY-MM-DD. */
+export const mondayOf = (day: string) => { const d = new Date(`${day}T12:00:00`); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return dayOf(d.getTime()); };
+/** Buổi này là buổi thứ mấy trong tuần của chính nó, và tuần đó cách tuần của hôm nay mấy tuần. Buổi tập dở Chủ nhật, thứ Hai mới kết thúc thì thuộc tuần trước. */
+export function weekPlace(s: Pick<Session, 'day' | 'start'>, past: Past[], today: string) {
+  const mon = mondayOf(s.day), nth = past.filter((p) => mondayOf(p.s.day) === mon && p.s.start < s.start).length + 1;
+  return { nth, ago: Math.round((Date.parse(mondayOf(today)) - Date.parse(mon)) / 6048e5) };
+}
+/** Chiều cao cột, cùng một thước tính từ 0. Mọi giá trị bằng 0 thì mọi cột bằng 0. */
+export const bars = (v: number[], high: number) => { const max = Math.max(0, ...v); return v.map((x) => max ? Math.round(high * 10 * x / max) / 10 : 0); };
 
 /** Chép nguyên danh sách từ plan (QT-11), kèm tên và cách tính của từng bài. */
 export function startSession(planId: string, plan: Plan, look: (ex: string) => Exercise, past: Past[], now: number): Live {

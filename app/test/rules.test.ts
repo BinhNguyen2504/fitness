@@ -460,3 +460,15 @@ test('CR-04: màu của buổi theo thứ tự tạo. Xóa một buổi hay sử
   const docs = [P('c', 3), P('a', 1), P('b', 2), P('d', 4), P('e', 5), P('f', 6)], hue = (l: typeof docs) => ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => hueOf(l, id));
   assert.deepEqual(hue(docs), [0, 1, 2, 3, 4, 0]); assert.deepEqual(hue(docs.map((d) => (d.id === 'b' ? { ...d, deleted: true } : d))), [0, 1, 2, 3, 4, 0]); assert.equal(hueOf(docs, 'không có'), 0);
 });
+
+test('G7-5-06: buổi tập dở Chủ nhật, thứ Hai mới kết thúc, vẫn đếm trong tuần của nó', () => {
+  const s = (day: string, h = 18) => ({ day, start: new Date(`${day}T${h}:00:00`).getTime() }), past = ['2026-12-21', '2026-12-24', '2026-12-28'].map((d, n) => ({ id: `p${n}`, s: s(d) })) as unknown as Past[];
+  assert.equal(R.mondayOf('2026-12-27'), '2026-12-21'); assert.equal(R.mondayOf('2026-12-28'), '2026-12-28'); assert.equal(R.mondayOf('2027-01-01'), '2026-12-28');
+  assert.deepEqual(R.weekPlace(s('2026-12-27'), past, '2026-12-28'), { nth: 3, ago: 1 });
+  assert.deepEqual(R.weekPlace(s('2026-12-27'), past, '2026-12-27'), { nth: 3, ago: 0 });
+  assert.deepEqual(R.weekPlace(s('2026-12-28', 20), past, '2026-12-28'), { nth: 2, ago: 0 });
+});
+
+test('G7-5-05: cột kết quả cùng một thước từ 0, số nhỏ không bị kéo cao, toàn số 0 không lỗi', () => {
+  assert.deepEqual(R.bars([1, 50, 100], 92), [0.9, 46, 92]); assert.deepEqual(R.bars([0, 0], 92), [0, 0]); assert.deepEqual(R.bars([8, 10, 12], 90), [60, 75, 90]);
+});

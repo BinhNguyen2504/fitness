@@ -38,7 +38,7 @@ Phần trống thì ẩn cả tiêu đề. Bản đã sửa ở S07 thay bản g
 
 | Thẻ Kết quả | Quy tắc |
 |---|---|
-| Biểu đồ, LS-06 | Hiện khi đã tập bài này từ hai lần. Tối đa tám lần gần nhất, cũ bên trái. Mỗi cột là hiệp có số rep hoặc giây lớn nhất của lần đó, ghi số trên cột và ngày dưới cột, cột mới nhất màu xanh. Chiều cao tính từ 0. Không nhân với tạ |
+| Biểu đồ, LS-06 | Hiện khi đã tập bài này từ hai lần. Tối đa tám lần gần nhất, cũ bên trái. Mỗi cột là hiệp có số rep hoặc giây lớn nhất của lần đó, ghi số trên cột và ngày dưới cột, cột mới nhất màu xanh. Chiều cao tính từ 0, mọi cột cùng một thước, số nhỏ không bị kéo cao. Trên bốn cột thì ghi ngày cách một cột, chữ lớn thì chỉ ghi ngày đầu và ngày cuối. Không nhân với tạ |
 | Nhiều rep nhất, hoặc Giữ lâu nhất | Hiệp có số lớn nhất. Bài đổi bên so bằng tổng hai bên, hiện “Trái 5, phải 4”. Bằng nhau thì lấy hiệp nặng hơn, rồi gần hơn |
 | Nặng nhất | Chỉ với bài có tạ. Hiệp nặng nhất, bằng nhau thì nhiều rep hơn |
 | Các lần tập | Mới nhất trước: “23/12, 8 kg” và số từng hiệp. Có mức khác nhau trong một lần thì mỗi hiệp một dòng kèm mức: “7 rep, 8 kg”, “9 rep, không tạ”, “4 rep, không dây”. Bài có nhiều mục trong buổi thì gộp vào một lần tập, theo QC-05 |
@@ -73,4 +73,5 @@ QC-11. Khung 3D đọc “Mô hình Weighted Pull-ups. Cơ chính: xô, cơ cán
 | S04-10 | WPU có 3D, đang chạy | Chạm Tạm dừng, Phát, Chậm, xoay rồi Góc đầu, tắt rồi bật Cẩn thận | Lần lượt: đứng yên, chạy tiếp, còn 40% tốc độ, về góc đầu, vòng khoanh ẩn rồi hiện. Chú giải gạch ngang khi tắt |
 | S04-11 | Đã tập Chống đẩy ba lần, hiệp cao nhất 8, 10, 12 rep | Mở Kết quả | Biểu đồ ba cột 8, 10, 12, cũ bên trái, cột sau cao hơn cột trước. Bài mới tập một lần thì không có biểu đồ |
 | S04-12 | Tiếng Anh, rồi tiếng Việt | Mở hướng dẫn một bài có sẵn | Tên và mọi phần hướng dẫn theo ngôn ngữ đang chọn, tên kia hiện nhỏ bên dưới |
+| S04-13 | Chống đẩy tám lần, trong đó có 1, 50 và 100 rep. Máy 320 px, tiếng Anh | Mở Kết quả | Cột 50 cao bằng nửa cột 100, cột 1 gần sát đáy. Các ngày được ghi không đè nhau |
 | S04-9 | Trong một buổi, WPU có hai mục: 7 rep 8 kg, rồi 11 rep 3 kg và 5 rep 12 kg | Mở Kết quả | Một lần tập có đủ ba hiệp. Nhiều rep nhất “11 rep, 3 kg”, Nặng nhất “5 rep, 12 kg” |

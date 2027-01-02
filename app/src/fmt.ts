@@ -13,7 +13,10 @@ export const unitName = (by: Calc[0]) => (by === 'giây' ? tr('Giây') : tr('Rep
 /** Nhóm cơ, dụng cụ và tên nhóm mà ứng dụng tự đặt được ghi bằng tiếng Việt trong dữ liệu, chỉ dịch lúc hiện. Chữ người dùng gõ giữ nguyên. */
 const OURS: Record<string, [string, string]> = { 'Warm up': ['Khởi động', 'Warm-up'], 'Push up': ['Đẩy', 'Push'], 'Pull up': ['Kéo', 'Pull'], Core: ['Bụng', 'Core'], 'Bài tập': ['Bài tập', 'Exercises'], 'Nhóm mới': ['Nhóm mới', 'New group'], 'Thêm hôm nay': ['Thêm hôm nay', 'Added today'] };
 const CODES = new Set([...GROUPS, ...GEAR]);
-export const word = (t: string) => { const n = /^Nhóm mới (\d+)$/.exec(t); return n ? tr`Nhóm mới ${n[1]!}` : OURS[t]?.[lang() === 'en' ? 1 : 0] ?? (CODES.has(t) ? tr(t) : t); };
+/** Tên nhóm trong plan: chỉ dịch tên có sẵn. Tên người dùng tự gõ giữ nguyên, kể cả khi trùng mã nhóm cơ như “Lưng”. */
+export const section = (t: string) => { const n = /^Nhóm mới (\d+)$/.exec(t); return n ? tr`Nhóm mới ${n[1]!}` : OURS[t]?.[lang() === 'en' ? 1 : 0] ?? t; };
+/** Mã nhóm cơ hoặc dụng cụ của một bài. */
+export const word = (t: string) => CODES.has(t) ? OURS[t]?.[lang() === 'en' ? 1 : 0] ?? tr(t) : section(t);
 export const gearText = (t: string) => first(t.split(', ').map((x) => { const y = word(first(x)); return y === first(x) ? x : lower(y); }).join(', '));
 
 type Loaded = { kg?: number; band?: number };

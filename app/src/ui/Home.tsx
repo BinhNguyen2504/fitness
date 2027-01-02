@@ -14,7 +14,7 @@ export function Home({ s, desk }: { s: A.State; desk: boolean }) {
   const plans = A.plansOf(s), past = A.pastOf(s), a = s.live, today = dayOf(Date.now());
   return <main className="pg">
     <Top left={<h1>{tr('Hôm nay tập gì?')}</h1>} right={desk ? <button className="btn pri" onClick={() => P.openEdit(null)}>{tr('Tạo buổi mới')}</button> : <button className="txt ico" onClick={A.openSettings}><Icon k="set" />{tr('Cài đặt')}</button>} />
-    {past.length ? <Week s={s} past={past} /> : null}
+    {past.length || plans.length ? <Week s={s} past={past} /> : null}
     {A.SAMPLE ? <p className="q note">{tr('Bản chạy thử. Upper 1 là dữ liệu mẫu, mọi thứ chỉ nằm trên máy này.')}</p> : null}
     {s.newer ? <section className="card"><b className="nm">{tr('Cần cập nhật ứng dụng')}</b><span>{tr('Buổi đang tập dở được ghi bằng bản mới hơn. Dữ liệu vẫn còn nguyên.')}</span></section> : null}
     {a ? <section className={`card wall h${hueOf(s.docs, a.s.plan)}`}>

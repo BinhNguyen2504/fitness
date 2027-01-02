@@ -85,5 +85,6 @@ QC-11. Tiêu điểm vào tên buổi khi mở, đọc “Upper 1, 100 phần tr
 | S08-14 | Lần trước WPU có hai mục: 7 rep 8 kg, 11 rep 3 kg | Hôm nay cũng hai mục: 7 rep 8 kg, 12 rep 3 kg | Mục sau điền sẵn 11 rep, 3 kg. Một dòng “Hiệp 2 hơn 1 rep” |
 | S08-15 | Lần trước WPU 7, 7, 6, 6 rep với 8 kg | Ghi 8 rep 8 kg, 7 rep 11 kg, 7 rep 13 kg | Hai dòng theo thứ tự: “2 hiệp nặng hơn tới 5 kg”, “Hiệp 1 hơn 1 rep” |
 | S08-16 | Lịch sử trống | Ghi một hiệp rồi kết thúc | “Lần đầu tập các bài này, chưa có gì để so.” |
+| S08-22 | Tuần đó đã tập một buổi. Bắt đầu một buổi tối Chủ nhật | Thứ Hai mới kết thúc | “Buổi thứ 2 trong tuần trước”. Cùng tuần thì ghi “tuần này”, cũ hơn tuần trước thì không có câu này |
 | S08-10 | Quay lại tập tiếp, hoàn tác hiệp duy nhất | Kết thúc lại | Lịch sử không còn buổi đó |
 | S08-8 | Quay lại tập tiếp, ghi thêm một hiệp | Kết thúc lại | Một buổi trong lịch sử |

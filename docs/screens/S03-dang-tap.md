@@ -172,4 +172,5 @@ QC-11. Đọc khi đổi trạng thái: “Xong hiệp 2 trên 4. Đã ghi 7 rep
 | S03-33 | Máy không còn chỗ lưu | Ghi hai hiệp, giải phóng bộ nhớ, Thử lại, đóng rồi mở lại | Trước khi thử lại: thanh báo còn nguyên, vẫn tập được. Sau đó: thanh mất, đủ hai hiệp |
 | S03-34 | Lần trước WPU có hai mục: 7 rồi 6 rep với 8 kg, 11 rep với 3 kg | Hôm nay cũng thêm WPU cuối buổi, xong mục đầu 2/2, sang mục sau | “Hiệp 1”, điền sẵn 11 rep, 3 kg, lần trước 11 |
 | S03-35 | Bài giây đổi bên, đã giữ xong trái 25, đang giữ bên phải | Đóng ứng dụng, mở lại | Còn “Trái đã giữ 25”, nút Bắt đầu bên phải, chưa có hiệp mới |
+| S03-36 | Máy 320×568, 390×844 và 667×375. Cỡ chữ hệ thống tới gấp đôi | Ghi hiệp, vừa xong, nghỉ, bài tính giây | Nút chính nằm trọn trong màn hình và chạm được. Phần còn lại cuộn được, chữ không tràn ngang và không đè nhau |
 | S03-15 | Chưa ghi hiệp nào | Kết thúc buổi | Về S01, không có trong lịch sử |

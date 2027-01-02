@@ -8,6 +8,7 @@ import phan2 from './phan-2.mjs';
 import phan3 from './phan-3.mjs';
 import phan4 from './phan-4.mjs';
 import phan8 from './phan-8.mjs';
+import phan9 from './phan-9.mjs';
 
 const root = new URL('..', import.meta.url).pathname, only = process.argv[2] ?? '', cases = [], jobs = Number(process.env.JOBS ?? 1), [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
 const build = (out, env = {}, mode = 'production') => execFileSync('npx', ['vite', 'build', '--mode', mode, '--outDir', out, '--logLevel', 'error', '--emptyOutDir'], { cwd: root, env: { ...process.env, ...env }, stdio: 'inherit' });

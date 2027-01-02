@@ -552,10 +552,13 @@ select.inp { padding-right: 34px; line-height: 1.5; background: linear-gradient(
 /* kết quả qua các lần */
 .trend { margin: 20px 0 8px; padding: 16px; border-radius: 22px; background: #17191f; }
 .trend figcaption { color: var(--thep); font-size: .94rem; margin-bottom: 12px; }
-.trend > div { display: flex; gap: 8px; align-items: flex-end; height: 150px; }
-.trend span { flex: 1; max-width: 56px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
+.trend > div { display: flex; gap: 8px; align-items: flex-end; min-height: 150px; }
+.trend span { flex: 1; max-width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
 .trend i { display: block; width: 100%; max-width: 30px; background: #6f7686; border-radius: 6px 6px 2px 2px; flex: none; }
-.trend .new i { background: var(--xong); } .trend b { font-size: 1.06rem; } .trend small { color: var(--thep); font-size: .82rem; white-space: nowrap; }
+/* Nhiều cột thì ghi ngày cách một cột, chữ lớn thì chỉ ghi ngày đầu và cuối. Ngày bị ẩn vẫn được đọc. */
+.trend .skip small { opacity: 0; }
+.xl .trend span:not(:first-child, :last-child) small { opacity: 0; } .xl .trend b { font-size: min(1.06rem, 4.6vw); } .xl .trend span:first-child small { align-self: flex-start; opacity: 1; } .xl .trend span:last-child small { align-self: flex-end; }
+.trend .new i { background: var(--xong); } .trend b { font-size: 1.06rem; max-width: 100%; line-height: 1.15; text-align: center; } .trend small { color: var(--thep); font-size: .82rem; white-space: nowrap; }
 .two { gap: 10px; } .two > div { flex: 1; background: #17191f; border-radius: 18px; padding: 14px 16px; } .two b { font-size: 1.3rem; }
 
 /* S05: thẻ ảnh hai cột */
@@ -650,7 +653,7 @@ select.inp { padding-right: 34px; line-height: 1.5; background: linear-gradient(
 .signin .need { display: flex; align-items: center; gap: 6px; font-size: .94rem; color: rgba(255,255,255,.9); margin: 8px 0 0; } .need .ic { color: var(--xong); width: 19px; height: 19px; stroke-width: 3; }
 .exc .tx { flex: none; } .exc { min-height: 226px; }
 .fld > span { display: flex; align-items: center; } .fld > span .ic { vertical-align: 0; } .phone .set .fld > span { font-size: 1rem; } .set .btn { white-space: nowrap; }
-.lang .seg { min-width: 0; } .lang .seg button { white-space: nowrap; } .lang > span { white-space: nowrap; }
+.lang .seg { min-width: 0; } :is(.lang, .langs) .seg button { white-space: nowrap; } .lang > span { white-space: nowrap; }
 .parts { grid-template-columns: repeat(5, minmax(0, 1fr)); } .parts button { min-width: 0; font-size: .88rem; }
 .desk .lib .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); } .desk .week { max-width: 520px; }
 .gain.up { align-items: center; } .gain.up > span { padding: 0; margin: 0; }
@@ -737,4 +740,31 @@ select.inp { padding-right: 34px; line-height: 1.5; background: linear-gradient(
   .tap .pill.how { padding-inline: 10px; font-size: .88rem; gap: 5px; }
   .pan .just b { font-size: .95rem; }
   .full { font-size: .8rem; line-height: 1.3; }
+}
+
+/* Chữ hệ thống lớn ở S03 (QC-11): phần giữa cuộn được, nút chính luôn nằm trong màn hình, không gì tràn ngang. */
+.tap:not(.mid) { overflow: hidden auto; scrollbar-width: none; }
+.xl .pan > .act { position: sticky; bottom: calc(var(--d) + 14px); z-index: 2; }
+.xl .tap .top .ic { display: none; }
+.xl .tap .top :is(.txt, .prog b) { font-size: min(.94rem, 5.8vw); white-space: nowrap; padding-inline: 0; }
+.xl .bigr { flex-wrap: wrap; row-gap: 0; }
+.xl .rest { margin-right: 0; }
+.xl .line { flex-wrap: wrap; row-gap: 0; }
+.xl .line > b, .xl .pan .btn { white-space: normal; }
+.xl .line .q { min-width: 0; flex: 1 1 35%; }
+.xl .line .q { white-space: normal; }
+.xl .pan > .act { background: var(--sau); box-shadow: 0 0 0 8px var(--sau), 0 32px 0 20px var(--sau); border-radius: 20px; }
+.xl .tap .go { font-size: min(1.45rem, 11.5vw); }
+/* Tên bài dùng hết bề ngang, nút Hướng dẫn xuống dưới số hiệp. */
+.xl .pan > .nmr { padding-right: 0; }
+.xl .pan > .how { position: static; align-self: flex-start; }
+.xl .tag { font-size: .72rem; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .tap:not(.mid) { overflow: hidden; }
+  .xl .pan > .act { bottom: 0; }
+  .xl .pan { overflow: hidden auto; scrollbar-width: none; justify-content: flex-start; }
+  .xl .pan > * { flex: none; }
+  .xl .tap .go { font-size: 1.25rem; }
+  .xl :is(.big, .rest b) { font-size: min(2.6rem, 8vw); } .xl .big.bd { font-size: min(2rem, 6.4vw); }
+  .xl .tap .rest { flex-wrap: wrap; }
 }

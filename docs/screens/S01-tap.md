@@ -77,3 +77,4 @@ QC-11. Cả dòng buổi là một nút, đọc “Upper 1, 10 bài, 25 hiệp, 
 | S01-7 | Hai buổi đã đổi bài, chưa trả lời | Về S01, Lưu vào plan ở thẻ đầu | Plan đầu đổi, thẻ thứ hai còn nguyên |
 | S01-5 | Đã mở ứng dụng khi có mạng | Tắt mạng, mở lại | Danh sách như cũ, không có lỗi |
 | S01-6 | Plan có ảnh của bài tự thêm chưa tải về | Mở S01 khi mất mạng | Buổi đó ghi “Chưa tải xong để tập khi mất mạng” |
+| S01-10 | Có buổi để tập, chưa tập lần nào | Mở S01 | Vẫn có dải bảy ngày, chưa ngày nào có màu. Chưa có buổi nào và chưa có lịch sử thì không có dải |

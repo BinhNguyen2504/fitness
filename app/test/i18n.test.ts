@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { EN } from '../src/en.ts';
-import { gearText, result, spec, word } from '../src/fmt.ts';
+import { gearText, result, section, spec, word } from '../src/fmt.ts';
 import { GEAR, GROUPS } from '../src/groups.ts';
 import { lang, setLang, tr } from '../src/i18n.ts';
 import { MOVES } from '../src/three/moves.js';
@@ -58,4 +58,9 @@ test('số, đơn vị và mã trong dữ liệu viết theo ngôn ngữ, chữ 
   assert.deepEqual(read(), ['1 rep, 2,5 kg mỗi tay', 'Trái 20, phải 18 giây', '1 hiệp, 8–12 rep, 2,5 kg mỗi tay', 'Nhóm mới 2', 'Khởi động', 'Hủy', 'Xà đơn, đai tạ']);
   assert.deepEqual(english(read), ['1 rep, 2.5 kg per hand', 'Left 20, right 18 sec', '1 set, 8–12 reps, 2.5 kg per hand', 'New group 2', 'Warm-up', 'Hủy', 'Pull-up bar, dip belt']);
   assert.equal(lang(), 'vi');
+});
+
+test('G7-5-04: tên nhóm tự gõ trùng mã nhóm cơ thì giữ nguyên, tên có sẵn và mã nhóm cơ vẫn dịch', () => {
+  assert.deepEqual(english(() => [...GROUPS, 'Nhóm của tôi'].map(section)), [...GROUPS, 'Nhóm của tôi']);
+  assert.deepEqual(english(() => ['Warm up', 'Push up', 'Nhóm mới 2'].map(section)), ['Warm-up', 'Push', 'New group 2']); assert.equal(english(() => word('Lưng')), 'Back'); assert.equal(section('Push up'), 'Đẩy');
 });
