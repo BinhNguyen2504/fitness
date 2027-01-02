@@ -22,7 +22,12 @@ Chỉ đọc, trừ `photos.sql` chạy sau khi chủ dự án đồng ý trong 
 | Tài khoản đăng nhập | Ngày 2027-01-02: có một tài khoản, đã xác nhận email, chưa đăng nhập lần nào |
 | Đăng ký mới | Ngày 2027-01-02: đã tắt. Ngày 2027-01-01 còn mở |
 
-Vercel: ở `1ef51ec`, `b917830` và `ca233f7`, trạng thái Vercel trên GitHub báo dựng xong trước khi CI xanh. Trạng thái này không cho biết địa chỉ chính đổi lúc nào, nên chưa kết luận được về Deployment Checks.
+## Kiểm tra trên Vercel thật, 2027-01-02
+
+| Mục | Kết quả |
+|---|---|
+| Hai biến của bản kết nối | Đã thêm, chỉ cho Production. Dựng bản thử có và không có hai biến ra cùng một mã bản, nên bản thử không đổi |
+| Chỉ phát hành khi CI xanh | **Chưa đạt.** Ở `ba95359`, địa chỉ chính đổi sang bản mới lúc 02:42:51 UTC, khi `check` còn chạy. Chưa thấy Deployment Checks có tác dụng |
 
 ## Nghiệm thu trên địa chỉ thật
 
@@ -35,4 +40,4 @@ Vercel: ở `1ef51ec`, `b917830` và `ca233f7`, trạng thái Vercel trên GitHu
 | R4, R5, NT-23 | Âm báo khi đang nghe nhạc, giữ sáng và đọc tên bài, hiệp, đồng hồ từ vị trí tập | Chờ chủ dự án thử trên iPhone đã cài PWA |
 | O-03 | Thẩm định kỹ thuật động tác và vùng cẩn thận | Chờ người có chuyên môn |
 
-Chưa chuyển `app/vercel.json` sang `build:connected`. Cần kiểm tra hai biến Vercel, tín hiệu `release-check` và quy tắc gán địa chỉ trước khi phát hành lần đầu. G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.
+Chưa chuyển `app/vercel.json` sang `build:connected`. Cần bật Deployment Checks rồi kiểm tra tín hiệu `release-check` và quy tắc gán địa chỉ trước khi phát hành lần đầu. G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.

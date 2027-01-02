@@ -20,7 +20,7 @@ Giữ bản thử trên địa chỉ dùng để cài PWA nếu gói Hobby thi�
 
 ## 2. Nối với Supabase
 
-Vào **Settings**, **Environment Variables**, thêm hai biến cho **Production**:
+Vào **Settings**, **Environment Variables**, thêm hai biến cho **Production** (đã thêm ngày 2027-01-02):
 
 | Tên | Lấy ở đâu |
 |---|---|
