@@ -16753,16 +16753,18 @@ zbm89R1gqutVuZnLjU<Ih7+>Zfk8Nf3zIPvihG>Zww?7>FiazhHM|6RVD_G#~@?Q)G
 HzyJUM3o(z=
 
 diff --git a/app/src/main.tsx b/app/src/main.tsx
-index 12d8b20..5dc9549 100644
+index 12d8b20..8610f9d 100644
 --- a/app/src/main.tsx
 +++ b/app/src/main.tsx
-@@ -6,6 +6,13 @@ import { App } from './ui/App.tsx';
+@@ -6,6 +6,15 @@ import { App } from './ui/App.tsx';
  // iPhone chỉ cho nút trạng thái đang chạm khi trang có nghe cử chỉ chạm.
  addEventListener('touchstart', () => {}, { passive: true });
  
 +// Nút lún xuống rồi nảy về. Dùng hoạt ảnh riêng vì :active tắt ngay khi nhấc tay, chạm nhanh thì không kịp thấy.
 +addEventListener('pointerdown', (e) => {
 +  const b = (e.target as Element).closest?.<HTMLElement>('button, summary'); if (!b || (b as HTMLButtonElement).disabled || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
++  const r = b.getBoundingClientRect(); b.style.setProperty('--px', `${e.clientX - r.left}px`); b.style.setProperty('--py', `${e.clientY - r.top}px`);
++  if (b.matches('.go, .pri, .btn, .plan, .exc, .val')) b.animate([{ opacity: .55, scale: .2 }, { opacity: .32, scale: 1.6, offset: .5 }, { opacity: 0, scale: 2.6 }], { duration: 520, easing: 'ease-out', pseudoElement: '::after' }); // ánh sáng lan từ chỗ ngón tay chạm
 +  const deep = b.offsetHeight > 120 ? .97 : b.offsetWidth > 200 ? .96 : .88;
 +  b.animate([{ scale: 1, filter: 'brightness(1)' }, { scale: deep, filter: 'brightness(1.35)', offset: .3 }, { scale: 1.015, filter: 'brightness(1.1)', offset: .72 }, { scale: 1, filter: 'brightness(1)' }], { duration: 320, easing: 'ease-out' });
 +}, { passive: true });
@@ -16784,10 +16786,10 @@ index cbfb1da..d0a6987 100644
  export const useModel = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => V);
  
 diff --git a/app/src/style.css b/app/src/style.css
-index a51fb3e..695e54f 100644
+index a51fb3e..7c5ca22 100644
 --- a/app/src/style.css
 +++ b/app/src/style.css
-@@ -768,3 +768,223 @@ select.inp { padding-right: 34px; line-height: 1.5; background: linear-gradient(
+@@ -768,3 +768,308 @@ select.inp { padding-right: 34px; line-height: 1.5; background: linear-gradient(
    .xl :is(.big, .rest b) { font-size: min(2.6rem, 8vw); } .xl .big.bd { font-size: min(2rem, 6.4vw); }
    .xl .tap .rest { flex-wrap: wrap; }
  }
@@ -17011,6 +17013,91 @@ index a51fb3e..695e54f 100644
 +.hero.win.wall { background: linear-gradient(transparent 66%, #000 99%), linear-gradient(var(--tren) calc(var(--t) + 4px), transparent 40%), radial-gradient(90% 60% at 50% 34%, var(--sang), transparent 84%), var(--sau); }
 +.phone .edp > .lb .inp { background: rgba(255,255,255,.09); }
 +.desk .plan { min-height: 230px; } .desk .plan .fig > canvas { width: 250px; margin-left: -125px; }
++
++/* ================= CR-07 v0.3: chất liệu ================= */
++/* Nút mang ánh sáng của nơi nó nằm: màu sáng của buổi khi tập, thép của thanh xà ở màn trung tính. --n1 là mặt trên, --n2 mặt dưới, --nc chữ, --ng quầng sáng. */
++:root, .gd { --n1: #fbfcff; --n2: #aeb8cb; --nc: #0b0f18; --ng: rgba(150,172,214,.34); }
++.h0, .signin { --n1: #c4fff0; --n2: #35ccb0; --nc: #02231e; --ng: rgba(45,212,182,.42); }
++.h1 { --n1: #dfe1ff; --n2: #858bff; --nc: #0c0d36; --ng: rgba(118,124,255,.46); }
++.h2 { --n1: #d3edff; --n2: #55b0f2; --nc: #031c30; --ng: rgba(72,168,240,.42); }
++.h3 { --n1: #f4ddff; --n2: #c078f4; --nc: #230939; --ng: rgba(186,104,244,.44); }
++.h4 { --n1: #e8fbc8; --n2: #94cf52; --nc: #132406; --ng: rgba(146,208,80,.36); }
++.go, .btn.pri, .lead .open, .round.on, .sm.on, .chips .on, .gd .seg .on {
++  background: radial-gradient(120% 90% at 50% -30%, #fff, transparent 70%), linear-gradient(var(--n1), var(--n2)); color: var(--nc);
++  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1.5px 0 rgba(0,0,0,.16), 0 1px 2px rgba(0,0,0,.5), 0 12px 32px -6px var(--ng); }
++.go, .btn, .plan, .exc, .val { position: relative; overflow: hidden; }
++.go::after, .btn::after, .plan::after, .exc::after, .val::after { content: ''; position: absolute; left: var(--px, 50%); top: var(--py, 50%); width: 200px; height: 200px; margin: -100px; border-radius: 50%; background: radial-gradient(#fff, transparent 66%); opacity: 0; pointer-events: none; }
++.go { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 0 12px 0 26px; min-height: 78px; border-radius: 39px; font-weight: 720; letter-spacing: -.005em; }
++.go > span { min-width: 0; line-height: 1.12; }
++.bead { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--nc); color: var(--n1); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 1px 0 rgba(255,255,255,.5); } .bead .ic { width: 27px; height: 27px; stroke-width: 2.3; }
++.go.out { background: rgba(255,255,255,.07); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.1); } .go.out .bead { background: rgba(255,255,255,.12); color: #fff; box-shadow: none; }
++.sigform .go { min-height: 64px; border-radius: 32px; padding: 0 9px 0 24px; } .sigform .go .bead, .sheet .go .bead, .mailed .go .bead { width: 46px; height: 46px; } .mailed .go { min-height: 64px; border-radius: 32px; padding: 0 9px 0 24px; }
++.sigform .go:disabled { background: rgba(255,255,255,.1); color: #bcd6d1; box-shadow: inset 0 1px 0 rgba(255,255,255,.1); } .sigform .go:disabled .bead { background: rgba(0,0,0,.25); color: #bcd6d1; box-shadow: none; }
++.sheet .go { min-height: 66px; border-radius: 33px; padding: 0 10px 0 24px; }
++.hit .go { background: linear-gradient(#0d4a2e, #04190e); color: #d6ffe7; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.22), 0 14px 30px -8px rgba(0,40,20,.6); } .hit .bead { background: var(--xong); color: #04190e; }
++.btn.pri { min-height: 54px; border-radius: 27px; font-weight: 680; } .dlg .btn.pri { background: radial-gradient(120% 90% at 50% -30%, #fff, transparent 70%), linear-gradient(var(--n1), var(--n2)); }
++/* Kính: mọi mặt phụ có viền sáng ở mép trên, như có đèn treo phía trên */
++.btn:not(.pri, .dash, .del), .round:not(.on), .sm:not(.on), .glass, .chips button:not(.on) { box-shadow: inset 0 1px 0 rgba(255,255,255,.13), inset 0 0 0 1px rgba(255,255,255,.045); } i.round { box-shadow: none !important; }
++.btn { border-radius: 20px; } .btn:not(.pri, .dash) { background: linear-gradient(rgba(255,255,255,.13), rgba(255,255,255,.07)); } .tap .btn { background: linear-gradient(rgba(255,255,255,.14), rgba(255,255,255,.06)); }
++.grp12, .set .acc section, .dlg, .sheet, .ed, .rng, .fld2 { background-image: linear-gradient(rgba(255,255,255,.05), transparent 90px); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
++.fin > div { box-shadow: none; } .history .fin > div { background: linear-gradient(#20242e, #12141a); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
++.seg { box-shadow: inset 0 1px 3px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.06); } .seg .on { background: linear-gradient(#4a5060, #2e323d); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 2px 8px rgba(0,0,0,.5); }
++.switch { box-shadow: inset 0 1px 4px rgba(0,0,0,.5); } .switch i { background: linear-gradient(#fff, #c3cbd9); box-shadow: 0 2px 6px rgba(0,0,0,.5); } .switch[aria-checked=true] { background: linear-gradient(#2fbf76, #5bf0a2); } .switch[aria-checked=true] i { background: linear-gradient(#fff, #d6fbe6); }
++.sq { box-shadow: inset 0 1px 0 rgba(255,255,255,.12); } .step.big .sq { background: linear-gradient(#3a404e, #232731); border-radius: 50%; width: 76px; height: 76px; box-shadow: inset 0 1.5px 0 rgba(255,255,255,.2), 0 8px 20px -6px rgba(0,0,0,.7); }
++.tabs .on { background: linear-gradient(rgba(255,255,255,.24), rgba(255,255,255,.1)); box-shadow: inset 0 1px 0 rgba(255,255,255,.28); }
++/* Đèn rọi: một luồng sáng từ trên xuống, chỗ hình đứng sáng nhất */
++.tap.wall:not(.hit) { background: linear-gradient(transparent 34%, var(--sau) 60%), conic-gradient(from 148deg at 50% -7%, transparent, color-mix(in srgb, var(--n2) 42%, transparent) 32deg, transparent 64deg), radial-gradient(96% 42% at 50% 24%, color-mix(in srgb, var(--sang) 78%, transparent), transparent 92%), radial-gradient(120% 30% at 50% 104%, color-mix(in srgb, var(--sang) 46%, transparent), transparent), var(--sau); }
++.plans.mix .plan.lead { background: conic-gradient(from 150deg at 66% -12%, transparent, color-mix(in srgb, var(--n2) 46%, transparent) 30deg, transparent 60deg), radial-gradient(70% 56% at 66% 34%, var(--sang), transparent 84%), var(--sau); }
++.plan, .card.now, .exc { box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05); }
++/* Số sắp ghi khi tập: đọc được từ kệ */
++.tap .val { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 10px; padding: 10px 14px 12px 18px; border-radius: 26px; background: linear-gradient(rgba(255,255,255,.13), rgba(255,255,255,.05)); box-shadow: inset 0 1px 0 rgba(255,255,255,.16); }
++.val .read { grid-column: 1; } .val .read + span { grid-column: 1; } .val .read ~ em { grid-column: 2; grid-row: 1 / 3; align-self: center; }
++.cells { display: flex; align-items: baseline; gap: 20px; } .cells > span { display: flex; align-items: baseline; gap: 6px; } .cells u { text-decoration: none; font-weight: 780; font-stretch: 70%; font-size: 2.9rem; line-height: .98; } .cells small { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,.82); } .cells .kg { padding-left: 20px; border-left: 1.5px solid rgba(255,255,255,.18); }
++.tap .tile.now { background: color-mix(in srgb, var(--n2) 26%, transparent); box-shadow: inset 0 0 0 2.5px var(--n1), 0 0 22px -4px var(--ng); color: #fff; } .tap .tile { border-radius: 17px; }
++.steps .at b, .steps b { background: linear-gradient(90deg, #2fbf76, #6ff5b0); }
++/* Hướng dẫn: câu nhớ khi tập là tấm kính sáng, không còn là mảng trắng */
++.gd .rem { background: linear-gradient(135deg, #3c4c72, #1a2236); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.24); }
++/* Lịch sử */
++.calendar > button.wall { background: linear-gradient(color-mix(in srgb, var(--n2) 70%, var(--sang)), var(--sang)); box-shadow: inset 0 1px 0 rgba(255,255,255,.34); }
++.past .pct { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: .86rem; background: radial-gradient(closest-side, #15181f 80%, transparent 82%), conic-gradient(var(--xong) calc(var(--p) * 1%), rgba(255,255,255,.14) 0); }
++/* Tài khoản: việc là một hàng có biểu tượng, không phải chồng nút xám */
++.acc .btn.wide { display: flex; align-items: center; gap: 12px; justify-content: flex-start; text-align: left; } .acc .btn.wide .ic { width: 22px; height: 22px; }
++.set1 > .ic { box-sizing: content-box; width: 21px; height: 21px; padding: 8px; border-radius: 12px; background: linear-gradient(#454c5c, #272b35); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); color: #fff; }
++.signin { --n1: #c4fff0; --n2: #35ccb0; --nc: #02231e; --ng: rgba(45,212,182,.42); }
++.gd .rem h2 { color: #c3d2f2; } .gd .rem li { font-size: 1.22rem; }
++.step:not(.big) .sq { box-shadow: none; }
++.hero.wall { background: linear-gradient(transparent 52%, #000 99%), linear-gradient(var(--tren) calc(var(--t) + 2px), transparent 36%), conic-gradient(from 150deg at 68% -9%, transparent, color-mix(in srgb, var(--n2) 44%, transparent) 30deg, transparent 60deg), radial-gradient(74% 56% at 66% 42%, var(--sang), transparent 84%), var(--sau); }
++.hero.win.wall { background: linear-gradient(transparent 62%, #000 99%), linear-gradient(var(--tren) calc(var(--t) + 2px), transparent 36%), conic-gradient(from 145deg at 50% -12%, transparent, color-mix(in srgb, var(--n2) 50%, transparent) 35deg, transparent 70deg), radial-gradient(80% 50% at 50% 38%, var(--sang), transparent 88%), var(--sau); }
++.phone .gdl { background: linear-gradient(transparent 62%, #000 99%), linear-gradient(var(--tren) calc(var(--t) + 2px), transparent 36%), conic-gradient(from 145deg at 50% -14%, transparent, rgba(176,200,244,.34) 35deg, transparent 70deg), radial-gradient(74% 54% at 50% 42%, var(--sang), transparent 86%), var(--sau); }
++.hero.win .disc { box-shadow: 0 0 60px -6px var(--ng); } .ring { overflow: visible; } .ring .on { filter: drop-shadow(0 0 7px rgba(255,255,255,.45)); }
++.cheer { text-shadow: 0 2px 26px var(--ng); }
++.tabbed::after { height: calc(var(--d) + 104px); background: linear-gradient(transparent, rgba(0,0,0,.86) 46%, #000 86%); }
++/* Tài khoản: tình trạng bên trái, việc bên phải. Hai việc của bản sao lưu là hai hàng. */
++.acc section { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: center; } .acc section > * { grid-column: 1; margin: 0 !important; } .acc section > p:empty { display: none; }
++.acc section > .btn.wide { grid-column: 2; grid-row: 1 / span 2; width: auto; min-height: 46px; border-radius: 23px; padding: 0 16px 0 13px; gap: 8px; }
++.acc section:has(> .btn ~ .btn) > :is(.btn, h2) { grid-column: 1 / -1; grid-row: auto; } .acc section:has(> .btn ~ .btn) > .btn { background: none; box-shadow: none; padding: 0; gap: 14px; min-height: 54px; border-radius: 0; } .acc section:has(> .btn ~ .btn) > .btn .ic { box-sizing: content-box; padding: 8px; border-radius: 12px; background: linear-gradient(#454c5c, #272b35); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
++.acc section:has(> .btn ~ .btn) > .q { padding-left: 52px; margin-top: -10px !important; font-size: .9rem; }
++.sig.sig { --n1: #c4fff0; --n2: #35ccb0; --nc: #02231e; --ng: rgba(45,212,182,.42); }
++.lang b { white-space: nowrap; } .lang .seg button, .set1 .seg button { padding: 0 10px; } .set1:has(.seg) { gap: 10px; }
++.grip .btn.pri, .top .btn.pri { min-height: 46px; border-radius: 23px; }
++.exc .d3 { background: rgba(10,14,24,.62); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.2); }
++/* Máy rất nhỏ, màn hình ngang, chữ lớn: nút chính luôn bám đáy và chạm được, phần giữa cuộn hoặc thu nhỏ */
++.tap .top .round .ic, .xl .tap .top .round .ic { display: block; }
++.tap.mid { overflow: hidden auto; scrollbar-width: none; } .tap.mid > .go { position: sticky; bottom: 0; z-index: 2; flex: none; } .tap.mid > .ctr { flex: 1 0 auto; }
++@media (orientation: portrait) { .pan > .act { position: sticky; bottom: 0; z-index: 2; } }
++@media (max-height: 620px) and (orientation: portrait) { .tap .go { min-height: 64px; } .bead { width: 46px; height: 46px; } .cells u { font-size: 2.3rem; } .tap .val { padding-block: 7px 9px; } .tap .cue { display: none; } .dial { width: 36dvh; margin: 8px 0; } .dial .giant { font-size: 19dvh; } }
++.xl .tap .go { min-height: 68px; font-size: min(1.15rem, 8.4vw); padding-left: 20px; } .xl .tap .bead { width: 46px; height: 46px; }
++.xl .big :is(s, small) { font-size: .62em; } .xl .dial { width: min(300px, 34dvh); margin: 8px 0; } .xl .dial .giant { font-size: 18dvh; }
++.xl .pan .just { flex-wrap: wrap; gap: 6px 8px; } .xl .pan .just > span { flex: 1 0 60%; } .xl .tap .val { grid-template-columns: 1fr; } .xl .val .read ~ em, .xl .val > em { grid-column: 1; grid-row: auto; justify-self: start; } .xl .cells { flex-wrap: wrap; gap: 0 14px; } .xl .cells u { font-size: min(2.3rem, 14vw); } .xl .cells .kg { padding-left: 0; border: 0; }
++@media (orientation: landscape) and (max-height: 500px) {
++  .tap .cue { display: none; } .tap .go { min-height: 60px; } .bead { width: 44px; height: 44px; } .cells u { font-size: 2rem; } .tap .val { padding-block: 6px 7px; } .pan > .act { position: sticky; bottom: 0; z-index: 2; } .pan { overflow: hidden auto; scrollbar-width: none; }
++  .tap.mid > .ctr { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: min-content; align-content: center; gap: 2px 32px; text-align: left; width: 100%; max-width: 560px; margin-inline: auto; flex: 1 1 0; min-height: 0; } .tap.mid > .ctr > * { grid-column: 2; justify-self: start; margin: 0; } .tap.mid > .ctr > .dial { grid-column: 1; grid-row: 1 / span 4; width: 50dvh; align-self: center; } .dial .giant { font-size: 24dvh; }  .xl .tap.mid .nm { font-size: 1.1rem; } .xl .tap.mid :is(.say, .sub) { font-size: .9rem; } .xl .dial { width: 44dvh !important; }
++  .tap.wall:not(.hit):not(.mid) { background: conic-gradient(from 150deg at 24% -12%, transparent, color-mix(in srgb, var(--n2) 42%, transparent) 30deg, transparent 60deg), radial-gradient(60% 100% at 24% 40%, color-mix(in srgb, var(--sang) 80%, transparent), transparent 92%), var(--sau); }
++}
++.tap.mid > .go.out { background: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.05)), var(--sau); }
++@media (orientation: portrait) { .xl .tap.mid .say { font-size: 1.15rem; } .xl .tap.mid .sub { font-size: .85rem; } .xl .tap.mid .nm { font-size: 1.15rem; } .xl .tap.mid .ctr { gap: 2px; } }
++@media (max-height: 620px) and (orientation: portrait) { .xl .dial { width: 27dvh; } .xl .dial .giant { font-size: 15dvh; } }
++.xl .pan > .act { bottom: 0; } /* chỗ dính tính từ mép trong của .tap, đã trừ khoảng đệm dưới */
 diff --git a/app/src/three/body.ts b/app/src/three/body.ts
 index e150a5f..47f35bf 100644
 --- a/app/src/three/body.ts
@@ -17105,6 +17192,47 @@ index 3d2ecc5..55117b5 100644
  export const hasBody = (p: Plan) => !!figure(p);
  const got = new Map<string, Promise<HTMLImageElement>>();
  const pic = (src: string) => { let p = got.get(src); if (!p) { const i = new Image(); i.src = src; got.set(src, (p = i.decode().then(() => i))); p.catch(() => got.delete(src)); } return p; };
+diff --git a/app/src/ui/ConnectedApp.tsx b/app/src/ui/ConnectedApp.tsx
+index 2ef1c19..40e04a3 100644
+--- a/app/src/ui/ConnectedApp.tsx
++++ b/app/src/ui/ConnectedApp.tsx
+@@ -1,3 +1,4 @@
++import { Icon } from './Icon.tsx';
+ import { tr, useLang } from '../i18n.ts';
+ import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+ import * as auth from '../auth.ts';
+@@ -83,7 +84,7 @@ export function ConnectedApp() {
+   const account = <>{sync ? <SyncPanel sync={sync} reauth={authState.reauth} signIn={openReauth} /> : null}{data.panel}<Offline more={() => void sync?.now()} /><section aria-label={tr('Tài khoản')}>
+     <h2>{tr('Tài khoản')}</h2>
+     <p className="q">{authState.email}</p>
+-    <button className="btn wide" onClick={() => void askSignOut()}>{tr('Đăng xuất')}</button>
++    <button className="btn wide" onClick={() => void askSignOut()}><Icon k="user" />{tr('Đăng xuất')}</button>
+     {notice ? <p role="status">{notice}</p> : null}
+   </section></>;
+ 
+diff --git a/app/src/ui/DataPanel.tsx b/app/src/ui/DataPanel.tsx
+index 4f48fee..937744e 100644
+--- a/app/src/ui/DataPanel.tsx
++++ b/app/src/ui/DataPanel.tsx
+@@ -1,4 +1,5 @@
+ // Mục Dữ liệu của S12: tải và nạp bản sao lưu. Chỉ có ở bản kết nối.
++import { Icon } from './Icon.tsx';
+ import { tr } from '../i18n.ts';
+ import { useEffect, useRef, useState } from 'react';
+ import { flush, look, refresh, useApp } from '../app.ts';
+@@ -58,10 +59,10 @@ export function useData(sync: Sync | null, reauth: boolean) {
+   }, undefined);
+   const panel = <section aria-label={tr('Dữ liệu')}>
+     <h2>{tr('Dữ liệu')}</h2>
+-    <button className="btn wide" disabled={!!busy} onClick={() => void download()}>{tr('Tải bản sao lưu')}</button>
++    <button className="btn wide" disabled={!!busy} onClick={() => void download()}><Icon k="file" />{tr('Tải bản sao lưu')}</button>
+     {last === undefined ? null : <p className="q after">{lastLine(last, Date.now())}</p>}
+     {live ? <p className="q">{tr('Buổi đang tập chưa nằm trong tệp này.')}</p> : null}
+-    <button className="btn wide" disabled={!!busy} onClick={() => file.current?.click()}>{tr('Nạp bản sao lưu')}</button>
++    <button className="btn wide" disabled={!!busy} onClick={() => file.current?.click()}><Icon k="turn" />{tr('Nạp bản sao lưu')}</button>
+     <input ref={file} type="file" accept=".json,application/json" hidden aria-label={tr('Chọn bản sao lưu')} onChange={(x) => { const f = x.target.files?.[0]; x.target.value = ''; if (f) void open(f); }} />
+     <p role="status">{view ? '' : busy || note}</p>
+   </section>;
 diff --git a/app/src/ui/Editor.tsx b/app/src/ui/Editor.tsx
 index 68d9835..50430e9 100644
 --- a/app/src/ui/Editor.tsx
@@ -17278,12 +17406,15 @@ index 0000000..ab65e94
 +  </div>;
 +}
 diff --git a/app/src/ui/Finished.tsx b/app/src/ui/Finished.tsx
-index 4e7233d..168772d 100644
+index 4e7233d..05d0c71 100644
 --- a/app/src/ui/Finished.tsx
 +++ b/app/src/ui/Finished.tsx
-@@ -22,13 +22,13 @@ export function Finished({ s, e }: { s: A.State; e: { a: Live; s: Session; gone?
+@@ -20,20 +20,20 @@ export function Finished({ s, e }: { s: A.State; e: { a: Live; s: Session; gone?
+   const erased = e.gone || s.docs.some((d) => d.kind === 'session' && d.id === e.a.id && d.deleted); // máy khác xóa trong lúc máy này tập tiếp: lệnh xóa thắng (QC-10), nhưng phải nói ra
+   const whole = doneSets(x) >= allSets(x), { nth, ago } = weekPlace(x, past, dayOf(Date.now()));
    useEffect(() => { h.current?.focus({ preventScroll: true }); }, []);
-   return <main className="pg withgo">
+-  return <main className="pg withgo">
++  return <main className={`pg withgo h${hueOf(s.docs, e.s.plan)}`}>
      <div className={`hero wall win h${hueOf(s.docs, e.s.plan)}`}>
 -    <Top right={erased ? null : <button className="txt ico" onClick={A.again}><Icon k="undo" />{tr('Quay lại tập tiếp')}</button>} />
 +    <Top right={erased ? null : <button className="glass" onClick={A.again}><Icon k="undo" />{tr('Quay lại tập tiếp')}</button>} />
@@ -17297,6 +17428,12 @@ index 4e7233d..168772d 100644
      {first ? <p className="q">{tr('Lần đầu tập các bài này, chưa có gì để so.')}</p> : rows.length ? <section>
        <h2>{tr('Tiến bộ so với lần trước')}</h2>
        {rows.map(({ item, lines }) => <div key={item.ex} className="gain up"><Icon k="up" /><span>{A.title(item)}</span><b>{lines.map(t => <span key={t}>{t}</span>)}</b></div>)}
+     </section> : <p className="q">{tr('Lần này chưa có bài nào hơn lần trước.')}</p>}
+     {q ? <section aria-label={tr('Hôm nay bạn đã đổi')}><h2>{tr('Hôm nay bạn đã đổi')}</h2><ul className="chg">{changesOf(q).map((t) => <li key={t}>{t}</li>)}</ul><Seg label={tr('Lưu thay đổi')} list={[[tr('Chỉ hôm nay'), false], [tr('Lưu vào plan'), true]]} on={save} set={setSave} /></section> : null}
+-    <div className="dock"><button className="go" onClick={() => finishWith(e.a.id, save)}>{q ? (save ? tr('Xong, lưu vào plan') : tr('Xong, chỉ hôm nay')) : tr('Xong')}</button></div>
++    <div className="dock"><button className="go" onClick={() => finishWith(e.a.id, save)}><span>{q ? (save ? tr('Xong, lưu vào plan') : tr('Xong, chỉ hôm nay')) : tr('Xong')}</span><i className="bead"><Icon k="done" /></i></button></div>
+   </main>;
+ }
 diff --git a/app/src/ui/Guide.tsx b/app/src/ui/Guide.tsx
 index 0a50b8d..fcb79a2 100644
 --- a/app/src/ui/Guide.tsx
@@ -17369,11 +17506,12 @@ index 0a50b8d..fcb79a2 100644
  
  function Results({ s, ex }: { s: A.State; ex: string }) {
 diff --git a/app/src/ui/History.tsx b/app/src/ui/History.tsx
-index d177010..4e06924 100644
+index d177010..66d149c 100644
 --- a/app/src/ui/History.tsx
 +++ b/app/src/ui/History.tsx
-@@ -1,7 +1,7 @@
+@@ -1,7 +1,8 @@
  // S09 và S10. Ngày cố định theo lúc bắt đầu, không suy lại từ giờ UTC.
++import type { CSSProperties } from 'react';
  import { dayMonth, lang, monthYear, tr, weekDays } from '../i18n.ts';
  import * as A from '../app.ts';
 -import { brief, date, load, result, unit } from '../fmt.ts';
@@ -17381,7 +17519,7 @@ index d177010..4e06924 100644
  import { missed, visible } from '../history.ts';
  import { askDelete } from '../records.ts';
  import * as R from '../rules.ts';
-@@ -9,7 +9,7 @@ import type { Doc, Past, Plan, Session } from '../types.ts';
+@@ -9,7 +10,7 @@ import type { Doc, Past, Plan, Session } from '../types.ts';
  import { hueOf } from '../hue.ts';
  import { Body, hasBody } from './Body.tsx';
  import { Icon } from './Icon.tsx';
@@ -17390,7 +17528,7 @@ index d177010..4e06924 100644
  
  const summary = (s: Session) => tr`${R.doneSets(s)}/${R.allSets(s)} hiệp`;
  const key = (d: Date) => R.dayOf(d.getTime()).slice(0, 7);
-@@ -20,9 +20,9 @@ function Calendar({ month, today, list, prev, hue }: { hue: (p: Past) => number;
+@@ -20,9 +21,9 @@ function Calendar({ month, today, list, prev, hue }: { hue: (p: Past) => number;
    const count = new Date(y, m + 1, 0).getDate(), offset = (first.getDay() + 6) % 7;
    return <>
      <div className="month">
@@ -17402,7 +17540,7 @@ index d177010..4e06924 100644
      </div>
      <div className="calendar">
        {weekDays().map(t => <span className="q" key={t}>{t}</span>)}
-@@ -36,7 +36,7 @@ function Calendar({ month, today, list, prev, hue }: { hue: (p: Past) => number;
+@@ -36,7 +37,7 @@ function Calendar({ month, today, list, prev, hue }: { hue: (p: Past) => number;
            if (here.length === 1) return A.openRecord(here[0]!.id);
            const row = document.getElementById('day-' + day);
            row?.focus({ preventScroll: true }); row?.scrollIntoView({ block: 'center' });
@@ -17411,16 +17549,18 @@ index d177010..4e06924 100644
        })}
      </div>
    </>;
-@@ -59,7 +59,7 @@ export function History({ s, month }: { s: A.State; month: string }) {
+@@ -59,8 +60,8 @@ export function History({ s, month }: { s: A.State; month: string }) {
          {!list.length ? <p className="q">{tr('Tháng này không có buổi nào.')}</p> : null}
          {list.map(({ id, s: x }, n) => <button className={`past h${hueOf(s.docs, x.plan)}`} key={id} id={list[n-1]?.s.day !== x.day ? 'day-' + x.day : undefined} onClick={() => A.openRecord(id)}>
            <span className="mini-body wall">{hasBody(x as unknown as Plan) ? <Body p={x as unknown as Plan} /> : null}</span>
 -          <span className="tx"><b>{x.name}</b><span className="q">{tr`${date(x.day, today)}, ${R.minutes(x)} phút, ${summary(x)}`}</span>{waiting.has(id) ? <span className="q">{tr('Chờ gửi')}</span> : null}</span>
+-          <b>{R.percent(x)}%</b>
 +          <span className="tx"><b>{x.name}</b><span className="q">{tr`${first(date(x.day, today))}, ${R.minutes(x)} phút, ${summary(x)}`}</span>{waiting.has(id) ? <span className="q wait"><Icon k="cloud" />{tr('Chưa gửi lên máy chủ')}</span> : null}</span>
-           <b>{R.percent(x)}%</b>
++          <b className="pct" style={{ '--p': R.percent(x) } as CSSProperties}><span>{R.percent(x)}%</span></b>
          </button>)}
        </section>
-@@ -71,13 +71,13 @@ export function RecordView({ id, session, docs }: { id: string; session: Session
+     </div>}
+@@ -71,13 +72,13 @@ export function RecordView({ id, session, docs }: { id: string; session: Session
    const s = visible(session), items = R.inOrder(s);
    return <main className="pg record">
      <div className={`hero wall h${hueOf(docs, s.plan)}`}>
@@ -17438,7 +17578,7 @@ index d177010..4e06924 100644
        const done = R.doneOf(i), c = i.calc, levels = done.map(d => load(c, d)), mixed = new Set(levels).size > 1;
        const next = i.closed && items.find(j => j.from === i.id);
 diff --git a/app/src/ui/Home.tsx b/app/src/ui/Home.tsx
-index 047e5ed..53c4df6 100644
+index 047e5ed..1ceb898 100644
 --- a/app/src/ui/Home.tsx
 +++ b/app/src/ui/Home.tsx
 @@ -8,16 +8,18 @@ import { allSets, dayOf, doneSets, percent } from '../rules.ts';
@@ -17480,15 +17620,24 @@ index 047e5ed..53c4df6 100644
        return desk ? <div key={id}>{row}<div className="acts">{([[tr('Sửa'), P.openEdit], [tr('Nhân bản'), P.duplicate], [tr('Xóa'), P.askDelete]] as const).map(([t, f]) => <button key={t} className="txt" aria-label={`${t} ${p.name}`} onClick={() => f(id)}>{t}</button>)}</div></div> : row;
      })}</div>
 -    {plans.length ? null : <div className="first wall h0"><img alt="" src={picture('b-wpu')} /><p className="empty">{tr('Chưa có buổi tập nào. Tạo buổi đầu tiên, đặt tên và chọn bài.')}</p>{desk ? null : <button className="go" onClick={() => P.openEdit(null)}>{tr('Tạo buổi mới')}</button>}</div>}
-+    {plans.length ? null : <div className="first wall h0"><img alt="" src={picture('hero')} /><h2>{tr('Tạo buổi tập đầu tiên')}</h2><p className="empty">{tr('Đặt tên, chọn bài, rồi bấm bắt đầu. Ứng dụng sẽ nhớ số lần và mức tạ cho bạn.')}</p>{desk ? null : <button className="go" onClick={() => P.openEdit(null)}>{tr('Tạo buổi mới')}</button>}</div>}
++    {plans.length ? null : <div className="first wall h0"><img alt="" src={picture('hero')} /><h2>{tr('Tạo buổi tập đầu tiên')}</h2><p className="empty">{tr('Đặt tên, chọn bài, rồi bấm bắt đầu. Ứng dụng sẽ nhớ số lần và mức tạ cho bạn.')}</p>{desk ? null : <button className="go" onClick={() => P.openEdit(null)}><span>{tr('Tạo buổi mới')}</span><i className="bead"><Icon k="add" /></i></button>}</div>}
      {desk || !plans.length ? null : <button className="btn wide dash" onClick={() => P.openEdit(null)}><Icon k="add" />{tr('Tạo buổi mới')}</button>}
    </main>;
  }
 diff --git a/app/src/ui/Icon.tsx b/app/src/ui/Icon.tsx
-index b61b993..9da088f 100644
+index b61b993..25a92e7 100644
 --- a/app/src/ui/Icon.tsx
 +++ b/app/src/ui/Icon.tsx
-@@ -21,6 +21,24 @@ const D = {
+@@ -12,6 +12,8 @@ const D = {
+   undo: 'M8.5 5.5 4.5 9.5l4 4M5 9.5h9a5 5 0 0 1 0 10h-3',
+   add: 'M12 5v14M5 12h14',
+   play: 'M8 5.5v13l10.5-6.5z',
++  stop: 'M7.5 7.5h9v9h-9z',
++  flag: 'M6.5 20V4.5h11l-2.4 4 2.4 4h-11',
+   pause: 'M8.5 6v12M15.5 6v12',
+   slow: 'M12 7.5V12l3 2M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16',
+   turn: 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4v4h-4',
+@@ -21,6 +23,24 @@ const D = {
    bell: 'M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5M4.8 16.5h14.4M10.3 19.5h3.4',
    sun: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M18 6l-1.3 1.3M7.3 16.7 6 18',
    trash: 'M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7M10.3 10.5v5.5M13.7 10.5v5.5',
@@ -17556,8 +17705,28 @@ index dca120f..ccea6fc 100644
 +    {list.length ? null : <p className="empty">{tr('Không có bài nào khớp.')}</p>}
    </main>;
  }
+diff --git a/app/src/ui/Offline.tsx b/app/src/ui/Offline.tsx
+index bd02c40..309c8cc 100644
+--- a/app/src/ui/Offline.tsx
++++ b/app/src/ui/Offline.tsx
+@@ -2,6 +2,7 @@
+ import { tr } from '../i18n.ts';
+ import { plansOf, unready, useApp } from '../app.ts';
+ import { readyLine } from '../backup-words.ts';
++import { Icon } from './Icon.tsx';
+ import { look } from '../update.ts';
+ 
+ export function Offline({ more }: { more?: () => void }) {
+@@ -9,6 +10,6 @@ export function Offline({ more }: { more?: () => void }) {
+   return <section aria-label={tr('Tập khi mất mạng')}>
+     <h2>{tr('Tập khi mất mạng')}</h2>
+     <p role="status">{s.ready === null ? tr('Đang kiểm tra.') : s.ready === false && !plans.length ? tr('Chưa tải xong ứng dụng.') : readyLine(missing, plans.length)}</p>
+-    {short ? <button className="btn wide" onClick={() => { void look(); more?.(); }}>{tr('Tải ngay')}</button> : null}
++    {short ? <button className="btn wide" onClick={() => { void look(); more?.(); }}><Icon k="file" />{tr('Tải ngay')}</button> : null}
+   </section>;
+ }
 diff --git a/app/src/ui/PlanView.tsx b/app/src/ui/PlanView.tsx
-index 5117ae3..30b072e 100644
+index 5117ae3..c60c610 100644
 --- a/app/src/ui/PlanView.tsx
 +++ b/app/src/ui/PlanView.tsx
 @@ -7,14 +7,14 @@ import { hueOf } from '../hue.ts';
@@ -17570,22 +17739,25 @@ index 5117ae3..30b072e 100644
  export function PlanView({ s, id, desk }: { s: A.State; id: string; desk: boolean }) {
    const p = A.planOf(s, id); if (!p) return null;
    const last = A.pastOf(s).find((h) => h.s.plan === id && doneSets(h.s) > 0);
-   return <main className="pg withgo">
+-  return <main className="pg withgo">
++  return <main className={`pg withgo h${hueOf(s.docs, id)}`}>
      <div className={`hero wall h${hueOf(s.docs, id)}`}>
 -      <Top left={<button className="txt ico" onClick={A.back}><Icon k="back" />{tr('Buổi khác')}</button>} right={<button className="txt ico" onClick={() => openEdit(id)}><Icon k="edit" />{tr('Sửa')}</button>} />
 +      <Top left={<Round k="back" label={tr('Buổi khác')} onClick={A.back} />} right={<button className="glass" onClick={() => openEdit(id)}><Icon k="edit" />{tr('Sửa')}</button>} />
        {hasBody(p) ? <div className="heroFig"><Body p={p} /></div> : null}
        <h1 className="num huge">{p.name}</h1>
      {p.items.length ? <p className="facts"><span>{tr`${p.items.length} bài, ${p.items.reduce((n, i) => n + i.sets, 0)} hiệp`}</span>{last ? <span>{tr`Lần trước ${minutes(last.s)} phút`}</span> : null}</p> : null}
-@@ -22,7 +22,7 @@ export function PlanView({ s, id, desk }: { s: A.State; id: string; desk: boolea
+@@ -22,8 +22,8 @@ export function PlanView({ s, id, desk }: { s: A.State; id: string; desk: boolea
      {p.items.length ? null : <><p>{tr('Buổi này chưa có bài.')}</p><button className="btn wide" onClick={() => openEdit(id)}>{tr('Sửa')}</button></>}
      {p.items.map((i, n) => { const e = A.look(i.ex); return <div key={i.id}>
        {i.sec !== p.items[n - 1]?.sec ? <h2 className="grp">{section(i.sec)}</h2> : null}
 -      {e ? <button className="exr" onClick={() => A.openGuide(i.ex)}><Thumb ex={i.ex} /><span className="tx"><b>{e.name}</b><span className="q">{spec(e.calc, i)}</span></span></button> : <div className="exr"><Thumb ex={i.ex} /><b>{tr('Bài chưa tải về máy')}</b></div>}
 +      {e ? <button className="exr" onClick={() => A.openGuide(i.ex)}><Thumb ex={i.ex} /><span className="tx"><b>{e.name}</b><span className="q">{spec(e.calc, i)}</span></span><Icon k="next" /></button> : <div className="exr"><Thumb ex={i.ex} /><b>{tr('Bài chưa tải về máy')}</b></div>}
      </div>; })}
-     {p.items.length ? <div className="dock">{desk ? <p className="q">{tr('Mở ứng dụng trên iPhone để tập buổi này.')}</p> : <button className="go" onClick={() => A.start(id)}>{tr('Bắt đầu tập')}</button>}</div> : null}
+-    {p.items.length ? <div className="dock">{desk ? <p className="q">{tr('Mở ứng dụng trên iPhone để tập buổi này.')}</p> : <button className="go" onClick={() => A.start(id)}>{tr('Bắt đầu tập')}</button>}</div> : null}
++    {p.items.length ? <div className="dock">{desk ? <p className="q">{tr('Mở ứng dụng trên iPhone để tập buổi này.')}</p> : <button className="go" onClick={() => A.start(id)}><span>{tr('Bắt đầu tập')}</span><i className="bead"><Icon k="play" /></i></button>}</div> : null}
    </main>;
+ }
 diff --git a/app/src/ui/Settings.tsx b/app/src/ui/Settings.tsx
 index 90df198..285918d 100644
 --- a/app/src/ui/Settings.tsx
@@ -17643,7 +17815,7 @@ index 90df198..285918d 100644
    </main>;
  }
 diff --git a/app/src/ui/SignIn.tsx b/app/src/ui/SignIn.tsx
-index 29ad7ef..f731c0b 100644
+index 29ad7ef..82108d4 100644
 --- a/app/src/ui/SignIn.tsx
 +++ b/app/src/ui/SignIn.tsx
 @@ -1,8 +1,9 @@
@@ -17692,7 +17864,7 @@ index 29ad7ef..f731c0b 100644
 +          <button className="round" type="button" onClick={() => setShown(!shown)} aria-label={shown ? tr('Ẩn mật khẩu') : tr('Hiện mật khẩu')}><Icon k={shown ? 'eyeoff' : 'eye'} /></button>
 +        </div>
 +        {error ? <p className="bad" id="signin-error" role="alert"><Icon k="warn" />{error}</p> : null}
-+        <button className="go" disabled={busy || !email.trim() || !password}>{busy ? tr('Đang đăng nhập') : error === auth.needNetwork() ? tr('Thử lại') : tr('Đăng nhập')}</button>
++        <button className="go" disabled={busy || !email.trim() || !password}><span>{busy ? tr('Đang đăng nhập') : error === auth.needNetwork() ? tr('Thử lại') : tr('Đăng nhập')}</span><i className="bead"><Icon k="next" /></i></button>
 +      </form>
 +    </section>
    </main>;
@@ -17705,19 +17877,46 @@ index 29ad7ef..f731c0b 100644
 +function Later({ k }: { k: string }) {
 +  const F = ({ l, v, type = 'text', eye }: { l: string; v: string; type?: string; eye?: boolean }) => <div className="ff"><label>{l}</label><input type={type} defaultValue={v} />{eye ? <button className="round" type="button" aria-label="Hiện mật khẩu"><Icon k="eye" /></button> : null}</div>;
 +  const back = <button className="txt ico"><Icon k="back" />Đăng nhập</button>;
-+  if (k === '1') return <main className="sig"><Hero /><section className="sigform"><Brand /><form><F l="Email" v="ban@example.com" /><F l="Mật khẩu" v="matkhau-vidu" type="password" eye /><button type="button" className="txt forgot">Quên mật khẩu?</button><button type="button" className="go">Đăng nhập</button></form><p className="alt">Chưa có tài khoản?<button className="txt">Tạo tài khoản</button></p></section></main>;
-+  if (k === '2') return <main className="sig"><Hero low left={back} /><section className="sigform"><div className="lead"><h1>Tạo tài khoản</h1><p className="q">Buổi tập và lịch sử của bạn được lưu riêng, không ai khác xem được.</p></div><form><F l="Tên của bạn" v="Minh" /><F l="Email" v="ban@example.com" type="email" /><F l="Mật khẩu" v="matkhau-vidu" type="password" eye /><p className="need"><Icon k="done" />Đủ 10 ký tự</p><button type="button" className="go">Tạo tài khoản</button></form></section></main>;
-+  if (k === '3') return <main className="sig"><Hero low left={back} /><section className="sigform mailed"><span className="badge"><Icon k="mail" /></span><div className="lead"><h1>Xem hộp thư của bạn</h1><p>Thư xác nhận đã gửi tới <b>ban@example.com</b>. Bấm liên kết trong thư, rồi quay lại đây đăng nhập.</p></div><button className="go">Mở ứng dụng thư</button><div className="duo"><button className="btn">Gửi lại thư</button><button className="btn">Đổi email</button></div></section></main>;
-+  if (k === '4') return <main className="sig"><Hero low left={back} /><section className="sigform"><div className="lead"><h1>Quên mật khẩu</h1><p className="q">Nhập email của tài khoản, bạn sẽ nhận được liên kết đặt mật khẩu mới.</p></div><form><F l="Email" v="ban@example.com" type="email" /><button type="button" className="go">Gửi liên kết</button></form></section></main>;
-+  return <main className="sig"><Hero low left={back} /><section className="sigform"><div className="lead"><h1>Đặt mật khẩu mới</h1><p className="q">Các máy khác sẽ phải đăng nhập lại.</p></div><form><F l="Mật khẩu mới" v="matkhau-vidu" type="password" eye /><p className="need"><Icon k="done" />Đủ 10 ký tự</p><button type="button" className="go">Lưu và đăng nhập</button></form></section></main>;
++  if (k === '1') return <main className="sig"><Hero /><section className="sigform"><Brand /><form><F l="Email" v="ban@example.com" /><F l="Mật khẩu" v="matkhau-vidu" type="password" eye /><button type="button" className="txt forgot">Quên mật khẩu?</button><button type="button" className="go"><span>Đăng nhập</span><i className="bead"><Icon k="next" /></i></button></form><p className="alt">Chưa có tài khoản?<button className="txt">Tạo tài khoản</button></p></section></main>;
++  if (k === '2') return <main className="sig"><Hero low left={back} /><section className="sigform"><div className="lead"><h1>Tạo tài khoản</h1><p className="q">Buổi tập và lịch sử của bạn được lưu riêng, không ai khác xem được.</p></div><form><F l="Tên của bạn" v="Minh" /><F l="Email" v="ban@example.com" type="email" /><F l="Mật khẩu" v="matkhau-vidu" type="password" eye /><p className="need"><Icon k="done" />Đủ 10 ký tự</p><button type="button" className="go"><span>Tạo tài khoản</span><i className="bead"><Icon k="next" /></i></button></form></section></main>;
++  if (k === '3') return <main className="sig"><Hero low left={back} /><section className="sigform mailed"><span className="badge"><Icon k="mail" /></span><div className="lead"><h1>Xem hộp thư của bạn</h1><p>Thư xác nhận đã gửi tới <b>ban@example.com</b>. Bấm liên kết trong thư, rồi quay lại đây đăng nhập.</p></div><button className="go"><span>Mở ứng dụng thư</span><i className="bead"><Icon k="mail" /></i></button><div className="duo"><button className="btn">Gửi lại thư</button><button className="btn">Đổi email</button></div></section></main>;
++  if (k === '4') return <main className="sig"><Hero low left={back} /><section className="sigform"><div className="lead"><h1>Quên mật khẩu</h1><p className="q">Nhập email của tài khoản, bạn sẽ nhận được liên kết đặt mật khẩu mới.</p></div><form><F l="Email" v="ban@example.com" type="email" /><button type="button" className="go"><span>Gửi liên kết</span><i className="bead"><Icon k="mail" /></i></button></form></section></main>;
++  return <main className="sig"><Hero low left={back} /><section className="sigform"><div className="lead"><h1>Đặt mật khẩu mới</h1><p className="q">Các máy khác sẽ phải đăng nhập lại.</p></div><form><F l="Mật khẩu mới" v="matkhau-vidu" type="password" eye /><p className="need"><Icon k="done" />Đủ 10 ký tự</p><button type="button" className="go"><span>Lưu và đăng nhập</span><i className="bead"><Icon k="next" /></i></button></form></section></main>;
 +}
+diff --git a/app/src/ui/SyncPanel.tsx b/app/src/ui/SyncPanel.tsx
+index 6a1241e..f4aba73 100644
+--- a/app/src/ui/SyncPanel.tsx
++++ b/app/src/ui/SyncPanel.tsx
+@@ -3,6 +3,7 @@ import { tr } from '../i18n.ts';
+ import { useSyncExternalStore } from 'react';
+ import { look, useApp } from '../app.ts';
+ import { askLine, leftLines, syncLines } from '../sync-words.ts';
++import { Icon } from './Icon.tsx';
+ import type { Sync } from '../sync.ts';
+ import type { Plan } from '../types.ts';
+ 
+@@ -15,8 +16,8 @@ export function SyncPanel({ sync, reauth, signIn }: { sync: Sync; reauth: boolea
+     {more.map((t) => <p key={t} className="q">{t}</p>)}
+     {docs.filter((d) => d.theirs).map((d) => <p key={d.id}>{askLine((d.data as Plan).name, d.theirs!.deleted)}</p>)}
+     {leftLines(status, (id) => look(id)?.name).map((t) => <p key={t}>{t}</p>)}
+-    {reauth ? <button className="btn wide" onClick={signIn}>{tr('Đăng nhập lại')}</button>
+-      : status.problem === 'empty' ? <button className="btn wide" disabled={status.busy} onClick={() => void sync.resendAll()}>{tr('Gửi lại tất cả')}</button>
+-      : <button className="btn wide" disabled={status.busy} onClick={() => void sync.now()}>{tr('Gửi ngay')}</button>}
++    {reauth ? <button className="btn wide" onClick={signIn}><Icon k="user" />{tr('Đăng nhập lại')}</button>
++      : status.problem === 'empty' ? <button className="btn wide" disabled={status.busy} onClick={() => void sync.resendAll()}><Icon k="cloud" />{tr('Gửi lại tất cả')}</button>
++      : <button className="btn wide" disabled={status.busy} onClick={() => void sync.now()}><Icon k="cloud" />{tr('Gửi ngay')}</button>}
+   </section>;
+ }
 diff --git a/app/src/ui/Workout.tsx b/app/src/ui/Workout.tsx
-index 4656387..06d6542 100644
+index 4656387..0b188de 100644
 --- a/app/src/ui/Workout.tsx
 +++ b/app/src/ui/Workout.tsx
-@@ -4,19 +4,24 @@ import { useEffect, useRef, type ReactNode } from 'react';
+@@ -2,21 +2,31 @@
+ import { tr } from '../i18n.ts';
+ import { useEffect, useRef, type ReactNode } from 'react';
  import * as A from '../app.ts';
- import { brief, load, range, result } from '../fmt.ts';
+-import { brief, load, range, result } from '../fmt.ts';
++import { brief, load, num, range, result, unit } from '../fmt.ts';
  import * as R from '../rules.ts';
 -import type { Live, Run } from '../types.ts';
 +import type { Item, Live, Run } from '../types.ts';
@@ -17731,6 +17930,11 @@ index 4656387..06d6542 100644
 +const Ring = ({ v, tick }: { v: number; tick?: number }) => <svg className="ring" viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="148" /><circle className="on" cx="160" cy="160" r="148" pathLength="100" strokeDasharray={`${Math.min(100, Math.max(.01, v * 100))} 200`} />{tick && tick < 1 ? <line x1="160" x2="160" y1="2" y2="26" transform={`rotate(${tick * 360} 160 160)`} /> : null}</svg>;
 +/** Giá trị hai bên luôn ghi rõ trái hay phải. */
 +const Two = ({ i, d }: { i: Item; d: { r: number; l?: number } }) => i.calc[1] && d.l !== undefined ? <span className="lr"><small>{tr('Trái')}</small>{d.l}<small>{tr('Phải')}</small>{d.r}</span> : <>{brief(i.calc, d as Parameters<typeof brief>[1])}</>;
++
++/** Số sắp ghi, viết lớn để đọc từ xa. Trình đọc màn hình đọc nguyên câu. */
++const Readout = ({ i, d }: { i: Item; d: Live['draft'] }) => <b className="read"><span className="sr">{result(i.calc, d)}</span><span className="cells" aria-hidden="true">
++  {i.calc[1] ? <><span><small>{tr('Trái')}</small><u>{d.l ?? d.r}</u></span><span><small>{tr('Phải')}</small><u>{d.r}</u></span></> : <span><u>{d.r}</u><small>{unit(i.calc[0], d.r)}</small></span>}
++  {d.kg ? <span className="kg"><u>{num(d.kg)}</u><small>kg{i.calc[2] === 'mỗi tay' ? tr(' mỗi tay') : ''}</small></span> : d.band ? <span className="kg"><small>{tr('Dây')}</small><u>{num(d.band)}</u><small>kg</small></span> : null}</span></b>;
  
  const nowrap = (t: string) => t.split(' ').map((w, n) => <span key={n}>{n ? ' ' : ''}{w.includes('-') ? <span className="nw">{w}</span> : w}</span>);
  
@@ -17745,42 +17949,55 @@ index 4656387..06d6542 100644
    </header>
    <Steps s={a.s} now={R.current(a).id} />
  </>;
-@@ -26,13 +31,13 @@ function Holding({ s, a, run }: { s: A.State; a: Live; run: Run }) {
+@@ -26,14 +36,14 @@ function Holding({ s, a, run }: { s: A.State; a: Live; run: Run }) {
    const hue = hueOf(s.docs, a.s.plan), now = A.useNow(), i = R.current(a), n = R.doneOf(i).length, side = i.calc[1] ? a.half ? tr(', bên phải') : tr(', bên trái') : '', name = tr`${A.title(i)}, hiệp ${n + 1}/${i.sets}${side}`;
    if (run.step === 'count') return <main className={`tap mid wall h${hue}`}>
      <Head a={a} bare />
 -    <div className="ctr"><h1 className="nm">{tr('Vào tư thế')}</h1><div className="num giant" role="timer" aria-live="off">{Math.min(s.device.count, Math.max(1, Math.ceil(s.device.count - (now - run.at) / 1000)))}</div><p className="q">{name}</p></div>
+-    <button key="cancel" className="go out" onClick={A.cancelCount}>{tr('Hủy')}</button>
 +    <div className="ctr"><h1 className="nm">{A.title(i)}</h1><p className="sub">{tr`Hiệp ${n + 1}/${i.sets}`}{side}</p><div className="dial"><Ring v={1 - (now - run.at) / 1000 / s.device.count} /><div className="num giant" role="timer" aria-live="off">{Math.min(s.device.count, Math.max(1, Math.ceil(s.device.count - (now - run.at) / 1000)))}</div></div><p className="say">{tr('Vào tư thế')}</p><p className="sub">{tr`Mục tiêu ${range(i.lo, i.hi)} giây`}</p></div>
-     <button key="cancel" className="go out" onClick={A.cancelCount}>{tr('Hủy')}</button>
++    <button key="cancel" className="go out" onClick={A.cancelCount}><span>{tr('Hủy')}</span><i className="bead"><Icon k="x" /></i></button>
    </main>;
    const t = Math.max(0, Math.floor((now - run.at) / 1000)), p = R.before(A.pastOf(s), a.s, i, n), goal = range(i.lo, i.hi), enough = t >= i.lo;
    return <main className={`tap mid wall h${hue} ${enough ? 'hit' : ''}`}>
      <Head a={a} bare />
 -    <div className="ctr"><h1 className="nm">{name}</h1><div className="num giant" role="timer" aria-live="off">{t}</div><p className="sub">{enough ? tr`Đã đủ mục tiêu ${goal} giây` : tr`Mục tiêu ${goal} giây` + (p ? tr`, lần trước ${(i.calc[1] && !a.half ? p.l : p.r) ?? p.r}` : '')}</p></div>
+-    <button key="stop" className="go" onClick={A.stop}>{tr('Dừng')}</button>
 +    <div className="ctr"><h1 className="nm">{A.title(i)}</h1><p className="sub">{tr`Hiệp ${n + 1}/${i.sets}`}{side}</p><div className="dial"><Ring v={t / i.hi} tick={i.lo / i.hi} /><div className="num giant" role="timer" aria-live="off" aria-label={name}>{t}</div></div><p className="say">{enough ? t >= i.hi ? tr('Đạt mức cao nhất') : tr`Đã đủ ${i.lo} giây` : tr`Còn ${i.lo - t} giây`}</p><p className="sub">{tr`Mục tiêu ${goal} giây`}{p ? tr`, lần trước ${(i.calc[1] && !a.half ? p.l : p.r) ?? p.r}` : ''}</p></div>
-     <button key="stop" className="go" onClick={A.stop}>{tr('Dừng')}</button>
++    <button key="stop" className="go" onClick={A.stop}><span>{tr('Dừng')}</span><i className="bead"><Icon k="stop" /></i></button>
    </main>;
  }
-@@ -55,14 +60,14 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
-     main = over ? <button className="go" onClick={A.finish}>{tr('Kết thúc buổi')}</button> : <button className="go" onClick={() => A.openItem(next.id)}>{tr`Sang ${A.title(next)}`}</button>;
+ 
+@@ -49,20 +59,20 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
+   let line: ReactNode, main: ReactNode;
+   if (logged) {
+     line = over ? <p className="line q">{tr('Đã xong tất cả các hiệp của hôm nay.')}</p> : <button className="btn wide" onClick={A.noRest}>{isFull ? tr`Không nghỉ, sang ${A.title(next)}` : tr`Không nghỉ, sang hiệp ${n + 1}`}</button>;
+-    main = over ? <button className="go" onClick={A.finish}>{tr('Kết thúc buổi')}</button> : <button className="go" onClick={A.rest}>{tr('Bắt đầu nghỉ')}</button>;
++    main = over ? <button className="go" onClick={A.finish}><span>{tr('Kết thúc buổi')}</span><i className="bead"><Icon k="flag" /></i></button> : <button className="go" onClick={A.rest}><span>{tr('Bắt đầu nghỉ')}</span><i className="bead"><Icon k="slow" /></i></button>;
+   } else if (idle) {
+     line = <p className="line q">{isFull ? tr('Bài này đã đủ hiệp.') : tr('Hôm nay bỏ qua bài này.')}</p>;
+-    main = over ? <button className="go" onClick={A.finish}>{tr('Kết thúc buổi')}</button> : <button className="go" onClick={() => A.openItem(next.id)}>{tr`Sang ${A.title(next)}`}</button>;
++    main = over ? <button className="go" onClick={A.finish}><span>{tr('Kết thúc buổi')}</span><i className="bead"><Icon k="flag" /></i></button> : <button className="go" onClick={() => A.openItem(next.id)}><span>{tr`Sang ${A.title(next)}`}</span><i className="bead"><Icon k="next" /></i></button>;
    } else if (by === 'giây') {
      const hold = tr`Giữ ${range(i.lo, i.hi)} giây`, was = a.half ? tr`Trái đã giữ ${a.half.l}` : p ? tr`Lần trước ${brief(i.calc, p)}` : tr('Chưa có lần trước'), lt = load(i.calc, a.draft);
 -    line = kind === 'không' ? <p className="line"><b>{hold}</b><span className="q end">{was}</span></p>
 -      : <button className="line" onClick={edit}><b>{lt ? lt[0]!.toUpperCase() + lt.slice(1) : kind === 'dây' ? tr('Không dây') : tr('Không tạ')}</b><span className="q">{hold}<br />{was}</span><b>{tr('Sửa')}</b></button>;
+-    main = <button className="go" onClick={A.hold}>{side ? a.half ? tr('Bắt đầu bên phải') : tr('Bắt đầu bên trái') : tr('Bắt đầu')}</button>;
 +    line = kind === 'không' ? <p className="val"><b>{hold}</b><span>{was}</span></p>
 +      : <button className="val" onClick={edit}><b>{hold}</b><span>{was}</span><em>{lt ? lt[0]!.toUpperCase() + lt.slice(1) : kind === 'dây' ? tr('Không dây') : tr('Không tạ')}<Icon k="edit" /></em></button>;
-     main = <button className="go" onClick={A.hold}>{side ? a.half ? tr('Bắt đầu bên phải') : tr('Bắt đầu bên trái') : tr('Bắt đầu')}</button>;
++    main = <button className="go" onClick={A.hold}><span>{side ? a.half ? tr('Bắt đầu bên phải') : tr('Bắt đầu bên trái') : tr('Bắt đầu')}</span><i className="bead"><Icon k="play" /></i></button>;
    } else {
 -    line = <button className="line" onClick={edit}><b>{result(i.calc, a.draft)}</b><span className="q">{target}{p ? <><br />{tr('Lần trước')}{' '}{brief(i.calc, p)}</> : null}</span><b>{tr('Sửa')}</b></button>;
-+    line = <button className="val" onClick={edit}><b>{result(i.calc, a.draft)}</b><span>{target}{p ? <>{', '}{tr('lần trước')}{' '}{side ? `${p.l}/${p.r}` : brief(i.calc, p)}</> : null}</span><em>{tr('Sửa')}<Icon k="edit" /></em></button>;
-     main = <button className="go" onClick={A.done}>{tr`Xong hiệp ${n + 1}`}</button>;
+-    main = <button className="go" onClick={A.done}>{tr`Xong hiệp ${n + 1}`}</button>;
++    line = <button className="val" onClick={edit}><Readout i={i} d={a.draft} /><span>{target}{p ? <>{', '}{tr('lần trước')}{' '}{side ? `${p.l}/${p.r}` : brief(i.calc, p)}</> : null}</span><em>{tr('Sửa')}<Icon k="edit" /></em></button>;
++    main = <button className="go" onClick={A.done}><span>{tr`Xong hiệp ${n + 1}`}</span><i className="bead"><Icon k="done" /></i></button>;
    }
 -  const was = (k: number) => { const d = R.before(past, a.s, i, k); return d ? brief(i.calc, d) : ''; }; // số lần trước nằm mờ trong ô chưa làm
 +  const was = (k: number): ReactNode => { const d = R.before(past, a.s, i, k); return d ? <Two i={i} d={d} /> : ''; }; // số lần trước nằm mờ trong ô chưa làm
    const cue = A.look(i.ex)?.cue ?? [], last = l.at(-1);
    const justRow = just ? <div className="just"><span>{tr('Vừa xong')}{' '}{R.doneOf(just).length}/{just.sets}<br /><b>{nowrap(A.title(just))}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: just.id, set: a.last!.set })}>{tr('Sửa')}</button><button className="txt" onClick={A.undo}>{tr('Hoàn tác')}</button></div> : null;
    return <main className={`tap wall h${hueOf(s.docs, a.s.plan)}`}>
-@@ -77,14 +82,14 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
+@@ -77,14 +87,14 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
        </div>
        <div className="act">{main}</div>
        {/* Nằm cùng hàng với tên bài, nhưng đọc sau nút chính */}
@@ -17855,7 +18072,7 @@ index 8442733..d49082c 100644
        }} onClick={e => { if (!early && (!confirmation || e.detail < 2)) f(); }}>{t}</button>)}
      </div>
 diff --git a/app/src/ui/sheets.tsx b/app/src/ui/sheets.tsx
-index 05446fc..86d34bc 100644
+index 05446fc..649825f 100644
 --- a/app/src/ui/sheets.tsx
 +++ b/app/src/ui/sheets.tsx
 @@ -3,21 +3,23 @@ import { tr } from '../i18n.ts';
@@ -17912,8 +18129,9 @@ index 05446fc..86d34bc 100644
 -      {history ? <button className="btn wide" onClick={Records.remove}>{tr('Xóa hiệp này')}</button> : null}
 +      {history ? <button className="sm del" onClick={Records.remove}><Icon k="trash" />{tr('Xóa hiệp này')}</button> : null}
      </div>
-     <button className="go" onClick={() => history ? Records.save(d) : A.saveNum(d)}>{tr('Xong')}</button>
+-    <button className="go" onClick={() => history ? Records.save(d) : A.saveNum(d)}>{tr('Xong')}</button>
 -    <div className="away" />
++    <button className="go" onClick={() => history ? Records.save(d) : A.saveNum(d)}><span>{tr('Xong')}</span><i className="bead"><Icon k="done" /></i></button>
 +    <button className="btn wide calm" onClick={A.closeSheet}>{tr('Hủy')}</button>
    </Sheet>;
  }

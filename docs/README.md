@@ -34,7 +34,7 @@ Tệp điều phối:
 - [Đề xuất kỹ năng ngoài](SKILL-PROPOSALS.md), đã cài accessibility và supabase
 - [CR-04 v1.0, giao diện A, biểu đồ từng bài, chuyển động, màn hình chúc mừng](changes/CR-04-giao-dien-a.md), [ảnh đã duyệt](../design/cr-04/)
 - [CR-06 v1.0, trải nghiệm trước, kiểm thử và review tổng sau cùng](changes/CR-06-trai-nghiem-truoc.md), [tiêu chí review tổng](05-release/review-criteria.md)
-- [CR-07 v0.2, giao diện lần 2, **bản đề xuất chờ duyệt**](changes/CR-07-giao-dien-lan-2.md), [ảnh](../design/cr-07/)
+- [CR-07 v0.3, giao diện lần 2, **bản đề xuất chờ duyệt**](changes/CR-07-giao-dien-lan-2.md), [ảnh](../design/cr-07/)
 - [CR-05 v1.0, tiếng Việt và tiếng Anh, tên bài thống nhất](changes/CR-05-hai-ngon-ngu.md)
 - [CR-03 v1.0, hình cơ thể có da và nét cơ nhẹ, làm trong G7-6](changes/CR-03-hinh-co-the.md), kèm [bản thử](../spikes/3d-skin/README.md)
 - [Quy trình bàn giao và review](COLLABORATION.md), [trạng thái](WORKFLOW.json), [checklist review](REVIEW-CHECKLIST.md)

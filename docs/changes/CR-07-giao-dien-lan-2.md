@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v0.2 |
+| Phiên bản | v0.3 |
 | Trạng thái | **Bản đề xuất, chờ chủ dự án duyệt.** Ứng dụng chưa đổi |
 | Phạm vi | Cách trình bày S01 đến S12 và các bảng B01 đến B03. Không đổi dữ liệu, quy tắc tính và cách đồng bộ |
 
@@ -24,6 +24,10 @@ Sau khi xem v0.1:
 
 > “Khi thêm bài tập giữa buổi. Phần thêm đang không có filter để tìm cho nhanh. Bổ sung filter ở mọi nơi cần show danh sách bài tập. Ngoài ra giao diện còn có thể làm đẹp hơn nữa không”
 
+Sau khi xem v0.2:
+
+> “Check toàn bộ màn hình xem có thể làm đẹp hơn nữa được không. Ví dụ các button thuần trắng đang hơi đơn giản. Có cách làm nào đẹp hơn không. Nâng cấp Ui/ux lên tầm cao mới”
+
 ## Đề xuất
 
 Ảnh: [design/cr-07](../../design/cr-07/). Mã của bản dựng: `.ai/state/drafts/cr-07-ui.patch`.
@@ -40,6 +44,12 @@ Sau khi xem v0.1:
 9. **Ánh sáng mới cho cơ thể**, ở cả 3D và ảnh tĩnh: da tối hơn, viền sáng hai bên, đèn đi theo góc nhìn. Ba màu cơ, sọc của cơ hỗ trợ, động tác và tư thế giữ nguyên.
 10. **S01 có thứ bậc:** buổi lâu nhất chưa tập thành thẻ lớn ghi “Tới lượt”, buổi khác là thẻ nhỏ hai cột. Đang tập dở thì thẻ đó đứng đầu. Chỉ đổi cách xếp, chạm vào vẫn mở buổi như cũ.
 11. **Thanh thẻ nổi**, và hình ở S02, S04, S08, S10 tan dần vào nền đen.
+
+12. **Chất liệu nút:** nút chính mang màu sáng của buổi, sáng từ trên xuống, có quầng sáng và một biểu tượng cho việc sắp làm. Màn không thuộc buổi nào dùng chất thép. Không còn nút hay thẻ trắng phẳng. Chạm vào thì ánh sáng lan từ chỗ ngón tay. Ba màu của cơ thể vẫn không dùng cho nút.
+13. **S03, số sắp ghi viết lớn:** số rep và số kg tách riêng, đọc được từ xa. Trình đọc màn hình vẫn đọc nguyên câu.
+14. **Đèn rọi** từ trên xuống ở S02, S03, S04, S08 và thẻ lớn của S01. Mặt phụ là kính có viền sáng ở mép trên.
+15. **S09:** phần trăm của buổi thành vòng tròn. **S12:** mỗi mục ghi tình trạng bên trái, nút bên phải, thay cho chồng nút xám.
+16. **Nút chính của S03 luôn trong màn hình** ở máy nhỏ, màn hình ngang và chữ lớn, kể cả lúc đếm giây. Màn hình ngang khi đếm giây có vòng tròn bên trái, chữ bên phải.
 
 ## Lỗi cùng loại đã tìm ra
 
@@ -59,7 +69,8 @@ Sau khi xem v0.1:
 ## Chưa xác nhận
 
 - Mép trên bị mờ trên iPhone 14 Pro: mã của ứng dụng không làm mờ chỗ đó, nguyên nhân có lẽ là hiệu ứng của iOS. Chỉ máy thật xác nhận được.
-- Đã xem S01, S02, S03, B03 ở khung 375 × 667, S01 và S06 trên máy tính. Chưa xem màn hình ngang, chữ lớn và các màn còn lại ở hai cỡ đó. Bản tiếng Anh còn thiếu chữ mới.
+- S03 đã đo ở 320 × 568, 375 × 667, 390 × 844, ngang 667 × 375 và ba cỡ iPhone có vạch Home, bốn cỡ chữ, hai ngôn ngữ: đạt 280/280 (`.ai/state/drafts/cr-07-measure.mjs`). Các màn khác mới xem ở cỡ thường, một phần ở máy nhỏ và máy tính. Chưa xem chúng ở màn hình ngang và chữ lớn.
+- Chữ mới chưa có tiếng Anh. Bộ thử trình duyệt chưa chạy. Độ mượt trên iPhone chưa biết.
 - Năm màn tài khoản chỉ là hình xem trước, không thuộc CR này. YC-34 giữ nguyên.
 
 ## Khi được duyệt
