@@ -53,6 +53,9 @@ def read_state():
 
 
 def next_gate(s):
+    # CR-06: các phần của G7 không có vòng review riêng. Việc còn lại đi thẳng tới review tổng.
+    if s["gate"].startswith("G7") and s["status"] in ("CHANGES_REQUESTED", "APPROVED"):
+        return "G8"
     if s["status"] == "CHANGES_REQUESTED" and s["round"] < LIMIT:
         return s["gate"]
     if s["status"] == "APPROVED" and s["gate"] != GATES[-1]:

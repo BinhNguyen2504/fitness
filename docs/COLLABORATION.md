@@ -1,5 +1,14 @@
 # Cách bàn giao và review trên main
 
+## Trải nghiệm trước, review tổng sau cùng, từ 2027-01-02
+
+Theo [CR-06](changes/CR-06-trai-nghiem-truoc.md), mục này thắng mọi mục bên dưới khi khác nhau.
+
+- **Đang xây dựng:** không `submit`, không review từng phần, không chạy bộ thử dài. Claude hoặc Codex làm việc theo `.ai/state/backlog.md`, mỗi lúc chỉ một bên.
+- **Khi chủ dự án xác nhận trải nghiệm đã tốt:** chạy toàn bộ bộ thử, sửa lỗi, rồi bàn giao G8 v1.0. Đó là lượt review độc lập duy nhất, xét cả sản phẩm, tối đa 3 vòng.
+- **`WORKFLOW.json`** đứng ở G7-5 v1.1 cho tới lúc đó. `next_gate` là G8 và `submit` từ chối mọi phần của G7.
+- **G8 được duyệt** nghĩa là chất lượng đạt. Phát hành vẫn do chủ dự án quyết định.
+
 ## Agent review độc lập, từ 2026-12-29
 
 Theo [quyết định của chủ dự án](APPROVALS.md#agent-review-thay-codex), agent review độc lập thay Codex. Ở các mục dưới, chữ “Codex” trong phần việc của người review nay là agent review. Hai lịch tự động đã tắt, việc chạy trong phiên do chủ dự án yêu cầu.

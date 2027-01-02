@@ -25,3 +25,8 @@ Milestone: the number, `v1` for the owner's remarks in phase 7, or the change re
 | F-019 | CR-04 | S08 celebrates a finished workout, honest when stopped early. Includes review point G7-5-01 | YC-19, YC-20 | M | F-017| done |
 | F-020 | CR-04 | Motion for screen changes and button taps, off with reduced motion, no effect on the 1 s guard | QC-01, QC-11 | S | F-017| done |
 | F-021 | CR-05 | Vietnamese and English, chosen in S12 and S11, and one consistent exercise name per language | new requirement | L | F-017 | done |
+| F-022 | 7 | S03 keeps its main button reachable with large text, also for timed exercises and in landscape (G7-5-03) | QC-11 | S | F-021 | todo |
+| F-023 | 7 | A group name typed by the user is never translated, sample names still are (G7-5-04) | YC-35 | S | F-021 | todo |
+| F-024 | 7 | S04 chart draws all values on one scale from 0, and day labels do not overlap (G7-5-05) | LS-06 | S | F-021 | todo |
+| F-025 | 7 | S08 counts the week of the session, not of today (G7-5-06) | YC-20 | S | F-021 | todo |
+| F-026 | 7 | S01 shows the week as soon as there is a plan (G7-5-07), and "Tiếng Việt" fits on one line in S11 | YC-02 | S | F-021 | todo |

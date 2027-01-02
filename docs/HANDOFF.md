@@ -2,6 +2,10 @@
 
 Cập nhật: 2027-01-02
 
+## Chủ dự án đổi cách làm: trải nghiệm trước, review tổng sau cùng
+
+**2027-01-02 · Không có vòng 3 cho G7-5.** Lời nguyên văn và quy tắc ở [CR-06](changes/CR-06-trai-nghiem-truoc.md). Năm phát hiện của vòng 2 thành việc F-022 đến F-026 trong `.ai/state/backlog.md`. Lần `submit` kế tiếp là G8 v1.0, sau khi chủ dự án xác nhận trải nghiệm đã tốt.
+
 ## G7-5 v1.1 · Kết quả review vòng 2
 
 **CHANGES_REQUESTED** tại `3c23e3901d8af56b3c43b2e094c48978fb11f346`, gồm G7-6 và G7-7. [Báo cáo độc lập](reviews/G7-5-v1.1-r2-3c23e3901d8a.md).

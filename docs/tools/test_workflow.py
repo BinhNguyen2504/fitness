@@ -137,9 +137,34 @@ class WorkflowTest(unittest.TestCase):
                 check_trial(datetime.fromisoformat(timestamp))
 
     def test_stop_after_g8(self):
-        for gate in ["G4", "G5", "G6", *(f"G7-{n}" for n in range(1, 8)), "G8"]:
+        for gate in ["G4", "G5", "G6", "G7-1", "G8"]:
             self.decide(self.submit(gate), "APPROVED")
         self.assertEqual(self.status()["actor"], "STOP")
+
+    def put(self, **change):
+        path = self.repo / "docs/WORKFLOW.json"
+        path.write_text(json.dumps(dict(json.loads(path.read_text()), **change)))
+        self.commit()
+
+    def test_parts_go_to_the_final_review(self):
+        """CR-06: các phần của G7 không còn vòng review riêng, chỉ còn review tổng ở G8."""
+        for status in ["CHANGES_REQUESTED", "APPROVED"]:
+            self.put(gate="G7-5", version="v1.1", round=2, status=status)
+            s = self.status()
+            self.assertEqual((s["actor"], s["next_gate"]), ("CLAUDE", "G8"))
+        (self.repo / "work").write_text("fixed")
+        self.commit()
+        for gate in ["G7-5", "G7-6", "G7-7"]:
+            self.tool("submit", gate, "v1.2", ok=False)
+        s = self.submit("G8", "v1.0")
+        self.assertEqual(s["round"], 1)
+        self.decide(s, "CHANGES_REQUESTED")
+        self.assertEqual(self.submit("G8", "v1.1")["round"], 2)
+
+    def test_part_that_waits_for_the_owner_stays_stopped(self):
+        self.put(gate="G7-5", version="v1.1", round=2, status="NEED_OWNER")
+        self.assertEqual(self.status()["actor"], "STOP")
+        self.tool("submit", "G8", "v1.0", ok=False)
 
 
 if __name__ == "__main__":

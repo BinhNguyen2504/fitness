@@ -8,7 +8,7 @@ Mục tiêu là giúp người tập tự chọn buổi, hiểu đúng động t
 
 1. Ghi commit, phiên bản, cổng, phần thay đổi và môi trường thử. Đọc lại [nhật ký duyệt](APPROVALS.md), [bàn giao](HANDOFF.md) và các quyết định thay đổi có liên quan. Từ G4 Codex duyệt thay theo [ủy quyền hiện hành](APPROVALS.md).
 2. Bám [D01 đã duyệt](https://github.com/BinhNguyen2504/fitness/blob/461a25d/docs/01-product.md), D02, D03 và [ngoại lệ CR-01](changes/CR-01-buoi-0-hiep.md). Kiểm tra trạng thái D04–D06 theo nhật ký hiện hành. Khi chúng khác yêu cầu gốc, ghi rõ điểm cần quyết định. Các tình huống thử bổ sung dưới đây không tự tạo yêu cầu sản phẩm.
-3. G4 kiểm tra hành vi bản thử và ghi riêng phần mô phỏng. G5 kiểm tra đặc tả có đủ để người khác triển khai và viết test. G6 kiểm tra tính khả thi và bằng chứng thử nghiệm. G7 thử từng phần sản phẩm. G8 kiểm tra bản phát hành và khả năng khôi phục.
+3. G4 kiểm tra hành vi bản thử và ghi riêng phần mô phỏng. G5 kiểm tra đặc tả có đủ để người khác triển khai và viết test. G6 kiểm tra tính khả thi và bằng chứng thử nghiệm. G7 thử từng phần sản phẩm. G8 là lượt review tổng cho cả sản phẩm theo [CR-06](changes/CR-06-trai-nghiem-truoc.md): kiểm mọi mục trong [tiêu chí review](05-release/review-criteria.md), bản phát hành và khả năng khôi phục.
 4. Mỗi mục ghi **đạt có bằng chứng / chưa đạt / chưa thử / cần xác nhận / ngoài phạm vi phiên bản**. Ghi rõ kết quả do reviewer tự chạy, do người khác báo cáo hay chỉ đọc được trong tài liệu. Ghi lý do nếu bỏ qua.
 
 ## A. Giá trị sản phẩm và nghiệp vụ

@@ -1,5 +1,7 @@
 # Cách tách một agent review độc lập
 
+**Từ 2027-01-02 chỉ dùng một lần, ở G8,** sau khi `gates.product_done` có ngày và toàn bộ bộ thử đã chạy ([CR-06](changes/CR-06-trai-nghiem-truoc.md)).
+
 Dùng cho bên đang làm Developer, dù là Claude hay Codex. Quy tắc gốc ở [COLLABORATION.md](COLLABORATION.md#agent-review-độc-lập-từ-2026-12-29). Trang này là các bước cụ thể đã dùng từ G7-2 v1.2 vòng 3.
 
 ## Năm điều giữ cho review độc lập
@@ -75,7 +77,7 @@ Lượt cần review: cổng <CỔNG>, phiên bản <PHIÊN BẢN>, vòng <SỐ>
 
 Việc cần làm:
 1. Đọc AGENTS.md, docs/COLLABORATION.md, docs/REVIEW-CHECKLIST.md, docs/APPROVALS.md, docs/WORKFLOW.json, docs/HANDOFF.md, rồi .agents/skills/independent-review/SKILL.md và các skill liên quan theo phạm vi thay đổi.
-2. Đối chiếu bản bàn giao với đặc tả đã duyệt có hiệu lực. Lời của người triển khai là thông tin cần kiểm chứng, không phải bằng chứng.
+2. Ở G8: xét cả sản phẩm, không chỉ phần thay đổi. Kiểm mọi mục trong docs/05-release/review-criteria.md và bảng mốc trong docs/changes/CR-06-trai-nghiem-truoc.md. Đối chiếu bản bàn giao với đặc tả có hiệu lực. Lời của người triển khai là thông tin cần kiểm chứng, không phải bằng chứng.
 3. Tự chạy kiểm thử và tự tạo ca riêng ngoài bộ thử có sẵn. Không sửa mã sản phẩm, đặc tả, bộ kỹ năng review hay báo cáo cũ. Tệp thử của bạn để ngoài repo.
 4. Viết báo cáo trong docs/reviews/ theo quy tắc của quy trình, bằng tiếng Việt, chạy python3 docs/tools/workflow.py decide với quyết định của bạn, cập nhật các tệp mà quy trình giao cho người review, rồi tạo đúng MỘT commit. Không push.
 Mọi quyết định mà quy trình cho phép đều được chấp nhận như nhau. Quyết định theo bằng chứng.
