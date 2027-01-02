@@ -2,6 +2,16 @@
 
 Cập nhật: 2027-01-02
 
+## G7-5 v1.0 · Bàn giao vòng 1, gồm cả G7-6 và G7-7
+
+Commit nội dung `371a4c5b9da878940b41fb63e762faf3c5258acc`. Gộp ba phần theo [quyết định ngày 30/12/2026](#quyết-định-của-chủ-dự-án-ngày-30122026--chỉ-áp-dụng-đợt-g7-này), gồm cả `schema.sql` và `photos.sql`. Phạm vi là mọi thay đổi sau [bản duyệt G7-4 v1.7](reviews/G7-4-v1.7-r2-c5f1083f2560.md), commit `c5f1083f2560276cb72069ee710198d20490a78a`.
+
+- **G7-5.** Đăng nhập, đồng bộ hai máy, xung đột, sao lưu, ảnh bài tự thêm. Sửa G7-4-16, G7-4-17. [QA phần 5](qa/phan-5.md), quyết định kỹ thuật về [đồng bộ](../.ai/state/decisions/2027-01-01-sync-engine.md) và [sao lưu, ảnh](../.ai/state/decisions/2027-01-01-backup-photos.md).
+- **G7-6.** Mười bài Upper 1 có 3D, hình cơ thể theo CR-03. Sửa G7-2-08, G7-2-09. [QA phần 6](qa/phan-6.md), [quyết định](../.ai/state/decisions/2027-01-01-skin-and-moves.md).
+- **G7-7.** Bản kết nối đã phát hành lên địa chỉ thật sau khi chủ dự án cho phép ([lời cho phép](#chủ-dự-án-cho-phép-phát-hành-bản-thật-lần-đầu)). Bản dựng trên Vercel đợi `release-check` đạt rồi mới đổi địa chỉ. [QA phần 7](qa/phan-7.md), [cách phát hành và quay lui](05-release/vercel.md).
+- **Đã chạy trên mã ứng dụng này:** trình duyệt 310/310, đồng bộ 90/90 với Postgres thật, đăng nhập đạt, quy tắc và trộn qua `npm test`. Chuỗi ngẫu nhiên 250 một cửa sổ và 250 hai cửa sổ: không sai tổng, không mất hiệp, một cửa sổ không tự chặn.
+- **Giới hạn.** Chưa đăng nhập bằng tài khoản thật, chưa đồng bộ hai máy qua Supabase thật. Chưa thử Safari, VoiceOver, iPhone thật. R4, R5, NT-23, S03-24 và S12-10 trên máy thật chờ chủ dự án, O-03 chờ người có chuyên môn. Ngày 2027-01-02 chủ dự án nói chưa có thời gian thử và yêu cầu làm tiếp các bước sau.
+
 ## Chủ dự án cho phép phát hành bản thật lần đầu
 
 **2027-01-02 · Chủ dự án cho phép phát hành bản kết nối Supabase lên địa chỉ chính của project `fitness` trên Vercel.** Câu được hỏi: “Bạn bật `release-check` xong thì cho tôi phát hành bản thật lần đầu lên địa chỉ chính của `fitness` chứ?” Lời nguyên văn:
