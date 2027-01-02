@@ -13,7 +13,7 @@
     "build": "npm run lint:data && npm run types && vite build",
     "build:thu": "npm run lint:data && npm run types && vite build --mode thu",
     "build:connected": "npm run lint:data && npm run types && vite build --mode connected",
-    "test": "node --test test/rules.test.ts test/body.test.ts test/sync-words.test.ts test/backup-words.test.ts test/tools.test.ts test/update.test.mjs && node test/merge.test.mjs",
+    "test": "node --test test/rules.test.ts test/body.test.ts test/sync-words.test.ts test/backup-words.test.ts test/tools.test.ts test/update.test.mjs test/wait-ci.test.mjs && node test/merge.test.mjs",
     "test:e2e": "node test/e2e.mjs"
   },
   "dependencies": {
