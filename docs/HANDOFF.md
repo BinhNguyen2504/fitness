@@ -2,6 +2,14 @@
 
 Cập nhật: 2027-01-02
 
+## G7-5 v1.1 · Kết quả review vòng 2
+
+**CHANGES_REQUESTED** tại `3c23e3901d8af56b3c43b2e094c48978fb11f346`, gồm G7-6 và G7-7. [Báo cáo độc lập](reviews/G7-5-v1.1-r2-3c23e3901d8a.md).
+
+- S03 cắt nút chính ở màn nhỏ khi chữ lớn (G7-5-03). Tái hiện ở tiếng Việt và tiếng Anh.
+- Các lỗi còn lại liên quan tới tên nhóm tự đặt, tỷ lệ và nhãn ngày của biểu đồ S04, cùng số buổi trong tuần ở S08 (G7-5-04 đến G7-5-06). S01 thiếu dải tuần khi đã có kế hoạch nhưng chưa tập (G7-5-07).
+- Developer xử lý và trình lại cùng cổng ở vòng 3. Kết quả iPhone thật vẫn chờ theo CR-02 v1.4. [CR-02 v1.4](changes/CR-02-thu-iphone-that.md)
+
 ## G7-5 v1.1 · Bàn giao vòng 2, gồm cả G7-6 và G7-7
 
 Commit nội dung `3c23e3901d8af56b3c43b2e094c48978fb11f346`. Phạm vi là mọi thay đổi sau bản v1.0, commit `371a4c5b9da878940b41fb63e762faf3c5258acc`, và phần của vòng 1.
