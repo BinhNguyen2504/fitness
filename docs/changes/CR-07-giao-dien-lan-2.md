@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Phiên bản | v0.1 |
+| Phiên bản | v0.2 |
 | Trạng thái | **Bản đề xuất, chờ chủ dự án duyệt.** Ứng dụng chưa đổi |
 | Phạm vi | Cách trình bày S01 đến S12 và các bảng B01 đến B03. Không đổi dữ liệu, quy tắc tính và cách đồng bộ |
 
@@ -20,6 +20,10 @@
 
 “Dây” có thể là “giây”. Bản đề xuất có cả hai.
 
+Sau khi xem v0.1:
+
+> “Khi thêm bài tập giữa buổi. Phần thêm đang không có filter để tìm cho nhanh. Bổ sung filter ở mọi nơi cần show danh sách bài tập. Ngoài ra giao diện còn có thể làm đẹp hơn nữa không”
+
 ## Đề xuất
 
 Ảnh: [design/cr-07](../../design/cr-07/). Mã của bản dựng: `.ai/state/drafts/cr-07-ui.patch`.
@@ -31,6 +35,11 @@
 5. **S06:** “Mục tiêu mỗi hiệp” và “Nghỉ giữa hiệp”, mỗi dòng có Ít nhất, Nhiều nhất và một câu giải thích. Cách hoạt động không đổi.
 6. **S03 tính giây:** vòng tròn đếm ngược rồi đếm lên, có vạch ở mốc mục tiêu. Đủ mục tiêu thì nền xanh, thay cho nền trắng.
 7. **S03 có dây, tập từng bên:** ghi “dây 15 kg”, và “Trái 4, phải 5” thay cho “4/5”.
+
+8. **Một bộ lọc dùng chung** cho mọi nơi hiện danh sách bài: S05, B03 (thêm và thay bài giữa buổi, thêm bài ở S06) và cột thư viện của S06 trên máy tính. Gồm ô tìm, nhóm cơ bằng hình, “Đã tập”, dụng cụ, “Có hình 3D”, số bài còn lại và “Xóa bộ lọc”. Các điều kiện dùng cùng lúc được. Lựa chọn không còn bài nào thì mờ đi. B03 xếp theo nhóm cơ, khi thay bài thì nhóm của bài cũ đứng đầu.
+9. **Ánh sáng mới cho cơ thể**, ở cả 3D và ảnh tĩnh: da tối hơn, viền sáng hai bên, đèn đi theo góc nhìn. Ba màu cơ, sọc của cơ hỗ trợ, động tác và tư thế giữ nguyên.
+10. **S01 có thứ bậc:** buổi lâu nhất chưa tập thành thẻ lớn ghi “Tới lượt”, buổi khác là thẻ nhỏ hai cột. Đang tập dở thì thẻ đó đứng đầu. Chỉ đổi cách xếp, chạm vào vẫn mở buổi như cũ.
+11. **Thanh thẻ nổi**, và hình ở S02, S04, S08, S10 tan dần vào nền đen.
 
 ## Lỗi cùng loại đã tìm ra
 
@@ -50,7 +59,7 @@
 ## Chưa xác nhận
 
 - Mép trên bị mờ trên iPhone 14 Pro: mã của ứng dụng không làm mờ chỗ đó, nguyên nhân có lẽ là hiệu ứng của iOS. Chỉ máy thật xác nhận được.
-- Chưa xem bản đề xuất trên máy nhỏ, màn hình ngang, máy tính và chữ lớn. Bản tiếng Anh còn thiếu chữ mới.
+- Đã xem S01, S02, S03, B03 ở khung 375 × 667, S01 và S06 trên máy tính. Chưa xem màn hình ngang, chữ lớn và các màn còn lại ở hai cỡ đó. Bản tiếng Anh còn thiếu chữ mới.
 - Năm màn tài khoản chỉ là hình xem trước, không thuộc CR này. YC-34 giữ nguyên.
 
 ## Khi được duyệt
