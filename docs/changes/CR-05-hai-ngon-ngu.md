@@ -17,7 +17,7 @@ Sau khi xem [ảnh](../../design/cr-04/6-cai-dat.webp): “Duyệt, làm luôn�
 
 - **Hai ngôn ngữ:** tiếng Việt và tiếng Anh. Mặc định tiếng Việt, không đoán theo trình duyệt.
 - **Chọn ở** đầu S12 và ở S11. Đổi là có hiệu lực ngay. Nhớ theo từng máy, không đồng bộ, còn nguyên sau khi đăng xuất.
-- **Tên bài:** mỗi ngôn ngữ một tên. Tên của ngôn ngữ kia hiện nhỏ dưới tên bài ở S04. Ô tìm nhận cả hai tên.
+- **Tên bài:** mỗi ngôn ngữ một tên. Tên của ngôn ngữ kia hiện nhỏ dưới tên bài ở S04. Ô tìm nhận cả hai tên, và sáu tên cũ khác hẳn tên mới (Đẩy vai, Dang vai, Xoay vai, Frontal raise, Tricep extension, Pseudo push up), để người đã quen vẫn tìm ra.
 - **Chữ người dùng tự viết giữ nguyên:** tên buổi, tên nhóm tự đặt, bài tự thêm, hướng dẫn đã sửa.
 - **Dữ liệu không đổi.** Mã trong kho vẫn là chữ cũ (“giây”, “mỗi tay”, “Lưng”). Chỉ phần hiện ra được dịch. Lịch sử cũ hiện tên theo ngôn ngữ đang chọn, nhận ra bài bằng mã bài.
 - **Tên nhóm mẫu** Warm up, Push up, Pull up, Core, Bài tập, Nhóm mới được dịch khi hiện.
@@ -57,6 +57,7 @@ Tên trong [đặc tả màn hình](../screens/README.md), D01, D02 và các bá
 - Khóa của bản dịch là chính câu tiếng Việt, có chỗ trống đánh số. Câu gốc đọc được ngay trong mã và không thể thiếu tiếng Việt. Khác với gợi ý đặt khóa theo vị trí của kỹ năng `plan-i18n`, vì ứng dụng đã có hơn 700 câu viết sẵn và chỉ thêm một ngôn ngữ.
 - Câu có số nhiều trong tiếng Anh viết đủ dạng một và nhiều.
 - Người viết bản dịch là AI. Chưa có người đọc lại.
+- Kiểm tự động: `app/test/i18n.test.ts` (mục 1, 3), `app/test/phan-8.mjs` (mục 2, 4, 6), `app/test/auth.mjs` (S11-10). Mục 5 mới kiểm thuộc tính `lang`, chưa nghe bằng VoiceOver.
 
 ## Phải đạt
 

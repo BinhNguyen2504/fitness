@@ -1,4 +1,5 @@
 // Sao lưu và nạp lại (S12, D06A mục 8). Kiểm tra hết trước, rồi ghi trong một giao dịch: trọn hoặc không gì cả.
+import { tr } from './i18n.ts';
 import { BadFile, NewerFile, clash, fits, readBackup, type Parsed } from './data/check.js';
 import { same, takeFile } from './data/merge.js';
 import { library } from './library.ts';
@@ -35,11 +36,11 @@ function weigh(f: Parsed, rows: Row[], live: Live | undefined, now: number) {
 /** Tệp để tải về, kèm những gì nó giữ hộ. Đọc thử ngay bằng đúng bước kiểm tra lúc nạp: tệp không nạp lại được thì không được dùng để cho đăng xuất. */
 export async function make() {
   const b = await backup(); let f: Parsed; try { f = readBackup(b.file, DATA_V); } catch (e) { if (e instanceof NewerFile) return b; throw e; }
-  for (const x of f.local) try { whole({ ...f, local: [x] }); } catch { const d = x.data as Partial<Sketch & Question>; throw new Broken((d.p ?? d.mine)?.name || 'chưa đặt tên'); }
+  for (const x of f.local) try { whole({ ...f, local: [x] }); } catch { const d = x.data as Partial<Sketch & Question>; throw new Broken((d.p ?? d.mine)?.name || tr('chưa đặt tên')); }
   return b;
 }
 /** Một bản nháp không nạp lại được, ví dụ quá dài. */
-export class Broken extends Error { readonly draft: string; constructor(draft: string) { super(`bản nháp ${draft}`); this.draft = draft; } }
+export class Broken extends Error { readonly draft: string; constructor(draft: string) { super('draft'); this.draft = draft; } }
 
 /** Bản nháp và câu hỏi lưu plan phải đủ ruột, nếu không S01 và S06 không mở được. Plan bên trong xét bằng đúng quy tắc của plan. */
 function whole(f: Parsed) {

@@ -1,6 +1,7 @@
 // Soạn plan (S06) và so hai bản plan (S08, H01). Hàm thuần.
+import { tr } from './i18n.ts';
 import { mergePlan, same } from './data/merge.js';
-import { load, range } from './fmt.ts';
+import { load, range, unit, word } from './fmt.ts';
 import { clampTo } from './rules.ts';
 import { shift } from './today.ts';
 import { DATA_V } from './types.ts';
@@ -46,24 +47,24 @@ export function both(base: Plan, mine: Plan, theirs: Plan): Plan {
   return { ...p, items: p.items.map((i) => { let r = i; for (const [a, b] of [['lo', 'hi'], ['r1', 'r2']] as const) if (r[a] > r[b] || (a === 'r1' && !r[a] !== !r[b])) { const f = of(mine, i.id)?.[a] !== of(base, i.id)?.[a] ? a : b; r = setBox(r, f, r[f]); } return r; }) };
 }
 /** Bản sao có mã mục riêng. */
-export const copyPlan = (p: Plan): Plan => ({ ...p, name: `${clean([...p.name].slice(0, NAME - 8).join(''))} bản sao`, items: p.items.map((i) => ({ ...i, id: uid() })) });
+export const copyPlan = (p: Plan): Plan => ({ ...p, name: tr`${clean([...p.name].slice(0, NAME - 8).join(''))} bản sao`, items: p.items.map((i) => ({ ...i, id: uid() })) });
 
 /** Khác nhau giữa hai bản plan, mỗi thay đổi một dòng, viết như S08. */
 export function diffPlan(old: Plan, now: Plan, look: (ex: string) => Exercise | null): string[] {
-  const O = new Map(old.items.map((i) => [i.id, i])), N = new Map(now.items.map((i) => [i.id, i])), name = (ex: string) => look(ex)?.name ?? 'Bài đã xóa', out: string[] = [];
+  const O = new Map(old.items.map((i) => [i.id, i])), N = new Map(now.items.map((i) => [i.id, i])), name = (ex: string) => look(ex)?.name ?? tr('Bài đã xóa'), out: string[] = [];
   const ids = (a: Plan, b: Map<string, PlanItem>) => a.items.map((i) => i.id).filter((i) => b.has(i)), moved = !same(ids(old, N), ids(now, O)), groups = new Set<string>();
   for (const i of now.items) {
-    const o = O.get(i.id), n = name(i.ex), c = look(i.ex)?.calc ?? ['rep', false, 'không']; if (!o) { out.push(`Thêm ${n}, ${i.sets} hiệp`); continue; }
-    if (o.ex !== i.ex) { out.push(`Thay ${name(o.ex)} bằng ${n}, lưu ${i.sets} hiệp`); continue; }
-    if (o.sets !== i.sets) out.push(`${n}: ${o.sets} thành ${i.sets} hiệp`);
-    if (o.lo !== i.lo || o.hi !== i.hi) out.push(`${n}: ${range(o.lo, o.hi)} thành ${range(i.lo, i.hi)} ${c[0]}`);
-    if (o.kg !== i.kg || o.band !== i.band) { const w = (x: PlanItem) => load(c, x) || (c[2] === 'dây' ? 'không dây' : 'không tạ'); out.push(`${n}: ${w(o)} thành ${w(i)}`); }
-    if (o.r1 !== i.r1 || o.r2 !== i.r2) { const w = (x: PlanItem) => (x.r2 ? range(x.r1, x.r2) : 'không đặt'); out.push(`${n}: nghỉ ${w(o)} thành ${w(i)}${i.r2 ? ' giây' : ''}`); }
-    if (o.sec !== i.sec && !moved) groups.add(`Đổi nhóm ${o.sec} thành ${i.sec}`);
+    const o = O.get(i.id), n = name(i.ex), c = look(i.ex)?.calc ?? (['rep', false, 'không'] as Exercise['calc']); if (!o) { out.push(tr`Thêm ${n}, ${i.sets} hiệp`); continue; }
+    if (o.ex !== i.ex) { out.push(tr`Thay ${name(o.ex)} bằng ${n}, lưu ${i.sets} hiệp`); continue; }
+    if (o.sets !== i.sets) out.push(tr`${n}: ${o.sets} thành ${i.sets} hiệp`);
+    if (o.lo !== i.lo || o.hi !== i.hi) out.push(tr`${n}: ${range(o.lo, o.hi)} thành ${range(i.lo, i.hi)} ${unit(c[0], i.hi)}`);
+    if (o.kg !== i.kg || o.band !== i.band) { const w = (x: PlanItem) => load(c, x) || (c[2] === 'dây' ? tr('không dây') : tr('không tạ')); out.push(tr`${n}: ${w(o)} thành ${w(i)}`); }
+    if (o.r1 !== i.r1 || o.r2 !== i.r2) { const w = (x: PlanItem) => (x.r2 ? range(x.r1, x.r2) : tr('không đặt')); out.push(tr`${n}: nghỉ ${w(o)} thành ${w(i)}${i.r2 ? tr(' giây') : ''}`); }
+    if (o.sec !== i.sec && !moved) groups.add(tr`Đổi nhóm ${word(o.sec)} thành ${word(i.sec)}`);
   }
-  for (const i of old.items) if (!N.has(i.id)) out.push(`Bỏ ${name(i.ex)}`);
-  out.push(...groups); if (moved) out.push('Đổi thứ tự bài'); if (old.name !== now.name) out.push(`Đổi tên thành ${now.name}`);
+  for (const i of old.items) if (!N.has(i.id)) out.push(tr`Bỏ ${name(i.ex)}`);
+  out.push(...groups); if (moved) out.push(tr('Đổi thứ tự bài')); if (old.name !== now.name) out.push(tr`Đổi tên thành ${now.name}`);
   return out;
 }
 /** Nối các dòng thành một câu trong hộp thoại. Tên bài đứng đầu thì giữ chữ hoa. */
-export const sentence = (l: string[]) => l.map((t) => (/^(Thay|Thêm|Bỏ|Đổi) /.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t)).join('; ');
+export const sentence = (l: string[]) => l.map((t) => (/^(Thay|Thêm|Bỏ|Đổi|Replaced|Added|Removed|Changed|Renamed) /.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t)).join('; ');

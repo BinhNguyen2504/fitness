@@ -1,6 +1,6 @@
 {
   "id": "lsit",
-  "name": "L-Sit Dips",
+  "name": "Nhúng xà kép chữ L",
   "calc": [
     "rep",
     false,
@@ -35,5 +35,31 @@
     "setup": "Chống thẳng tay trên xà kép, hai chân duỗi ngang trước mặt.",
     "motion": "Hạ người có kiểm soát tới điểm dừng, hít vào. Đẩy lên thẳng tay, thở ra.",
     "feel": "Ngực và tay sau đẩy, bụng gồng giữ chân."
+  },
+  "en": {
+    "name": "L-Sit Dips",
+    "cue": [
+      "Keep your legs level",
+      "Lower under control"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Going too deep",
+          "Stop while you still have control"
+        ],
+        [
+          "Legs dropping",
+          "Bend your knees if you cannot hold them yet"
+        ]
+      ],
+      "care": "Shoulders, elbows",
+      "why": "Going too deep overstretches the front of the shoulders.",
+      "prime": "Chest, triceps",
+      "assist": "Front delts, abs",
+      "setup": "Support yourself on the dip bars with straight arms, both legs straight out in front.",
+      "motion": "Lower under control to your stopping point, breathe in. Press up to straight arms, breathe out.",
+      "feel": "Chest and triceps push, abs hold the legs up."
+    }
   }
 }

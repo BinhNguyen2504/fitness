@@ -1,6 +1,6 @@
 {
   "id": "push-up",
-  "name": "Push up normal",
+  "name": "Chống đẩy",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Chống tay rộng hơn vai một chút, thân thẳng từ đầu tới gót.",
     "motion": "Hạ ngực gần chạm sàn, hít vào. Đẩy lên thẳng tay, thở ra.",
     "feel": "Ngực và tay sau đẩy, bụng giữ thân thẳng."
+  },
+  "en": {
+    "name": "Push-ups",
+    "cue": [
+      "Body in one straight line",
+      "Angle elbows, don't flare them"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Back sagging",
+          "Brace your abs and glutes"
+        ],
+        [
+          "Elbows flared level with the shoulders",
+          "Angle your elbows toward your feet"
+        ]
+      ],
+      "care": "Shoulders, wrists",
+      "why": "Flared elbows put more load on the shoulders.",
+      "prime": "Chest",
+      "assist": "Front delts, triceps, abs",
+      "setup": "Place your hands slightly wider than your shoulders, body straight from head to heels.",
+      "motion": "Lower your chest close to the floor, breathe in. Push up to straight arms, breathe out.",
+      "feel": "Chest and triceps push, abs keep the body straight."
+    }
   }
 }

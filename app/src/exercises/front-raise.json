@@ -1,6 +1,6 @@
 {
   "id": "front-raise",
-  "name": "Frontal raise",
+  "name": "Nâng tạ trước mặt", "was": "Frontal raise",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Đứng thẳng, hai tay cầm tạ trước đùi, khuỷu hơi chùng.",
     "motion": "Nâng tạ ra trước tới ngang vai, thở ra. Hạ chậm, hít vào.",
     "feel": "Mặt trước vai làm việc."
+  },
+  "en": {
+    "name": "Front Raise",
+    "cue": [
+      "Raise to shoulder height",
+      "Don't lean back"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Swinging the body",
+          "Use less weight, brace your abs"
+        ],
+        [
+          "Raising high while shrugging",
+          "Stop at shoulder height, keep shoulders away from ears"
+        ]
+      ],
+      "care": "Shoulders",
+      "why": "Swinging the weight or shrugging easily overloads the shoulders.",
+      "prime": "Front delts",
+      "assist": "Upper chest, side delts",
+      "setup": "Stand tall with the dumbbells in front of your thighs, elbows slightly soft.",
+      "motion": "Raise the dumbbells forward to shoulder height, breathe out. Lower slowly, breathe in.",
+      "feel": "The front of the shoulders works."
+    }
   }
 }

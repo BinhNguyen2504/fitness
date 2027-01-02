@@ -74,7 +74,7 @@ const view = (r) => r.map(({ kind, id, data, deleted }) => ({ kind, id, data, de
 const lose = async (who, rebuilt) => { const gone = crypto.randomUUID(); await db.pool.query('update docs set owner = $2 where owner = $1', [who.id, gone]); if (rebuilt) { await db.pool.query('update rounds set owner = $2 where owner = $1', [who.id, gone]); await db.pool.query('update server_info set epoch = gen_random_uuid()'); } };
 
 const CALC = ['rep', false, 'không'], set = (n, r, o = {}) => ({ id: `h${n}`, n, r, kg: 0, band: 0, at: 1, ed: 1, x: 0, ...o });
-const past = (reps, o = {}) => ({ v: 1, fin: 1, plan: 'u1', name: 'Upper 1', start: Date.parse('2026-12-28T18:00:00+07:00'), day: '2026-12-28', end: Date.parse('2026-12-28T19:00:00+07:00'), items: [{ id: 'p', n: 0, ex: 'pike', name: 'Pike Push-ups', calc: CALC, sec: 'A', sets: 4, orig: 4, lo: 1, hi: 10, kg: 0, band: 0, r1: 0, r2: 0, fin: 1, done: reps.map((r, n) => set(n, r)) }], ...o });
+const past = (reps, o = {}) => ({ v: 1, fin: 1, plan: 'u1', name: 'Upper 1', start: Date.parse('2026-12-28T18:00:00+07:00'), day: '2026-12-28', end: Date.parse('2026-12-28T19:00:00+07:00'), items: [{ id: 'p', n: 0, ex: 'pike', name: 'Chống đẩy chữ V ngược', calc: CALC, sec: 'A', sets: 4, orig: 4, lo: 1, hi: 10, kg: 0, band: 0, r1: 0, r2: 0, fin: 1, done: reps.map((r, n) => set(n, r)) }], ...o });
 const reps = async (d, id) => (await d.row('session', id)).data.items[0].done.map((s) => (s.x % 2 ? '-' : s.r)).join();
 const edit = (d, id, n, r) => d.edit('session', id, (s) => { const h = s.items[0].done[n]; if (r === 'flip') h.x++; else { h.r = r; h.ed = Math.max(Date.now(), h.ed + 1); } });
 const plan = upper(1);
@@ -228,7 +228,7 @@ test('G7-4-16 trên hai máy: khôi phục muộn làm sai tổng thì nằm l�
   await y.edit('session', 's', (s) => { s.items[0].done[0].x = 3; }); await both(x, y); for (const d of [x, y]) { const s = (await d.row('session', 's')).data; assert.deepEqual([s.fin, s.items[0].done[0].x, s.items[1].sets], [2, 3, 6]); } await shut(x, y);
 });
 for (const own of [false, true]) test(`Buổi đang được tập tiếp${own ? ', máy này cũng còn phần chưa gửi' : ''}: bản máy khác chờ tới khi kết thúc, rồi trộn đủ hai bên`, async () => {
-  const [x, y] = await pair(), now = Date.now(), info = (id) => ({ id, name: 'Pike Push-ups', calc: CALC, lo: 1, hi: 10 }), one = { ...plan.data, items: [{ ...plan.data.items[0], ex: 'pike', sets: 3, kg: 0 }] };
+  const [x, y] = await pair(), now = Date.now(), info = (id) => ({ id, name: 'Chống đẩy chữ V ngược', calc: CALC, lo: 1, hi: 10 }), one = { ...plan.data, items: [{ ...plan.data.items[0], ex: 'pike', sets: 3, kg: 0 }] };
   let a = R.startSession(plan.id, one, info, [], now - 6e5); a = R.goOn(R.record(a, { r: 9, kg: 0, band: 0 }, now - 5e5), [], null); a = R.goOn(R.record(a, { r: 8, kg: 0, band: 0 }, now - 4e5), [], null); let done = R.finish(a, now - 3e5);
   await x.put('plan', plan.id, one); await x.put('session', a.id, done); await both(x, y);
   if (own) { x.net = false; await x.edit('session', a.id, (s) => { const d = s.items[0].done[1]; d.r = 7; d.ed = Date.now(); }); done = (await x.row('session', a.id)).data; }
@@ -268,7 +268,7 @@ test('QC-17: đang soạn plan mà plan lên bản mới hơn: không nói là �
   assert.equal(await d.page.getByRole('alertdialog').count(), 0); assert.match((await d.page.locator('main').innerText()), /Chưa có buổi tập nào/); const r = (await db.rows(who.id))[0]; assert.deepEqual([r.data.v, r.data.extra, r.data.name], [9, 'mới', 'Upper 1']); assert.equal((await d.locals())[0].data.p.name, 'Nháp'); await shut(d);
 });
 test('S07-8 trên màn hình: biểu mẫu đang mở, máy khác vừa sửa ô khác: lưu không xóa chữ của máy kia', async () => {
-  const [x, y, who] = await pair(); await x.b('Thư viện').click(); await x.page.getByRole('button', { name: /^Pike/ }).first().click(); await x.b('Sửa').click(); await x.page.getByLabel('Lưu ý khi tập, dòng 1').fill('Của X');
+  const [x, y, who] = await pair(); await x.b('Thư viện').click(); await x.page.getByRole('button', { name: /^Chống đẩy chữ V ngược/ }).first().click(); await x.b('Sửa').click(); await x.page.getByLabel('Lưu ý khi tập, dòng 1').fill('Của X');
   await y.put('override', 'pike', { v: 1, f: { cue2: { v: 'Của Y', ed: Date.now() } } }); await y.sync(); await pulled(x, 'override', 'pike', (r) => r); await x.b('Lưu').click(); await x.see('Đã lưu hướng dẫn.'); await x.wait(async () => (await db.rows(who.id))[0].version > 1); await y.sync();
   const { f } = (await y.row('override', 'pike')).data; assert.deepEqual([f.cue1.v, f.cue2.v], ['Của X', 'Của Y']); await shut(x, y);
 });

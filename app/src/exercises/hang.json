@@ -1,6 +1,6 @@
 {
   "id": "hang",
-  "name": "Passive Hang",
+  "name": "Treo xà thả lỏng",
   "calc": [
     "giây",
     false,
@@ -35,5 +35,31 @@
     "setup": "Nắm xà rộng bằng vai, treo thẳng tay.",
     "motion": "Thả lỏng vai và lưng, giữ nguyên, thở đều.",
     "feel": "Lưng và vai được kéo giãn, cẳng tay mỏi dần."
+  },
+  "en": {
+    "name": "Passive Hang",
+    "cue": [
+      "Relax and breathe steadily",
+      "Step down, don't jump"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Holding your breath",
+          "Breathe slowly through your nose"
+        ],
+        [
+          "Jumping off the bar",
+          "Step down onto a bench or the floor"
+        ]
+      ],
+      "care": "Shoulders",
+      "why": "Beginners may feel a strong shoulder stretch when fully relaxed.",
+      "prime": "Forearms",
+      "assist": "Lats",
+      "setup": "Grip the bar at shoulder width and hang with straight arms.",
+      "motion": "Relax your shoulders and back, stay still and breathe steadily.",
+      "feel": "Back and shoulders stretch, forearms slowly tire."
+    }
   }
 }

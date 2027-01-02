@@ -1,6 +1,6 @@
 {
   "id": "day-vai",
-  "name": "Đẩy vai",
+  "name": "Đẩy tạ qua đầu", "was": "Đẩy vai",
   "calc": [
     "rep",
     false,
@@ -31,5 +31,27 @@
     "setup": "Ngồi thẳng trên ghế, hai bàn chân đặt chắc trên sàn. Mỗi tay một tạ, tạ ngang vai.",
     "motion": "Đẩy tạ từ ngang vai lên thẳng tay, thở ra. Hạ chậm.",
     "feel": "Vai trước và tay sau."
+  },
+  "en": {
+    "name": "Shoulder Press",
+    "cue": [
+      "Brace abs, don't arch",
+      "Press straight up"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Arching the back",
+          "Brace your abs and glutes, use less weight"
+        ]
+      ],
+      "care": "Shoulders, lower back",
+      "why": "Arching while you press loads the lower back.",
+      "prime": "Front delts, side delts",
+      "assist": "Triceps",
+      "setup": "Sit tall on the bench, both feet flat on the floor. One dumbbell in each hand at shoulder height.",
+      "motion": "Press the dumbbells from shoulder height to straight arms, breathe out. Lower slowly.",
+      "feel": "Front delts and triceps."
+    }
   }
 }

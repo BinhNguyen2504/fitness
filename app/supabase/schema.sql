@@ -1,7 +1,7 @@
 -- Cơ sở dữ liệu của ứng dụng trên Supabase (D06A mục 3.2 và 4). Chép từ spikes/offline-sync/schema.sql đã duyệt ở G6,
 -- bỏ phần giả lập Supabase và thu lại các quyền mà Supabase cấp sẵn.
 -- Chạy một lần trên project mới, trong SQL Editor. Lỗi ở đâu thì cả tệp bị hủy, không tạo dở dang.
--- Chưa có kho ảnh của bài tự thêm (D06A mục 4), làm cùng phần 5.
+-- Kho ảnh của bài tự thêm (D06A mục 4) nằm ở photos.sql, chạy sau tệp này.
 begin;
 
 create sequence docs_seq;

@@ -1,6 +1,7 @@
 // Lịch sử trên máy. Không bỏ dấu xóa khỏi dữ liệu gốc khi tính hay hiển thị.
+import { tr } from './i18n.ts';
 import { shown } from './data/merge.js';
-import { load, num } from './fmt.ts';
+import { load, num, unit } from './fmt.ts';
 import { doneOf, inOrder, lastTime, timesOf } from './rules.ts';
 import type { Item, Past, Session, SetLog } from './types.ts';
 
@@ -39,16 +40,16 @@ export function progress(s: Session, past: Past[]) {
     function weights(g: Gain[], label: string) {
       if (!g.length) return;
       const diffs = g.map(x => Math.round(x.diff * 100) / 100);
-      const prefix = g.length === 1 ? `Hiệp ${g[0]!.n}` : `${g.length} hiệp`;
-      const to = g === heavier && new Set(diffs).size > 1 ? ' tới' : '';
-      lines.push(`${prefix} ${label}${to} ${kg(Math.max(...diffs))}${item.calc[2] === 'mỗi tay' ? ' mỗi tay' : ''}`);
+      const prefix = g.length === 1 ? tr`Hiệp ${g[0]!.n}` : tr`${g.length} hiệp`;
+      const to = g === heavier && new Set(diffs).size > 1 ? tr(' tới') : '';
+      lines.push(`${prefix} ${label}${to} ${kg(Math.max(...diffs))}${item.calc[2] === 'mỗi tay' ? tr(' mỗi tay') : ''}`);
     }
-    weights(heavier, 'nặng hơn');
-    weights(lighter, 'dùng dây nhẹ hơn');
+    weights(heavier, tr('nặng hơn'));
+    weights(lighter, tr('dùng dây nhẹ hơn'));
     const by = item.calc[0], time = by === 'giây';
     if (more.length) {
       const amount = more.reduce((sum, x) => sum + x.diff, 0);
-      lines.push(more.length === 1 ? `Hiệp ${more[0]!.n} ${time ? 'lâu ' : ''}hơn ${amount} ${by}` : `${time ? 'Lâu hơn' : 'Hơn'} ${amount} ${by} ở ${more.length} hiệp`);
+      lines.push(more.length === 1 ? time ? tr`Hiệp ${more[0]!.n} lâu hơn ${amount} giây` : tr`Hiệp ${more[0]!.n} hơn ${amount} rep` : time ? tr`Lâu hơn ${amount} giây ở ${more.length} hiệp` : tr`Hơn ${amount} rep ở ${more.length} hiệp`);
     }
     if (!lines.length) {
       const records = new Map<string, number>(), best = new Map<string, SetLog>();
@@ -59,7 +60,7 @@ export function progress(s: Session, past: Past[]) {
       }
       for (const d of best.values()) {
         const label = load(item.calc, d);
-        lines.push(`Tốt nhất${label ? ' với ' + label : item.calc[2] === 'không' ? '' : item.calc[2] === 'dây' ? ' không dây' : ' không tạ'}: ${count(d)} ${by}`);
+        lines.push(tr`Tốt nhất${label ? tr(' với ') + label : item.calc[2] === 'không' ? '' : item.calc[2] === 'dây' ? tr(' không dây') : tr(' không tạ')}: ${count(d)} ${unit(by, count(d))}`);
       }
     }
     if (lines.length) rows.push({ item, lines });

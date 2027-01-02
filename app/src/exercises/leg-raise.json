@@ -1,6 +1,6 @@
 {
   "id": "leg-raise",
-  "name": "Dip Bar Leg Raises",
+  "name": "Nâng chân trên xà kép",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Chống thẳng tay trên xà kép, hai chân buông thẳng.",
     "motion": "Nâng hai chân ra trước tới ngang hông, thở ra. Hạ chậm, hít vào. Co gối nếu quá nặng.",
     "feel": "Bụng siết khi chân lên cao."
+  },
+  "en": {
+    "name": "Dip Bar Leg Raises",
+    "cue": [
+      "Press down, lock your elbows",
+      "Lower your legs slowly"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Swinging for momentum",
+          "Pause at the bottom, lift with your abs"
+        ],
+        [
+          "Shoulders up by the ears",
+          "Push down into the bars, keep your neck long"
+        ]
+      ],
+      "care": "Shoulders, lower back",
+      "why": "The shoulders hold your whole body, and the lower back tends to arch when the legs drop.",
+      "prime": "Abs",
+      "assist": "Hip flexors, quads",
+      "setup": "Support yourself on the dip bars with straight arms, legs hanging straight.",
+      "motion": "Raise both legs in front to hip height, breathe out. Lower slowly, breathe in. Bend your knees if it is too hard.",
+      "feel": "Abs squeeze as the legs come up."
+    }
   }
 }

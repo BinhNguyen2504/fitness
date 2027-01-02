@@ -42,7 +42,8 @@ Bản kết nối lấy `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` 
 | `supabase/photos.sql` | Kho ảnh riêng của từng tài khoản. Chạy một lần sau `schema.sql` |
 | `vercel.json` | Vercel dựng bản chạy thử. Root Directory của project phải là `app` |
 | `src/ui/` | Màn hình |
-| `src/exercises/` | Thư viện bài, mỗi bài một tệp. Lúc dựng có kiểm tra đủ hướng dẫn, ảnh, chuyển động |
+| `src/exercises/` | Thư viện bài, mỗi bài một tệp, chữ tiếng Việt và khối `en`. Lúc dựng có kiểm tra đủ hướng dẫn ở hai ngôn ngữ, ảnh, chuyển động |
+| `src/i18n.ts`, `en.ts` | Hai ngôn ngữ (CR-05). Mọi chữ trên màn hình viết bằng tiếng Việt trong `tr()`, bản tiếng Anh ở `en.ts`. `test/i18n.test.ts` báo hỏng khi quên bọc hoặc thiếu bản dịch |
 
 Mọi ảnh trong `src/assets/img` và `body-muscles.json` dựng từ chính mô hình và động tác của ứng dụng bằng `node tools/images.mjs`. Chạy lại sau khi đổi `moves.js`, mô hình hoặc màu. Mô hình dựng bằng [tools/skin](tools/skin/README.md). Thêm hoặc sửa chuyển động của một bài: skill `build-exercise-3d`, đo bằng `node tools/pose/check.mjs <động tác>`.
 

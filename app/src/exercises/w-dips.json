@@ -1,6 +1,6 @@
 {
   "id": "w-dips",
-  "name": "Weighted Dips",
+  "name": "Nhúng xà kép đeo tạ",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Đeo đai, tạ treo giữa hai chân. Chống thẳng tay trên xà kép.",
     "motion": "Hạ người tới khi vai ngang khuỷu, hít vào. Đẩy lên thẳng tay, thở ra.",
     "feel": "Ngực dưới và tay sau đẩy, vai không nhói."
+  },
+  "en": {
+    "name": "Weighted Dips",
+    "cue": [
+      "Shoulders down, lean slightly",
+      "Lower to elbow height"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Going too deep",
+          "Stop when shoulders are level with elbows"
+        ],
+        [
+          "The weight swinging",
+          "Hold the weight with your legs, lower slowly"
+        ]
+      ],
+      "care": "Shoulders, elbows",
+      "why": "The added weight puts more load on the front of the shoulders and the elbows at the bottom.",
+      "prime": "Chest",
+      "assist": "Front delts, triceps",
+      "setup": "Put on the belt with the weight hanging between your legs. Support yourself on the dip bars with straight arms.",
+      "motion": "Lower until your shoulders are level with your elbows, breathe in. Press up to straight arms, breathe out.",
+      "feel": "Lower chest and triceps push, no sharp pain in the shoulders."
+    }
   }
 }

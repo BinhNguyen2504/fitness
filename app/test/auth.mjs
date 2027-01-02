@@ -95,7 +95,22 @@ try {
   await waitText(page, 'Thử lại sau ít phút.');
   await button(page, 'Hiện mật khẩu').click();
   assert.equal(await page.locator('#password').getAttribute('type'), 'text');
-  await authenticate(page, email, 'correct');
+  // S11-10: chọn English ở màn đăng nhập, câu báo cũ mất, đăng nhập xong và mở lại vẫn là tiếng Anh.
+  await button(page, 'English').click();
+  await button(page, 'Sign in').waitFor();
+  await page.getByText('Thử lại sau ít phút.').waitFor({ state: 'detached' });
+  await page.locator('#password').fill('wrong');
+  await button(page, 'Sign in').click();
+  await waitText(page, 'Wrong email or password.');
+  assert.doesNotMatch((await page.locator('main').innerText()).replace('Tiếng Việt', ''), /[À-ɏḀ-ỿ]/);
+  await page.locator('#password').fill('correct');
+  await button(page, 'Sign in').click();
+  await button(page, 'Settings').waitFor();
+  await page.reload();
+  await button(page, 'Settings').click();
+  assert.doesNotMatch((await page.locator('main').innerText()).replace('Tiếng Việt', ''), /[À-ɏḀ-ỿ]/);
+  await button(page, 'Tiếng Việt').click();
+  await button(page, 'Tập').click();
   await button(page, 'Cài đặt').waitFor();
   assert.equal((await database(page)).account.id, owner);
 

@@ -1,3 +1,4 @@
+import { tr } from './i18n.ts';
 import { AuthClient, isAuthApiError, isAuthSessionMissingError, navigatorLock, type AuthError, type Session } from '@supabase/auth-js';
 import { connectedConfig } from './auth-config.ts';
 import * as store from './store.ts';
@@ -9,9 +10,10 @@ export const connected = !!config;
 const key = `tap-auth:${config?.url ?? ''}`;
 const sessionLock = `lock:${key}`;
 const windowsLock = `${key}:windows`;
-const storageError = 'Chưa mở được dữ liệu trên máy. Thử lại.';
-const serviceError = 'Chưa kết nối được nơi lưu dữ liệu. Dữ liệu của bạn chưa mất.';
-const wrongAccount = 'Dữ liệu trên máy này thuộc tài khoản khác. Đăng nhập đúng tài khoản cũ để gửi.';
+const storageError = () => tr('Chưa mở được dữ liệu trên máy. Thử lại.');
+const serviceError = () => tr('Chưa kết nối được nơi lưu dữ liệu. Dữ liệu của bạn chưa mất.');
+const wrongAccount = () => tr('Dữ liệu trên máy này thuộc tài khoản khác. Đăng nhập đúng tài khoản cũ để gửi.');
+export const needNetwork = () => tr('Cần có mạng để đăng nhập.');
 
 let account: store.Account | undefined;
 let client: InstanceType<typeof AuthClient> | undefined;
@@ -89,13 +91,13 @@ export async function start() {
 }
 
 function message(error: AuthError) {
-  if (error.status === 429) return 'Thử lại sau ít phút.';
-  if (error.code === 'invalid_credentials' || error.code === 'email_not_confirmed') return 'Email hoặc mật khẩu chưa đúng.';
-  return navigator.onLine ? serviceError : 'Cần có mạng để đăng nhập.';
+  if (error.status === 429) return tr('Thử lại sau ít phút.');
+  if (error.code === 'invalid_credentials' || error.code === 'email_not_confirmed') return tr('Email hoặc mật khẩu chưa đúng.');
+  return navigator.onLine ? serviceError() : needNetwork();
 }
 
 export async function signIn(email: string, password: string, signal: AbortSignal): Promise<string | null> {
-  if (!navigator.onLine) return 'Cần có mạng để đăng nhập.';
+  if (!navigator.onLine) return needNetwork();
   const previous = account;
   const tempKey = crypto.randomUUID(), staged = new Map<string, string>();
   const temp = makeClient({ storageKey: tempKey, autoRefreshToken: false, skipAutoInitialize: true,
@@ -107,14 +109,14 @@ export async function signIn(email: string, password: string, signal: AbortSigna
     if (error) return message(error);
     token = data.session.access_token;
     if (signal.aborted) return null;
-    if (previous && previous.id !== data.user.id) return wrongAccount;
+    if (previous && previous.id !== data.user.id) return wrongAccount();
     const value = staged.get(tempKey);
-    if (!value) return serviceError;
+    if (!value) return serviceError();
     const saved = await navigatorLock(sessionLock, 10_000, async () => {
       if (signal.aborted) return null;
       return store.saveAccount(previous, data.user.id, data.user.email ?? email, key, value, signal);
     });
-    if (!saved) return signal.aborted ? null : previous ? wrongAccount : storageError;
+    if (!saved) return signal.aborted ? null : previous ? wrongAccount() : storageError();
     accepted = true;
     account = saved;
     if (!loggedIn) await openApp();
@@ -125,7 +127,7 @@ export async function signIn(email: string, password: string, signal: AbortSigna
     }
     return null;
   } catch {
-    return signal.aborted ? null : storageError;
+    return signal.aborted ? null : storageError();
   } finally {
     if (!accepted && token) void temp.admin.signOut(token, 'local').catch(() => {});
     void temp.dispose();
@@ -154,18 +156,18 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) refr
 export async function signOut(): Promise<store.SignOutBlockers | string | null> {
   return navigator.locks.request(`${key}:signout`, { ifAvailable: true }, lock => lock
     ? leave()
-    : 'Đóng các cửa sổ khác của ứng dụng rồi thử lại.');
+    : tr('Đóng các cửa sổ khác của ứng dụng rồi thử lại.'));
 }
 
 async function leave(): Promise<store.SignOutBlockers | string | null> {
-  if (!client || !releaseWindow) return storageError;
+  if (!client || !releaseWindow) return storageError();
   const active = client;
   await releaseWindow();
   releaseWindow = undefined;
   let cleared = false;
   try {
     return await navigator.locks.request(windowsLock, { ifAvailable: true }, async lock => {
-      if (!lock) return 'Đóng các cửa sổ khác của ứng dụng rồi thử lại.';
+      if (!lock) return tr('Đóng các cửa sổ khác của ứng dụng rồi thử lại.');
       const result = await navigatorLock(sessionLock, 10_000, () => store.clearAccount(key));
       if ('blockers' in result) return result.blockers;
       cleared = true;
@@ -181,7 +183,7 @@ async function leave(): Promise<store.SignOutBlockers | string | null> {
     });
   } catch {
     if (cleared) location.reload();
-    return storageError;
+    return storageError();
   } finally {
     if (!cleared) await holdWindow();
   }

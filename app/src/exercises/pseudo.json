@@ -1,6 +1,6 @@
 {
   "id": "pseudo",
-  "name": "Pseudo push up",
+  "name": "Chống đẩy đổ trước", "was": "Pseudo push up",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Chống tay ngang bụng, mũi tay chếch ra ngoài, ngả vai ra trước bàn tay.",
     "motion": "Gập khuỷu hạ ngực, hít vào. Đẩy lên mà vai vẫn ở trước bàn tay, thở ra.",
     "feel": "Vai trước nóng nhanh hơn chống đẩy thường."
+  },
+  "en": {
+    "name": "Pseudo Planche Push-ups",
+    "cue": [
+      "Shoulders in front of hands",
+      "Body in one straight line"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Shoulders moving back as you push",
+          "Keep your shoulders in front of your hands all set"
+        ],
+        [
+          "Back sagging",
+          "Brace your abs and glutes"
+        ]
+      ],
+      "care": "Wrists, shoulders",
+      "why": "Hands near the hips bend the wrists a lot and load the shoulders heavily.",
+      "prime": "Front delts",
+      "assist": "Chest, triceps, abs",
+      "setup": "Place your hands level with your abs, fingers angled out, and lean your shoulders past your hands.",
+      "motion": "Bend your elbows and lower your chest, breathe in. Push up with your shoulders still in front of your hands, breathe out.",
+      "feel": "Front delts burn sooner than in a normal push-up."
+    }
   }
 }

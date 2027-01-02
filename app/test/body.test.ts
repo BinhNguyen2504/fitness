@@ -11,16 +11,16 @@ test('3D: tệp chép từ spikes/3d-body còn nguyên, moves.js chỉ khác đ�
   // Cơ thể có da thay cơ thể giải phẫu (CR-03) và không được nặng hơn.
   assert.ok(fs.statSync(at('../src/assets/body-skin.glb')).size < fs.statSync(at('../../spikes/3d-body/body-lite.glb')).size);
   const mine = (await import('../src/three/moves.js')).MOVES, old = (await import(at('../../spikes/3d-body/src/moves.js').href)).MOVES as typeof mine;
-  // Khung nhìn: thấy đủ đầu ở Weighted Pull-ups, đủ bàn chân ở L-Sit Dips và Tricep extension
+  // Khung nhìn: thấy đủ đầu ở Hít xà đeo tạ, đủ bàn chân ở Nhúng xà kép chữ L và Duỗi tay sau với vòng
   old['weighted-pull-up']!.view.y = 1.88; old['archer-pull-up']!.view.y = 1.88; Object.assign(old['l-sit-dip']!.view, { yaw: 32, dist: 3.8, wide: 1.18 }); Object.assign(old['ring-triceps-extension']!.view, { dist: 3.7, wide: 1.24 });
   old['passive-hang']!.view.yaw = 28; // nhìn từ trước mới thấy cẳng tay, cơ chính của bài
-  // Nhãn: L-Sit Dips không ghi độ sâu mà hình không có (G7-2-04), tư thế giữ nguyên
+  // Nhãn: Nhúng xà kép chữ L không ghi độ sâu mà hình không có (G7-2-04), tư thế giữ nguyên
   old['l-sit-dip']!.phases[2]![0] = 'Điểm dừng';
-  // Tư thế, các ca dưới đo trên khung xương thật. Chân (G7-2-03) và tay (G7-2-05) của Tricep extension, hông của L-Sit Dips, toàn bộ mốc của Pike Push-ups (G7-2-03) và hai bài kéo xà (G7-2-06, G7-2-08, G7-2-09)
+  // Tư thế, các ca dưới đo trên khung xương thật. Chân (G7-2-03) và tay (G7-2-05) của Duỗi tay sau với vòng, hông của Nhúng xà kép chữ L, toàn bộ mốc của Chống đẩy chữ V ngược (G7-2-03) và hai bài kéo xà (G7-2-06, G7-2-08, G7-2-09)
   old['ring-triceps-extension']!.keys.forEach((k, n) => { (k.legs as { foot: number[] }).foot = [[.07, .176, -1.025], [.07, .182, -1.003]][n]!; k.arms = mine['ring-triceps-extension']!.keys[n]!.arms; });
   old['l-sit-dip']!.keys.forEach((k, n) => { (k.legs as { hip: number[] }).hip[0] = [90, 108][n]!; });
   for (const id of ['pike-push-up', 'archer-pull-up', 'weighted-pull-up']) { const { keys, track } = mine[id]!; Object.assign(old[id]!, { keys, track }); }
-  // Bốn bài thêm ở G7-6, Skin The Cat có cả xà và vòng
+  // Bốn bài thêm ở G7-6, Lộn vai trên xà có cả xà và vòng
   for (const id of ['xoay-vai', 'dang-vai', 'day-vai', 'skin-the-cat', 'ring-skin-the-cat']) old[id] = mine[id]!; assert.deepEqual(mine, old);
 });
 
@@ -61,7 +61,7 @@ const body = async () => {
   }, { points, sunk, painted, main, mesh, raw, weights });
 };
 
-test('G7-2-03: Pike Push-ups trên khung xương thật. Tay thẳng ở đỉnh, đầu gần chạm sàn phía trước hai tay ở đáy, tay chân không trượt', async () => {
+test('G7-2-03: Chống đẩy chữ V ngược trên khung xương thật. Tay thẳng ở đỉnh, đầu gần chạm sàn phía trước hai tay ở đáy, tay chân không trượt', async () => {
   const at = await body(), id = 'pike-push-up', { MOVES } = await import('../src/three/moves.js'), m = MOVES[id]!, top = at(id, 0), end = m.keys.length - 1, low = at(id, end);
   assert.deepEqual(m.phases.map((p, n) => [p[0], ...m.track[n]!]), [['Hông cao, tay thẳng', 0, 0], ['Hạ đầu ra trước hai tay', 0, end], ['Gần chạm sàn', end, end], ['Đẩy lên', end, 0]]);
   for (const e of top.elbow) assert.ok(e > 165, `đỉnh: khuỷu ${e}`); for (const e of low.elbow) assert.ok(e > 40 && e < 100, `đáy: khuỷu ${e}`);
@@ -77,7 +77,7 @@ test('G7-2-03: các nhãn “thẳng” khác cũng đúng với khung xương',
   for (const x of [0, 0.5, 1]) { const p = at('ring-triceps-extension', x); for (const k of p.knee) assert.ok(k > 160, `Tricep: gối ${k}`); assert.ok(p.foot > -0.01, `Tricep: chân ${p.foot}`); }
 });
 
-test('G7-2-04: L-Sit Dips. Lưu ý ở S03, hướng dẫn ở S04 và nhãn 3D không ghi độ sâu mà hình không có, hình không bị hạ sâu thêm', async () => {
+test('G7-2-04: Nhúng xà kép chữ L. Lưu ý ở S03, hướng dẫn ở S04 và nhãn 3D không ghi độ sâu mà hình không có, hình không bị hạ sâu thêm', async () => {
   const at = await body(), { MOVES } = await import('../src/three/moves.js'), m = MOVES['l-sit-dip']!, e = JSON.parse(fs.readFileSync(new URL('../src/exercises/lsit.json', import.meta.url), 'utf8')) as Exercise, g = e.guide!;
   assert.equal(e.move, 'l-sit-dip'); assert.deepEqual(m.phases.map((p, n) => [p[0], ...m.track[n]!]), [['Chống thẳng tay', 0, 0], ['Hạ người', 0, 1], ['Điểm dừng', 1, 1], ['Đẩy lên', 1, 0]]);
   assert.deepEqual(e.cue, ['Chân giữ ngang', 'Hạ có kiểm soát']); assert.deepEqual(g.errors[0], ['Hạ quá sâu', 'Dừng khi còn kiểm soát được']); assert.match(g.motion, /^Hạ người có kiểm soát tới điểm dừng, /);
@@ -97,7 +97,7 @@ test('G7-2-04: bài có 3D nào ghi “ngang khuỷu” thì ở điểm thấp 
   assert.equal(n, 11);
 });
 
-test('G7-2-05: Tricep extension ghi “Khuỷu không loe ra”, nên cả vòng khuỷu hai bên nằm trong bề rộng vai và ở trước vai', async () => {
+test('G7-2-05: Duỗi tay sau với vòng ghi “Khuỷu không loe ra”, nên cả vòng khuỷu hai bên nằm trong bề rộng vai và ở trước vai', async () => {
   const at = await body(), id = 'ring-triceps-extension', { MOVES } = await import('../src/three/moves.js'), m = MOVES[id]!, end = m.keys.length - 1, e = JSON.parse(fs.readFileSync(new URL('../src/exercises/tricep-ring.json', import.meta.url), 'utf8')) as Exercise;
   assert.equal(e.move, id); assert.deepEqual(e.cue, ['Khuỷu không loe ra', 'Người thẳng một đường']); assert.deepEqual(e.guide!.errors[0], ['Khuỷu loe ra hai bên', 'Hướng khuỷu về trước, đứng cao hơn cho nhẹ']);
   for (let n = 0; n <= 100; n++) {
@@ -111,7 +111,7 @@ test('G7-2-05: Tricep extension ghi “Khuỷu không loe ra”, nên cả vòng
   for (const v of at(id, end).elbow) assert.ok(v < 70, `đáy: khuỷu ${v}`);
 });
 
-test('G7-2-06: Archer Pull-ups ghi “Tay kia duỗi thẳng”, nên tay phải gần thẳng cả vòng, hai tay bám xà, chỉ tay trái kéo', async () => {
+test('G7-2-06: Hít xà cung thủ ghi “Tay kia duỗi thẳng”, nên tay phải gần thẳng cả vòng, hai tay bám xà, chỉ tay trái kéo', async () => {
   const at = await body(), id = 'archer-pull-up', { MOVES } = await import('../src/three/moves.js'), m = MOVES[id]!, end = m.keys.length - 1, e = JSON.parse(fs.readFileSync(new URL('../src/exercises/apu.json', import.meta.url), 'utf8')) as Exercise;
   assert.equal(e.move, id); assert.deepEqual(e.cue, ['Tay kia duỗi thẳng', 'Không xoay người']); assert.deepEqual(m.phases.map((p, n) => [p[0], ...m.track[n]!]), [['Treo, hai tay rộng', 0, 0], ['Kéo về một bên', 0, end], ['Cằm qua tay kéo', end, end], ['Hạ có kiểm soát', end, 0]]);
   let was = at(id, 0); assert.ok(was.elbow[0]! > 165, `treo: tay kéo ${was.elbow[0]}`);
@@ -135,7 +135,7 @@ test('G7-2-06: mốc nào ghi đè một bên tay thì mọi mốc của bài đ
   for (const [id, m] of Object.entries(MOVES)) for (const k of m.keys) assert.deepEqual(shape(k), shape(m.keys[0]), id);
 });
 
-test('L-Sit Dips ghi “Chân giữ ngang”, nên cổ chân ngang khớp hông cả vòng', async () => {
+test('Nhúng xà kép chữ L ghi “Chân giữ ngang”, nên cổ chân ngang khớp hông cả vòng', async () => {
   const at = await body(), e = JSON.parse(fs.readFileSync(new URL('../src/exercises/lsit.json', import.meta.url), 'utf8')) as Exercise; assert.equal(e.cue![0], 'Chân giữ ngang');
   for (let n = 0; n <= 100; n++) { const j = at('l-sit-dip', n / 100).joint; for (const s of ['_L', '_R']) { const a = j[`thigh${s}`]!, b = j[`foot${s}`]!, v = (Math.atan2(a.y - b.y, b.z - a.z) * 180) / Math.PI; assert.ok(Math.abs(v) < 3, `điểm ${n}, ${s}: chân dốc ${v.toFixed(1)} độ`); } }
 });
@@ -157,7 +157,7 @@ test('G7-6: người không lọt vào chính mình: hai tay tách nhau, đùi k
   const at = await body(), { MOVES } = await import('../src/three/moves.js');
   for (const [id, m] of Object.entries(MOVES)) for (let n = 0; n <= (m.keys.length - 1) * 4; n++) { const { hand_L: l, hand_R: r } = at(id, n / 4).joint; assert.ok(l!.distanceTo(r!) > 0.16, `${id}, mốc ${n / 4}: hai cổ tay cách nhau ${(l!.distanceTo(r!) * 1000).toFixed(0)} mm`); }
   // Ở mốc 12 gối ép sát ngực để chân luồn dưới xà, da hai bên được phép ép vào nhau nhiều nhất. Trước khi sửa là 40 đến 50% gần suốt vòng.
-  for (const [x, max] of [[4, 10], [8, 15], [10, 22], [12, 35], [16, 12]] as const) { at('skin-the-cat', x); const s = at.sunk(/^thigh/); assert.ok(s < max, `Skin The Cat, mốc ${x}: ${s.toFixed(0)}% da đùi chìm vào thân`); }
+  for (const [x, max] of [[4, 10], [8, 15], [10, 22], [12, 35], [16, 12]] as const) { at('skin-the-cat', x); const s = at.sunk(/^thigh/); assert.ok(s < max, `Lộn vai trên xà, mốc ${x}: ${s.toFixed(0)}% da đùi chìm vào thân`); }
   // Giữa cánh tay trên, da không được thòng xa trục xương. Trước khi sửa là hơn 10 cm.
   const p = at('dang-vai', 4).joint, P = at.points(), a = p.arm_L!, u = p.ulna_L!.clone().sub(a), len = u.length(), v = a.clone(); u.normalize(); let most = 0;
   for (let i = 0; i < P.length; i += 3) { v.fromArray(P, i).sub(a); const t = v.dot(u); const off = v.addScaledVector(u, -t).length(); if (t > len * 0.4 && t < len * 0.7 && off < 0.25) most = Math.max(most, off); } assert.ok(most > 0.03 && most < 0.07, `da cách trục cánh tay ${(most * 1000).toFixed(0)} mm`);
@@ -210,7 +210,7 @@ test('CR-03 điểm 3: mọi cơ mà một bài nêu đều có chỗ tô thấy
   assert.ok(at.painted('rectus_abdominis').length > 600, 'bụng phải là cả dải cơ, không phải một vệt');
 });
 
-test('G7-6: xoay vai, dang vai, đẩy vai và Skin The Cat đúng với lời ghi', async () => {
+test('G7-6: xoay vai, dang vai, đẩy vai và Lộn vai trên xà đúng với lời ghi', async () => {
   const at = await body(), { MOVES } = await import('../src/three/moves.js'), all = (id: string) => Array.from({ length: (MOVES[id]!.keys.length - 1) * 8 + 1 }, (_, n) => at(id, n / 8));
   for (const p of all('xoay-vai')) for (const [k, s, g] of [[0, '_L', 1], [1, '_R', -1]] as const) { const a = p.joint[`arm${s}`]!, u = p.joint[`ulna${s}`]!; assert.ok(Math.abs(p.elbow[k]! - 90) < 8, `khuỷu ${p.elbow[k]}`); assert.ok(Math.abs((u.x - a.x) * g) < 0.05, 'khuỷu sát thân'); }
   const first = at('xoay-vai', 0).joint; assert.ok(first.hand_L!.x < first.ulna_L!.x && at('xoay-vai', 4).joint.hand_L!.x > 0.4, 'cẳng tay xoay từ trước bụng ra ngoài');

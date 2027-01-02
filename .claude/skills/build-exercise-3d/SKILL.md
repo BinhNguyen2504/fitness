@@ -76,7 +76,7 @@ Dụng cụ là các trường của bài: `bar` (độ cao xà, 2.25), `bars`, 
 
 | Tệp | Việc |
 |---|---|
-| `src/exercises/<bài>.json` | `move`, `still`, `pic`. Giữ nguyên `id` và `calc` của bài đã có: lịch sử tập dựa vào đó |
+| `src/exercises/<bài>.json` | `move`, `still`, `pic`. Bài mới phải có đủ `name`, `cue`, `guide` tiếng Việt và khối `en` tương ứng (CR-05). Tên pha mới trong `moves.js` cần bản dịch ở `src/en.ts`. Giữ nguyên `id` và `calc` của bài đã có: lịch sử tập dựa vào đó |
 | `src/three/stage.ts` | `STILL`: thời điểm đại diện. Ảnh tĩnh và 3D cùng dùng, nên đổi là dựng lại ảnh |
 | `tools/images.mjs` | Một dòng `big`, một dòng `thumb` |
 | `test/body.test.ts` | Danh sách bài thêm trong ca so với bản thử, số bài có 3D (hai ca đếm), và một ca mới cho lời ghi của bài |

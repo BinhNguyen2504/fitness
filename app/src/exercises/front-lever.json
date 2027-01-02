@@ -1,6 +1,6 @@
 {
   "id": "front-lever",
-  "name": "Tuck Front Lever Hold",
+  "name": "Treo ngang ngửa, co gối",
   "calc": [
     "giây",
     false,
@@ -33,5 +33,31 @@
     "setup": "Nắm xà rộng bằng vai, tay thẳng, co gối sát ngực.",
     "motion": "Ép tay xuống, đưa thân lên nằm ngang, mặt hướng lên, gối co. Giữ và thở ngắn đều. Hạ chậm.",
     "feel": "Xô và bụng gồng cứng, khuỷu không đau."
+  },
+  "en": {
+    "name": "Tuck Front Lever Hold",
+    "cue": [
+      "Arms straight, shoulders down",
+      "Hips level, knees tucked"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Bending the elbows",
+          "Straighten your arms, tuck your knees closer"
+        ],
+        [
+          "Hips dropping",
+          "Brace your abs, hold for less time or use a band"
+        ]
+      ],
+      "care": "Shoulders, elbows",
+      "why": "Straight arms hold your whole body, so elbows and shoulders take a lot of load.",
+      "prime": "Lats",
+      "assist": "Rear delts, mid back, abs",
+      "setup": "Grip the bar at shoulder width, arms straight, knees tucked to your chest.",
+      "motion": "Push your hands down and lift your body until it is level, face up, knees tucked. Hold with short, steady breaths. Lower slowly.",
+      "feel": "Lats and abs are rock hard, elbows do not hurt."
+    }
   }
 }

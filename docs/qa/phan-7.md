@@ -28,10 +28,26 @@ Chỉ đọc, trừ `photos.sql` chạy sau khi chủ dự án đồng ý trong 
 |---|---|
 | Hai biến của bản kết nối | Đã thêm, chỉ cho Production. Dựng bản thử có và không có hai biến ra cùng một mã bản, nên bản thử không đổi |
 | Chỉ phát hành khi CI xanh | **Đạt từ `c6728c6`**, nhờ bước `tools/wait-ci.mjs` ở cuối bản dựng: `release-check` đạt lúc 02:56:17 UTC, địa chỉ chính đổi lúc 02:56:46. Trước đó không đạt: ở `ba95359` (chưa bật Deployment Checks) và `edaa24f` (chủ dự án báo đã bật), địa chỉ đều đổi khi `check` còn chạy. Trường hợp CI đỏ mới thử bằng test, chưa đo trên Vercel |
-
 | Phát hành bản kết nối lần đầu | `df33d32`, bản `tap-0.4.0-f167ac60`, `release-check` đạt rồi địa chỉ chính mới đổi, khoảng 03:03:40 UTC. Trước đó, trên cùng mã ứng dụng: trình duyệt 310/310, đồng bộ 90/90, đăng nhập đạt |
 | Mở địa chỉ chính bằng Chromium | Thấy màn hình đăng nhập. Tài khoản không có thật: tới được Supabase, hiện “Email hoặc mật khẩu chưa đúng.” |
 | Tải trước để dùng khi mất mạng | Đăng ký bộ tải trước bằng tay ở màn hình đăng nhập: đủ 44 tệp, mất mạng rồi mở lại vẫn thấy trang. Ứng dụng tự đăng ký bộ này sau khi đăng nhập, phần đó chưa thử trên địa chỉ thật |
+
+## Giao diện A và hai ngôn ngữ, 2027-01-02
+
+Theo [CR-04](../changes/CR-04-giao-dien-a.md), [CR-05](../changes/CR-05-hai-ngon-ngu.md).
+
+| Mục | Kết quả |
+|---|---|
+| Trình duyệt, `JOBS=3 node test/e2e.mjs` | 324/324. 14 ca mới: S04-11, S04-12, S05-6, S05-7, S12-12, S12-13 ở 390 và 320 px, chuyển động, câu báo ở S08 và S10, chữ người dùng tự gõ. Kỳ vọng của ca cũ chỉ đổi theo tên bài mới, thứ tự xếp theo tên và bố cục mới |
+| Đồng bộ, `JOBS=3 node test/sync.mjs` | 90/90 |
+| Đăng nhập, `node test/auth.mjs` | Đạt, gồm S11-10 |
+| `npm test` | 89/89 và trộn 30/30. `i18n.test.ts` báo hỏng nếu còn câu nào chưa qua hàm dịch hoặc thiếu bản tiếng Anh |
+| Chuỗi ngẫu nhiên | `một 250 20270120` và `hai 250 20270121` |
+
+- Ảnh tiếng Anh ở 390 và 320 px đã xem từng màn. Hàng ngôn ngữ tràn ở 320 px, tên phụ đè lên tên bài, nút Xong ở S08 chưa dịch: đã sửa.
+- Tên tiếng Việt dài hơn đẩy nút chính khỏi màn 320×568. Ca G7-1-02 bắt được, đã sửa.
+- **Chưa kiểm chứng:** bản dịch và tên bài tiếng Việt chưa có người đọc lại. Chưa nghe VoiceOver ở hai ngôn ngữ. Chuyển động mới xem trên Chromium.
+- **E2E trên GitHub (G7-7-02):** lần gần nhất vẫn là 01/01/2027, vì giai đoạn 5 chỉ chạy E2E trên máy. Chạy lại cho bản sẽ dùng để tập thật.
 
 ## Nghiệm thu trên địa chỉ thật
 

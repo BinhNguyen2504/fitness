@@ -1,6 +1,6 @@
 # G7-5 · Đồng bộ và sao lưu
 
-v1.0 · Chưa bàn giao · 2027-01-01 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
+v1.1 · Bàn giao vòng 1 ngày 2027-01-02, chưa duyệt · 2027-01-02 · [Kế hoạch D06B](../06-delivery-plan.md) · [D05 v1.4](../screens/README.md)
 
 G7-5, G7-6 và G7-7 được bàn giao cùng một lượt. Tệp này ghi phần 5.
 
@@ -44,12 +44,18 @@ Ngoài 34 ca trên, bộ thử có thêm các ca về mất trả lời giữa c
 |---|---|
 | Quy tắc và trộn, `npm test` | 66/66 và 30/30 |
 | Đồng bộ, `JOBS=4 node test/sync.mjs` | 90/90 |
-| Trình duyệt phần 1 đến 4, `JOBS=4 node test/e2e.mjs` | 309/309 |
+| Trình duyệt phần 1 đến 4, `JOBS=4 node test/e2e.mjs` | 309/309 khi đóng milestone 5, 310/310 ở bản bàn giao vòng 1. Số mới nhất ở [QA phần 7](phan-7.md) |
 | Đăng nhập, `node test/auth.mjs` | Đạt |
 | Chuỗi ngẫu nhiên | `một 250 110881` và `hai 250 110882`: không sai tổng, không mất hiệp, một cửa sổ không tự chặn. Chạy trước khi chỉnh bố cục S11. Ngày 2027-01-02 chạy lại trên mã đã phát hành, `một 250 20270102` và `hai 250 20270103`, kết quả như vậy |
 | Độ phủ phần quy tắc và dữ liệu | 96,7 %, mục tiêu 80 % |
 
 Với hai cửa sổ, chuỗi ngẫu nhiên không phân biệt được chặn đúng với chặn nhầm.
+
+Sau review vòng 1, 2027-01-02:
+
+- **G7-5-01:** S08 đang mở mà buổi bị xóa ở nơi khác thì ghi “Buổi này đã bị xóa trên thiết bị khác nên không còn trong lịch sử.”, không còn “Đã lưu”. Lệnh xóa vẫn thắng theo QC-10.
+- **G7-5-02:** S10 mà cửa sổ khác tập tiếp buổi đó thì ghi “Buổi này đang được tập tiếp ở cửa sổ khác.”
+- **Giới hạn đã biết:** nếu riêng kho ảnh trên Supabase mất một tệp thì không máy nào tự nhận ra để gửi lại.
 
 ## Ảnh so với mockup
 

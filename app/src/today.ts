@@ -30,7 +30,7 @@ export function swapItem(a: Live, id: string, e: Exercise, goal: Goal, past: Pas
   return a.cur === id ? goTo(c, to.id, past) : c;
 }
 
-const ADDED = 'Thêm hôm nay';
+const ADDED = 'Thêm hôm nay'; // ghi trong dữ liệu, chỉ dịch lúc hiện
 export function addItem(a: Live, e: Exercise, goal: Goal): Live {
   return withItems(a, [...inOrder(a.s), { ...goal, id: uid(), ex: e.id, sec: ADDED, sets: 3, orig: 3, r1: 90, r2: 90, n: 0, name: e.name, calc: [...e.calc] as Calc, fin: a.s.fin + 1, done: [] }]);
 }

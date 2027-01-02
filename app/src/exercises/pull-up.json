@@ -1,6 +1,6 @@
 {
   "id": "pull-up",
-  "name": "Pull up normal",
+  "name": "Hít xà",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Nắm xà rộng hơn vai một chút, lòng bàn tay hướng trước, treo thẳng tay.",
     "motion": "Ép vai xuống, kéo tới khi cằm qua xà, thở ra. Hạ chậm tới thẳng tay, hít vào.",
     "feel": "Xô làm việc nhiều hơn bắp tay."
+  },
+  "en": {
+    "name": "Pull-ups",
+    "cue": [
+      "Pull shoulders away from ears",
+      "Lower slowly to straight arms"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Shoulders up by the ears",
+          "Pull your shoulder blades down before you pull"
+        ],
+        [
+          "Swinging for momentum",
+          "Brace your abs, keep your legs still"
+        ]
+      ],
+      "care": "Shoulders, elbows",
+      "why": "Dropping to the bottom jerks the shoulders and elbows.",
+      "prime": "Lats",
+      "assist": "Biceps, mid back, rear delts",
+      "setup": "Grip the bar slightly wider than your shoulders, palms facing forward, arms straight.",
+      "motion": "Pull your shoulders down, then pull until your chin is over the bar, breathe out. Lower slowly to straight arms, breathe in.",
+      "feel": "Lats work more than biceps."
+    }
   }
 }

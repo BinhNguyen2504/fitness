@@ -1,6 +1,6 @@
 {
   "id": "bench",
-  "name": "Bench press",
+  "name": "Nằm đẩy ngực",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Nằm ngửa trên ghế, hai chân chạm sàn, tạ ngang ngực. Đưa tạ lên và đặt xuống có kiểm soát.",
     "motion": "Đẩy tạ lên thẳng tay, thở ra. Hạ chậm tới khi tạ ngang ngực, hít vào.",
     "feel": "Ngực làm việc nhiều hơn vai."
+  },
+  "en": {
+    "name": "Bench Press",
+    "cue": [
+      "Press shoulder blades into bench",
+      "Angle elbows, don't flare them"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Elbows flared level with the shoulders",
+          "Bring your elbows closer to your body"
+        ],
+        [
+          "Hips lifting off the bench",
+          "Plant both feet, use less weight"
+        ]
+      ],
+      "care": "Shoulders",
+      "why": "Going too deep with flared elbows overstretches the front of the shoulders.",
+      "prime": "Chest",
+      "assist": "Front delts, triceps",
+      "setup": "Lie on the bench with both feet on the floor and the dumbbells level with your chest. Lift them up and put them down under control.",
+      "motion": "Press the dumbbells up to straight arms, breathe out. Lower slowly until they are level with your chest, breathe in.",
+      "feel": "The chest works more than the shoulders."
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "pike",
-  "name": "Pike Push-ups",
+  "name": "Chống đẩy chữ V ngược",
   "calc": [
     "rep",
     false,
@@ -35,5 +35,31 @@
     "setup": "Chống tay rộng hơn vai một chút, đẩy hông lên cao.",
     "motion": "Gập khuỷu, hạ đỉnh đầu ra trước hai tay, hít vào. Đẩy lên, thở ra.",
     "feel": "Vai trước nóng dần, tay sau hỗ trợ."
+  },
+  "en": {
+    "name": "Pike Push-ups",
+    "cue": [
+      "Head goes in front of hands",
+      "Angle elbows toward your feet"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Head going down between the hands",
+          "Move your head forward to form a triangle"
+        ],
+        [
+          "Hips dropping",
+          "Walk your feet closer, keep your hips high"
+        ]
+      ],
+      "care": "Shoulders, neck",
+      "why": "Your head takes the load if you drop too fast, and the shoulders work hard at the bottom.",
+      "prime": "Front delts, side delts",
+      "assist": "Triceps, upper chest",
+      "setup": "Place your hands slightly wider than your shoulders and push your hips high.",
+      "motion": "Bend your elbows and lower the top of your head in front of your hands, breathe in. Push up, breathe out.",
+      "feel": "Front delts gradually burn, triceps help."
+    }
   }
 }

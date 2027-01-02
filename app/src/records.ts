@@ -1,4 +1,5 @@
 // S10. Luôn ghi trên bản đầy đủ (kể cả dấu xóa), không ghi lên bản đã lọc để hiển thị.
+import { tr } from './i18n.ts';
 import { back, goneWords, kit as K, pastOf, type Dlg } from './app.ts';
 import { stamp } from './data/merge.js';
 import { doneSets } from './rules.ts';
@@ -42,7 +43,7 @@ async function change(id: string, set: string, action: { edit: Draft } | { resto
   const data: Session = { ...s, items: s.items.map(i => ({ ...i, done: i.done.map(d => d === old ? next : d) })) };
   if (await K.commit([{ store: 'docs', kind: 'session', id, data }], { sheet: null })) return;
   K.lock();
-  if (action === 'delete') K.toast('Đã xóa hiệp.', () => restore(id, old));
+  if (action === 'delete') K.toast(tr('Đã xóa hiệp.'), () => restore(id, old));
   else K.toast('');
 }
 const fromSheet = (action: { edit: Draft } | 'delete') => {

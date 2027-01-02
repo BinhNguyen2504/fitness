@@ -74,6 +74,8 @@ export function bestOf(times: Time[]) {
 // ---------- tìm bài (S05)
 /** Bỏ dấu, hoa thường và gạch nối, để “day vai” tìm ra “Đẩy vai”, “pull up” tìm ra “Pull-ups”. */
 export const fold = (t: string) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll('đ', 'd').replace(/[-\u2010-\u2015\s]+/g, ' ').trim();
+/** Để tìm bài bằng tên ở cả hai ngôn ngữ, và bằng tên cũ trước CR-05 mà người tập đã quen. */
+export const names = (e: Pick<Exercise, 'name' | 'alt' | 'was'>) => [e.name, e.alt, e.was].filter(Boolean).join('\n');
 export const finds = (name: string, q: string) => { const n = fold(name), k = fold(q); return n.includes(k) || n.replaceAll(' ', '').includes(k.replaceAll(' ', '')); };
 
 // ---------- vòng đời của buổi

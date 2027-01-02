@@ -1,6 +1,6 @@
 {
   "id": "back-lever",
-  "name": "Tuck Back Lever Hold",
+  "name": "Treo ngang sấp, co gối",
   "calc": [
     "giây",
     false,
@@ -33,5 +33,31 @@
     "setup": "Treo xà, co gối và lộn người qua giữa hai tay tới khi treo ngược.",
     "motion": "Từ tư thế treo ngược, hạ lưng chậm về phía sau tới khi thân nằm ngang, mặt hướng xuống, gối co. Giữ và thở đều. Lộn về chậm.",
     "feel": "Xô, ngực và vai gồng đều, vai căng nhưng không nhói."
+  },
+  "en": {
+    "name": "Tuck Back Lever Hold",
+    "cue": [
+      "Hips level with shoulders",
+      "Stop if shoulders overstretch"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Getting into the hold too fast",
+          "Lower slowly from the upside-down position"
+        ],
+        [
+          "Hips dropping below the shoulders",
+          "Tuck your knees closer to your chest, hold for less time"
+        ]
+      ],
+      "care": "Shoulders, elbows",
+      "why": "With the arms behind you, the shoulders stretch deeply. Elbows and biceps tendons take a lot of load when the arms are straight.",
+      "prime": "Lats",
+      "assist": "Chest, front delts, biceps, lower back",
+      "setup": "Hang from the bar, tuck your knees and roll back between your arms until you hang upside down.",
+      "motion": "From upside down, lower your back slowly behind you until your body is level, face down, knees tucked. Hold and breathe steadily. Roll back slowly.",
+      "feel": "Lats, chest and shoulders all work, shoulders stretch without sharp pain."
+    }
   }
 }

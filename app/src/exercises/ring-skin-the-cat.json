@@ -1,6 +1,6 @@
 {
   "id": "ring-skin-the-cat",
-  "name": "Ring Skin The Cat",
+  "name": "Lộn vai trên vòng",
   "calc": [
     "rep",
     false,
@@ -35,5 +35,31 @@
     "setup": "Treo người trên hai vòng, tay rộng bằng vai, khuỷu thẳng. Giữ vòng đứng yên trước khi bắt đầu.",
     "motion": "Co gối, lộn người ra sau qua giữa hai tay. Hạ chân tới khi vai căng vừa, rồi lộn ngược về. Thở đều, không nín thở.",
     "feel": "Xô và bụng gồng suốt vòng, vai căng nhưng không nhói."
+  },
+  "en": {
+    "name": "Ring Skin the Cat",
+    "cue": [
+      "Go slowly all the way round",
+      "Stop when the stretch is strong"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Dropping at the end of the turn",
+          "Lower slowly, stop where you still have control"
+        ],
+        [
+          "Starting with cold shoulders",
+          "Warm up your shoulders first"
+        ]
+      ],
+      "care": "Shoulders",
+      "why": "A full turn pulls the shoulders a long way behind the body.",
+      "prime": "Lats",
+      "assist": "Rear delts, mid back, abs",
+      "setup": "Hang from the rings with your hands at shoulder width, elbows straight. Let the rings settle before you start.",
+      "motion": "Tuck your knees and roll back between your arms. Lower your legs until you feel a moderate shoulder stretch, then roll back up. Breathe steadily, do not hold your breath.",
+      "feel": "Lats and abs stay tight the whole way, shoulders stretch without sharp pain."
+    }
   }
 }

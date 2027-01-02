@@ -5,6 +5,7 @@ import * as R from '../src/rules.ts';
 import * as F from '../src/fmt.ts';
 import { hueOf } from '../src/hue.ts';
 import { readBackup } from '../src/data/check.js';
+import fs from 'node:fs';
 import type { Calc, Exercise, Live, Past, Plan, PlanItem, Session, SetLog } from '../src/types.ts';
 
 const T0 = new Date(2026, 11, 28, 18, 0).getTime(), S = 1000;
@@ -149,17 +150,18 @@ test('S04: hiệp khác mức thì luôn nói rõ mức', () => {
   assert.equal(F.exact(LIB.lsit!, { r: 4, kg: 0, band: 0 }), '4 rep, không dây'); assert.equal(F.exact(LIB.apu!, { r: 4, l: 5, kg: 0, band: 10 }), 'Trái 5, phải 4, dây 10 kg');
 });
 
-test('S05: tìm không phân biệt hoa thường, dấu, gạch nối', () => {
-  for (const [q, n] of [['day vai', 'Đẩy vai'], ['ĐẨY', 'Đẩy vai'], ['pull up', 'Weighted Pull-ups'], ['pull-up', 'Pull up normal'], ['pullup', 'Archer Pull-ups'], ['  l sit ', 'L-Sit Dips'], ['', 'Bench press'], ['Đẩy vai'.normalize('NFD'), 'Đẩy vai']] as const) assert.ok(R.finds(n, q), `${q} → ${n}`);
-  for (const [q, n] of [['dips', 'Dip Bar Leg Raises'], ['day vai', 'Xoay vai'], ['pull up', 'Push up normal']] as const) assert.ok(!R.finds(n, q), `${q} → ${n}`);
+test('S05: tìm không phân biệt hoa thường, dấu, gạch nối. Nhận tên hai ngôn ngữ và tên cũ', () => {
+  const dir = new URL('../src/exercises/', import.meta.url), all = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8')) as { name: string; was?: string; en: { name: string } }), of = (n: string) => { const e = all.find((x) => x.name === n)!; return R.names({ name: e.name, alt: e.en.name, ...(e.was ? { was: e.was } : {}) }); };
+  for (const [q, n] of [['day vai', 'Đẩy tạ qua đầu'], ['ĐẨY', 'Đẩy tạ qua đầu'], ['pull up', 'Hít xà đeo tạ'], ['pull-up', 'Hít xà'], ['pullup', 'Hít xà cung thủ'], ['  l sit ', 'Nhúng xà kép chữ L'], ['', 'Nằm đẩy ngực'], ['External rot', 'Xoay ngoài khớp vai'], ['xoay vai', 'Xoay ngoài khớp vai'], ['Đẩy tạ qua đầu'.normalize('NFD'), 'Đẩy tạ qua đầu']] as const) assert.ok(R.finds(of(n), q), `${q} → ${n}`);
+  for (const [q, n] of [['dips', 'Nâng chân trên xà kép'], ['day vai', 'Xoay ngoài khớp vai'], ['pull up', 'Chống đẩy']] as const) assert.ok(!R.finds(of(n), q), `${q} → ${n}`);
 });
 
-// ---------- phần 3: đổi bài hôm nay, lưu vào plan, soạn buổi. L-Sit Dips là lsit, Ring Dips là plank ở đây chỉ để khác cách tính.
+// ---------- phần 3: đổi bài hôm nay, lưu vào plan, soạn buổi. Nhúng xà kép chữ L là lsit, Nhúng vòng treo là plank ở đây chỉ để khác cách tính.
 import * as T from '../src/today.ts';
 import * as P from '../src/plan.ts';
 import { settle } from '../src/data/merge.js';
-const DIP: Exercise = { ...look('lsit'), id: 'ring', name: 'Ring Dips', calc: ['rep', false, 'không'], lo: 6, hi: 10 }, GOAL = { lo: 6, hi: 10, kg: 0, band: 0 }, find = (id: string) => (id === 'ring' ? DIP : LIB[id] ? look(id) : null);
-/** WPU 2 hiệp, L-Sit 3 hiệp, Passive Hang 2 hiệp. */
+const DIP: Exercise = { ...look('lsit'), id: 'ring', name: 'Nhúng vòng treo', calc: ['rep', false, 'không'], lo: 6, hi: 10 }, GOAL = { lo: 6, hi: 10, kg: 0, band: 0 }, find = (id: string) => (id === 'ring' ? DIP : LIB[id] ? look(id) : null);
+/** WPU 2 hiệp, L-Sit 3 hiệp, Treo xà thả lỏng 2 hiệp. */
 const U = () => plan(I('a', 'wpu', 2, 6, 8, { kg: 8 }), I('b', 'lsit', 3, 5, 8, { sec: 'B' }), I('c', 'hang', 2, 30, 30, { sec: 'B' }));
 const live = (n = 0) => { let a = R.openItem(R.startSession('u1', U(), look, [], T0), 'b', []); for (let k = 0; k < n; k++) { a = rep(a, 7, T0); if (k < n - 1) a = R.goOn(a, [], null); } return a; };
 const list = (a: Live) => R.inOrder(a.s).map((i) => `${i.ex} ${R.doneOf(i).length}/${i.sets}${i.closed ? ' đóng' : ''}`), mine = (a: Live) => T.toPlan(a), changed = (a: Live) => P.diffPlan(a.base, mine(a), find);
@@ -167,7 +169,7 @@ const list = (a: Live) => R.inOrder(a.s).map((i) => `${i.ex} ${R.doneOf(i).lengt
 test('S03-10, S03-16, S08-5: thay bài khi xong 1/3, hoàn tác, và phần lưu vào plan', () => {
   const a = T.swapItem(live(1), 'b', DIP, GOAL, []);
   assert.deepEqual(list(a), ['wpu 0/2', 'lsit 1/1 đóng', 'ring 0/2', 'hang 0/2']); assert.equal(R.allSets(a.s), 7); assert.equal(R.current(a).ex, 'ring'); assert.equal(a.phase, 'work');
-  assert.deepEqual(changed(a), ['Thay LSIT bằng Ring Dips, lưu 3 hiệp']); assert.deepEqual(mine(a).items.map((i) => [i.id, i.ex, i.sets, i.lo, i.hi]), [['a', 'wpu', 2, 6, 8], ['b', 'ring', 3, 6, 10], ['c', 'hang', 2, 30, 30]]);
+  assert.deepEqual(changed(a), ['Thay LSIT bằng Nhúng vòng treo, lưu 3 hiệp']); assert.deepEqual(mine(a).items.map((i) => [i.id, i.ex, i.sets, i.lo, i.hi]), [['a', 'wpu', 2, 6, 8], ['b', 'ring', 3, 6, 10], ['c', 'hang', 2, 30, 30]]);
   const u = R.undo(a, []); assert.deepEqual(list(u), ['wpu 0/2', 'ring 0/3', 'hang 0/2']); assert.equal(R.allSets(u.s), 7); assert.equal(R.current(u).ex, 'ring');
 });
 test('S03-20, S03-29, S03-30: thay rồi thay lại bài gốc', () => {
@@ -183,11 +185,11 @@ test('QC-06: hiệp đã ghi rồi xóa không bao giờ chuyển sang bài khá
 test('Số hiệp hôm nay: ít nhất bằng số đã xong, về số cũ thì không còn là thay đổi, giữ đúng khi thay bài', () => {
   const a = live(2); assert.equal(T.setSets(a, 'b', 1).s.items[1]!.sets, 2); assert.equal(T.setSets(a, 'b', 99).s.items[1]!.sets, 20);
   const four = T.setSets(a, 'a', 4); assert.deepEqual(changed(four), ['WPU: 2 thành 4 hiệp']); assert.deepEqual(changed(T.setSets(four, 'a', 2)), []);
-  const s = T.swapItem(live(1), 'b', DIP, GOAL, []), more = T.setSets(s, R.current(s).id, 4); assert.deepEqual(changed(more), ['Thay LSIT bằng Ring Dips, lưu 4 hiệp']); assert.deepEqual(changed(T.setSets(more, R.current(s).id, 2)), ['Thay LSIT bằng Ring Dips, lưu 3 hiệp']);
+  const s = T.swapItem(live(1), 'b', DIP, GOAL, []), more = T.setSets(s, R.current(s).id, 4); assert.deepEqual(changed(more), ['Thay LSIT bằng Nhúng vòng treo, lưu 4 hiệp']); assert.deepEqual(changed(T.setSets(more, R.current(s).id, 2)), ['Thay LSIT bằng Nhúng vòng treo, lưu 3 hiệp']);
 });
 test('Bỏ qua, thêm bài, đổi thứ tự', () => {
   let a = live(); a = T.skipItem(a, 'b', true, []); assert.equal(a.cur, 'c'); assert.deepEqual(changed(a), []); a = T.skipItem(T.skipItem(a, 'c', true, []), 'a', true, []); assert.equal(R.nextItem(a.s, a.cur, 'after'), null); assert.equal(R.allSets(a.s), 7);
-  const add = T.addItem(live(), DIP, GOAL); assert.equal(R.allSets(add.s), 10); assert.deepEqual(changed(add), ['Thêm Ring Dips, 3 hiệp']); assert.equal(mine(add).items[3]!.sec, 'Thêm hôm nay');
+  const add = T.addItem(live(), DIP, GOAL); assert.equal(R.allSets(add.s), 10); assert.deepEqual(changed(add), ['Thêm Nhúng vòng treo, 3 hiệp']); assert.equal(mine(add).items[3]!.sec, 'Thêm hôm nay');
   const s = T.swapItem(live(1), 'b', DIP, GOAL, []), up = T.moveItem(s, R.current(s).id, 0, []); assert.deepEqual(list(up), ['lsit 1/1 đóng', 'ring 0/2', 'wpu 0/2', 'hang 0/2']); assert.equal(up.s.items.find((i) => i.ex === 'ring')!.sec, 'A'); assert.deepEqual(up.s.items.map((i) => i.n).sort(), [0, 1, 2, 3]);
   assert.deepEqual(changed(T.moveItem(live(), 'c', 0, [])), ['Đổi thứ tự bài']); assert.equal(T.moveItem(live(), 'c', 3, []).s.items.length, 3);
 });
@@ -212,7 +214,7 @@ test('So hai bản plan: mỗi thay đổi một dòng, và câu trong H01', () 
 });
 
 // ---------- G7-3, review vòng 1
-const PULL: Exercise = { ...look('wpu'), id: 'pull', name: 'Pull up normal', calc: ['rep', false, 'không'] };
+const PULL: Exercise = { ...look('wpu'), id: 'pull', name: 'Hít xà', calc: ['rep', false, 'không'] };
 /** Tuyến from của mọi mục: không trỏ vào chính nó, không vòng lại. */
 const straight = (a: Live) => { for (const i of a.s.items) { const seen = new Set([i.id]); let f = i.from; while (f) { assert.ok(!seen.has(f), `from vòng ở ${i.ex}`); seen.add(f); f = a.s.items.find((x) => x.id === f)?.from; } } };
 test('G7-3-01: thay bài qua lại rồi Hoàn tác, hai đường trong báo cáo, và buổi dở đã lưu từ v1.0', () => {
@@ -221,7 +223,7 @@ test('G7-3-01: thay bài qua lại rồi Hoàn tác, hai đường trong báo c�
   const u = R.undo(one, []); straight(u); assert.deepEqual(list(u), ['wpu 0/2', 'ring 1/1 đóng', 'pull 0/2', 'hang 0/2']); assert.equal(R.allSets(u.s), 7); assert.equal(R.current(u).ex, 'pull');
   const mid = R.undo(to(log(to(live(), DIP)), look('lsit')), []); straight(mid); assert.deepEqual(list(mid), ['wpu 0/2', 'lsit 0/3', 'hang 0/2']);
   const two = R.undo(to(log(mid), PULL), []); straight(two); assert.deepEqual(list(two), ['wpu 0/2', 'pull 0/3', 'hang 0/2']); assert.equal(R.allSets(two.s), 7);
-  // v1.0 đã ghi xuống máy: Ring Dips và L-Sit Dips trỏ vào nhau, hoặc một mục trỏ vào chính nó.
+  // v1.0 đã ghi xuống máy: Nhúng vòng treo và Nhúng xà kép chữ L trỏ vào nhau, hoặc một mục trỏ vào chính nó.
   const ring = one.s.items.find((i) => i.ex === 'ring')!, old = { ...one, s: { ...one.s, items: one.s.items.map((i) => (i === ring ? { ...i, from: 'b' } : i)) } }, back = R.undo(old, []);
   assert.deepEqual(list(back), ['wpu 0/2', 'ring 1/1 đóng', 'pull 0/2', 'hang 0/2']); straight(back);
   const last = to(log(mid), PULL), self = { ...last, s: { ...last.s, items: last.s.items.map((i) => (i.ex === 'lsit' ? { ...i, from: i.id } : i)) } }, fine = R.undo(self, []); assert.deepEqual(list(fine), ['wpu 0/2', 'pull 0/3', 'hang 0/2']); straight(fine);

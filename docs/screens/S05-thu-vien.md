@@ -21,7 +21,7 @@ Tiêu đề và Thêm bài, ô tìm, hàng lọc, danh sách. Máy tính: danh s
 ## Thành phần
 | Thành phần | Quy tắc |
 |---|---|
-| Ô tìm | Tìm trong tên. Không phân biệt hoa thường và **dấu tiếng Việt**: “day vai” tìm ra “Đẩy vai”. Bỏ gạch nối: “pull up” tìm ra “Pull-ups”. Lọc ngay khi gõ |
+| Ô tìm | Tìm trong tên. Không phân biệt hoa thường và **dấu tiếng Việt**: “day vai” tìm ra “Đẩy tạ qua đầu” nhờ tên cũ “Đẩy vai”. Bỏ gạch nối: “pull up” tìm ra “Pull-ups”. Lọc ngay khi gõ |
 | Lọc nhóm | Lưng, Vai, Ngực, Tay, Bụng. Chọn một, chạm lại để bỏ |
 | Có 3D | Bật hoặc tắt |
 | Dụng cụ | Mọi dụng cụ, Xà đơn, Xà kép, Vòng treo, Tạ đơn, Đai tạ, Không dụng cụ |
@@ -44,8 +44,8 @@ QC-11. Bộ lọc đọc trạng thái đã chọn. Sau khi lọc đọc “6 b�
 ## Nghiệm thu
 | Mã | Cho trước | Khi | Thì |
 |---|---|---|---|
-| S05-1 | Thư viện mẫu | Gõ “dips” | L-Sit Dips, Ring Dips, Weighted Dips |
-| S05-2 | Thư viện mẫu | Gõ “day vai” | Có Đẩy vai |
+| S05-1 | Thư viện mẫu | Gõ “dips” | Nhúng vòng treo, Nhúng xà kép chữ L, Nhúng xà kép đeo tạ |
+| S05-2 | Thư viện mẫu | Gõ “day vai” | Có Đẩy tạ qua đầu |
 | S05-3 | Bật Có 3D | Xem danh sách | Chỉ bài có 3D |
 | S05-4 | Chọn Vai và Tạ đơn | Mở một bài rồi quay lại | Bộ lọc còn nguyên |
 | S05-5 | Vừa thêm bài của tôi | Mở thư viện | Có bài đó, chọn được khi soạn buổi |

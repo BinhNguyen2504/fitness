@@ -1,3 +1,4 @@
+import { setLang, tr, useLang, weekDays } from '../i18n.ts';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { look, retry, useApp, useNow } from '../app.ts';
 import { clock, num } from '../fmt.ts';
@@ -11,15 +12,15 @@ import { hueOf } from '../hue.ts';
 import type { State } from '../app.ts';
 import { Icon } from './Icon.tsx';
 
-export const Bar = ({ v }: { v: number }) => <div className="bar" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></div>;
+export const Bar = ({ v }: { v: number }) => <div className="bar" role="progressbar" aria-label={tr('Tiến độ buổi tập')} aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></div>;
 /** Tiến độ buổi: mỗi bài một đoạn, dài theo số hiệp. Nhìn ra ngay đang ở bài thứ mấy và còn bao nhiêu. */
-export const Steps = ({ s, now }: { s: Session; now?: string }) => { const v = R.percent(s); return <div className="steps" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}>
+export const Steps = ({ s, now }: { s: Session; now?: string }) => { const v = R.percent(s); return <div className="steps" role="progressbar" aria-label={tr('Tiến độ buổi tập')} aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}>
   {R.inOrder(s).map((i) => { const n = R.doneOf(i).length, all = i.closed ? n : Math.max(i.sets, n); return all ? <i key={i.id} className={i.id === now ? 'at' : ''} style={{ flexGrow: all }}><b style={{ width: `${100 * n / all}%` }} /></i> : null; })}</div>; };
 /** Bảy ngày của tuần này, ngày đã tập mang màu của buổi. Chỉ nhìn lại, không nhắc ngày nào phải tập. */
 export function Week({ s, past }: { s: State; past: Past[] }) {
   const now = new Date(), today = R.dayOf(now.getTime()), mon = now.getDate() - (now.getDay() + 6) % 7;
   const days = Array.from({ length: 7 }, (_, n) => { const d = new Date(now.getFullYear(), now.getMonth(), mon + n, 12), day = R.dayOf(d.getTime()); return { day, n: d.getDate(), here: past.filter((p) => p.s.day === day) }; }), count = days.reduce((n, d) => n + d.here.length, 0);
-  return <div className="week" role="img" aria-label={`Tuần này đã tập ${count} buổi`}>{days.map((d, n) => <span key={d.day} className={d.day === today ? 'today' : ''}><small>{['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][n]}</small>
+  return <div className="week" role="img" aria-label={tr`Tuần này đã tập ${count} buổi`}>{days.map((d, n) => <span key={d.day} className={d.day === today ? 'today' : ''}><small>{weekDays()[n]}</small>
     {d.here[0] ? <i className={`wall h${hueOf(s.docs, d.here[0].s.plan)}`}><Icon k="done" /></i> : <i>{d.n}</i>}</span>)}</div>;
 }
 export const Thumb = ({ ex }: { ex: string }) => { const e = look(ex), own = usePhoto(e?.pics?.[0]), src = picture(e?.pic) ?? own; return src ? <img className="th" alt="" src={src} /> : <span className="th blank" />; };
@@ -27,17 +28,19 @@ export const Top = ({ left, mid, right }: { left?: ReactNode; mid?: ReactNode; r
 
 export function RestClock({ rest }: { rest: Rest }) {
   const { sec, mark } = restState(rest, useNow());
-  return <div className={`rest ${mark ? 'due' : ''}`} role="timer" aria-live="off"><span>{mark ? `Đủ ${clock(mark)}` : 'Nghỉ'}</span><b className="num">{clock(sec)}</b>{rest.hi ? <i className="till"><i style={{ width: `${Math.min(100, 100 * sec / rest.hi)}%` }} />{rest.lo < rest.hi ? <u style={{ left: `${100 * rest.lo / rest.hi}%` }} /> : null}</i> : null}</div>;
+  return <div className={`rest ${mark ? 'due' : ''}`} role="timer" aria-live="off"><span>{mark ? tr`Đủ ${clock(mark)}` : tr('Nghỉ')}</span><b className="num">{clock(sec)}</b>{rest.hi ? <i className="till"><i style={{ width: `${Math.min(100, 100 * sec / rest.hi)}%` }} />{rest.lo < rest.hi ? <u style={{ left: `${100 * rest.lo / rest.hi}%` }} /> : null}</i> : null}</div>;
 }
 /** Hai hay nhiều lựa chọn cạnh nhau, luôn có đúng một cái đang chọn. */
 export function Seg<T>({ label, list, on, set }: { label: string; list: [string, T][]; on: T; set: (v: T) => void }) {
   return <div className="seg" role="group" aria-label={label}>{list.map(([t, v]) => <button key={t} className={on === v ? 'on' : ''} aria-pressed={on === v} onClick={() => set(v)}>{t}</button>)}</div>;
 }
+/** Chọn ngôn ngữ (CR-05), ở S12 và S11. Mỗi tên viết bằng chính ngôn ngữ đó. */
+export const LangPick = () => <Seg label={tr('Ngôn ngữ')} list={[['Tiếng Việt', 'vi'], ['English', 'en']]} on={useLang()} set={setLang} />;
 
 /** Thanh báo hết chỗ (QC-10). Đang xung đột thì không có Thử lại: ghi lại lần nữa vẫn bị từ chối, phải tải bản mới nhất. */
 export function Full() {
   const { unsaved, clash } = useApp(); if (!unsaved) return null;
-  return <div className="full" role="alert"><b>Máy không còn chỗ lưu.{clash ? '' : ' Giải phóng bộ nhớ rồi thử lại.'}</b><span>Đóng ứng dụng lúc này sẽ mất phần chưa lưu.</span>{clash ? null : <button className="btn" onClick={retry}>Thử lại</button>}</div>;
+  return <div className="full" role="alert"><b>{tr('Máy không còn chỗ lưu.') + (clash ? '' : tr(' Giải phóng bộ nhớ rồi thử lại.'))}</b><span>{tr('Đóng ứng dụng lúc này sẽ mất phần chưa lưu.')}</span>{clash ? null : <button className="btn" onClick={retry}>{tr('Thử lại')}</button>}</div>;
 }
 
 /** Nút đã mở lớp vừa đóng. Lớp mở ngay trong cùng lần vẽ (B02 sang H05) nhận lại, vì nút nằm trong lớp cũ đã mất. */
@@ -100,23 +103,23 @@ export function Stepper({ field, v, label, unit, step = 1, big, onChange }: { fi
   // Chuỗi đang gõ mà không đọc được thì về ngay số trước khi gõ, không giữ phần đầu đã đọc được.
   const type = (t: string) => { setText(t); const n = readNumber(t); onChange(n === null ? was.current : clampTo(field, n)); }, by = (n: number) => { const x = clampTo(field, v + n); was.current = x; setText(null); onChange(x); };
   return <div className={`step ${big ? 'big' : ''}`}>
-    <button className="sq" aria-label={`Giảm ${label}`} onClick={() => by(-step)}>−</button>
+    <button className="sq" aria-label={tr`Giảm ${label}`} onClick={() => by(-step)}>−</button>
     <div>
       <input className="nb" inputMode="decimal" autoComplete="off" maxLength={6} aria-label={label} value={text ?? num(v)}
         onFocus={(e) => { was.current = v; setText(num(v)); const el = e.currentTarget; requestAnimationFrame(() => { if (document.activeElement === el) el.select(); }); }} onChange={(e) => type(e.target.value)} onBlur={() => setText(null)}
         onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
       {unit ? <span>{unit}</span> : null}
     </div>
-    <button className="sq" aria-label={`Tăng ${label}`} onClick={() => by(step)}>+</button>
+    <button className="sq" aria-label={tr`Tăng ${label}`} onClick={() => by(step)}>+</button>
   </div>;
 }
 
 /** Một ô số của plan (QC-02). Mỗi lần gõ tính lại từ bản trước khi gõ, nên gõ dở “1” của “150” không kéo đầu kia của khoảng nghỉ xuống 1. */
 export function NumBox({ item, f, put, label }: { item: PlanItem; f: Box; put: (i: PlanItem) => void; label: string }) {
-  const [text, setText] = useState<string | null>(null), was = useRef(item), rest = f === 'r1' || f === 'r2', shown = rest && !item[f] ? 'Không' : num(item[f]);
+  const [text, setText] = useState<string | null>(null), was = useRef(item), rest = f === 'r1' || f === 'r2', shown = rest && !item[f] ? tr('Không') : num(item[f]);
   // Đang gõ dở thì đầu kia của khoảng tính từ số lúc bắt đầu gõ. Ô khác vừa đổi thì giữ số mới của nó.
   const type = (t: string) => { setText(t); const n = readNumber(t), w = was.current, o: PlanItem = { ...item, ...(rest ? { r1: w.r1, r2: w.r2 } : f === 'lo' || f === 'hi' ? { lo: w.lo, hi: w.hi } : { [f]: w[f] }) }; put(n === null ? (f === 'r1' && !t.trim() ? setBox(o, 'r1', 0) : o) : setBox(o, f, n)); };
-  return <input className={`nb ${text === null && shown === 'Không' ? 'none' : ''}`} inputMode="decimal" autoComplete="off" maxLength={6} aria-label={label} value={text ?? shown}
+  return <input className={`nb ${text === null && rest && !item[f] ? 'none' : ''}`} inputMode="decimal" autoComplete="off" maxLength={6} aria-label={label} value={text ?? shown}
     onFocus={(e) => { was.current = item; setText(rest && !item[f] ? '' : num(item[f])); const el = e.currentTarget; requestAnimationFrame(() => { if (document.activeElement === el) el.select(); }); }} onChange={(e) => type(e.target.value)} onBlur={() => setText(null)}
     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); nextBox(e.currentTarget); } }} />;
 }
@@ -124,7 +127,7 @@ export function NumBox({ item, f, put, label }: { item: PlanItem; f: Box; put: (
 export function nextBox(el: HTMLElement) { const l = [...document.querySelectorAll<HTMLElement>('.ed :is(.nb,.inp,select.inp,.grpin)')].filter((x) => x.offsetParent), n = l[l.indexOf(el) + 1]; if (n) n.focus(); else el.blur(); }
 const STEP: Partial<Record<Box, number>> = { kg: 0.5, band: 0.5, r1: 15, r2: 15 };
 export const BoxStep = (p: { item: PlanItem; f: Box; put: (i: PlanItem) => void; label: string }) => { const by = (n: number) => p.put(setBox(p.item, p.f, p.item[p.f] + n * (STEP[p.f] ?? 1))); return <div className="step">
-  <button className="sq" aria-label={`Giảm ${p.label}`} onClick={() => by(-1)}>−</button><NumBox {...p} /><button className="sq" aria-label={`Tăng ${p.label}`} onClick={() => by(1)}>+</button></div>; };
+  <button className="sq" aria-label={tr`Giảm ${p.label}`} onClick={() => by(-1)}>−</button><NumBox {...p} /><button className="sq" aria-label={tr`Tăng ${p.label}`} onClick={() => by(1)}>+</button></div>; };
 
 /** Kéo để đổi chỗ. Mỗi dòng có data-row, tay kéo nhận grab(k). Lên và Xuống luôn làm được việc tương tự (QC-11). */
 export function useDrag(move: (from: number, to: number) => void) {

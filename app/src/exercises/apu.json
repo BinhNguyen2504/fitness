@@ -1,6 +1,6 @@
 {
   "id": "apu",
-  "name": "Archer Pull-ups",
+  "name": "Hít xà cung thủ",
   "calc": [
     "rep",
     true,
@@ -35,5 +35,31 @@
     "setup": "Nắm xà rộng gấp rưỡi vai.",
     "motion": "Kéo cằm về một tay, tay kia duỗi thẳng theo xà. Hạ chậm. Đủ số rep thì đổi bên.",
     "feel": "Xô bên kéo làm việc rõ rệt."
+  },
+  "en": {
+    "name": "Archer Pull-ups",
+    "cue": [
+      "Keep the other arm straight",
+      "Don't twist your body"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "The straight arm bends",
+          "Slide that hand further out, use a shorter range"
+        ],
+        [
+          "Turning toward the pulling side",
+          "Brace your abs, keep your chest square"
+        ]
+      ],
+      "care": "Shoulders, elbows",
+      "why": "The pulling arm takes almost all of your body weight.",
+      "prime": "Lats on the pulling side, brachialis",
+      "assist": "Biceps, mid back, lats on the other side",
+      "setup": "Grip the bar about one and a half times shoulder width.",
+      "motion": "Pull your chin to one hand while the other arm stays straight along the bar. Lower slowly. Finish the reps, then change sides.",
+      "feel": "The lats on the pulling side clearly do the work."
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "xoay-vai",
-  "name": "Xoay vai",
+  "name": "Xoay ngoài khớp vai", "was": "Xoay vai",
   "calc": [
     "rep",
     false,
@@ -31,5 +31,27 @@
     "setup": "Đứng thẳng, mỗi tay một tạ nhẹ. Khuỷu sát thân, gập vuông góc, cẳng tay hướng ra trước.",
     "motion": "Giữ khuỷu gập vuông góc, xoay cẳng tay ra ngoài rồi về chậm.",
     "feel": "Nóng nhẹ ở mặt sau vai."
+  },
+  "en": {
+    "name": "External Rotation",
+    "cue": [
+      "Elbows by your sides",
+      "Turn slowly, light weight"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Swinging the weight",
+          "Use less weight, turn slowly"
+        ]
+      ],
+      "care": "Shoulders",
+      "why": "The rotator cuff muscles are small and easily overloaded by heavy weights.",
+      "prime": "Rotator cuff",
+      "assist": "Rear delts",
+      "setup": "Stand tall with a light dumbbell in each hand. Elbows by your sides, bent at a right angle, forearms pointing forward.",
+      "motion": "Keep your elbows at a right angle, turn your forearms outward, then return slowly.",
+      "feel": "A light burn at the back of the shoulders."
+    }
   }
 }

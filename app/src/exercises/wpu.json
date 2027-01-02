@@ -1,6 +1,6 @@
 {
   "id": "wpu",
-  "name": "Weighted Pull-ups",
+  "name": "Hít xà đeo tạ",
   "calc": [
     "rep",
     false,
@@ -39,5 +39,35 @@
     "setup": "Đeo đai, tạ treo giữa hai chân. Nắm xà rộng hơn vai, lòng bàn tay hướng trước.",
     "motion": "Ép vai xuống, kéo tới khi cằm qua xà, thở ra. Hạ chậm tới thẳng tay, hít vào.",
     "feel": "Xô làm việc nhiều hơn bắp tay."
+  },
+  "en": {
+    "name": "Weighted Pull-ups",
+    "cue": [
+      "Pull shoulders away from ears",
+      "Lower slowly, don't drop"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Shoulders up by the ears",
+          "Pull your shoulder blades down before you pull"
+        ],
+        [
+          "Dropping on the way down",
+          "Lower slowly, stay tight to the bottom"
+        ],
+        [
+          "Swinging for momentum",
+          "Brace your abs, keep your legs still"
+        ]
+      ],
+      "care": "Shoulders, elbows",
+      "why": "The added weight puts more load on the shoulders and elbows at the bottom.",
+      "prime": "Lats, brachialis",
+      "assist": "Biceps, mid back, rear delts",
+      "setup": "Put on the belt with the weight hanging between your legs. Grip the bar wider than your shoulders, palms facing forward.",
+      "motion": "Pull your shoulders down, then pull until your chin is over the bar, breathe out. Lower slowly to straight arms, breathe in.",
+      "feel": "Lats work more than biceps."
+    }
   }
 }

@@ -7,6 +7,7 @@ import { GL, HISTORY, OWN, PHONE, UPPER, chromium, day, device, plan, serve, ses
 import phan2 from './phan-2.mjs';
 import phan3 from './phan-3.mjs';
 import phan4 from './phan-4.mjs';
+import phan8 from './phan-8.mjs';
 
 const root = new URL('..', import.meta.url).pathname, only = process.argv[2] ?? '', cases = [], jobs = Number(process.env.JOBS ?? 1), [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
 const build = (out, env = {}, mode = 'production') => execFileSync('npx', ['vite', 'build', '--mode', mode, '--outDir', out, '--logLevel', 'error', '--emptyOutDir'], { cwd: root, env: { ...process.env, ...env }, stdio: 'inherit' });
@@ -47,7 +48,7 @@ t('S01-1 Ba buổi, số bài, số hiệp, lần gần nhất', async () => {
 t('S01-2 Ra ngoài ở 15/25 rồi Tập tiếp: đúng bài, hiệp, đồng hồ', async () => {
   const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await until(d, 15); await d.tap('Bắt đầu nghỉ'); await d.pass(20_000);
   await d.tap('Ra ngoài'); await d.has('main', 'Đang tập dở Upper 1 15/25 hiệp, 60%'); await d.pass(10_000); await d.tap('Tập tiếp');
-  await d.has('.pan', 'Weighted Pull-ups'); await d.has('.big', 'Hiệp 3/4'); assert.match(await d.text('.rest'), /Nghỉ 0:3[1-4]/); return d;
+  await d.has('.pan', 'Hít xà đeo tạ'); await d.has('.big', 'Hiệp 3/4'); assert.match(await d.text('.rest'), /Nghỉ 0:3[1-4]/); return d;
 });
 t('S01-3 Buổi dở 13 giờ trước, hiệp cuối ở phút 40: lịch sử ghi 40 phút', async () => {
   let d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await d.pass(40 * 60_000 - 2000); await d.tap(/^Xong hiệp/); d = await d.reopen(12.4 * 3600_000);
@@ -57,18 +58,18 @@ t('S01-3 Buổi dở 13 giờ trước, hiệp cuối ở phút 40: lịch sử 
 t('S01-5 Mở khi có mạng, tắt mạng, mở lại: danh sách như cũ, không lỗi', async () => {
   const d = await on({ docs: ALL }); await d.page.evaluate(() => navigator.serviceWorker.ready); await d.page.waitForFunction(() => navigator.serviceWorker.controller); await d.page.waitForFunction(() => !document.body.innerText.includes('Chưa tải xong'));
   s.down = true; try { await d.reopen(); await d.has('main', 'Upper 3 9 bài, 26 hiệp'); assert.ok(!(await d.text()).includes('Chưa tải xong')); await d.tap(/^Upper 1/); await d.tap('Bắt đầu tập');
-    for (const n of ['Weighted Pull-ups', 'Passive Hang']) { await go(d, n); await d.page.waitForFunction(() => { const i = document.querySelector('.slot img'); return i?.complete && i.naturalWidth > 0; }); } } finally { s.down = false; } return d;
+    for (const n of ['Hít xà đeo tạ', 'Treo xà thả lỏng']) { await go(d, n); await d.page.waitForFunction(() => { const i = document.querySelector('.slot img'); return i?.complete && i.naturalWidth > 0; }); } } finally { s.down = false; } return d;
 });
 // ---------- S02
-t('S02-1 Upper 1: 10 bài, 4 nhóm, đúng thứ tự, Skin The Cat đầu tiên', async () => {
-  const d = await on({ docs: ALL }); await d.tap(/^Upper 1/); assert.deepEqual(await d.page.locator('.grp').allInnerTexts(), ['Warm up', 'Push up', 'Pull up', 'Core']);
-  assert.deepEqual(await d.page.locator('.exr b').allInnerTexts(), ['Skin The Cat', 'Xoay vai', 'Dang vai', 'Đẩy vai', 'Pike Push-ups', 'Tricep extension', 'Weighted Pull-ups', 'Archer Pull-ups', 'L-Sit Dips', 'Passive Hang']);
+t('S02-1 Upper 1: 10 bài, 4 nhóm, đúng thứ tự, Lộn vai trên xà đầu tiên', async () => {
+  const d = await on({ docs: ALL }); await d.tap(/^Upper 1/); assert.deepEqual(await d.page.locator('.grp').allInnerTexts(), ['Khởi động', 'Đẩy', 'Kéo', 'Bụng']);
+  assert.deepEqual(await d.page.locator('.exr b').allInnerTexts(), ['Lộn vai trên xà', 'Xoay ngoài khớp vai', 'Dang tay ngang vai', 'Đẩy tạ qua đầu', 'Chống đẩy chữ V ngược', 'Duỗi tay sau với vòng', 'Hít xà đeo tạ', 'Hít xà cung thủ', 'Nhúng xà kép chữ L', 'Treo xà thả lỏng']);
   await d.has('main', '4 hiệp, 6–8 rep, 8 kg'); await d.has('main', '3 hiệp, 3–5 rep mỗi bên'); await d.has('main', '1 hiệp, 12–15 rep, 3 kg mỗi tay'); await d.has('main', '2 hiệp, 30 giây'); return d;
 });
 t('S02-3 Dở Upper 1, bắt đầu Upper 2 và lưu Upper 1', async () => {
   const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await until(d, 3); const id = (await d.db()).live.id; await d.tap('Ra ngoài'); await d.tap(/^Upper 2/); await d.tap('Bắt đầu tập');
   await d.has('.dlg', 'Bạn đang tập dở Upper 1 Đã xong 3/25 hiệp.'); await d.tap('Hủy'); await d.tap('Bắt đầu tập'); await d.pass(600_000); await d.tap('Lưu Upper 1 ở 12%, bắt đầu Upper 2');
-  await d.has('.pan', 'Tuck Front Lever Hold'); const z = await d.db(), x = z.docs.find((k) => k.id === id).data; assert.equal(total(x), 3); assert.equal(z.live.s.name, 'Upper 2');
+  await d.has('.pan', 'Treo ngang ngửa, co gối'); const z = await d.db(), x = z.docs.find((k) => k.id === id).data; assert.equal(total(x), 3); assert.equal(z.live.s.name, 'Upper 2');
   assert.equal(x.end, Math.max(...x.items.flatMap((i) => i.done.map((k) => k.at)))); assert.equal((await d.sessions()).length, 13);
   await d.page.goBack(); await d.has('main', 'Hôm nay tập gì?'); await d.has('main', 'Upper 1 10 bài, 25 hiệp Lần gần nhất hôm nay'); await latest(d, 13, '12% 3/25 hiệp 1 phút'); return d;
 });
@@ -77,7 +78,7 @@ t('S02-4 Cửa sổ 1440 px: không có Bắt đầu tập', async () => {
 });
 t('S02-5 Dở chính Upper 1 ở 15/25: lưu và bắt đầu buổi riêng', async () => {
   const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await until(d, 15); const id = (await d.db()).live.id; await d.tap('Ra ngoài'); await d.tap(/^Upper 1/); await d.tap('Bắt đầu tập'); await d.tap('Lưu Upper 1 ở 60%, bắt đầu Upper 1');
-  await d.has('.prog', '0% 0/25 hiệp'); await d.has('.pan', 'Skin The Cat'); const z = await d.db(); assert.notEqual(z.live.id, id); const l = (await d.sessions()).filter((x) => x.data.day === day(28)); assert.equal(l.length, 1); assert.equal(total(l[0].data), 15); await d.tap('Ra ngoài'); await latest(d, 13, '60% 15/25 hiệp'); return d;
+  await d.has('.prog', '0% 0/25 hiệp'); await d.has('.pan', 'Lộn vai trên xà'); const z = await d.db(); assert.notEqual(z.live.id, id); const l = (await d.sessions()).filter((x) => x.data.day === day(28)); assert.equal(l.length, 1); assert.equal(total(l[0].data), 15); await d.tap('Ra ngoài'); await latest(d, 13, '60% 15/25 hiệp'); return d;
 });
 // ---------- S03
 t('S03-1 Upper 1 từ S01 tới khi đóng S08: đúng 55 chạm, 100%', async () => {
@@ -87,11 +88,11 @@ t('S03-1 Upper 1 từ S01 tới khi đóng S08: đúng 55 chạm, 100%', async (
   const x = (await d.sessions()).find((k) => k.data.day === day(28)).data; assert.equal(total(x), 25); assert.deepEqual(doneOf(x, 'pike').map((k) => k.r), [9, 9, 9, 8]); assert.deepEqual(doneOf(x, 'apu').map((k) => [k.l, k.r]), [[4, 4], [4, 4], [4, 4]]); return d;
 });
 t('S03-2 WPU hiệp 2 điền sẵn 7 rep, 8 kg, ghi đúng, đồng hồ không tự chạy', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.has('.ln', '7 rep, 8 kg Mục tiêu 6–8 Lần trước 7 Sửa'); await d.tap('Xong hiệp 2');
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Hít xà đeo tạ'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.has('.ln', '7 rep, 8 kg Mục tiêu 6–8 Lần trước 7 Sửa'); await d.tap('Xong hiệp 2');
   await d.has('.pan', 'Đã ghi 7 rep, 8 kg'); await d.pass(5000); assert.equal(await d.page.locator('.rest').count(), 0); const k = doneOf((await d.db()).live.s, 'wpu')[1]; assert.deepEqual([k.r, k.kg], [7, 8]); return d;
 });
-t('S03-3 WPU 2/4, sang L-Sit Dips rồi quay lại: Hiệp 3/4', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 2); await go(d, 'L-Sit'); await d.has('.big', 'Hiệp 1/3'); await go(d, 'Weighted'); await d.has('.big', 'Hiệp 3/4'); assert.deepEqual(await d.page.locator('button.tile').allInnerTexts(), ['7', '7']); return d;
+t('S03-3 WPU 2/4, sang Nhúng xà kép chữ L rồi quay lại: Hiệp 3/4', async () => {
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Hít xà đeo tạ'); await reps(d, 2); await go(d, 'Nhúng xà kép chữ L'); await d.has('.big', 'Hiệp 1/3'); await go(d, 'Hít xà đeo tạ'); await d.has('.big', 'Hiệp 3/4'); assert.deepEqual(await d.page.locator('button.tile').allInnerTexts(), ['7', '7']); return d;
 });
 t('S03-4 Chạm Xong hiệp hai lần trong 1 giây: chỉ một hiệp, không sang nghỉ', async () => {
   const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await d.tap(/^Xong hiệp/); await d.tap('Bắt đầu nghỉ', 0); await d.pass(700); await d.tap('Bắt đầu nghỉ', 0); await d.has('.big', 'Xong hiệp 1/3'); assert.equal(total((await d.db()).live.s), 1); await d.tap('Bắt đầu nghỉ'); await d.has('.big', 'Hiệp 2/3');
@@ -112,17 +113,17 @@ t('S03-7 Nghỉ 0:30, khóa máy 60 giây: khoảng 1:30, đổi màu, không ph
   assert.match(await d.text('.rest'), /Đủ 1:30 1:3[0-3]/); assert.equal(await d.page.evaluate(() => window.heard.length), 0); await d.pass(30_000); assert.equal(await d.page.evaluate(() => window.heard.length), 1);
   await d.reopen(60_000); assert.match(await d.text('.rest'), /Đủ 2:00 3:0/); return d;
 });
-t('S03-8 Passive Hang: đếm ngược 5, giữ 33, đảo màu ở giây 30, ghi 33', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Passive'); await d.has('.ln', 'Giữ 30 giây Lần trước 32'); await d.page.evaluate(() => { window.heard.length = 0; }); await d.tap('Bắt đầu'); await d.has('.giant', '5'); await d.pass(5200); await d.has('.giant', '0');
+t('S03-8 Treo xà thả lỏng: đếm ngược 5, giữ 33, đảo màu ở giây 30, ghi 33', async () => {
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Treo xà thả lỏng'); await d.has('.ln', 'Giữ 30 giây Lần trước 32'); await d.page.evaluate(() => { window.heard.length = 0; }); await d.tap('Bắt đầu'); await d.has('.giant', '5'); await d.pass(5200); await d.has('.giant', '0');
   await d.pass(29_000); assert.equal(await d.page.locator('.hit').count(), 0); await d.pass(1000); await d.has('.hit', 'Đã đủ mục tiêu 30 giây'); assert.equal(await d.page.evaluate(() => window.heard.filter((x) => x[0] === 880).length), 1); await d.pass(2100); await d.tap('Dừng');
   await d.has('.pan', 'Đã ghi 33 giây Sửa Hoàn tác'); assert.equal(doneOf((await d.db()).live.s, 'hang')[0].r, 33); assert.equal(await d.page.evaluate(() => window.heard.filter((x) => x[0] === 880).length), 1);
   await d.tap('Sửa'); await d.tap('Giảm giây', 0); await d.tap('Giảm giây', 0); await d.tap('Xong'); await d.has('.pan', 'Đã ghi 31 giây'); return d;
 });
 t('S03-9 Đang giữ thì đóng ứng dụng: hiệp chưa ghi, về trước khi giữ', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Passive'); await d.tap('Bắt đầu'); await d.pass(15_000); await d.has('.mid', 'Dừng'); await d.reopen(5000); await d.has('.big', 'Hiệp 1/2'); await d.b('Bắt đầu').waitFor(); assert.equal(total((await d.db()).live.s), 0); return d;
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Treo xà thả lỏng'); await d.tap('Bắt đầu'); await d.pass(15_000); await d.has('.mid', 'Dừng'); await d.reopen(5000); await d.has('.big', 'Hiệp 1/2'); await d.b('Bắt đầu').waitFor(); assert.equal(total((await d.db()).live.s), 0); return d;
 });
 t('S03-11 Archer, lần trước trái 5 phải 4: ghi 5/4, một hiệp', async () => {
-  const d = await on({ docs: [upper(1), session('h', 'u1', 'Upper 1', day(23), 50, [['apu', [{ r: 4, l: 5 }]]])] }); await begin(d, 'Upper 1'); await go(d, 'Archer'); await d.has('.ln', 'Trái 5, phải 4 Mục tiêu 3–5 Lần trước 5/4'); await reps(d, 1);
+  const d = await on({ docs: [upper(1), session('h', 'u1', 'Upper 1', day(23), 50, [['apu', [{ r: 4, l: 5 }]]])] }); await begin(d, 'Upper 1'); await go(d, 'Hít xà cung thủ'); await d.has('.ln', 'Trái 5, phải 4 Mục tiêu 3–5 Lần trước 5/4'); await reps(d, 1);
   await d.has('.pan', 'Đã ghi Trái 5, phải 4'); assert.deepEqual(await d.page.locator('button.tile').allInnerTexts(), ['5/4']); const l = doneOf((await d.db()).live.s, 'apu'); assert.deepEqual(l.map((k) => [k.l, k.r]), [[5, 4]]); await d.has('.prog', '1/25'); return d;
 });
 t('S03-13 Bài tự thêm, giây, đổi bên: trái 20, phải 18 thành một hiệp', async () => {
@@ -138,13 +139,13 @@ t('S03-18 Hiệp 1 đã ghi 25/31, giữ trái 40, Bỏ bên trái: hiệp 1 cò
   await hold(25); await hold(31); await d.tap(/^Không nghỉ/); await hold(40); await d.has('.ln', 'Trái đã giữ 40'); await d.tap('Bỏ bên trái'); await d.b('Bắt đầu bên trái').waitFor(); assert.deepEqual(await d.page.locator('button.tile').allInnerTexts(), ['25/31']); assert.equal(total((await d.db()).live.s), 1); return d;
 });
 t('S03-19 Chạm Bắt đầu hai lần cách 150 ms: đếm ngược vẫn chạy', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Passive'); await d.tap('Bắt đầu'); await d.pass(150); await d.tap('Hủy', 0); await d.has('.mid', 'Vào tư thế'); await d.pass(1200); await d.tap('Hủy'); await d.b('Bắt đầu').waitFor(); return d;
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Treo xà thả lỏng'); await d.tap('Bắt đầu'); await d.pass(150); await d.tap('Hủy', 0); await d.has('.mid', 'Vào tư thế'); await d.pass(1200); await d.tap('Hủy'); await d.b('Bắt đầu').waitFor(); return d;
 });
-t('S03-21 Xoay vai xong, Không nghỉ, Hoàn tác: về Xoay vai, hiệp chưa ghi', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Xoay'); await reps(d, 1); await d.tap('Không nghỉ, sang Dang vai'); await d.has('.pan', 'Tiếp theo Dang vai'); await d.has('.pan', 'Vừa xong 1/1 Xoay vai Sửa Hoàn tác'); await d.tap('Hoàn tác'); await d.has('.pan', 'Xoay vai'); await d.has('.big', 'Hiệp 1/1'); assert.equal(total((await d.db()).live.s), 0); return d;
+t('S03-21 Xoay ngoài khớp vai xong, Không nghỉ, Hoàn tác: về Xoay ngoài khớp vai, hiệp chưa ghi', async () => {
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Xoay'); await reps(d, 1); await d.tap('Không nghỉ, sang Dang tay ngang vai'); await d.has('.pan', 'Tiếp theo Dang tay ngang vai'); await d.has('.pan', 'Vừa xong 1/1 Xoay ngoài khớp vai Sửa Hoàn tác'); await d.tap('Hoàn tác'); await d.has('.pan', 'Xoay ngoài khớp vai'); await d.has('.big', 'Hiệp 1/1'); assert.equal(total((await d.db()).live.s), 0); return d;
 });
 t('S03-26 Nghỉ 0:47, đã chỉnh số, xoay ngang rồi dọc', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 2); await d.tap('Bắt đầu nghỉ'); await d.tap(/Mục tiêu.*Sửa$/); await d.tap('Tăng rep', 0); await d.tap('Tăng rep', 0); await d.tap('Xong'); await d.pass(43_000);
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Hít xà đeo tạ'); await reps(d, 2); await d.tap('Bắt đầu nghỉ'); await d.tap(/Mục tiêu.*Sửa$/); await d.tap('Tăng rep', 0); await d.tap('Tăng rep', 0); await d.tap('Xong'); await d.pass(43_000);
   for (const [w, h] of [[844, 390], [667, 375], [390, 844]]) {
     await d.page.setViewportSize({ width: w, height: h }); await d.pass(300); await d.has('.ln', '8 rep, 8 kg'); assert.match(await d.text('.rest'), /Nghỉ 0:[45]/);
     const o = await d.page.evaluate(() => { const g = document.querySelector('.go').getBoundingClientRect(), W = innerWidth, H = innerHeight, at = document.elementFromPoint(g.x + g.width / 2, g.y + g.height / 2); return { hit: at?.className, in: g.bottom <= H && g.top >= 0, out: [...document.querySelectorAll('.tap *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && !e.closest('.slot') && (r.right > W + 1 || r.bottom > H + 1 || r.left < -1 || r.top < -1); }).map((e) => e.className || e.tagName) }; });
@@ -153,7 +154,7 @@ t('S03-26 Nghỉ 0:47, đã chỉnh số, xoay ngang rồi dọc', async () => {
   await d.tap('Xong hiệp 3'); assert.equal(doneOf((await d.db()).live.s, 'wpu')[2].r, 8); return d;
 });
 t('S03-27 Vừa Xong hiệp 2 thì đóng hẳn, mở lại: vào thẳng S03, còn Sửa và Hoàn tác', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 2); await d.reopen(); await d.has('.big', 'Xong hiệp 2/4'); await d.has('.pan', 'Đã ghi 7 rep, 8 kg Sửa Hoàn tác'); assert.equal(doneOf((await d.db()).live.s, 'wpu').length, 2); await d.tap('Hoàn tác'); await d.has('.big', 'Hiệp 2/4'); return d;
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Hít xà đeo tạ'); await reps(d, 2); await d.reopen(); await d.has('.big', 'Xong hiệp 2/4'); await d.has('.pan', 'Đã ghi 7 rep, 8 kg Sửa Hoàn tác'); assert.equal(doneOf((await d.db()).live.s, 'wpu').length, 2); await d.tap('Hoàn tác'); await d.has('.big', 'Hiệp 2/4'); return d;
 });
 t('S03-31 Hai mốc bằng nhau báo một lần, không đặt nghỉ thì không báo', async () => {
   const d = await on({ docs: [plan('p', 'Buổi thử', [{ ex: 'pike', sets: 1, lo: 8, hi: 12, r1: 90, r2: 90 }, { ex: 'xoay-vai', sets: 1, lo: 8, hi: 12 }, { ex: 'dang-vai', sets: 1, lo: 8, hi: 12 }])] }); await begin(d, 'Buổi thử');
@@ -190,8 +191,8 @@ t('S08-16 Lịch sử trống, ghi một hiệp rồi kết thúc', async () => 
   const d = await on({ docs: [upper(1)] }); await begin(d, 'Upper 1'); await reps(d, 1); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await d.has('main', 'Lần đầu tập các bài này, chưa có gì để so.'); return d;
 });
 // ---------- S12
-t('S12-1 Đếm ngược đổi thành 10: Passive Hang đếm từ 10', async () => {
-  const d = await on({ docs: ALL }); await d.tap('Cài đặt'); for (let k = 0; k < 5; k++) await d.tap('Tăng đếm ngược chuẩn bị, giây', 0); await d.reopen(); await begin(d, 'Upper 1'); await go(d, 'Passive'); await d.tap('Bắt đầu'); await d.has('.giant', '10'); await d.pass(9000); await d.has('.mid', 'Vào tư thế 1'); await d.pass(1200); await d.has('.mid', 'Dừng'); return d;
+t('S12-1 Đếm ngược đổi thành 10: Treo xà thả lỏng đếm từ 10', async () => {
+  const d = await on({ docs: ALL }); await d.tap('Cài đặt'); for (let k = 0; k < 5; k++) await d.tap('Tăng đếm ngược chuẩn bị, giây', 0); await d.reopen(); await begin(d, 'Upper 1'); await go(d, 'Treo xà thả lỏng'); await d.tap('Bắt đầu'); await d.has('.giant', '10'); await d.pass(9000); await d.has('.mid', 'Vào tư thế 1'); await d.pass(1200); await d.has('.mid', 'Dừng'); return d;
 });
 t('S12-10 Có bản mới khi đang tập: không tải lại giữa buổi, sau đó S12 ghi bản mới, đủ hiệp', async () => {
   const d = await on({ docs: [one('pike', 3)] }); await d.page.waitForFunction(() => navigator.serviceWorker.controller); await begin(d, 'Buổi thử'); await reps(d, 1); await d.page.evaluate(() => { window.sameLife = true; });
@@ -217,16 +218,16 @@ t('Thêm: hết chỗ thì thanh báo không che nút nào ở S03, vẫn mở d
   await end(d); await d.has('main', '33% 1/3 hiệp'); await free('S08'); await fill(d, false); await d.tap('Thử lại'); await d.has('main', 'Đã lưu vào lịch sử.'); assert.equal(total((await d.sessions())[0].data), 1); return d;
 });
 t('Thêm: B02 đổi tạ, mức Khác, gõ dấu phẩy, số sai thì trả lại, sửa hiệp cũ không đổi đồng hồ nghỉ', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Weighted'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.pass(20_000); await d.tap(/^Sửa hiệp 1/); await d.has('.sheet', 'Sửa hiệp 1, Weighted Pull-ups'); await d.has('.sheet', 'Lần trước: 7 rep, 8 kg'); await d.tap('Khác', 0);
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Hít xà đeo tạ'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.pass(20_000); await d.tap(/^Sửa hiệp 1/); await d.has('.sheet', 'Sửa hiệp 1, Hít xà đeo tạ'); await d.has('.sheet', 'Lần trước: 7 rep, 8 kg'); await d.tap('Khác', 0);
   const kg = d.page.getByLabel('số kg', { exact: true }); await kg.fill('12,5'); await kg.press('Enter'); const r = d.page.getByRole('textbox', { name: 'rep', exact: true }); await r.fill('abc'); await r.press('Enter'); assert.equal(await r.inputValue(), '7'); await r.fill('1200'); await d.tap('Xong');
   const k = doneOf((await d.db()).live.s, 'wpu')[0]; assert.deepEqual([k.r, k.kg], [999, 12.5]); assert.ok(k.ed > k.at); assert.match(await d.text('.rest'), /0:2/); await d.tap(/^Sửa hiệp 1/); await d.tap('Tăng rep', 0); await d.tap('Hủy'); assert.equal(doneOf((await d.db()).live.s, 'wpu')[0].r, 999); return d;
 });
 t('Thêm: bài có dây, chọn dây thì ghi kèm, bài giây chỉ hỏi dây', async () => { const d = await on({ docs: ALL }); await begin(d, 'Upper 2'); await d.tap(/Giữ 5–10.*Sửa$/); assert.equal(await d.page.locator('.sheet .step').count(), 0); await d.tap('Dây 10 kg', 0); await d.tap('Xong'); await d.has('.ln', 'Dây 10 kg Giữ 5–10 giây'); await d.tap('Bắt đầu'); await d.pass(12_000); await d.tap('Dừng'); const k = doneOf((await d.db()).live.s, 'front-lever')[0]; assert.deepEqual([k.band, k.kg], [10, 0]); await d.has('.pan', 'giây, dây 10 kg'); return d; });
 t('Thêm: Hủy đếm ngược thì đồng hồ nghỉ còn nguyên, hiệp giây thì đồng hồ dừng, Hoàn tác trả lại', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Passive'); await d.tap('Bắt đầu'); await d.pass(20_000); await d.tap('Dừng'); await d.tap('Bắt đầu nghỉ'); await d.pass(10_000); await d.tap('Bắt đầu'); await d.pass(2000); await d.tap('Hủy'); assert.match(await d.text('.rest'), /0:1[3-5]/);
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Treo xà thả lỏng'); await d.tap('Bắt đầu'); await d.pass(20_000); await d.tap('Dừng'); await d.tap('Bắt đầu nghỉ'); await d.pass(10_000); await d.tap('Bắt đầu'); await d.pass(2000); await d.tap('Hủy'); assert.match(await d.text('.rest'), /0:1[3-5]/);
   await d.tap('Bắt đầu'); await d.pass(20_000); await d.tap('Dừng'); await d.has('.big', 'Xong hiệp 2/2'); await d.tap('Hoàn tác'); assert.match(await d.text('.rest'), /0:3|0:4/); await d.has('.big', 'Hiệp 2/2'); return d;
 });
-t('Thêm: khóa máy lúc đếm ngược thì giờ giữ tính đúng từ lúc hết đếm ngược', async () => { const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Passive'); await d.tap('Bắt đầu'); await d.sleep(25_000); await d.pass(400); await d.has('.mid', 'Dừng'); assert.match(await d.text('.giant'), /^2[01]$/); return d; });
+t('Thêm: khóa máy lúc đếm ngược thì giờ giữ tính đúng từ lúc hết đếm ngược', async () => { const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Treo xà thả lỏng'); await d.tap('Bắt đầu'); await d.sleep(25_000); await d.pass(400); await d.has('.mid', 'Dừng'); assert.match(await d.text('.giant'), /^2[01]$/); return d; });
 t('Thêm: H03 hiện khi quay lại từ nền, Tập tiếp thì 12 giờ sau mới hỏi lại, Esc là Tập tiếp', async () => {
   const d = await on({ docs: ALL }), wake = () => d.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await begin(d, 'Upper 1'); await reps(d, 1); await d.sleep(12.5 * 3600_000); await wake(); await d.has('.dlg', 'Kết thúc, lưu ở 4%'); await d.page.keyboard.press('Escape'); await d.page.waitForSelector('.dlg', { state: 'detached' });
   await d.reopen(11 * 3600_000); assert.equal(await d.page.locator('.dlg').count(), 0); await d.reopen(2 * 3600_000); await d.has('.dlg', 'Buổi này bắt đầu đã lâu'); await d.tap('Tập tiếp'); await d.tap('Hoàn tác'); await d.reopen(13 * 3600_000); await d.tap('Bỏ buổi'); await d.has('main', 'Hôm nay tập gì?'); assert.equal((await d.sessions()).length, 12); assert.equal((await d.db()).live, null); return d;
@@ -262,7 +263,7 @@ t('Thêm: chạm đúp Bỏ bên trái không bỏ luôn hiệp đã ghi', async
   await d.b('Bỏ bên trái').click(); await d.b('Hoàn tác').click(); await d.pass(100); assert.equal(total((await d.db()).live.s), 1); await d.tap('Hoàn tác'); await d.has('.prog', '0/3'); return d;
 });
 t('Thêm: mở bài đã đủ hiệp thì mời sang bài còn thiếu, bài cuối vòng lại bài đầu', async () => {
-  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Xoay'); await reps(d, 1); await go(d, 'Xoay'); await d.has('.ln', 'Bài này đã đủ hiệp.'); await d.tap('Sang Dang vai'); await d.has('.pan', 'Dang vai'); await go(d, 'Passive'); for (let k = 0; k < 2; k++) { await d.tap('Bắt đầu'); await d.pass(8000); await d.tap('Dừng'); if (!k) await d.tap(/^Không nghỉ/); } await d.b('Không nghỉ, sang Skin The Cat').waitFor(); return d;
+  const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await go(d, 'Xoay'); await reps(d, 1); await go(d, 'Xoay'); await d.has('.ln', 'Bài này đã đủ hiệp.'); await d.tap('Sang Dang tay ngang vai'); await d.has('.pan', 'Dang tay ngang vai'); await go(d, 'Treo xà thả lỏng'); for (let k = 0; k < 2; k++) { await d.tap('Bắt đầu'); await d.pass(8000); await d.tap('Dừng'); if (!k) await d.tap(/^Không nghỉ/); } await d.b('Không nghỉ, sang Lộn vai trên xà').waitFor(); return d;
 });
 t('Thêm: hệ thống đóng kết nối kho lúc ở nền thì tự mở lại', async () => {
   const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await d.page.evaluate(() => { const P = IDBDatabase.prototype, r = P.transaction; P.transaction = function () { P.transaction = r; this.close(); return r.apply(this, arguments); }; }); await reps(d, 1); await d.has('.big', 'Xong hiệp 1/3'); assert.equal(await d.page.locator('.full').count(), 0); assert.equal(total((await d.db()).live.s), 1); return d;
@@ -280,7 +281,7 @@ t('Thêm: không tràn ngang, vùng chạm từ 44 px ở mọi trạng thái, b
   let d; for (const [w, h, f] of [[390, 844], [375, 667], [320, 568], [390, 844, 23]]) {
     d = await on({ docs: ALL, opt: { ...PHONE, viewport: { width: w, height: h } } }); if (f) await d.page.evaluate((z) => { document.documentElement.style.setProperty('font-size', `${z}px`, 'important'); dispatchEvent(new Event('resize')); }, f);
     const look = async (n) => { await d.pass(400); const bad = await d.page.evaluate(() => [...document.querySelectorAll('button,input')].filter((e) => !e.closest('[inert]')).map((e) => [e.textContent || e.ariaLabel, e.getBoundingClientRect()]).filter(([, r]) => r.width && (r.height < 43.5 || r.right > innerWidth + 1 || r.left < -1)).map(([x, r]) => `${x} ${Math.round(r.width)}×${Math.round(r.height)} ở ${Math.round(r.left)}`).concat(document.documentElement.scrollWidth > innerWidth ? ['tràn ngang'] : [], [...document.querySelectorAll('.tap .go')].some((g) => g.getBoundingClientRect().bottom > innerHeight) ? ['nút chính ra ngoài'] : [])); assert.deepEqual(bad, [], `${n} ${w}×${h} chữ ${f ?? 17}`); };
-    await look('S01'); await d.tap(/^Upper 1/); await look('S02'); await d.tap('Bắt đầu tập'); await look('S03a'); await go(d, 'Weighted'); await reps(d, 4); await look('S03b'); await d.tap('Bắt đầu nghỉ'); await d.pass(95_000); await look('S03d'); await d.tap(/Mục tiêu.*Sửa$/); await look('B02'); await d.tap('Hủy'); await d.tap('Danh sách'); await look('B01'); await d.tap(/^Passive/); await d.tap('Bắt đầu'); await look('S03e'); await d.pass(6000); await d.tap('Dừng'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await look('S08'); await d.tap('Xong'); await d.tap('Cài đặt'); await look('S12'); if (h !== 568) await d.ctx.close().then(() => { d.closed = true; });
+    await look('S01'); await d.tap(/^Upper 1/); await look('S02'); await d.tap('Bắt đầu tập'); await look('S03a'); await go(d, 'Hít xà đeo tạ'); await reps(d, 4); await look('S03b'); await d.tap('Bắt đầu nghỉ'); await d.pass(95_000); await look('S03d'); await d.tap(/Mục tiêu.*Sửa$/); await look('B02'); await d.tap('Hủy'); await d.tap('Danh sách'); await look('B01'); await d.tap(/^Treo xà thả lỏng/); await d.tap('Bắt đầu'); await look('S03e'); await d.pass(6000); await d.tap('Dừng'); await d.tap('Danh sách'); await d.tap('Kết thúc buổi'); await look('S08'); await d.tap('Xong'); await d.tap('Cài đặt'); await look('S12'); if (h !== 568) await d.ctx.close().then(() => { d.closed = true; });
     else await d.ctx.close().then(() => { d.closed = true; });
   } return d;
 });
@@ -302,7 +303,7 @@ t('G7-1-01 S08 ở cửa sổ cũ, cửa sổ kia đã bắt đầu buổi mới
   const w = await two(d); await begin(d, 'Upper 2'); await d.tap('Bắt đầu'); await d.pass(12_000); await d.tap('Dừng'); const now = (await d.db()).live; assert.notEqual(now.id, old); assert.equal(total(now.s), 1);
   w.a(); await wake(d); await d.tap('Quay lại tập tiếp'); await d.has('.dlg', 'Bạn đang tập dở Upper 2 Đã xong 1/25 hiệp.'); await d.tap('Hủy'); await d.has('main', 'Đã lưu vào lịch sử.'); assert.deepEqual((await d.db()).live, now);
   await d.tap('Quay lại tập tiếp'); await d.tap('Lưu Upper 2 ở 4%, tập tiếp Upper 1'); await d.has('.big', 'Xong hiệp 1/3'); const z = await d.db(); assert.equal(z.live.id, old); assert.equal(total(z.docs.find((x) => x.id === now.id).data), 1);
-  w.b(); await d.tap(/^Không nghỉ/); await d.has('.dlg', CLASH); assert.equal((await d.db()).live.id, old); await shut(d, w); await d.has('.pan', 'Skin The Cat'); await d.has('.prog', '1/25'); assert.equal((await d.sessions()).length, 14); return d;
+  w.b(); await d.tap(/^Không nghỉ/); await d.has('.dlg', CLASH); assert.equal((await d.db()).live.id, old); await shut(d, w); await d.has('.pan', 'Lộn vai trên xà'); await d.has('.prog', '1/25'); assert.equal((await d.sessions()).length, 14); return d;
 });
 t('G7-1-01 S08 ở cửa sổ cũ, chọn Tiếp tục buổi mới ở H04', async () => {
   const d = await on({ docs: ALL }); await begin(d, 'Upper 1'); await reps(d, 1); await end(d); const w = await two(d); await begin(d, 'Upper 1'); await reps(d, 1); const now = (await d.db()).live; w.a(); await d.tap('Quay lại tập tiếp'); await d.tap('Tiếp tục Upper 1'); await d.has('.big', 'Xong hiệp 1/3'); assert.deepEqual((await d.db()).live, now); await d.tap(/^Không nghỉ/); await reps(d, 1); await shut(d, w); const z = await d.db(); assert.equal(z.live.id, now.id); assert.equal(total(z.live.s), 2); assert.equal((await d.sessions()).length, 13); return d;
@@ -313,7 +314,7 @@ t('G7-1-01 hai cửa sổ bấm Xong hiệp cùng lúc, tám lượt: mỗi lư�
     await d.pass(1100); await Promise.all([w.A, w.B].map((p) => p.evaluate(() => document.querySelector('.go').click())));
     await Promise.all([w.A, w.B].map((p) => p.waitForFunction((n) => document.querySelector('.dlg') || document.querySelector('.big')?.innerText.replace(/\s+/g, ' ').includes(`Xong hiệp ${n}`), k)));
     const l = (await d.db()).live; assert.equal(total(l.s), k); const lost = (await w.A.locator('.dlg').count()) + (await w.B.locator('.dlg').count()); assert.equal(lost, 1, `lượt ${k}`);
-    d.page = (await w.A.locator('.dlg').count()) ? w.A : w.B; await d.has('.dlg', 'Chưa lưu: Pike Push-ups 6 rep.'); await d.tap('Tải bản mới nhất'); await d.has('.big', `Xong hiệp ${k}/14`); assert.deepEqual((await d.db()).live, l);
+    d.page = (await w.A.locator('.dlg').count()) ? w.A : w.B; await d.has('.dlg', 'Chưa lưu: Chống đẩy chữ V ngược 6 rep.'); await d.tap('Tải bản mới nhất'); await d.has('.big', `Xong hiệp ${k}/14`); assert.deepEqual((await d.db()).live, l);
     // một bên sang hiệp kế, bên kia đọc lại khi quay về
     await d.tap(/^Không nghỉ/); d.page = d.page === w.A ? w.B : w.A; await wake(d); await d.has('.big', `Hiệp ${k + 1}/14`);
   }
@@ -326,7 +327,7 @@ t('G7-1-01 cửa sổ cũ Kết thúc buổi, hoặc ghi tiếp buổi đã kế
 });
 t('G7-1-01 cửa sổ cũ còn hiệp chưa lưu vì hết chỗ, Thử lại sau khi cửa sổ kia đã ghi: báo hiệp nào chưa lưu, không đè', async () => {
   const d = await on({ docs: [plan('p', 'Buổi thử', [{ ex: 'pike', sets: 4, lo: 9, hi: 12 }])] }); await begin(d, 'Buổi thử'); await reps(d, 1); const w = await two(d); w.a(); await fill(d, true); await d.tap(/^Không nghỉ/); await reps(d, 2); await d.has('.full', 'Máy không còn chỗ lưu');
-  w.b(); await d.tap(/^Không nghỉ/); await reps(d, 1); const was = (await d.db()).live; assert.equal(total(was.s), 2); w.a(); await fill(d, false); await d.tap('Thử lại'); await d.has('.dlg', 'Chưa lưu: Pike Push-ups 9 rep; Pike Push-ups 9 rep.'); assert.deepEqual((await d.db()).live, was);
+  w.b(); await d.tap(/^Không nghỉ/); await reps(d, 1); const was = (await d.db()).live; assert.equal(total(was.s), 2); w.a(); await fill(d, false); await d.tap('Thử lại'); await d.has('.dlg', 'Chưa lưu: Chống đẩy chữ V ngược 9 rep; Chống đẩy chữ V ngược 9 rep.'); assert.deepEqual((await d.db()).live, was);
   await d.tap('Tải bản mới nhất'); await d.has('.prog', '2/4'); await d.page.waitForSelector('.full', { state: 'detached' }); await d.tap('Hoàn tác'); await reps(d, 1); await shut(d, w); await d.has('.prog', '2/4'); return d;
 });
 t('G7-1-01 hết chỗ lúc Kết thúc buổi, cửa sổ kia ghi thêm rồi mới Thử lại: không báo đã lưu, giữ hiệp mới', async () => {
@@ -343,7 +344,7 @@ t('G7-1-01 S02 ở cửa sổ cũ, cửa sổ kia vừa bắt đầu buổi: B�
 // Mỗi cửa sổ có đồng hồ riêng, nên tính giờ Dừng từ đúng lúc chạm Bắt đầu ở cửa sổ A, cách ranh giới giây nửa giây về hai phía của mốc 40.
 for (const sec of [39, 40]) t(`G7-1-01 cửa sổ cũ đang giữ tư thế ${sec} giây: Dừng báo đúng số giây chưa lưu, đổi cài đặt lúc đó vẫn lưu`, async () => {
   const d = await on({ docs: [one('hang', 3, { lo: 30, hi: 30 })] }); await begin(d, 'Buổi thử'); const w = await two(d); w.a(); await d.page.evaluate(() => addEventListener('click', () => { window.began ??= Date.now(); }, true)); await d.tap('Bắt đầu'); await d.pass(20_000); w.b(); await d.tap('Bắt đầu'); await d.pass(12_000); await d.tap('Dừng'); const was = (await d.db()).live; w.a(); await wake(d); await d.has('.mid', 'Dừng');
-  await d.page.clock.pauseAt(await d.page.evaluate((n) => window.began + 5000 + n * 1000 + 400, sec)); /* đồng hồ đứng yên trong lúc tìm và chạm nút */ await d.b('Dừng').click(); await d.page.clock.resume(); await d.has('.dlg', `Chưa lưu: Passive Hang ${sec} giây.`); await d.tap('Tải bản mới nhất'); await d.has('.prog', '1/3'); assert.deepEqual((await d.db()).live, was); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); await d.tap('Tăng đếm ngược chuẩn bị, giây'); const z = await d.db(); assert.equal(z.device.count, 6); assert.equal(total(z.live.s), 1); await d.reopen(); assert.equal((await d.db()).device.count, 6); return d;
+  await d.page.clock.pauseAt(await d.page.evaluate((n) => window.began + 5000 + n * 1000 + 400, sec)); /* đồng hồ đứng yên trong lúc tìm và chạm nút */ await d.b('Dừng').click(); await d.page.clock.resume(); await d.has('.dlg', `Chưa lưu: Treo xà thả lỏng ${sec} giây.`); await d.tap('Tải bản mới nhất'); await d.has('.prog', '1/3'); assert.deepEqual((await d.db()).live, was); await d.tap('Ra ngoài'); await d.tap('Cài đặt'); await d.tap('Tăng đếm ngược chuẩn bị, giây'); const z = await d.db(); assert.equal(z.device.count, 6); assert.equal(total(z.live.s), 1); await d.reopen(); assert.equal((await d.db()).device.count, 6); return d;
 });
 t('G7-1-01 lần đọc kho quá hạn chờ rồi mới xong: cửa sổ cũ vẫn không được ghi đè', async () => {
   const d = await on({ docs: ALL }); await d.tap(/^Upper 2/); const w = await two(d); await begin(d, 'Upper 1'); await reps(d, 1); const now = (await d.db()).live; w.a();
@@ -353,14 +354,14 @@ t('G7-1-01 lần đọc kho quá hạn chờ rồi mới xong: cửa sổ cũ v�
 });
 // ---------- G7-1-02, 03, 04
 const PAIR = () => plan('p', 'Buổi thử', [{ ex: 'xoay-vai', sets: 1, lo: 12, hi: 15, r1: 60, r2: 60 }, { ex: 'pike', sets: 4, lo: 8, hi: 12, r1: 90, r2: 90 }]);
-for (const way of ['Không nghỉ, sang Pike Push-ups', 'Bắt đầu nghỉ']) t(`G7-1-02 tự sang bài đã tập dở bằng ${way.split(',')[0]}: vẫn thấy và Hoàn tác được hiệp vừa xong`, async () => {
-  const d = await on({ docs: [PAIR()] }); await begin(d, 'Buổi thử'); await go(d, 'Pike'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await go(d, 'Xoay'); await d.tap(/Mục tiêu.*Sửa$/); await d.tap('Tăng rep', 0); await d.tap('Xong'); await d.pass(20_000); await reps(d, 1); await d.pass(5000); await d.tap(way);
-  await d.has('.pan', 'Tiếp theo Pike Push-ups'); await d.has('.big', 'Hiệp 2/4'); await d.has('.pan', 'Vừa xong 1/1 Xoay vai Sửa Hoàn tác'); assert.deepEqual(await d.page.locator('button.tile').allInnerTexts(), ['8']); assert.equal(await d.b('Hoàn tác').count(), 1);
-  await d.reopen(); await go(d, 'Pike'); await d.has('.pan', 'Vừa xong 1/1 Xoay vai Sửa Hoàn tác'); await d.tap('Hoàn tác'); await d.has('.pan', 'Xoay vai'); await d.has('.big', 'Hiệp 1/1'); await d.has('.ln', '13 rep'); assert.match(await d.text('.rest'), /0:[2-4]\d/); const z = (await d.db()).live; assert.equal(total(z.s), 1); assert.equal(doneOf(z.s, 'pike').length, 1);
+for (const way of ['Không nghỉ, sang Chống đẩy chữ V ngược', 'Bắt đầu nghỉ']) t(`G7-1-02 tự sang bài đã tập dở bằng ${way.split(',')[0]}: vẫn thấy và Hoàn tác được hiệp vừa xong`, async () => {
+  const d = await on({ docs: [PAIR()] }); await begin(d, 'Buổi thử'); await go(d, 'Chống đẩy chữ V ngược'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await go(d, 'Xoay'); await d.tap(/Mục tiêu.*Sửa$/); await d.tap('Tăng rep', 0); await d.tap('Xong'); await d.pass(20_000); await reps(d, 1); await d.pass(5000); await d.tap(way);
+  await d.has('.pan', 'Tiếp theo Chống đẩy chữ V ngược'); await d.has('.big', 'Hiệp 2/4'); await d.has('.pan', 'Vừa xong 1/1 Xoay ngoài khớp vai Sửa Hoàn tác'); assert.deepEqual(await d.page.locator('button.tile').allInnerTexts(), ['8']); assert.equal(await d.b('Hoàn tác').count(), 1);
+  await d.reopen(); await go(d, 'Chống đẩy chữ V ngược'); await d.has('.pan', 'Vừa xong 1/1 Xoay ngoài khớp vai Sửa Hoàn tác'); await d.tap('Hoàn tác'); await d.has('.pan', 'Xoay ngoài khớp vai'); await d.has('.big', 'Hiệp 1/1'); await d.has('.ln', '13 rep'); assert.match(await d.text('.rest'), /0:[2-4]\d/); const z = (await d.db()).live; assert.equal(total(z.s), 1); assert.equal(doneOf(z.s, 'pike').length, 1);
   await reps(d, 1); await d.tap(way); await reps(d, 1); await d.has('.big', 'Xong hiệp 2/4'); assert.equal(await d.b('Hoàn tác').count(), 1); await d.tap('Hoàn tác'); const y = (await d.db()).live; assert.equal(doneOf(y.s, 'xoay-vai').length, 1); assert.equal(doneOf(y.s, 'pike').length, 1); assert.equal(await d.b('Hoàn tác').count(), 0); return d;
 });
 t('G7-1-02 dòng Vừa xong cùng hàng ô: không tràn, đủ 44 px ở mọi cỡ và nằm ngang', async () => {
-  const d = await on({ docs: [PAIR()] }); await begin(d, 'Buổi thử'); await go(d, 'Pike'); await reps(d, 1); await go(d, 'Xoay'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.has('.pan', 'Vừa xong 1/1 Xoay vai'); assert.equal(await d.page.locator('button.tile').count(), 1);
+  const d = await on({ docs: [PAIR()] }); await begin(d, 'Buổi thử'); await go(d, 'Chống đẩy chữ V ngược'); await reps(d, 1); await go(d, 'Xoay'); await reps(d, 1); await d.tap('Bắt đầu nghỉ'); await d.has('.pan', 'Vừa xong 1/1 Xoay ngoài khớp vai'); assert.equal(await d.page.locator('button.tile').count(), 1);
   for (const [w, h, f] of [[390, 844], [375, 667], [320, 568], [844, 390], [667, 375], [390, 844, 23]]) { await d.page.setViewportSize({ width: w, height: h }); if (f) await d.page.evaluate((z) => { document.documentElement.style.setProperty('font-size', `${z}px`, 'important'); dispatchEvent(new Event('resize')); }, f); await d.pass(300);
     const bad = await d.page.evaluate(() => [...document.querySelectorAll('.tap button, .pan > *')].filter((e) => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1 || r.bottom > innerHeight + 1 || r.top < -1 || (e.tagName === 'BUTTON' && r.height < 43.5); }).map((e) => e.className || e.textContent)); assert.deepEqual(bad, [], `${w}×${h} ${f ?? ''}`); } return d;
 });
@@ -448,7 +449,7 @@ const hidden = (d, sel) => d.page.evaluate((q) => {
 }, sel);
 t('G7-1-06 xung đột khi hết chỗ: đọc được đủ cảnh báo và mọi hiệp chưa lưu ở mọi cỡ, tải lại giữ đúng hiệp của cửa sổ kia', async () => {
   for (const many of [2, 9]) { const d = await on({ docs: [plan('p', 'Buổi thử', [{ ex: 'pike', sets: 12, lo: 9, hi: 12 }])] }); await begin(d, 'Buổi thử'); await reps(d, 1); const w = await two(d); w.a(); await fill(d, true); await d.tap(/^Không nghỉ/); await reps(d, many); await d.has('.full', 'Máy không còn chỗ lưu'); w.b(); await d.tap(/^Không nghỉ/); await reps(d, 1); const was = await liveOf(d); w.a(); await fill(d, false); await d.tap('Thử lại');
-    await d.has('.dlg', `Chưa lưu: ${Array(many).fill('Pike Push-ups 9 rep').join('; ')}.`); await d.has('.dlg', 'Máy không còn chỗ lưu'); await d.has('.dlg', 'Đóng ứng dụng lúc này sẽ mất phần chưa lưu.');
+    await d.has('.dlg', `Chưa lưu: ${Array(many).fill('Chống đẩy chữ V ngược 9 rep').join('; ')}.`); await d.has('.dlg', 'Máy không còn chỗ lưu'); await d.has('.dlg', 'Đóng ứng dụng lúc này sẽ mất phần chưa lưu.');
     for (const z of SIZES) { await size(d, z); assert.deepEqual(await hidden(d, '.dlg'), [], `${many} hiệp ${z}`); } assert.deepEqual(await liveOf(d), was);
     await size(d, [320, 568]); await d.tap('Tải bản mới nhất'); await open(d); await d.page.waitForSelector('.full', { state: 'detached' }); await d.has('.prog', '2/12'); assert.deepEqual(await liveOf(d), was); await shut(d, w); await d.has('.prog', '2/12'); assert.deepEqual(d.errors, []); if (many === 9) return d; await d.ctx.close(); }
 });
@@ -462,6 +463,7 @@ t('G7-1-06 chỉ hết chỗ: H03, H04, B01, B02 vẫn có cảnh báo và Thử
 phan2({ t, on, begin, reps, go, s, ALL, doneOf, total, one, two, wake });
 phan3({ t, on, begin, reps, go, until, s, ALL, doneOf, total, one, two, fill });
 phan4({ t, on, begin, reps, one, ALL, fill, two, wake });
+phan8({ t, on });
 
 for (const [out, env, mode] of [['dist-test', {}], ['dist-test2', { TAP_VERSION: '9.9.9' }], ['dist-test-thu', {}, 'thu']]) if (parts === 1) build(out, env, mode);
 const clean = () => { for (const x of ['dist-test', 'dist-test2', 'dist-test-thu']) fs.rmSync(`${root}${x}`, { recursive: true, force: true }); };

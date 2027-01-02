@@ -18,7 +18,7 @@ export interface Guide {
   motion: string;
   feel: string;
 }
-export interface Exercise {
+export interface Exercise { /** Tên ở ngôn ngữ kia. */ was?: string; alt?: string;
   id: string;
   name: string;
   calc: Calc;

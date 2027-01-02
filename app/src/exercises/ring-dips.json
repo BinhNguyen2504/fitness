@@ -1,6 +1,6 @@
 {
   "id": "ring-dips",
-  "name": "Ring Dips",
+  "name": "Nhúng vòng treo",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Chống thẳng tay trên hai vòng, vòng sát thân, giữ yên trước khi hạ.",
     "motion": "Hạ người tới khi vai ngang khuỷu, hít vào. Đẩy lên thẳng tay, thở ra.",
     "feel": "Ngực và tay sau đẩy, quanh vai gồng giữ vòng."
+  },
+  "en": {
+    "name": "Ring Dips",
+    "cue": [
+      "Rings close to your body",
+      "Lower slowly"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Rings drifting away from the body",
+          "Keep your arms by your sides, use a shorter range"
+        ],
+        [
+          "Going too deep",
+          "Stop when shoulders are level with elbows"
+        ]
+      ],
+      "care": "Shoulders, elbows",
+      "why": "The rings move, so your shoulders must stabilise them and are easily overloaded at the bottom.",
+      "prime": "Chest",
+      "assist": "Front delts, triceps",
+      "setup": "Support yourself on the rings with straight arms, rings close to your body, and be still before you lower.",
+      "motion": "Lower until your shoulders are level with your elbows, breathe in. Press up to straight arms, breathe out.",
+      "feel": "Chest and triceps push, the muscles around the shoulders hold the rings."
+    }
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "dang-vai",
-  "name": "Dang vai",
+  "name": "Dang tay ngang vai", "was": "Dang vai",
   "calc": [
     "rep",
     false,
@@ -31,5 +31,27 @@
     "setup": "Đứng thẳng, hai tay cầm tạ xuôi theo thân.",
     "motion": "Dang hai tay sang ngang tới ngang vai, thở ra. Hạ chậm, hít vào.",
     "feel": "Mặt ngoài vai làm việc."
+  },
+  "en": {
+    "name": "Lateral Raise",
+    "cue": [
+      "Raise to shoulder height",
+      "Don't shrug"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Swinging the body",
+          "Use less weight, stand firm"
+        ]
+      ],
+      "care": "Shoulders",
+      "why": "Raising too high while shrugging can make the shoulders uncomfortable.",
+      "prime": "Side delts",
+      "assist": "Supraspinatus, rear delts",
+      "setup": "Stand tall with a dumbbell in each hand at your sides.",
+      "motion": "Raise both arms out to shoulder height, breathe out. Lower slowly, breathe in.",
+      "feel": "The outside of the shoulders works."
+    }
   }
 }

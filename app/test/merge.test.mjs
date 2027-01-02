@@ -28,7 +28,7 @@ test('Lấy bản trong tệp thắng cả hai chiều còn và đã xóa, bản
   const file = edit(pike(), 'd', (s) => { s.x = 0; }), cur = edit(edit(pike(), 'd', (s) => { s.x = 3; s.r = 1; s.ed = 50; }), 'a', (s) => { s.r = 4; s.ed = 70; }); cur.items[0].done.push(set('moi', 4, 12, 60));
   const got = takeFile('session', cur, file, 10); assert.deepEqual(reps(got), [9, 9, 9, 8]); assert.deepEqual(reps(mergeSession(got, cur)), [9, 9, 9, 8]); });
 const them = (s, fin, ...done) => { s.items.push({ id: 'q', n: 1, ex: 'ring-dips', sets: 3, fin, done }); return s; }, hien = (s) => shown(s).map((i) => `${i.ex} ${i.done.filter(alive).length}/${i.sets}`);
-test('G6-04: tệp không có Ring Dips, máy có Ring Dips 1/3. Lấy bản trong tệp thì chỉ còn Pike 4/4, trộn chiều nào cũng vậy', () => {
+test('G6-04: tệp không có Nhúng vòng treo, máy có Nhúng vòng treo 1/3. Lấy bản trong tệp thì chỉ còn Pike 4/4, trộn chiều nào cũng vậy', () => {
   const cur = them(pike(), 2, set('r', 0, 6)); cur.fin = cur.items[0].fin = 2; const got = takeFile('session', cur, pike(), 10); assert.deepEqual(hien(cur), ['pike 4/4', 'ring-dips 1/3']);
   for (const m of [got, mergeSession(got, cur), mergeSession(cur, got), takeFile('session', got, pike(), 20)]) { assert.deepEqual(hien(m), ['pike 4/4']); assert.equal(m.items.find((i) => i.id === 'q').done[0].x % 2, 1, 'giữ dấu xóa'); } });
 test('G6-04: trong khung cuối thì hiện kể cả chưa có hiệp hay đã xóa hết. Ngoài khung thì chỉ hiện khi còn hiệp', () => {

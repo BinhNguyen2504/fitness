@@ -1,3 +1,4 @@
+import { tr, useLang } from '../i18n.ts';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import * as auth from '../auth.ts';
 import * as store from '../store.ts';
@@ -15,6 +16,7 @@ import { SignIn } from './SignIn.tsx';
 import { SyncPanel } from './SyncPanel.tsx';
 
 export function ConnectedApp() {
+  useLang();
   const authState = useSyncExternalStore(auth.subscribe, auth.snapshot);
   const app = useApp();
   const [reauth, setReauth] = useState(false);
@@ -56,7 +58,7 @@ export function ConnectedApp() {
       const current = await store.signOutBlockers();
       setWhy(''); setBlockers(current);
     } catch {
-      setNotice('Chưa kiểm tra được dữ liệu trên máy. Thử lại.');
+      setNotice(tr('Chưa kiểm tra được dữ liệu trên máy. Thử lại.'));
     }
   };
   const signOut = async () => {
@@ -67,21 +69,21 @@ export function ConnectedApp() {
       if (typeof result === 'string') { setNotice(result); setBlockers(null); }
       else if (result) setBlockers(result);
     } catch {
-      setNotice('Chưa đăng xuất được. Thử lại.'); setBlockers(null);
+      setNotice(tr('Chưa đăng xuất được. Thử lại.')); setBlockers(null);
     } finally {
       setLeaving(false);
     }
   };
 
-  if (authState.start === 'loading') return <main className="pg" aria-busy="true"><h1>Tập</h1></main>;
-  if (authState.start === 'error') return <main className="pg"><h1>Không mở được dữ liệu trên máy</h1><button className="btn" onClick={() => void auth.start()}>Thử lại</button></main>;
+  if (authState.start === 'loading') return <main className="pg" aria-busy="true"><h1>{tr('Tập')}</h1></main>;
+  if (authState.start === 'error') return <main className="pg"><h1>{tr('Không mở được dữ liệu trên máy')}</h1><button className="btn" onClick={() => void auth.start()}>{tr('Thử lại')}</button></main>;
   if (authState.start === 'sign-in') return <SignIn email="" pending={0} done={() => {}} />;
-  if (reauth) return <SignIn email={authState.email} pending={dataPending} close={closeReauth} done={() => { setNotice('Đã đăng nhập lại.'); closeReauth(); }} />;
+  if (reauth) return <SignIn email={authState.email} pending={dataPending} close={closeReauth} done={() => { setNotice(tr('Đã đăng nhập lại.')); closeReauth(); }} />;
 
-  const account = <>{sync ? <SyncPanel sync={sync} reauth={authState.reauth} signIn={openReauth} /> : null}{data.panel}<Offline more={() => void sync?.now()} /><section aria-label="Tài khoản">
-    <h2>Tài khoản</h2>
+  const account = <>{sync ? <SyncPanel sync={sync} reauth={authState.reauth} signIn={openReauth} /> : null}{data.panel}<Offline more={() => void sync?.now()} /><section aria-label={tr('Tài khoản')}>
+    <h2>{tr('Tài khoản')}</h2>
     <p className="q">{authState.email}</p>
-    <button className="btn wide" onClick={() => void askSignOut()}>Đăng xuất</button>
+    <button className="btn wide" onClick={() => void askSignOut()}>{tr('Đăng xuất')}</button>
     {notice ? <p role="status">{notice}</p> : null}
   </section></>;
 
@@ -95,20 +97,20 @@ export function ConnectedApp() {
     try {
       await sync.now(); if (stay()) return; await sync.now(); if (stay()) return; // lượt đang chạy có thể đã bỏ qua lần lưu vừa xong
       if (await again(syncLines(sync.snapshot(), 0, false, Date.now())[0]!, stay)) await signOut();
-    } catch { if (!stay()) setWhy('Chưa gửi được. Thử lại.'); } finally { if (!stay()) setSending(false); }
+    } catch { if (!stay()) setWhy(tr('Chưa gửi được. Thử lại.')); } finally { if (!stay()) setSending(false); }
   };
-  const saveFirst = async () => { const mine = attempt.current; const r = await data.download(), stay = () => attempt.current !== mine; if (r !== true) { if (!stay()) setWhy(r); return; } try { await again('', stay); } catch { if (!stay()) setWhy('Chưa kiểm tra được dữ liệu trên máy. Thử lại.'); } };
+  const saveFirst = async () => { const mine = attempt.current; const r = await data.download(), stay = () => attempt.current !== mine; if (r !== true) { if (!stay()) setWhy(r); return; } try { await again('', stay); } catch { if (!stay()) setWhy(tr('Chưa kiểm tra được dữ liệu trên máy. Thử lại.')); } };
   const words = blockers && leavingWords(blockers), free = blockers && !store.blocksSignOut(blockers);
-  const choices: [string, () => void][] = [['Ở lại', dismiss]];
-  if (free) choices.push(['Đăng xuất', () => void signOut()]);
+  const choices: [string, () => void][] = [[tr('Ở lại'), dismiss]];
+  if (free) choices.push([tr('Đăng xuất'), () => void signOut()]);
   else if (blockers && !blockers.live) {
-    if (blockers.pending + blockers.photos) choices.push(authState.reauth ? ['Đăng nhập lại để gửi', openReauth] : ['Gửi rồi đăng xuất', () => void sendThenLeave()]);
-    choices.push(['Tải bản sao lưu', () => void saveFirst()]);
+    if (blockers.pending + blockers.photos) choices.push(authState.reauth ? [tr('Đăng nhập lại để gửi'), openReauth] : [tr('Gửi rồi đăng xuất'), () => void sendThenLeave()]);
+    choices.push([tr('Tải bản sao lưu'), () => void saveFirst()]);
   }
   return <>
     <div inert={!!blockers || leaving || data.open}><App account={account} /></div>
     {data.sheet}
-    {words && !leaving ? <Dialog key={words.title} title={words.title} text={[sending ? 'Đang gửi.' : why, words.text].filter(Boolean).join(' ')} choices={sending ? [['Ở lại', dismiss]] : choices} /> : null}
-    {leaving ? <div role="status" className="toast">Đang đăng xuất</div> : null}
+    {words && !leaving ? <Dialog key={words.title} title={words.title} text={[sending ? tr('Đang gửi.') : why, words.text].filter(Boolean).join(' ')} choices={sending ? [[tr('Ở lại'), dismiss]] : choices} /> : null}
+    {leaving ? <div role="status" className="toast">{tr('Đang đăng xuất')}</div> : null}
   </>;
 }

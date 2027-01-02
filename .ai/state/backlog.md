@@ -24,4 +24,4 @@ Milestone: the number, `v1` for the owner's remarks in phase 7, or the change re
 | F-018 | CR-04 | Library with shelves per muscle group, body pictures as filters | YC-04, YC-17 | M | F-017| done |
 | F-019 | CR-04 | S08 celebrates a finished workout, honest when stopped early. Includes review point G7-5-01 | YC-19, YC-20 | M | F-017| done |
 | F-020 | CR-04 | Motion for screen changes and button taps, off with reduced motion, no effect on the 1 s guard | QC-01, QC-11 | S | F-017| done |
-| F-021 | CR-05 | Vietnamese and English, chosen in S12 and S11, and one consistent exercise name per language | new requirement | L | F-017 | todo |
+| F-021 | CR-05 | Vietnamese and English, chosen in S12 and S11, and one consistent exercise name per language | new requirement | L | F-017 | done |

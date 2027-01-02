@@ -1,6 +1,6 @@
 {
   "id": "planche",
-  "name": "Tuck Planche Hold",
+  "name": "Chống nâng người, co gối",
   "calc": [
     "giây",
     false,
@@ -33,5 +33,31 @@
     "setup": "Chống thẳng tay trên xà kép, co hai gối sát ngực.",
     "motion": "Ngả vai ra trước tới khi thân nằm ngang, gối vẫn co. Giữ và thở ngắn đều. Hạ chân chậm.",
     "feel": "Vai trước và bụng gồng mạnh, khuỷu không đau."
+  },
+  "en": {
+    "name": "Tuck Planche Hold",
+    "cue": [
+      "Arms straight, lean forward",
+      "Push your upper back up"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Bending the elbows",
+          "Straighten your arms, hold for less time or use a band"
+        ],
+        [
+          "Hips dropping",
+          "Tuck your knees to your chest, lean further forward"
+        ]
+      ],
+      "care": "Wrists, elbows, shoulders",
+      "why": "With the shoulders in front of the hands, wrists, elbows and shoulders take a lot of load.",
+      "prime": "Front delts",
+      "assist": "Chest, triceps, abs",
+      "setup": "Support yourself on the dip bars with straight arms, both knees tucked to your chest.",
+      "motion": "Lean your shoulders forward until your body is level, knees still tucked. Hold with short, steady breaths. Lower your feet slowly.",
+      "feel": "Front delts and abs work hard, elbows do not hurt."
+    }
   }
 }

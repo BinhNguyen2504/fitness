@@ -1,6 +1,6 @@
 {
   "id": "ab-rollout",
-  "name": "Ring Ab Rollout",
+  "name": "Lăn bụng với vòng",
   "calc": [
     "rep",
     false,
@@ -33,5 +33,31 @@
     "setup": "Quỳ gối, nắm hai vòng treo thấp, tay thẳng. Vòng càng thấp càng nặng.",
     "motion": "Siết bụng, đưa vòng ra trước và ngả người theo, hít vào. Kéo vòng về tới tư thế đầu, thở ra.",
     "feel": "Bụng gồng suốt hiệp, lưng dưới không mỏi."
+  },
+  "en": {
+    "name": "Ring Ab Rollout",
+    "cue": [
+      "Brace abs, don't let back sag",
+      "Roll only as far as you control"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Lower back sagging",
+          "Brace your abs and glutes, roll a shorter distance"
+        ],
+        [
+          "Bending the elbows to pull back",
+          "Keep your arms straight, pull back with abs and shoulders"
+        ]
+      ],
+      "care": "Lower back, shoulders",
+      "why": "Rolling too far before your abs can hold it loads the lower back and shoulders.",
+      "prime": "Abs",
+      "assist": "Lats, chest, shoulders",
+      "setup": "Kneel and hold two low rings with straight arms. The lower the rings, the harder it gets.",
+      "motion": "Brace your abs, send the rings forward and lean with them, breathe in. Pull the rings back to the start, breathe out.",
+      "feel": "Abs stay tight for the whole set, the lower back does not tire."
+    }
   }
 }

@@ -725,3 +725,16 @@ select.inp { padding-right: 34px; line-height: 1.5; background: linear-gradient(
 /* Cửa sổ máy tính hẹp: lịch rồi danh sách, vì đặt cạnh nhau thì chữ của thẻ buổi không còn chỗ. */
 @media (max-width: 1099px) { .desk .historyGrid { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 620px; } }
 .phone .edp .top > b { color: #fff; }
+
+/* CR-05. Chọn ngôn ngữ ở S11, và tên bài ở ngôn ngữ kia ngay dưới tên chính ở S04. */
+.signin .langs { position: absolute; right: 20px; top: calc(var(--t) + 12px); z-index: 1; } .langs .seg { background: rgba(0,0,0,.35); }
+.gdr .alt { margin: 2px 0 12px; }
+@media (max-width: 359px) {
+  .phone .set .fld { flex-wrap: wrap; }
+  .parts button { font-size: .8rem; }
+  /* Tên bài tiếng Việt dài: tối đa hai dòng, nút chính không bị đẩy khỏi màn hình. */
+  .pan > .nmr { padding-right: 7.3rem; } .pan > .nmr .nm { font-size: 1.18rem; line-height: 1.2; } .pan .nmr .q { font-size: .9rem; }
+  .tap .pill.how { padding-inline: 10px; font-size: .88rem; gap: 5px; }
+  .pan .just b { font-size: .95rem; }
+  .full { font-size: .8rem; line-height: 1.3; }
+}

@@ -1,6 +1,6 @@
 {
   "id": "flutter",
-  "name": "Hanging L-sit Flutter Kicks",
+  "name": "Treo chữ L đạp chân",
   "calc": [
     "giây",
     false,
@@ -33,5 +33,31 @@
     "setup": "Treo người trên xà, ép vai xuống, nâng hai chân thẳng ngang hông.",
     "motion": "Giữ thân yên, đá hai chân lên xuống luân phiên với biên độ nhỏ. Thở đều, không nín thở.",
     "feel": "Bụng dưới và mặt trước hông nóng dần."
+  },
+  "en": {
+    "name": "Hanging L-Sit Flutter Kicks",
+    "cue": [
+      "Brace abs, legs straight",
+      "Small kicks, no swinging"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "The whole body swinging",
+          "Kick smaller and slower"
+        ],
+        [
+          "Legs slowly dropping",
+          "Bend your knees a little or hold for less time"
+        ]
+      ],
+      "care": "Shoulders, lower back",
+      "why": "Straight legs pull the hips down, and the lower back tends to arch when the abs tire.",
+      "prime": "Abs",
+      "assist": "Hip flexors, quads, forearms",
+      "setup": "Hang from the bar, pull your shoulders down and raise both straight legs to hip height.",
+      "motion": "Keep your body still and flutter your legs up and down in small kicks. Breathe steadily, do not hold your breath.",
+      "feel": "Lower abs and the front of the hips gradually burn."
+    }
   }
 }

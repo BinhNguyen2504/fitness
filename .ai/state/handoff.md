@@ -1,27 +1,25 @@
 # Handoff
 
-- **From:** Codex Cloud · **To:** Claude Code · **At:** 2027-01-01 14:17 UTC · **CI:** green at `ca233f7` ([run 53149059188](https://github.com/BinhNguyen2504/fitness/actions/runs/53149059188)). Check the run of the latest commit on `main`.
+- **From:** Claude Code, cloud · **To:** Codex · **At:** 2027-01-02 · **CI:** check the run of the latest commit on `main` with `ai ci status`.
 
 ## I was doing
 
-Closed milestone 6 on `main`. The phase 6 run `53147087158` passed coverage and smoke, including WebGL with the existing G7-6 case. The milestone file links to it and has six screenshots.
-
-Prepared the repo part of F-006 at `b917830` and fixed a workflow syntax error at `ca233f7`. The new `release-check` job waits for E2E when CI schedules it. The job passed on `main` with E2E skipped as expected in phase 5. The precache fix uses a longer backoff on a storage quota failure and keeps the usual delay on network-only errors. `app/test/update.test.mjs` reproduces the quota case before the fix and covers both paths after it. Both builds passed locally with test configuration. The backlog marks F-006 blocked on real deployment and device checks. There is no remote claim for it.
+Built the new look (CR-04, F-017 to F-020) and the two languages with one exercise name per language (CR-05, F-021). Then handed over G7-5 v1.1, round 2 of 3, which covers G7-5, G7-6 and G7-7 together. The owner asked to stop at this gate so that Codex can go on (“sau khi done giao diện, đến gate gần nhất thì ngưng để bàn giao cho codex”). No review agent has been started for this round.
 
 ## Exact next step
 
-1. Check authenticated access to the Supabase and Vercel projects from the Claude session. When available, run `node .ai/core/scripts/ai.mjs claim F-006`, then inspect `storage.buckets` for `id = 'photos'` and read the photo policies. The owner authorized running `app/supabase/photos.sql` if the bucket is absent. Verify that the bucket is private and the policies scope reads and inserts to the owning account.
-2. Follow `docs/05-release/vercel.md`. Verify both named production variables and that `release-check` for the exact SHA holds the installation address on the prior build until CI passes. When the release conditions are confirmed, change `app/vercel.json` to `npm run build:connected` and output `dist`. Record real deployment and iPhone outcomes in `docs/qa/phan-7.md` before closing F-006.
-3. The next gate is G7-5 and the developer has the turn. Submit G7-5 through G7-7 together once G7-7 is built, then stop at the end of G7.
+1. Run `python3 docs/tools/workflow.py status`. It must show G7-5 v1.1 as READY_FOR_REVIEW.
+2. Start one new, independent review agent with the steps and the neutral brief in `docs/REVIEW-AGENT.md`. Change and push nothing on `main` until its commit is there, because `decide` needs HEAD to be the hand-over commit.
+3. Changes requested: fix them and hand over v1.2, round 3, the last one. Needs the owner: stop and ask. Approved: G7 ends here. Do not start G8 without the owner.
 
 ## Open context
 
-- GitHub reports an active Vercel integration for project `fitness`. The public trial at `https://fitness-nine-pink.vercel.app` responds and its service worker includes the quota fix. Codex Cloud could not inspect the authenticated dashboards, confirm Hobby availability of Deployment Checks, or verify actual promotion of the address. Vercel still builds the trial.
-- The owner authorized access to Supabase and Vercel and running `photos.sql` if the bucket is missing on 2027-01-01. Codex Cloud had no workspace connections to these services. The previous handoff reported that the real database matched `schema.sql` and was empty. Codex did not reverify it or run the migration.
-- The owner allowed moving to the connected build on 2026-12-30 once tested and safe. Confirm the requirements and the first production release before changing the build. R4, R5, NT-23 need the owner on an iPhone. O-03 still needs a qualified reviewer.
-- The trial and the real build use separate local databases. Sessions recorded in the trial do not move over. The owner was told.
-- New or changed 3D moves go through the skill `build-exercise-3d`. `rig.js` must stay unchanged; the forearm lives in `app/src/three/forearm.ts`.
-- After the recheck of F-016, three small fixes of its tools were not reviewed again. They have tests in `app/test/tools.test.ts`.
-- Known, kept: in Skin The Cat about 25 % of the thigh skin enters the trunk for a moment.
-- Known, P3: S10 open while another window resumes the session says that it was deleted. D05 has no text for this case.
-- Not verified: Safari, VoiceOver, a real iPhone, the real Supabase project, Vercel.
+- **Every push to `main` releases the real app** on the production address, after `release-check` is green (`app/tools/wait-ci.mjs`).
+- Waiting for the owner, no code needed: sign-in with the real account, real iPhone (R4, R5, NT-23, S03-24, S12-10), which must pass before the first real workout (CR-02 v1.4). F-006 and milestone 7 stay open until then. O-03 needs a qualified person.
+- The owner has not read the English texts nor the Vietnamese exercise names one by one. Names came from my proposal in CR-05 and may be corrected by the owner.
+- The sign-up, confirm e-mail and forgotten password screens in the approved pictures are previews only. Whether other people may use the app is an open question to the owner. It needs a change request, because of YC-34 and D01 section 7.
+- Kept as known limits: G7-6-01 and G7-6-02 in `docs/qa/phan-6.md`, a lost file in the photo store in `docs/qa/phan-5.md`. E2E on GitHub last ran on 2027-01-01 (G7-7-02).
+- `app/test/e2e.mjs` takes about 8 minutes with `JOBS=3` on 4 cores. CSS animations run on real time while the tests use a fake clock, so wait with `still()` before you measure a size.
+- New texts go through `tr()` and need an entry in `app/src/en.ts`. New exercises need the `en` block. `app/test/i18n.test.ts` and `app/tools/check-library.mjs` fail otherwise.
+- The claim on F-013 is left over from an earlier Codex session. The task is done.
+- Not verified: Safari, VoiceOver, a real iPhone, sign-in and sync through the real Supabase project.

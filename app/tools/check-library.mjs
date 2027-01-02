@@ -20,6 +20,9 @@ for (const f of fs.readdirSync(dir)) {
   for (const k of ['prime', 'assist']) if (text(e.guide?.[k])) for (const m of lost(e.guide[k])) bad(`nhóm cơ không có trên hình cơ thể: ${m}`);
   // Mọi bài có sẵn phải có đủ hướng dẫn chữ, kể cả bài chưa có 3D (D01 mục 7).
   if (e.cue?.length !== 2) bad('phải có đúng hai lưu ý'); for (const k of ['care', 'why', 'prime', 'assist', 'setup', 'motion', 'feel']) if (!text(e.guide?.[k])) bad(`thiếu hướng dẫn ${k}`); if (!e.guide?.errors?.length || !e.guide.errors.every((x) => x.length === 2 && x.every(text))) bad('thiếu lỗi cần tránh hoặc cách sửa');
+  // CR-05: bản tiếng Anh phải đủ như bản tiếng Việt.
+  if (!text(e.en?.name)) bad('thiếu tên tiếng Anh'); if (e.en?.cue?.length !== 2 || e.en.cue.some((x) => !text(x) || [...x].length > 32)) bad('lưu ý tiếng Anh phải có hai dòng, tối đa 32 ký tự');
+  for (const k of ['care', 'why', 'prime', 'assist', 'setup', 'motion', 'feel']) if (!text(e.en?.guide?.[k])) bad(`thiếu hướng dẫn tiếng Anh ${k}`); if (e.en?.guide?.errors?.length !== e.guide?.errors?.length) bad('số lỗi cần tránh ở hai ngôn ngữ khác nhau');
 }
 for (const id of ['skin-the-cat', 'xoay-vai', 'dang-vai', 'day-vai', 'pike', 'tricep-ring', 'wpu', 'apu', 'lsit', 'hang']) if (!ids.has(id)) err.push(`thiếu bài ${id} của Upper 1`);
 if (err.length) { console.error(err.join('\n')); process.exit(1); }

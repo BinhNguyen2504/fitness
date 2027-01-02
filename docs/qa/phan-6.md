@@ -1,6 +1,6 @@
 # G7-6 · Đủ 3D cho Upper 1
 
-v1.0 · Chưa bàn giao · 2027-01-01 · [Kế hoạch D06B](../06-delivery-plan.md) · [CR-03](../changes/CR-03-hinh-co-the.md)
+v1.1 · Bàn giao vòng 1 ngày 2027-01-02, chưa duyệt · 2027-01-02 · [Kế hoạch D06B](../06-delivery-plan.md) · [CR-03](../changes/CR-03-hinh-co-the.md)
 
 G7-5, G7-6 và G7-7 được bàn giao cùng một lượt. Tệp này ghi phần 6.
 
@@ -61,5 +61,7 @@ Ca S05-3 và hai ca đếm số bài được đổi theo thư viện mới: 24 
 
 - Chưa xem trên iPhone thật: tốc độ, nhiệt, độ dễ nhìn trên kệ.
 - Chưa có người có chuyên môn xem động tác và vùng tô.
+- **G7-6-01:** Skin The Cat, khoảng 27 % đến 31 % của vòng, gối lún vào ngực (25 % da đùi). Co người lỏng hơn thì ống chân chạm xà. Giữ nguyên, chờ chủ dự án xem hình và O-03.
+- **G7-6-02:** tay giơ cao thì da từ ngực tới cánh tay căng phẳng, mất hõm nách, rõ nhất ở Đẩy tạ qua đầu. Giữ nguyên, chờ như trên.
 - Front Lever và Back Lever chưa có 3D, dùng ảnh nhóm cơ lưng. Hai bài này không thuộc Upper 1.
 - Các điểm tự quyết: [hình và động tác](../../.ai/state/decisions/2027-01-01-skin-and-moves.md).

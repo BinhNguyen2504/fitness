@@ -1,6 +1,6 @@
 {
   "id": "tricep-ring",
-  "name": "Tricep extension",
+  "name": "Duỗi tay sau với vòng", "was": "Tricep extension",
   "calc": [
     "rep",
     false,
@@ -35,5 +35,31 @@
     "setup": "Nắm hai vòng, thân nghiêng thẳng từ gót tới vai, tay thẳng.",
     "motion": "Gập khuỷu đưa trán về phía hai tay, hít vào. Duỗi thẳng khuỷu, thở ra.",
     "feel": "Mặt sau bắp tay căng rồi siết."
+  },
+  "en": {
+    "name": "Ring Triceps Extension",
+    "cue": [
+      "Don't let your elbows flare",
+      "Body in one straight line"
+    ],
+    "guide": {
+      "errors": [
+        [
+          "Elbows flaring out",
+          "Point your elbows forward, stand taller to make it easier"
+        ],
+        [
+          "Back sagging",
+          "Brace your abs and glutes"
+        ]
+      ],
+      "care": "Elbows",
+      "why": "The elbows bend deeply under load when your forehead is near your hands.",
+      "prime": "Triceps",
+      "assist": "Abs",
+      "setup": "Hold two rings and lean with your body straight from heels to shoulders, arms straight.",
+      "motion": "Bend your elbows and bring your forehead toward your hands, breathe in. Straighten your elbows, breathe out.",
+      "feel": "The back of the upper arms stretches, then squeezes."
+    }
   }
 }
