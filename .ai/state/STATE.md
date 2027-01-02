@@ -4,7 +4,7 @@ Overwrite this file, do not append. At most 60 lines.
 
 - **Phase:** 5 (implementation, G7), stage 1 of CR-06: build and let the owner try. No reviews, no long suites.
 - **Milestone:** 7
-- **Active task:** none. F-022 to F-026 are done; the owner tries the app.
+- **Active task:** none. The owner tried the app and sent remarks (2027-01-02). The proposal is CR-07 v0.1, waiting for the owner's yes.
 - **Blockers:** none for coding.
 - **Last CI status:** see `ai ci status`. Until `gates.product_done` has a date CI checks only configuration, lint and types.
 - **CI fix attempts:** 0 outstanding.
@@ -13,6 +13,7 @@ Turn and version: `docs/WORKFLOW.json` stays at G7-5 v1.1, `CHANGES_REQUESTED`, 
 
 ## Next actions
 
+0. CR-07: do not change `app/` before the owner approves. Then `git apply .ai/state/drafts/cr-07-ui.patch` is the starting point (made on `dd27073`; `tsc` passes, no tests were run). Missing: English texts, small phone, landscape, desktop, large text. `Later` in `SignIn.tsx` is a preview only, leave it out.
 1. Ask the owner to try the app and to send all remarks. Each remark becomes a task or a change request. Repeat until the owner says that the experience is right.
 2. Then write the date into `gates.product_done` and start stage 2 of CR-06.
 
