@@ -2,6 +2,16 @@
 
 Cập nhật: 2027-01-02
 
+## G7-5 v1.0 · Agent review chờ chủ dự án, vòng 1
+
+[NEED_OWNER · Báo cáo và bằng chứng](reviews/G7-5-v1.0-r1-371a4c5b9da8.md) cho commit `371a4c5b9da878940b41fb63e762faf3c5258acc`, gồm cả G7-6 và G7-7.
+
+- Không có lỗi P0, P1, P2 trong mã. Tự chạy lại: trình duyệt 310/310, đồng bộ 90/90, `npm test` 83/83 và 30/30, đăng nhập đạt, 500 chuỗi ngẫu nhiên và 28 chuỗi ba máy không mất hiệp.
+- **G7-7-01, chặn duyệt.** CR-02 v1.3 bắt buộc có kết quả R4, R5 trên iPhone trong G7-7. Chưa có. S03-24, S11-1, S11-2, S11-5, S12-10 trên địa chỉ thật và NT-23 cũng chưa có.
+- **Chủ dự án chọn:** thử trên iPhone rồi bàn giao lại (nên chọn), hoặc đổi hạn CR-02 bằng lời rõ ràng, vẫn trước buổi tập thật đầu tiên.
+- G7-4-16, G7-4-17, G7-2-08, G7-2-09 đã sửa. Sáu điểm P3 không chặn nằm trong báo cáo.
+- Chưa tập thật bằng bản này và không sang G8 trước khi có kết quả hoặc quyết định.
+
 ## G7-5 v1.0 · Bàn giao vòng 1, gồm cả G7-6 và G7-7
 
 Commit nội dung `371a4c5b9da878940b41fb63e762faf3c5258acc`. Gộp ba phần theo [quyết định ngày 30/12/2026](#quyết-định-của-chủ-dự-án-ngày-30122026--chỉ-áp-dụng-đợt-g7-này), gồm cả `schema.sql` và `photos.sql`. Phạm vi là mọi thay đổi sau [bản duyệt G7-4 v1.7](reviews/G7-4-v1.7-r2-c5f1083f2560.md), commit `c5f1083f2560276cb72069ee710198d20490a78a`.
