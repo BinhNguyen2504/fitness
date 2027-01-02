@@ -17,7 +17,7 @@ G7-5, G7-6 and G7-7 are built in order and handed over together in one review cy
 
 ## Next actions
 
-1. Check the production address after each release. Results: `docs/qa/phan-7.md`. Then wait for the owner's sign-in and iPhone results.
-2. Record the production test results in `docs/qa/phan-7.md` and close F-006 and milestone 7 once the criteria pass.
+1. G7-5 to G7-7 are handed over together as G7-5. Do not move `main` while the independent review runs (`docs/REVIEW-AGENT.md`).
+2. The owner has no time to test now (2027-01-02) and asked to go on. Record their iPhone and sign-in results in `docs/qa/phan-7.md` when they come, then close F-006 and milestone 7.
 3. Open question to the owner (2027-01-02): they want other people to use the app too. Accounts made by hand, or sign-up in the app. Either needs a change request, because YC-34 and D01 section 7 say one person.
-4. Hand over G7-5 to G7-7 together after G7-7 is built. Stop at the end of G7.
+4. Owner's request of 2027-01-02: the UI is too minimal, study training apps on the market and improve UI/UX. That is F-017 and CR-04. Design work may run during the review, product code waits for its result.

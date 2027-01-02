@@ -46,7 +46,7 @@ Ngoài 34 ca trên, bộ thử có thêm các ca về mất trả lời giữa c
 | Đồng bộ, `JOBS=4 node test/sync.mjs` | 90/90 |
 | Trình duyệt phần 1 đến 4, `JOBS=4 node test/e2e.mjs` | 309/309 |
 | Đăng nhập, `node test/auth.mjs` | Đạt |
-| Chuỗi ngẫu nhiên | `một 250 110881` và `hai 250 110882`: không sai tổng, không mất hiệp, một cửa sổ không tự chặn. Chạy trước khi chỉnh bố cục S11, không chạy lại |
+| Chuỗi ngẫu nhiên | `một 250 110881` và `hai 250 110882`: không sai tổng, không mất hiệp, một cửa sổ không tự chặn. Chạy trước khi chỉnh bố cục S11. Ngày 2027-01-02 chạy lại trên mã đã phát hành, `một 250 20270102` và `hai 250 20270103`, kết quả như vậy |
 | Độ phủ phần quy tắc và dữ liệu | 96,7 %, mục tiêu 80 % |
 
 Với hai cửa sổ, chuỗi ngẫu nhiên không phân biệt được chặn đúng với chặn nhầm.
@@ -60,7 +60,7 @@ So S11 với [mockup G5](../../design/g5/v1.1/S11-dang-nhap.webp), S12 và H01 v
 
 ## Giới hạn
 
-- **Chưa nối project Supabase thật.** Đăng nhập, Data API và kho ảnh là giả lập. Đọc project thật ngày 2027-01-01: bảng, hàm, quyền và quy tắc trùng `schema.sql`, chưa có dữ liệu. `photos.sql` chưa chạy, việc này cần chủ dự án.
+- **Trong bộ thử, đăng nhập, Data API và kho ảnh là giả lập.** Từ ngày 2027-01-02 bản kết nối chạy với project Supabase thật, đã có `photos.sql`. Phần đã thử trên đó ở [QA phần 7](phan-7.md). Chưa đăng nhập bằng tài khoản thật, chưa đồng bộ hai máy qua project thật.
 - Chưa thử Safari, VoiceOver, iPhone thật, bảng chia sẻ thật của iOS.
 - Nếu riêng kho ảnh mất tệp còn cơ sở dữ liệu vẫn đủ dòng thì không máy nào tự nhận ra. Máy tạo ảnh và bản sao lưu vẫn còn ảnh.
 - Đang xem S10 mà cửa sổ kia mở lại buổi thì báo nhầm “đã được xóa trên thiết bị khác”. Không mất dữ liệu. D05 chưa có câu cho trường hợp này.
