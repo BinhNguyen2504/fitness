@@ -11,7 +11,7 @@ For every request that is not in the approved plan, in any phase, and for all wo
 3. **Write it down** in `docs/06-changes/CR-<nnn>-<name>.md` with `.ai/core/templates/change-request.md`.
 4. **Update the documents** first: stories, specs, traceability matrix.
 5. **Plan and build.** Add tasks to `.ai/state/backlog.md` and work as in phase 5.
-6. **Update the E2E specs** of every changed screen in the same commit as the screen. In phase 8 also add the E2E spec for the change.
+6. **Update the E2E specs and the review criteria** of every changed screen in the same commit as the screen. Before `gates.product_done` they are written, not run. In phase 8 also add the E2E spec for the change.
 7. **Push and follow CI.** From phase 8 this includes the E2E run.
 8. **Record it** in `CHANGELOG.md` from phase 8.
 

@@ -32,7 +32,9 @@ Thứ tự ghép: `core` rồi `adapters` rồi `local`. Skill hoặc vai trò t
 | Cho một MCP quyền ghi | `mcp.write` trong `project.yaml` | `ai sync` |
 | Thêm quyền cho Claude Code | `local/adapters/claude/settings.json` | `ai sync` |
 | Đổi lệnh test, lint | `commands` trong `project.yaml` | - |
+| Chọn GitHub chỉ build app, hay chạy cả test | `github_actions` trong `project.yaml`: `build` hoặc `full` | xem `core/workflow/test-policy.md` |
 | Đổi mục tiêu coverage | `coverage_targets`, `coverage_paths` trong `project.yaml` | - |
+| Đổi cách build app gửi cho bạn | `build_android`, `build_ios` trong `commands`, và `app_files` | - |
 | Đổi cách đưa lên production | `backup`, `migrate`, `deploy` trong `commands` | - |
 
 `ai` là viết tắt của `node .ai/core/scripts/ai.mjs`. Chạy không kèm gì để xem danh sách lệnh.
@@ -51,6 +53,19 @@ Thứ tự ghép: `core` rồi `adapters` rồi `local`. Skill hoặc vai trò t
 - **Tắt tự deploy từ `main`** ở nơi chạy sản phẩm (Vercel, Netlify…). Nếu không tắt, bản lỗi có thể tới người dùng trước khi CI chạy xong. Cách làm: `core/stacks/web.md`.
 - **Secret của production** đặt trên GitHub: Settings → Environments → `production`. Nếu repo không có mục này (tùy gói GitHub) thì đặt ở Settings → Secrets and variables → Actions.
 - Lần deploy đầu tiên chỉ chạy sau khi bạn duyệt phát hành ở Phase 7.
+
+### Gửi bản build qua Telegram (chỉ app mobile)
+
+Khi cần bạn chạy thử trên máy thật, agent gửi file cài đặt qua bot Telegram của bạn. Làm một lần để tạo bot, sau đó mỗi dự án chỉ cần bước 3:
+
+1. Trong Telegram, mở **@BotFather**, gõ `/newbot` và làm theo. BotFather trả về một **token**: coi như mật khẩu, không dán vào chat với agent.
+2. Mở bot vừa tạo, bấm **Start** và gửi một tin bất kỳ. Mở `https://api.telegram.org/bot<TOKEN>/getUpdates` trên trình duyệt, số ở `"chat":{"id": …}` là **chat ID**.
+3. Trên GitHub của dự án: Settings → Secrets and variables → Actions → New repository secret, thêm `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID`. Để gửi từ máy, đặt thêm hai biến môi trường cùng tên.
+
+- **iOS:** file `.ipa` **chưa ký**. Bạn ký bằng chứng chỉ của mình rồi cài. Không đưa chứng chỉ hay mật khẩu cho agent, không đặt trong repo. Thông báo đẩy, iCloud, widget… chỉ chạy nếu chứng chỉ cho phép.
+- **Android:** file `.apk` cài được ngay, máy sẽ hỏi cho phép cài từ nguồn ngoài.
+- File trên 50 MB: bot không gửi được, bạn nhận link tải trên GitHub, còn hạn 3 ngày. Repo công khai thì người khác có tài khoản GitHub cũng tải được file này.
+- Build iOS dùng phút macOS của GitHub, tốn hơn nhiều so với Linux. Vì vậy với app không có phần web, GitHub **chỉ build** (`github_actions: build`): push không chạy gì, còn test chạy trên máy. Test giao diện iOS cần máy Mac.
 
 ### Theo công cụ
 
@@ -139,4 +154,5 @@ Phần còn lại cần agent đọc hiểu, theo `core/workflow/adopt.md`: giai
 | `this code is in the folder but not in the commit` | quên `git add`, hoặc file cần vào `.gitignore` |
 | `… is held by … in another copy` | agent khác đang làm task đó |
 | Push xong nhưng production chưa đổi | xem job `deploy` trong lượt CI; với `e2e_trigger: manual` phải chạy `gh workflow run ci.yml -f full=true` |
+| `… runs tests, but .ai/project.yaml says github_actions: build` | xóa workflow đó, hoặc đổi sang `full` nếu muốn test trên GitHub |
 | Commit chậm hơn 60 giây | xem `core/workflow/test-policy.md` |

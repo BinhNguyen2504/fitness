@@ -1,6 +1,6 @@
 import { cpSync, rmdirSync, rmSync } from 'node:fs';
 import { at, capture, CLI, exists, git, readText, UserError, writeText } from './util.mjs';
-import { BOILERPLATE_NAME, loadProject, PRODUCT_TYPES } from './project.mjs';
+import { BOILERPLATE_NAME, loadProject, PRODUCT_TYPES, TEST_WORKFLOWS } from './project.mjs';
 import { catalogue } from './source.mjs';
 import { sync } from './sync.mjs';
 
@@ -19,12 +19,13 @@ export function choices(args) {
   known(mcp, Object.keys(catalogue()), 'MCP server');
   known(providers, providers.filter((p) => exists(`.ai/adapters/${p}/adapter.mjs`)), 'provider');
   if (!providers.length || !types.length) throw new UserError('--types and --providers must not be empty');
-  return { name, types, providers, mcp, repo: loadProject().boilerplate?.repo ?? '' };
+  // Tests cost most of the runner minutes, and only a product that is deployed needs them on GitHub.
+  return { name, types, providers, mcp, actions: types.includes('web') ? 'full' : 'build', repo: loadProject().boilerplate?.repo ?? '' };
 }
 
-export function fillTemplate(file, { name, types, providers, mcp, repo }) {
+export function fillTemplate(file, { name, types, providers, mcp, actions, repo }) {
   const platforms = types.flatMap((type) => ({ web: ['web'], mobile: ['ios', 'android'], ios: ['ios'] })[type]);
-  const values = { name, types: types.join(', '), platforms: [...new Set(platforms)].join(', '), providers: providers.join(', '), mcp: mcp.join(', '), today: new Date().toLocaleDateString('sv-SE'), repo };
+  const values = { name, types: types.join(', '), platforms: [...new Set(platforms)].join(', '), providers: providers.join(', '), mcp: mcp.join(', '), actions, today: new Date().toLocaleDateString('sv-SE'), repo };
   return Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), readText(`${TEMPLATES}/${file}`));
 }
 
@@ -36,6 +37,7 @@ export async function newProject(args) {
   const { name } = chosen;
 
   for (const path of ['docs', '.ai/local', '.ai/state', 'tests/boilerplate', '.github/workflows/os-matrix.yml']) rmSync(at(path), { recursive: true, force: true });
+  if (chosen.actions === 'build') for (const workflow of TEST_WORKFLOWS) rmSync(at(`.github/workflows/${workflow}`), { force: true });
   try { rmdirSync(at('tests')); } catch { /* not empty or not there */ }
   cpSync(at(`${TEMPLATES}/local`), at('.ai/local'), { recursive: true });
   cpSync(at(`${TEMPLATES}/state`), at('.ai/state'), { recursive: true });
@@ -84,6 +86,8 @@ export function upgrade(args) {
   const target = fetchTree(ref);
   if (!target) throw new UserError(`cannot fetch ${ref} from ${remote}`);
   const next = git('show', `${target}:.ai/VERSION`).out.trim();
+  // Git refuses to fetch from a shallow clone without an error, and every comparison would then be empty.
+  if (!next) throw new UserError(`${ref} from ${remote} has no readable version. Is it a shallow clone? Run "git fetch --unshallow" there first`);
   console.log(`boilerplate ${version} -> ${next} (${ref})\n`);
 
   const changes = git('diff', '--stat=100', 'HEAD', target, '--', ...CORE).out;

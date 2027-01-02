@@ -1,4 +1,4 @@
-<!-- Purpose: record of a finished milestone. The owner tests once, in phase 7. Phase 6. One page. -->
+<!-- Purpose: record of a finished milestone. Tests and review run once, in phase 7. Phase 6. One page. -->
 # Milestone {{n}}: {{tên}}
 
 - **Ngày:** YYYY-MM-DD · **Commit:** `…` · **CI:** xanh (link)
@@ -26,12 +26,13 @@
 
 | Mục | Kết quả | Mục tiêu |
 |---|---|---|
-| Unit test | | tất cả qua |
-| Coverage domain | | 80 % |
-| E2E ngắn (web) | | tất cả qua |
+| Unit test của các tính năng trong milestone | | tất cả qua |
 | E2E đã viết, chờ Phase 7 | | hành trình quan trọng |
+| Tiêu chí review đã thêm, chờ Phase 7 | | mọi tính năng |
 | Bản build iOS / Android | | |
 
-## Chưa xong và đã biết
+## Chưa xong, lỗi đã biết, chưa kiểm chứng
+
+<!-- Cơ sở cho lượt review tổng ở Phase 7. Ghi cả thiết bị và dịch vụ thật chưa thử. -->
 
 ## Bài học, milestone tiếp theo

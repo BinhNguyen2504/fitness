@@ -1,6 +1,6 @@
 ---
 name: next
-description: Picks the next ready task from the backlog and takes it through code, unit tests, review, commit, push and green CI. Use when the owner says "next", "continue" or "tiếp tục", or when a task is finished during phase 5.
+description: Picks the next ready task from the backlog and takes it through code, simple unit tests, commit, push and green CI. Use when the owner says "next", "continue" or "tiếp tục", or when a task is finished during phase 5.
 ---
 
 <!-- GENERATED - edit .ai/ instead, then run: node .ai/core/scripts/ai.mjs sync -->
@@ -13,6 +13,6 @@ description: Picks the next ready task from the backlog and takes it through cod
 4. Check that the milestone is in `gates.milestones`. If not, use `gate`.
 5. Take the first `todo` task whose dependencies are `done` and that `ai claim <task>` gives you. Tell the owner in one line what you start.
 6. Work through "For each task" in `.ai/core/workflow/05-implementation.md`.
-7. After the push, follow CI until it is green. Then continue with the next task without asking, through all approved milestones and the milestone close, until phase 7 hands the product over. Do not stop to report or to ask for a test.
+7. After the push, follow CI until it is green. With `github_actions: build` there is nothing to wait for. Then continue with the next task without asking, through all approved milestones and the milestone close, until phase 7 hands the product over. Do not stop to report or to ask for a test.
 
 **Blocked?** Set the task to `blocked` with the reason, add it to `STATE.md`, take the next independent task. Tell the owner only if nothing else is ready or the blocker needs them.

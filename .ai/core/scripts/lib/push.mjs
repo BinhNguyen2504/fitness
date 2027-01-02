@@ -1,6 +1,7 @@
 import { git, UserError } from './util.mjs';
 import { installHooks } from './setup.mjs';
 import { releaseFinished } from './claim.mjs';
+import { buildsOnly, loadProject } from './project.mjs';
 
 const ATTEMPTS = 3;
 
@@ -25,6 +26,7 @@ export function push() {
     if (!outrun || attempt === ATTEMPTS) throw new UserError(`the push was refused:\n${pushed.err}`);
   }
   releaseFinished();
-  console.log(`push: main is at ${git('rev-parse', '--short', 'HEAD').out}. Now follow it: ai ci watch`);
+  const next = buildsOnly(loadProject()) ? 'GitHub runs nothing for a push here: go on' : 'Now follow it: ai ci watch';
+  console.log(`push: main is at ${git('rev-parse', '--short', 'HEAD').out}. ${next}`);
   return 0;
 }

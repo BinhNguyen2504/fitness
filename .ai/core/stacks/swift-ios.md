@@ -27,11 +27,16 @@ commands:
   coverage: "swift test --package-path Packages/Core --enable-code-coverage"
   e2e_web: ""
   e2e_mobile: "xcodebuild test -scheme AppE2E -destination 'platform=iOS Simulator,name=iPhone 17'"
+  build_ios: "rm -rf build/ipa && xcodebuild build -scheme App -configuration Release -destination generic/platform=iOS -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO && mkdir -p build/ipa/Payload && cp -R build/ios/Build/Products/Release-iphoneos/App.app build/ipa/Payload/ && cd build/ipa && zip -qry app.ipa Payload"
+app_files:
+  ios: build/ipa/app.ipa
 e2e_paths: [AppE2E]
 coverage_report: Packages/Core/.build/debug/codecov/Core.json   # swift test --show-codecov-path
 coverage_paths:
   domain: [Packages/Core/Sources/Core]
 ```
+
+Add `/build/` to `.gitignore`: `build_ios` writes there, and the pre-commit hook stops when build files are in the way.
 
 ## Affected tests
 
@@ -44,4 +49,4 @@ coverage_paths:
 
 ## CI
 
-Linux runner with the official `swift` container image for packages. macOS runner for the app build and E2E: manual start (`workflow_dispatch`). Set `concurrency` so that an old macOS run is cancelled. Signing and TestFlight need the owner's Apple account; never put certificates into the repository.
+The default is `github_actions: build`: GitHub only builds the app on a macOS runner (`app-build.yml`, manual start), and all tests run on a developer machine. The packages test on Linux too, XCUITest needs a Mac. Measured on a real app: 27 to 42 seconds to build for the simulator, 3 to 9 minutes for the UI tests on one device. `build_ios` does not compile the XCUITest target. On a Mac, `xcodebuild build-for-testing` does it without running a test, so that the specs still compile in phase 7. With `github_actions: full` use the official `swift` container image on a Linux runner for the packages. The build for the owner has no signature: see the skill `send-app-build`. TestFlight and the store need the owner's Apple account; never put certificates into the repository.

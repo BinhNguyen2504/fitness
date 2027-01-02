@@ -1,5 +1,5 @@
 import { capture, exists, git, readText } from './util.mjs';
-import { loadProject } from './project.mjs';
+import { isApp, loadProject } from './project.mjs';
 import { enabledServers } from './source.mjs';
 import { sync } from './sync.mjs';
 
@@ -57,6 +57,8 @@ export function doctor() {
     if (server.env) line(process.env[server.env] ? 'ok' : 'MISSING', `environment variable ${server.env} for MCP server ${server.name}`);
     else if (server.auth === 'oauth') line('note', `MCP server ${server.name} asks you to sign in on first use`);
   }
+  // GitHub Actions usually sends the builds, and then only the secrets there count.
+  if (isApp(project)) for (const name of ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID']) line(process.env[name] ? 'ok' : 'note', `environment variable ${name}, used to send app builds to the owner`);
   warnings.forEach((warning) => line('note', warning));
   line(git('config', 'core.hooksPath').out === HOOKS ? 'ok' : 'MISSING', 'git hooks (fix: node .ai/core/scripts/ai.mjs setup)');
 

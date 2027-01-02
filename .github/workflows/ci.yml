@@ -1,5 +1,6 @@
 # Runs on every push to main. The push is not blocked; the agent follows the run and fixes it.
-# Order: checks, then E2E (smoke in phase 6, full from phase 8), then production (from phase 8).
+# Order: checks, then E2E, then production (both from phase 8). Until the owner says that the product is done
+# (gates.product_done), only the configuration, lint and types are checked.
 name: CI
 
 on:
@@ -46,7 +47,7 @@ jobs:
         run: node .ai/core/scripts/ai.mjs run lint
       - name: Type check
         run: node .ai/core/scripts/ai.mjs run typecheck
-      # From phase 6 this also runs coverage and holds the targets.
+      # Does nothing until gates.product_done has a date. Then it also runs coverage and holds the targets.
       - name: Full unit tests
         run: node .ai/core/scripts/ai.mjs test full
       - name: Decide about E2E and deployment

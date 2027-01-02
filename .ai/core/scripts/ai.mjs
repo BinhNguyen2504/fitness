@@ -16,6 +16,7 @@ const HELP = `node .ai/core/scripts/ai.mjs <command>
   push                              rebase on origin/main and push to main; never forces, takes no arguments
   ci <status|watch|logs>            follow GitHub Actions for the newest commit on main
   deploy                            backup, migrate and deploy to production; runs only in GitHub Actions
+  send-app <android|ios> --note "..." send a finished app build to the owner's Telegram chat
   new --name <name> [--types web,mobile,ios] [--providers ...] [--mcp ...]
                                     turn a fresh copy of the boilerplate into a project
   adopt <folder> --name <name> [--types ...] [--providers ...] [--mcp ...] [--apply]
@@ -30,16 +31,18 @@ const commands = {
   doctor: async () => (await import('./lib/setup.mjs')).doctor(),
   test: async (args) => (await import('./lib/run.mjs')).runTests(args._, args),
   run: async (args) => {
-    const { COMMANDS } = await import('./lib/project.mjs');
-    const allowed = COMMANDS.filter((name) => !name.startsWith('e2e'));
+    const { APP_COMMANDS, COMMANDS } = await import('./lib/project.mjs');
+    const allowed = [...COMMANDS.filter((name) => !name.startsWith('e2e')), ...APP_COMMANDS];
     if (!allowed.includes(args._[0])) throw new UserError(`usage: run <${allowed.join('|')}>`);
     const { runCommand, runCoverage } = await import('./lib/run.mjs');
+    if (APP_COMMANDS.includes(args._[0])) return (await import('./lib/send-app.mjs')).buildApp(args._[0].slice('build_'.length), args.rest);
     return args._[0] === 'coverage' ? runCoverage(args.rest) : runCommand(args._[0], args.rest);
   },
   affected: async (args) => (await import('./lib/affected.mjs')).runAffected(args._),
   claim: async (args) => (await import('./lib/claim.mjs')).claim(args._, args),
   push: async () => (await import('./lib/push.mjs')).push(),
   deploy: async (args) => (await import('./lib/deploy.mjs')).deploy(args),
+  'send-app': async (args) => (await import('./lib/send-app.mjs')).sendApp(args._, args),
   ci: async (args) => (await import('./lib/ci.mjs')).ci(args._, args),
   new: async (args) => (await import('./lib/lifecycle.mjs')).newProject(args),
   adopt: async (args) => (await import('./lib/adopt.mjs')).adopt(args._, args),

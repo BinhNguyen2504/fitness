@@ -15,7 +15,7 @@ File: `docs/03-specs/traceability.md`. Template: `.ai/core/templates/traceabilit
    - a Must story without a screen or operation,
    - a screen, operation or table that no story needs: remove it, or find the missing story,
    - a critical journey without an E2E spec after its milestone closed.
-4. **When a screen changes, its E2E specs change in the same commit.** The matrix tells you which ones. Specs do not run before phase 7, so nothing else would warn you.
+4. **When a screen changes, its E2E specs change in the same commit.** The matrix tells you which ones. The same holds for `docs/05-release/review-criteria.md`. Neither runs before phase 7, so nothing else would warn you.
 5. When something is removed, remove it from all columns.
 
 Report the gaps you found, not the whole table.

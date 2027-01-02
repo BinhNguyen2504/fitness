@@ -1,5 +1,5 @@
 import { shell, UserError } from './util.mjs';
-import { commandsOf, loadProject } from './project.mjs';
+import { building, commandsOf, loadProject } from './project.mjs';
 import { checkCoverage } from './coverage.mjs';
 
 /** Runs one entry of project.yaml `commands`. */
@@ -26,23 +26,20 @@ export async function runCoverage(extra) {
 export async function runTests([level], args) {
   if (level === 'affected') return runCommand('test_affected', args.rest);
   if (level === 'full') {
+    if (process.env.CI && building(loadProject())) { console.log('all unit tests: not run yet. Each commit ran those of its feature, and the whole suite waits until the owner says that the product is done (gates.product_done)'); return 0; }
     // From the first milestone close on, CI also holds the coverage targets. Coverage may leave a part of the product out,
     // so it comes after the full unit tests and does not replace them.
     return (await runCommand('test_full', args.rest)) || (process.env.CI && loadProject().phase >= 6 ? runCoverage([]) : 0);
   }
   if (level !== 'e2e') throw new UserError('usage: test <affected|full|e2e> [--smoke] [--mobile] [-- arguments]');
-  const { phase, gates } = loadProject();
+  const project = loadProject();
+  const { phase } = project;
+  if (phase < 7 || building(project)) throw new UserError(`E2E does not run ${phase < 7 ? `in phase ${phase}` : 'yet'}: it waits for phase 7 and for the owner to confirm that the product is done (gates.product_done)`);
   if (args.smoke) {
     if (args.mobile) throw new UserError('the smoke suite is for the web. Mobile E2E runs only after the owner confirms that the product is done');
-    // CI also runs it in phase 5, when a milestone was closed without a green run.
-    if (phase < (process.env.CI ? 5 : 6)) throw new UserError(`the smoke suite does not run in phase ${phase}: it is for the milestone close, phase 6`);
     return runCommand('e2e_smoke', args.rest);
   }
-  if (phase < 7) throw new UserError(`E2E does not run in phase ${phase}: write the specs now, run them in phase 7`);
-  if (args.mobile) {
-    if (!gates?.product_done) throw new UserError('mobile E2E runs only after the owner confirms that the product is done (gates.product_done is empty)');
-    return runCommand('e2e_mobile', args.rest);
-  }
+  if (args.mobile) return runCommand('e2e_mobile', args.rest);
   if (!process.env.CI && phase === 8 && args.rest.length === 0) throw new UserError('after v1 the full E2E suite runs in GitHub Actions. To debug one spec: test e2e -- <spec>');
   return runCommand('e2e_web', args.rest);
 }

@@ -4,7 +4,7 @@ import { chmodSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readF
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, posix, resolve } from 'node:path';
 import { at, capture, CLI, exists, lf, readText, UserError } from './util.mjs';
-import { BOILERPLATE_NAME, loadProject } from './project.mjs';
+import { BOILERPLATE_NAME, loadProject, TEST_WORKFLOWS } from './project.mjs';
 import { choices, CORE, fillTemplate, TEMPLATES } from './lifecycle.mjs';
 import { ADOPTED, OWNED } from './sync.mjs';
 
@@ -12,7 +12,7 @@ const SKILLS = ['.agents/skills', '.claude/skills'];
 const INSTRUCTIONS = ['AGENTS.md', 'CLAUDE.md'];
 // Files that sync writes at a fixed place. Other files in these folders, such as .claude/commands/, stay where they are.
 const SETTINGS = ['.mcp.json', '.claude/settings.json', '.codex/config.toml', '.codex/hooks.json', '.agents/hooks.json', '.agents/environment.json', '.agents/mcp_config.json'];
-const WORKFLOWS = ['ci.yml', 'e2e.yml', 'cleanup-agent-branches.yml', 'land-agent-branch.yml'];
+const WORKFLOWS = ['ci.yml', 'e2e.yml', 'app-build.yml', 'cleanup-agent-branches.yml', 'land-agent-branch.yml'];
 const APPENDED = ['.gitignore', '.gitattributes', '.env.example'];
 const [FILE_LINK, SUBMODULE] = ['120000', '160000'];
 const WRITTEN = ['.ai', ...OWNED, ...INSTRUCTIONS, ...SETTINGS, ...WORKFLOWS.map((name) => `.github/workflows/${name}`), ...APPENDED];
@@ -115,13 +115,15 @@ function convert(root, chosen, hooksPath) {
     const imports = [...rules.matchAll(/^@\S+$/gm)].map(([line]) => line);
     if (imports.length) result.notes.push(`the rules import ${imports.join(', ')}. Only some tools follow that: write "Read <file>" instead`);
   }
+  const builds = chosen.actions === 'build';
   for (const name of WORKFLOWS) {
+    if (builds && TEST_WORKFLOWS.includes(name) && !has(`.github/workflows/${name}`)) continue;
     const file = `.github/workflows/${name}`;
     if (has(file)) result.kept.push(`${file} belongs to the project. Compare it with the one of the boilerplate and join them by hand`);
     else if (exists(file)) { mkdirSync(dirname(path(file)), { recursive: true }); cpSync(at(file), path(file)); }
   }
   const own = before.filter((file) => /^\.github\/workflows\/[^/]+\.ya?ml$/.test(file) && !WORKFLOWS.includes(basename(file)));
-  if (own.length) result.notes.push(`other workflows stay: ${own.join(', ')}. Turn off what ci.yml and e2e.yml now do, above all E2E on each push`);
+  if (own.length) result.notes.push(`other workflows stay: ${own.join(', ')}. ${builds ? 'From now on GitHub only builds the app (github_actions in .ai/project.yaml): remove the ones that test' : 'Turn off what ci.yml and e2e.yml now do, above all E2E on each push'}`);
   // In .gitignore the last match wins. So the new lines go first, and the project's own exceptions stay valid.
   addLines('.gitignore', readText('.gitignore').split('\n'), { first: true });
   addLines('.gitattributes', ['.ai/core/githooks/* text eol=lf']);

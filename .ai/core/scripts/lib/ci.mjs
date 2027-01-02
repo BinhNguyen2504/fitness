@@ -1,5 +1,5 @@
 import { capture, git, UserError } from './util.mjs';
-import { commandsOf, loadProject } from './project.mjs';
+import { building, buildsOnly, commandsOf, loadProject, PRODUCT } from './project.mjs';
 
 /** Owner and name are the last two parts of the URL: SSH host aliases and the Claude cloud proxy change the host. */
 export function parseRepo(url) {
@@ -9,10 +9,20 @@ export function parseRepo(url) {
   return match ? `${match[1]}/${match[2]}` : null;
 }
 
+/** A workflow that runs by hand for several targets names the target in its title, for example "App build ios". */
+const nameOf = ({ event, workflowName, displayTitle }) => (event === 'workflow_dispatch' && displayTitle?.startsWith(workflowName) ? displayTitle : workflowName);
+
 /** Keeps the newest run per workflow for one commit. `runs` is newest first, as gh returns it. */
 export function chooseRuns(runs, sha) {
+  return newest(runs.filter((run) => run.headSha === sha));
+}
+
+/** Keeps the newest build per platform. Builds are started by hand, so the newest commit usually has none, and an old failure still counts. */
+export const chooseBuilds = (runs) => newest(runs);
+
+function newest(runs) {
   const chosen = [];
-  for (const run of runs) if (run.headSha === sha && !chosen.some((other) => other.workflowName === run.workflowName)) chosen.push(run);
+  for (const run of runs) if (!chosen.some((other) => nameOf(other) === nameOf(run))) chosen.push(run);
   const good = ['success', 'skipped', 'neutral'];
   chosen.state = chosen.length === 0 ? 'none'
     : chosen.some((run) => run.status === 'completed' && !good.includes(run.conclusion)) ? 'red'
@@ -31,25 +41,39 @@ function gh(...args) {
 function latest() {
   git('fetch', '-q', 'origin', 'main');
   const sha = git('rev-parse', 'origin/main').out;
-  const runs = JSON.parse(gh('run', 'list', '--branch', 'main', '--limit', '30', '--json', 'databaseId,headSha,workflowName,status,conclusion,url'));
-  return { sha, runs: chooseRuns(runs, sha) };
+  const builds = buildsOnly(loadProject());
+  // Runs of workflows that the project deleted stay in the list, so only builds are asked for.
+  const runs = JSON.parse(gh('run', 'list', '--branch', 'main', '--limit', '30', ...(builds ? ['--workflow', 'app-build.yml'] : []), '--json', 'databaseId,headSha,workflowName,displayTitle,event,status,conclusion,url'));
+  return { sha, builds, runs: builds ? chooseBuilds(runs) : chooseRuns(runs, sha) };
 }
 
-function print({ sha, runs }) {
+/** How many commits after a build changed something that can be in the app? */
+function age(sha) {
+  const count = git('rev-list', '--count', `${sha}..origin/main`, '--', ...PRODUCT);
+  return !count.ok ? '' : count.out === '0' ? ', the product has not changed since' : `, ${count.out} newer commit(s) changed the product`;
+}
+
+function print({ sha, runs, builds }) {
+  if (builds) {
+    console.log(`main ${sha.slice(0, 7)}: GitHub only builds the app, tests run on a developer machine. ${runs.state === 'none' ? 'There is no app build yet' : `Last build: ${runs.state}`}`);
+    for (const run of runs) console.log(`  ${nameOf(run)}: ${run.conclusion || run.status} at ${run.headSha.slice(0, 7)}${age(run.headSha)}  ${run.url}`);
+    return;
+  }
   console.log(`main ${sha.slice(0, 7)}: ${runs.state === 'none' ? 'no run yet' : runs.state}`);
-  for (const run of runs) console.log(`  ${run.workflowName}: ${run.conclusion || run.status}  ${run.url}`);
+  for (const run of runs) console.log(`  ${nameOf(run)}: ${run.conclusion || run.status}  ${run.url}`);
 }
 
 const EXIT = { green: 0, red: 1, pending: 2, none: 2 };
+const exitOf = ({ runs, builds }) => (builds && runs.state === 'none' ? 0 : EXIT[runs.state]);
 const wait = (seconds) => new Promise((done) => { setTimeout(done, seconds * 1000); });
 
 export async function ci([action, ...rest], args) {
   if (action === 'plan') return plan(args);
-  if (action === 'status') { const now = latest(); print(now); return EXIT[now.runs.state]; }
+  if (action === 'status') { const now = latest(); print(now); return exitOf(now); }
   if (action === 'logs') {
     const { runs } = latest();
     const ids = rest.length ? rest : runs.filter((run) => run.status === 'completed' && run.conclusion !== 'success' && run.conclusion !== 'skipped').map((run) => String(run.databaseId));
-    if (ids.length === 0) { console.log('no failed run for the newest commit on main'); return 0; }
+    if (ids.length === 0) { console.log('no failed run to show'); return 0; }
     for (const id of ids) console.log(gh('run', 'view', id, '--log-failed').split('\n').slice(-Number(args.lines ?? 200)).join('\n'));
     return 0;
   }
@@ -60,8 +84,8 @@ export async function ci([action, ...rest], args) {
       const now = latest();
       const { state } = now.runs;
       // A run needs a moment to appear after a push. If none appears, say so instead of reporting green.
-      const settled = state === 'green' || state === 'red' || (state === 'none' && Date.now() - startedAt > 120_000);
-      if (settled || Date.now() > deadline) { print(now); return EXIT[state]; }
+      const settled = state === 'green' || state === 'red' || (state === 'none' && now.builds) || (state === 'none' && Date.now() - startedAt > 120_000);
+      if (settled || Date.now() > deadline) { print(now); return exitOf(now); }
       await wait(10);
     }
   }
@@ -73,22 +97,15 @@ export function isOutdated(green) {
   return Boolean(green) && git('rev-parse', green).out !== git('rev-parse', 'HEAD').out && git('merge-base', '--is-ancestor', 'HEAD', green).ok;
 }
 
-/** What happened since `before`, the last commit whose run was green? Unknown counts as changed. */
+/** Did the product or its phase change since `before`, the last commit whose run was green? Unknown counts as changed. */
 function since(before, project) {
   const old = before ? git('show', `${before}:.ai/project.yaml`) : { ok: false };
   // Every commit counts, not only the difference of the two ends: a version that was taken back may be in production.
   const range = old.ok ? git('log', '-m', '--name-only', '--format=', `${before}..HEAD`) : { ok: false };
-  if (!range.ok) return { files: true, changed: true, closed: false };
-  const number = (key) => Number(new RegExp(`^${key}:\\s*(\\d+)`, 'm').exec(old.out)?.[1]);
-  const [phase, milestone] = [number('phase'), number('milestone')];
+  if (!range.ok) return true;
   const files = range.out.split('\n').some((file) => file && !/^(docs|\.ai|\.claude|\.agents|\.codex)\/|^[^/]+\.md$/.test(file));
-  return {
-    files,
-    // In another phase other tests are due, even when no file of the product changed.
-    changed: files || phase !== project.phase,
-    // A milestone ended, and its run in phase 6 was not green or never happened.
-    closed: (phase === 5 || (phase === 6 && files)) && (project.phase === 7 || (project.phase === 5 && milestone !== project.milestone)),
-  };
+  // In another phase other tests are due, even when no file of the product changed.
+  return files || Number(/^phase:\s*(\d+)/m.exec(old.out)?.[1]) !== project.phase;
 }
 
 /** Used by the workflows: prints which E2E suites this run may start and whether it may deploy. */
@@ -99,12 +116,14 @@ function plan({ event = 'push', suite = 'web', before }) {
   const byHand = event === 'workflow_dispatch';
   const wants = (name) => suite === name || suite === 'all';
   const outdated = isOutdated(before);
-  const { changed, closed } = outdated ? { changed: false, closed: false } : since(before, project);
+  const changed = !outdated && since(before, project);
   const pushed = event === 'push' && changed;
 
-  const web = has('e2e_web') && ((phase >= 7 && byHand && wants('web')) || (phase >= 8 && (event === 'schedule' || (pushed && project.e2e_trigger === 'push'))));
-  const smoke = has('e2e_smoke') && ((event === 'push' && ((phase === 6 && changed) || closed)) || (phase >= 6 && byHand && suite === 'smoke'));
-  const mobile = has('e2e_mobile') && phase >= 7 && byHand && wants('mobile') && Boolean(project.gates?.product_done);
+  // No E2E while screens and flows still change.
+  const due = phase >= 7 && !building(project);
+  const web = due && has('e2e_web') && ((byHand && wants('web')) || (phase >= 8 && (event === 'schedule' || (pushed && project.e2e_trigger === 'push'))));
+  const smoke = due && has('e2e_smoke') && byHand && suite === 'smoke';
+  const mobile = due && has('e2e_mobile') && byHand && wants('mobile');
   // Production gets only a commit that the full suite tests in this run. A product without web E2E has no suite to wait for.
   const tested = has('e2e_web') ? web && event !== 'schedule' : pushed || (byHand && wants('web'));
   const deploy = has('deploy') && phase >= 8 && Boolean(project.gates?.release) && tested && !outdated;

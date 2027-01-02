@@ -13,7 +13,7 @@ Follow `.ai/core/workflow/change-request.md`.
 4. Ask the owner only in the cases listed under "When the owner decides".
 5. Next number: look at the highest one in `docs/06-changes/`.
 6. Update documents, then add tasks to `.ai/state/backlog.md` with the number of the change request.
-7. Build each task as in phase 5. A bug fix starts with a failing test.
+7. Build each task as in phase 5: specs and review criteria change with it, and do not run before phase 7. A bug fix in a rule starts with a failing unit test.
 8. Phase 8: add or change the E2E spec, push, and follow the unit test run and the E2E run until both are green. Update `CHANGELOG.md`.
 9. Report in a few lines: what changed, what was checked, what the owner should try.
 

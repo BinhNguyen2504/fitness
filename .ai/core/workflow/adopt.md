@@ -19,7 +19,7 @@ For a project that has code but not this system. **Skill:** `adopt`. **Agent:** 
 7. **State.** Real phase and milestone in `.ai/project.yaml`. `gates` gets the dates of approvals that are on record, never today's date. `gates.milestones` lists the open milestones only; the closed ones stay in the old documents. Open work goes to `.ai/state/backlog.md`, the exact next step to `STATE.md`. Link the old handoff and log, do not copy them.
    - Does a procedure of the project depend on commit hashes or on several commits in one push? `ai push` rebases when `main` has moved. Write down what to do then.
    - Does the project have a state file or tool of its own? Say in `.ai/local/instructions.md` which one decides, and until when. Two sources for the same fact will drift apart.
-8. **CI and production.** Fill the setup parts in `.github/workflows/`. Old workflows must not repeat what `ci.yml` does. Production rules: `08-maintenance.md`. Changing how the product is deployed needs the owner's yes.
+8. **CI and production.** Fill the setup parts in `.github/workflows/`. Old workflows must not repeat what `ci.yml` does. With `github_actions: build`, the default without a web part, only `app-build.yml` stays: remove old workflows that test, and keep a limit on minutes that the project has. Production rules: `08-maintenance.md`. Changing how the product is deployed needs the owner's yes.
 9. `ai setup`, `ai sync`, `ai check`. Read the generated `AGENTS.md` once from top to bottom as a new agent would: is there any sentence that contradicts another?
 10. Commit `chore: adopt ai-product-boilerplate <version>`, `ai push`, follow CI until it is green. Then test it: start a new session, say only "continue", and see whether it names the right next step.
 

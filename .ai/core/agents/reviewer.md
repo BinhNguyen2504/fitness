@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews a change against its specification for correctness, data loss, security and test gaps, without editing files. Use when a task is ready to commit or a milestone closes.
+description: Reviews a change against its specification for correctness, data loss, security and test gaps, without editing files. Use when a fix of phase 7 or a task after v1 is ready to commit.
 access: read
 model: strong
 ---

@@ -1,6 +1,6 @@
 import { statSync } from 'node:fs';
 import { at, CLI, exists, git, readText, sameContent, walk } from './util.mjs';
-import { asList, documentsOf, filesAt, progressProblems, projectProblems } from './project.mjs';
+import { asList, buildsOnly, documentsOf, filesAt, isApp, progressProblems, projectProblems, TEST_WORKFLOWS } from './project.mjs';
 import { agents, enabledServers, skillFolders } from './source.mjs';
 import { ADOPTED, build, strayFiles } from './sync.mjs';
 import { parseFrontmatter } from './yaml.mjs';
@@ -46,7 +46,8 @@ export async function check({ quiet = false } = {}) {
   checkAgents(say);
   checkEnv(project, say);
   checkState(project, say);
-  checkReferences(say);
+  checkWorkflows(project, say);
+  checkReferences(project, say);
   checkE2e(project, say);
   checkSecrets(say);
 
@@ -120,10 +121,18 @@ function checkState(project, say) {
   if (phase !== false && Number(phase) !== project.phase) say(`.ai/state/STATE.md must contain "**Phase:** ${project.phase}", the phase in .ai/project.yaml`);
 }
 
+/** A forgotten test workflow would use up the minutes that are meant for builds. */
+function checkWorkflows(project, say) {
+  if (!buildsOnly(project)) return;
+  for (const file of walk('.github/workflows')) if (/ai\.mjs (test|run coverage)\b/.test(readText(file))) say(`${file} runs tests, but .ai/project.yaml says github_actions: build. Delete the workflow: the tests run on a developer machine`);
+}
+
 /** Documents name files as inline code. A path that is not a pattern must exist. */
-function checkReferences(say) {
+function checkReferences(project, say) {
   const lessons = ['.ai/core/knowledge/lessons-learned.md', '.ai/local/knowledge/lessons-learned.md'];
-  const isPattern = (path) => /[<>*{}\s]|YYYY/.test(path);
+  // Workflows belong to the project: an upgrade does not add them, and not every product needs each of them.
+  const notHere = [...(buildsOnly(project) ? TEST_WORKFLOWS : []), ...(isApp(project) ? [] : ['app-build.yml'])].map((name) => `.github/workflows/${name}`);
+  const isPattern = (path) => /[<>*{}\s]|YYYY/.test(path) || notHere.includes(path);
   for (const file of lessons.filter(exists)) {
     const rules = readText(file).split('\n').filter((line) => line.startsWith('- **Enforced by:**') || /^\| L\d+ /.test(line));
     for (const [, path] of rules.join('\n').matchAll(/`((?:core|local|state|\.ai|\.github)\/[^`]+)`/g)) {

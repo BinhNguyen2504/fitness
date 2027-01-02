@@ -13,7 +13,7 @@ Outputs: `docs/04-plan/roadmap.md` (template `.ai/core/templates/roadmap.md`), `
 - Each one ends with something the owner can use and judge. "Database finished" is not a milestone.
 - Milestone 1 goes through all layers with the smallest useful function, and includes scaffold, CI and design tokens in code.
 - Risk first: unknown services, sync, store rules, performance.
-- 3 to 6 milestones for a version 1. Say what is in, what is not, and how you will test it yourself. The owner approves all of them at once and tests once, after the last one.
+- 3 to 6 milestones for a version 1. Say what is in, what is not, and how you will test it yourself. The owner approves all of them at once and tries the product after the last one.
 
 **Tasks**
 - One task is one commit that leaves `main` working. Half a day at most.

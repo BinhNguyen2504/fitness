@@ -1,6 +1,6 @@
 ---
 name: test-engineer
-description: Plans tests, writes E2E specs and finds the cause of failing or flaky tests. Use when a milestone closes, in phase 7, or when a test run fails.
+description: Plans tests, writes E2E specs and finds the cause of failing or flaky tests. Use when the quality part of phase 7 starts, or when a test run fails.
 access: write
 model: inherit
 ---

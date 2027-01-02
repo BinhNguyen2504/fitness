@@ -28,6 +28,8 @@ If `ai push` reports a conflict, run `git pull --rebase origin main`, keep the i
 
 ## CI is part of the task
 
+With `github_actions: build` a push starts no run. Skip steps 1 and 2, and treat a red app build like a red run. See "When GitHub only builds the app" in `.ai/core/workflow/test-policy.md`.
+
 1. After every push follow the run: `ai ci watch`. While it runs you may start the next task, but come back to the result before you push again.
 2. If it is red: `ai ci logs`, find the root cause, reproduce it with the smallest local test, fix it, commit as `fix(ci): ...` or `fix(<scope>): ...`, push, follow again.
 3. Never skip, delete, weaken or retry a test only to get a green run.
@@ -53,5 +55,6 @@ The work is finished only when it is on `main`. Commit, then run `ai push` on th
 
 ## Runner minutes
 
+- Products without a web part use GitHub only to build the app: `github_actions: build` in `.ai/project.yaml`.
 - Linux runners are the default. macOS and Windows runners cost a multiple of a Linux minute on private repositories, so use them only by manual start or per milestone.
 - E2E starts on push from phase 8. To save minutes, set `e2e_trigger: manual` in `.ai/project.yaml` and start it by hand: `gh workflow run ci.yml -f full=true`. Then a push does not deploy either.
