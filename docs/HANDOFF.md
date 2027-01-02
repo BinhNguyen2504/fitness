@@ -2,6 +2,17 @@
 
 Cập nhật: 2027-01-02
 
+## G7-5 v1.1 · Bàn giao vòng 2, gồm cả G7-6 và G7-7
+
+Commit nội dung `3c23e3901d8af56b3c43b2e094c48978fb11f346`. Phạm vi là mọi thay đổi sau bản v1.0, commit `371a4c5b9da878940b41fb63e762faf3c5258acc`, và phần của vòng 1.
+
+- **Giao diện A** theo [CR-04](changes/CR-04-giao-dien-a.md): mọi màn hình, biểu đồ từng bài, thư viện theo nhóm cơ, màn hình chúc mừng, chuyển động. Chủ dự án duyệt ảnh mọi màn hình ngày 2027-01-02: “Duyệt, làm luôn”.
+- **Hai ngôn ngữ và tên bài** theo [CR-05](changes/CR-05-hai-ngon-ngu.md).
+- **Các điểm vòng 1:** G7-5-01, G7-5-02, G7-7-03 đã sửa. G7-7-01 theo [CR-02 v1.4](changes/CR-02-thu-iphone-that.md). G7-6-01, G7-6-02 và phần kho ảnh của G7-5-02 ghi là giới hạn đã biết ở [QA phần 6](qa/phan-6.md), [QA phần 5](qa/phan-5.md). G7-7-02 còn mở.
+- **Đã chạy:** trình duyệt 324/324, đồng bộ 90/90 với Postgres thật, đăng nhập đạt, `npm test` 89/89 và 30/30, 250 chuỗi ngẫu nhiên một cửa sổ và 250 hai cửa sổ. Sau lượt 324/324, hàm gộp tên để tìm bài chuyển từ `library.ts` sang `rules.ts`, chạy lại 9 ca tìm và thư viện cùng `npm test`. Chi tiết ở [QA phần 7](qa/phan-7.md).
+- **Giới hạn.** Chưa thử Safari, VoiceOver, iPhone thật. Chưa đăng nhập bằng tài khoản thật, chưa đồng bộ hai máy và gửi ảnh qua Supabase thật. R4, R5, NT-23, S03-24, S12-10 trên máy thật chờ chủ dự án, O-03 chờ người có chuyên môn. Bản dịch tiếng Anh và tên bài tiếng Việt chưa có người đọc lại.
+- **Người làm tiếp:** chủ dự án yêu cầu Claude Code dừng ở cổng này để Codex tiếp tục. Chưa giao agent review nào cho vòng này.
+
 ## Chủ dự án lùi hạn thử R4, R5 và chọn giao diện A
 
 **2027-01-02 · Căn cứ mở lại G7-5 từ `NEED_OWNER` về `CHANGES_REQUESTED`, giữ nguyên v1.0 và vòng 1.** Câu được hỏi: “Bạn đồng ý lùi hạn thử R4, R5 tới trước buổi tập thật đầu tiên, và để tôi làm giao diện A kèm biểu đồ kết quả từng bài trước chứ?” Lời nguyên văn:
