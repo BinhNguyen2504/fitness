@@ -2,6 +2,22 @@
 
 Cập nhật: 2027-01-02
 
+## Chủ dự án lùi hạn thử R4, R5 và chọn giao diện A
+
+**2027-01-02 · Căn cứ mở lại G7-5 từ `NEED_OWNER` về `CHANGES_REQUESTED`, giữ nguyên v1.0 và vòng 1.** Câu được hỏi: “Bạn đồng ý lùi hạn thử R4, R5 tới trước buổi tập thật đầu tiên, và để tôi làm giao diện A kèm biểu đồ kết quả từng bài trước chứ?” Lời nguyên văn:
+
+> “1. đa ngôn ngữ
+> 2. thống nhất tên các bài tập theo ngôn ngữ đang chọn, hiện tại đang anh việt lẫn lộn
+> 3. bổ sung animation chuyển màn hình, animation khi chạm button
+> 4. trang thư viện có thể đẹp hơn nữa được không
+> 5. hiện tại đã có màn hình chúc mừng khi done buổi tập chưa
+>
+> lùi hạn và làm A đi,”
+
+- **R4, R5:** theo [CR-02 v1.4](changes/CR-02-thu-iphone-that.md). Chưa tập thật bằng ứng dụng trước khi hai ca này đạt. Thử một lần trên bản có giao diện mới.
+- **Giao diện A, biểu đồ từng bài, hai ngôn ngữ, tên bài, chuyển động, thư viện, chúc mừng:** sẽ ghi thành CR-04 và CR-05 trước khi sửa ứng dụng. Sau câu trên chủ dự án yêu cầu xem trước mọi màn hình, kể cả đăng ký tài khoản trong tương lai. Ảnh đã gửi, đang chờ ý kiến.
+- **Không gồm:** mở đăng ký cho người khác. Màn đăng ký chỉ là hình xem trước, YC-34 giữ nguyên.
+
 ## G7-5 v1.0 · Agent review chờ chủ dự án, vòng 1
 
 [NEED_OWNER · Báo cáo và bằng chứng](reviews/G7-5-v1.0-r1-371a4c5b9da8.md) cho commit `371a4c5b9da878940b41fb63e762faf3c5258acc`, gồm cả G7-6 và G7-7.

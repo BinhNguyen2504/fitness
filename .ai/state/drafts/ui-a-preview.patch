@@ -1,0 +1,1293 @@
+diff -ruN a/app/src/exercises/ab-rollout.json b/app/src/exercises/ab-rollout.json
+--- a/app/src/exercises/ab-rollout.json	2027-01-02 04:07:52.700976685 +0000
++++ b/app/src/exercises/ab-rollout.json	2027-01-02 04:07:52.710974718 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "ab-rollout",
+-  "name": "Ring Ab Rollout",
++  "name": "Lăn bụng với vòng",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Quỳ gối, nắm hai vòng treo thấp, tay thẳng. Vòng càng thấp càng nặng.",
+     "motion": "Siết bụng, đưa vòng ra trước và ngả người theo, hít vào. Kéo vòng về tới tư thế đầu, thở ra.",
+     "feel": "Bụng gồng suốt hiệp, lưng dưới không mỏi."
+-  }
+-}
++  },
++  "en": "Ring Ab Rollout"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/apu.json b/app/src/exercises/apu.json
+--- a/app/src/exercises/apu.json	2027-01-02 04:07:52.701073138 +0000
++++ b/app/src/exercises/apu.json	2027-01-02 04:07:52.710987115 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "apu",
+-  "name": "Archer Pull-ups",
++  "name": "Hít xà cung thủ",
+   "calc": [
+     "rep",
+     true,
+@@ -35,5 +35,6 @@
+     "setup": "Nắm xà rộng gấp rưỡi vai.",
+     "motion": "Kéo cằm về một tay, tay kia duỗi thẳng theo xà. Hạ chậm. Đủ số rep thì đổi bên.",
+     "feel": "Xô bên kéo làm việc rõ rệt."
+-  }
+-}
++  },
++  "en": "Archer Pull-ups"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/back-lever.json b/app/src/exercises/back-lever.json
+--- a/app/src/exercises/back-lever.json	2027-01-02 04:07:52.701130823 +0000
++++ b/app/src/exercises/back-lever.json	2027-01-02 04:07:52.711047740 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "back-lever",
+-  "name": "Tuck Back Lever Hold",
++  "name": "Treo ngang sấp, co gối",
+   "calc": [
+     "giây",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Treo xà, co gối và lộn người qua giữa hai tay tới khi treo ngược.",
+     "motion": "Từ tư thế treo ngược, hạ lưng chậm về phía sau tới khi thân nằm ngang, mặt hướng xuống, gối co. Giữ và thở đều. Lộn về chậm.",
+     "feel": "Xô, ngực và vai gồng đều, vai căng nhưng không nhói."
+-  }
+-}
++  },
++  "en": "Tuck Back Lever Hold"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/bench.json b/app/src/exercises/bench.json
+--- a/app/src/exercises/bench.json	2027-01-02 04:07:52.701217476 +0000
++++ b/app/src/exercises/bench.json	2027-01-02 04:07:52.711059138 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "bench",
+-  "name": "Bench press",
++  "name": "Nằm đẩy ngực",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Nằm ngửa trên ghế, hai chân chạm sàn, tạ ngang ngực. Đưa tạ lên và đặt xuống có kiểm soát.",
+     "motion": "Đẩy tạ lên thẳng tay, thở ra. Hạ chậm tới khi tạ ngang ngực, hít vào.",
+     "feel": "Ngực làm việc nhiều hơn vai."
+-  }
+-}
++  },
++  "en": "Bench Press"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/dang-vai.json b/app/src/exercises/dang-vai.json
+--- a/app/src/exercises/dang-vai.json	2027-01-02 04:07:52.701284159 +0000
++++ b/app/src/exercises/dang-vai.json	2027-01-02 04:07:52.711069202 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "dang-vai",
+-  "name": "Dang vai",
++  "name": "Dang tay ngang vai",
+   "calc": [
+     "rep",
+     false,
+@@ -31,5 +31,6 @@
+     "setup": "Đứng thẳng, hai tay cầm tạ xuôi theo thân.",
+     "motion": "Dang hai tay sang ngang tới ngang vai, thở ra. Hạ chậm, hít vào.",
+     "feel": "Mặt ngoài vai làm việc."
+-  }
+-}
++  },
++  "en": "Lateral Raise"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/day-vai.json b/app/src/exercises/day-vai.json
+--- a/app/src/exercises/day-vai.json	2027-01-02 04:07:52.701338196 +0000
++++ b/app/src/exercises/day-vai.json	2027-01-02 04:07:52.711080068 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "day-vai",
+-  "name": "Đẩy vai",
++  "name": "Đẩy tạ qua đầu",
+   "calc": [
+     "rep",
+     false,
+@@ -31,5 +31,6 @@
+     "setup": "Ngồi thẳng trên ghế, hai bàn chân đặt chắc trên sàn. Mỗi tay một tạ, tạ ngang vai.",
+     "motion": "Đẩy tạ từ ngang vai lên thẳng tay, thở ra. Hạ chậm.",
+     "feel": "Vai trước và tay sau."
+-  }
+-}
++  },
++  "en": "Shoulder Press"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/flutter.json b/app/src/exercises/flutter.json
+--- a/app/src/exercises/flutter.json	2027-01-02 04:07:52.701422341 +0000
++++ b/app/src/exercises/flutter.json	2027-01-02 04:07:52.711090681 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "flutter",
+-  "name": "Hanging L-sit Flutter Kicks",
++  "name": "Treo chữ L đạp chân",
+   "calc": [
+     "giây",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Treo người trên xà, ép vai xuống, nâng hai chân thẳng ngang hông.",
+     "motion": "Giữ thân yên, đá hai chân lên xuống luân phiên với biên độ nhỏ. Thở đều, không nín thở.",
+     "feel": "Bụng dưới và mặt trước hông nóng dần."
+-  }
+-}
++  },
++  "en": "Hanging L-Sit Flutter Kicks"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/front-lever.json b/app/src/exercises/front-lever.json
+--- a/app/src/exercises/front-lever.json	2027-01-02 04:07:52.701471155 +0000
++++ b/app/src/exercises/front-lever.json	2027-01-02 04:07:52.711104512 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "front-lever",
+-  "name": "Tuck Front Lever Hold",
++  "name": "Treo ngang ngửa, co gối",
+   "calc": [
+     "giây",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Nắm xà rộng bằng vai, tay thẳng, co gối sát ngực.",
+     "motion": "Ép tay xuống, đưa thân lên nằm ngang, mặt hướng lên, gối co. Giữ và thở ngắn đều. Hạ chậm.",
+     "feel": "Xô và bụng gồng cứng, khuỷu không đau."
+-  }
+-}
++  },
++  "en": "Tuck Front Lever Hold"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/front-raise.json b/app/src/exercises/front-raise.json
+--- a/app/src/exercises/front-raise.json	2027-01-02 04:07:52.701518932 +0000
++++ b/app/src/exercises/front-raise.json	2027-01-02 04:07:52.711115108 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "front-raise",
+-  "name": "Frontal raise",
++  "name": "Nâng tạ trước mặt",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Đứng thẳng, hai tay cầm tạ trước đùi, khuỷu hơi chùng.",
+     "motion": "Nâng tạ ra trước tới ngang vai, thở ra. Hạ chậm, hít vào.",
+     "feel": "Mặt trước vai làm việc."
+-  }
+-}
++  },
++  "en": "Front Raise"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/hang.json b/app/src/exercises/hang.json
+--- a/app/src/exercises/hang.json	2027-01-02 04:07:52.701567508 +0000
++++ b/app/src/exercises/hang.json	2027-01-02 04:07:52.711126832 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "hang",
+-  "name": "Passive Hang",
++  "name": "Treo xà thả lỏng",
+   "calc": [
+     "giây",
+     false,
+@@ -35,5 +35,6 @@
+     "setup": "Nắm xà rộng bằng vai, treo thẳng tay.",
+     "motion": "Thả lỏng vai và lưng, giữ nguyên, thở đều.",
+     "feel": "Lưng và vai được kéo giãn, cẳng tay mỏi dần."
+-  }
+-}
++  },
++  "en": "Passive Hang"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/leg-raise.json b/app/src/exercises/leg-raise.json
+--- a/app/src/exercises/leg-raise.json	2027-01-02 04:07:52.701617220 +0000
++++ b/app/src/exercises/leg-raise.json	2027-01-02 04:07:52.711137454 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "leg-raise",
+-  "name": "Dip Bar Leg Raises",
++  "name": "Nâng chân trên xà kép",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Chống thẳng tay trên xà kép, hai chân buông thẳng.",
+     "motion": "Nâng hai chân ra trước tới ngang hông, thở ra. Hạ chậm, hít vào. Co gối nếu quá nặng.",
+     "feel": "Bụng siết khi chân lên cao."
+-  }
+-}
++  },
++  "en": "Dip Bar Leg Raises"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/lsit.json b/app/src/exercises/lsit.json
+--- a/app/src/exercises/lsit.json	2027-01-02 04:07:52.701670135 +0000
++++ b/app/src/exercises/lsit.json	2027-01-02 04:07:52.711147843 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "lsit",
+-  "name": "L-Sit Dips",
++  "name": "Nhúng xà kép chữ L",
+   "calc": [
+     "rep",
+     false,
+@@ -35,5 +35,6 @@
+     "setup": "Chống thẳng tay trên xà kép, hai chân duỗi ngang trước mặt.",
+     "motion": "Hạ người có kiểm soát tới điểm dừng, hít vào. Đẩy lên thẳng tay, thở ra.",
+     "feel": "Ngực và tay sau đẩy, bụng gồng giữ chân."
+-  }
+-}
++  },
++  "en": "L-Sit Dips"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/pike.json b/app/src/exercises/pike.json
+--- a/app/src/exercises/pike.json	2027-01-02 04:07:52.701718757 +0000
++++ b/app/src/exercises/pike.json	2027-01-02 04:07:52.711161248 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "pike",
+-  "name": "Pike Push-ups",
++  "name": "Chống đẩy chữ V ngược",
+   "calc": [
+     "rep",
+     false,
+@@ -35,5 +35,6 @@
+     "setup": "Chống tay rộng hơn vai một chút, đẩy hông lên cao.",
+     "motion": "Gập khuỷu, hạ đỉnh đầu ra trước hai tay, hít vào. Đẩy lên, thở ra.",
+     "feel": "Vai trước nóng dần, tay sau hỗ trợ."
+-  }
+-}
++  },
++  "en": "Pike Push-ups"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/planche.json b/app/src/exercises/planche.json
+--- a/app/src/exercises/planche.json	2027-01-02 04:07:52.701804771 +0000
++++ b/app/src/exercises/planche.json	2027-01-02 04:07:52.711222293 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "planche",
+-  "name": "Tuck Planche Hold",
++  "name": "Chống nâng người, co gối",
+   "calc": [
+     "giây",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Chống thẳng tay trên xà kép, co hai gối sát ngực.",
+     "motion": "Ngả vai ra trước tới khi thân nằm ngang, gối vẫn co. Giữ và thở ngắn đều. Hạ chân chậm.",
+     "feel": "Vai trước và bụng gồng mạnh, khuỷu không đau."
+-  }
+-}
++  },
++  "en": "Tuck Planche Hold"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/pseudo.json b/app/src/exercises/pseudo.json
+--- a/app/src/exercises/pseudo.json	2027-01-02 04:07:52.701865472 +0000
++++ b/app/src/exercises/pseudo.json	2027-01-02 04:07:52.711233129 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "pseudo",
+-  "name": "Pseudo push up",
++  "name": "Chống đẩy đổ trước",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Chống tay ngang bụng, mũi tay chếch ra ngoài, ngả vai ra trước bàn tay.",
+     "motion": "Gập khuỷu hạ ngực, hít vào. Đẩy lên mà vai vẫn ở trước bàn tay, thở ra.",
+     "feel": "Vai trước nóng nhanh hơn chống đẩy thường."
+-  }
+-}
++  },
++  "en": "Pseudo Planche Push-ups"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/pull-up.json b/app/src/exercises/pull-up.json
+--- a/app/src/exercises/pull-up.json	2027-01-02 04:07:52.701915341 +0000
++++ b/app/src/exercises/pull-up.json	2027-01-02 04:07:52.711245096 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "pull-up",
+-  "name": "Pull up normal",
++  "name": "Hít xà",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Nắm xà rộng hơn vai một chút, lòng bàn tay hướng trước, treo thẳng tay.",
+     "motion": "Ép vai xuống, kéo tới khi cằm qua xà, thở ra. Hạ chậm tới thẳng tay, hít vào.",
+     "feel": "Xô làm việc nhiều hơn bắp tay."
+-  }
+-}
++  },
++  "en": "Pull-ups"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/push-up.json b/app/src/exercises/push-up.json
+--- a/app/src/exercises/push-up.json	2027-01-02 04:07:52.701970034 +0000
++++ b/app/src/exercises/push-up.json	2027-01-02 04:07:52.711254044 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "push-up",
+-  "name": "Push up normal",
++  "name": "Chống đẩy",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Chống tay rộng hơn vai một chút, thân thẳng từ đầu tới gót.",
+     "motion": "Hạ ngực gần chạm sàn, hít vào. Đẩy lên thẳng tay, thở ra.",
+     "feel": "Ngực và tay sau đẩy, bụng giữ thân thẳng."
+-  }
+-}
++  },
++  "en": "Push-ups"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/ring-dips.json b/app/src/exercises/ring-dips.json
+--- a/app/src/exercises/ring-dips.json	2027-01-02 04:07:52.702047225 +0000
++++ b/app/src/exercises/ring-dips.json	2027-01-02 04:07:52.711262864 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "ring-dips",
+-  "name": "Ring Dips",
++  "name": "Nhúng vòng treo",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Chống thẳng tay trên hai vòng, vòng sát thân, giữ yên trước khi hạ.",
+     "motion": "Hạ người tới khi vai ngang khuỷu, hít vào. Đẩy lên thẳng tay, thở ra.",
+     "feel": "Ngực và tay sau đẩy, quanh vai gồng giữ vòng."
+-  }
+-}
++  },
++  "en": "Ring Dips"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/ring-skin-the-cat.json b/app/src/exercises/ring-skin-the-cat.json
+--- a/app/src/exercises/ring-skin-the-cat.json	2027-01-02 04:07:52.702330680 +0000
++++ b/app/src/exercises/ring-skin-the-cat.json	2027-01-02 04:07:52.711294308 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "ring-skin-the-cat",
+-  "name": "Ring Skin The Cat",
++  "name": "Lộn vai trên vòng",
+   "calc": [
+     "rep",
+     false,
+@@ -35,5 +35,6 @@
+     "setup": "Treo người trên hai vòng, tay rộng bằng vai, khuỷu thẳng. Giữ vòng đứng yên trước khi bắt đầu.",
+     "motion": "Co gối, lộn người ra sau qua giữa hai tay. Hạ chân tới khi vai căng vừa, rồi lộn ngược về. Thở đều, không nín thở.",
+     "feel": "Xô và bụng gồng suốt vòng, vai căng nhưng không nhói."
+-  }
+-}
++  },
++  "en": "Ring Skin the Cat"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/skin-the-cat.json b/app/src/exercises/skin-the-cat.json
+--- a/app/src/exercises/skin-the-cat.json	2027-01-02 04:07:52.702096950 +0000
++++ b/app/src/exercises/skin-the-cat.json	2027-01-02 04:07:52.711303666 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "skin-the-cat",
+-  "name": "Skin The Cat",
++  "name": "Lộn vai trên xà",
+   "calc": [
+     "rep",
+     false,
+@@ -35,5 +35,6 @@
+     "setup": "Treo người trên xà, tay rộng bằng vai, khuỷu thẳng.",
+     "motion": "Co gối, lộn người ra sau qua giữa hai tay. Hạ chân tới khi vai căng vừa, rồi lộn ngược về. Thở đều, không nín thở.",
+     "feel": "Xô và bụng gồng suốt vòng, vai căng nhưng không nhói."
+-  }
+-}
++  },
++  "en": "Skin the Cat"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/tricep-ring.json b/app/src/exercises/tricep-ring.json
+--- a/app/src/exercises/tricep-ring.json	2027-01-02 04:07:52.702145003 +0000
++++ b/app/src/exercises/tricep-ring.json	2027-01-02 04:07:52.711312228 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "tricep-ring",
+-  "name": "Tricep extension",
++  "name": "Duỗi tay sau với vòng",
+   "calc": [
+     "rep",
+     false,
+@@ -35,5 +35,6 @@
+     "setup": "Nắm hai vòng, thân nghiêng thẳng từ gót tới vai, tay thẳng.",
+     "motion": "Gập khuỷu đưa trán về phía hai tay, hít vào. Duỗi thẳng khuỷu, thở ra.",
+     "feel": "Mặt sau bắp tay căng rồi siết."
+-  }
+-}
++  },
++  "en": "Ring Triceps Extension"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/w-dips.json b/app/src/exercises/w-dips.json
+--- a/app/src/exercises/w-dips.json	2027-01-02 04:07:52.702197320 +0000
++++ b/app/src/exercises/w-dips.json	2027-01-02 04:07:52.711321308 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "w-dips",
+-  "name": "Weighted Dips",
++  "name": "Nhúng xà kép đeo tạ",
+   "calc": [
+     "rep",
+     false,
+@@ -33,5 +33,6 @@
+     "setup": "Đeo đai, tạ treo giữa hai chân. Chống thẳng tay trên xà kép.",
+     "motion": "Hạ người tới khi vai ngang khuỷu, hít vào. Đẩy lên thẳng tay, thở ra.",
+     "feel": "Ngực dưới và tay sau đẩy, vai không nhói."
+-  }
+-}
++  },
++  "en": "Weighted Dips"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/wpu.json b/app/src/exercises/wpu.json
+--- a/app/src/exercises/wpu.json	2027-01-02 04:07:52.702252889 +0000
++++ b/app/src/exercises/wpu.json	2027-01-02 04:07:52.711329473 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "wpu",
+-  "name": "Weighted Pull-ups",
++  "name": "Hít xà đeo tạ",
+   "calc": [
+     "rep",
+     false,
+@@ -39,5 +39,6 @@
+     "setup": "Đeo đai, tạ treo giữa hai chân. Nắm xà rộng hơn vai, lòng bàn tay hướng trước.",
+     "motion": "Ép vai xuống, kéo tới khi cằm qua xà, thở ra. Hạ chậm tới thẳng tay, hít vào.",
+     "feel": "Xô làm việc nhiều hơn bắp tay."
+-  }
+-}
++  },
++  "en": "Weighted Pull-ups"
++}
+\ No newline at end of file
+diff -ruN a/app/src/exercises/xoay-vai.json b/app/src/exercises/xoay-vai.json
+--- a/app/src/exercises/xoay-vai.json	2027-01-02 04:07:52.700846712 +0000
++++ b/app/src/exercises/xoay-vai.json	2027-01-02 04:07:52.711340276 +0000
+@@ -1,6 +1,6 @@
+ {
+   "id": "xoay-vai",
+-  "name": "Xoay vai",
++  "name": "Xoay ngoài khớp vai",
+   "calc": [
+     "rep",
+     false,
+@@ -31,5 +31,6 @@
+     "setup": "Đứng thẳng, mỗi tay một tạ nhẹ. Khuỷu sát thân, gập vuông góc, cẳng tay hướng ra trước.",
+     "motion": "Giữ khuỷu gập vuông góc, xoay cẳng tay ra ngoài rồi về chậm.",
+     "feel": "Nóng nhẹ ở mặt sau vai."
+-  }
+-}
++  },
++  "en": "External Rotation"
++}
+\ No newline at end of file
+diff -ruN a/app/src/hue.ts b/app/src/hue.ts
+--- a/app/src/hue.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/hue.ts	2027-01-02 04:07:52.709879179 +0000
+@@ -0,0 +1,10 @@
++// Màu gian tập của từng buổi. Chỉ để nhận ra buổi, không mang nghĩa nào khác, và không lưu vào dữ liệu.
++import type { Doc, Plan } from './types.ts';
++
++export const HUES = 5;
++/** Theo thứ tự tạo, tính cả buổi đã xóa, nên xóa một buổi không đổi màu các buổi còn lại. Không thấy plan thì màu đầu. */
++export function hueOf(docs: Doc[], plan: string): number {
++  const made = (d: Doc) => (d.data as Plan | null)?.made ?? 0;
++  const n = docs.filter((d) => d.kind === 'plan').sort((a, b) => made(a) - made(b) || (a.id < b.id ? -1 : 1)).findIndex((d) => d.id === plan);
++  return Math.max(0, n) % HUES;
++}
+diff -ruN a/app/src/style.css b/app/src/style.css
+--- a/app/src/style.css	2027-01-02 04:07:52.707564402 +0000
++++ b/app/src/style.css	2027-01-02 04:07:52.709841392 +0000
+@@ -442,3 +442,217 @@
+ @media (min-width: 372px) { .calendar { column-gap: 4px; } }
+ @media (max-width: 371px) { .calendar { margin-inline: -14px; font-size: min(1rem, 6vw); } .tabs button { padding-inline: 4px; } }
+ @media (max-width: 319px) { .calendar { overflow-x: auto; grid-template-columns: repeat(7,44px); } }
++
++/* ---------- CR-04: gian tập có màu, đã xong thì xanh lá ---------- */
++:root { --xong: #46e08f; --xong-nen: #12412b; --sang: #2b2e36; --sau: #141519; }
++.h0 { --sang: #0f6f64; --sau: #06302d; }
++.h1 { --sang: #4448b8; --sau: #17184a; }
++.h2 { --sang: #2a6896; --sau: #0b2b44; }
++.h3 { --sang: #7a3f9c; --sau: #2b1440; }
++.h4 { --sang: #466c2f; --sau: #1a2e10; }
++.wall { background: var(--sau) radial-gradient(90% 90% at 50% 20%, var(--sang), transparent 78%); }
++.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
++.ico { display: inline-flex; align-items: center; gap: 6px; }
++.pg h1:not(.num):not(.nm) { font-size: 1.9rem; font-weight: 750; font-stretch: 84%; letter-spacing: -.01em; }
++
++/* tiến độ từng bài */
++.steps { display: flex; gap: 3px; flex: none; }
++.steps > i { flex: 1 1 0; height: 7px; border-radius: 3px; background: rgba(255,255,255,.24); overflow: hidden; }
++.steps > i > b { display: block; height: 100%; background: var(--xong); }
++.steps > .at { background: rgba(255,255,255,.5); }
++.hit .steps > i { background: #b9bbc3; }
++.hit .steps > i > b { background: #0a6b3c; }
++
++/* tuần này */
++.week { display: flex; justify-content: space-between; margin: 6px 0 18px; }
++.week span { display: flex; flex-direction: column; align-items: center; gap: 6px; }
++.week small { font-size: .82rem; color: var(--thep); }
++.week i { font-style: normal; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; background: var(--khung); color: var(--thep); }
++.week i.wall { background: var(--sang); color: #fff; }
++.week .today small { color: var(--phan); font-weight: 650; }
++.week .today i { box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--phan); color: var(--phan); }
++
++/* S01 */
++.plans { display: grid; gap: 12px; }
++.plan { display: block; position: relative; overflow: hidden; min-height: 178px; border: 0; border-radius: 26px; background: var(--sau) radial-gradient(60% 110% at 76% 30%, var(--sang), transparent 80%); }
++.plan .fig { position: absolute; right: 0; top: 0; bottom: 0; width: 52%; height: auto; }
++.plan .fig > canvas { width: 218px; left: 50%; top: -6px; margin-left: -109px; }
++.plan .fig .th { width: 120px; height: 120px; background: none; }
++.plan .tx { position: relative; width: 56%; min-height: 178px; padding: 18px 0 18px 18px; justify-content: flex-end; }
++.plan .h { font-size: 3.1rem; margin: 0 0 auto; }
++.plan .q { color: rgba(255,255,255,.9); }
++.card.wall { background: var(--sau) radial-gradient(80% 120% at 80% 0, var(--sang), transparent 80%); }
++.card .steps { margin-top: 8px; }
++.dash { background: none; box-shadow: inset 0 0 0 2px var(--khung); display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: 20px; }
++
++/* S02 */
++.hero { position: relative; margin: calc(var(--t) * -1 - 8px) -20px 18px; padding: calc(var(--t) + 8px) 20px 18px; min-height: 300px; display: flex; flex-direction: column; overflow: hidden; border-radius: 0 0 30px 30px; }
++.hero > :not(.heroFig) { position: relative; z-index: 1; }
++.heroFig { position: absolute; inset: 0; }
++.heroFig canvas { position: absolute; width: 300px; right: -6px; top: 34px; }
++.hero h1 { margin-top: auto; font-size: 4.2rem; }
++.facts { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
++.grp { color: var(--phan); font-size: 1.06rem; font-weight: 650; margin: 1.5rem 0 .4rem; }
++.exr { min-height: 76px; }
++.th { width: 64px; height: 64px; border-radius: 16px; background: #22252d radial-gradient(80% 80% at 50% 30%, #3b404c, transparent); }
++
++/* thẻ dưới */
++.tabs { background: #101116; border: 0; padding-top: 6px; }
++.tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 14px; font-size: .82rem; }
++.tabs .ic { width: 26px; height: 26px; }
++.rail button { display: flex; align-items: center; gap: 12px; }
++
++/* S03 */
++.tap { max-width: none; padding-inline: max(20px, calc(50vw - 280px)); }
++.tap.wall { background: var(--sau) radial-gradient(100% 52% at 50% 26%, var(--sang), transparent 92%); }
++.tap .q, .tap .prog, .tap .rest span, .tap .just, .tap .sub, .tap .big s { color: rgba(255,255,255,.9); }
++.tap .prog b, .tap .just b { color: #fff; }
++.tap .pill { background: rgba(0,0,0,.38); }
++.tap .btn { background: rgba(0,0,0,.38); }
++.tap .tile { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 52px; background: var(--xong-nen); color: #fff; }
++.tap .tile .ic { width: 18px; height: 18px; color: var(--xong); stroke-width: 3; }
++.tap .tile.to, .tap .tile.now { background: rgba(0,0,0,.25); color: rgba(255,255,255,.72); font-weight: 500; }
++.tap .tile.to { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3); }
++.tap .line { border-radius: 16px; }
++.till { display: block; position: relative; width: 100%; height: 6px; border-radius: 3px; background: rgba(255,255,255,.24); margin-top: 6px; overflow: hidden; }
++.till i { display: block; height: 100%; background: #fff; }
++.till u { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--sau); }
++.rest.due .till { background: #b9bbc3; } .rest.due .till i { background: #000; } .rest.due .till u { background: #fff; }
++.tap.hit { background: var(--phan); } .tap.hit :is(.sub, .prog, .prog b) { color: #000; }
++.prog span { white-space: nowrap; }
++.tap .top { gap: 6px; }
++.tap .top .ico { gap: 3px; } .tap .top .ic { width: 19px; height: 19px; }
++@media (max-width: 379px) { .tap .top .ic { display: none; } }
++.tap .rest.due span { color: #000; }
++.gd .top .rest .till { display: none; }
++.gd .top .rest { white-space: nowrap; }
++.hero .ic, .top .ic { width: 20px; height: 20px; }
++/* hình lệch phải, chữ bên trái, không đè lên nhau */
++.heroFig canvas { width: 280px; right: -40px; top: 30px; }
++.hero:has(.fin) { min-height: 330px; }
++.hero .huge { font-size: 3.9rem; margin: auto 0 .3rem; max-width: 62%; }
++.hero .fin { margin: 4px 0 14px; flex-wrap: nowrap; gap: 22px; }
++.hero .fin b { font-size: 3.3rem; } .hero .fin span, .hero .q { color: rgba(255,255,255,.9); }
++.hero .facts { max-width: 56%; }
++
++/* S04: khung hình có gian tập riêng, xám lạnh khi xem từ thư viện */
++.gd { --sang: #4a5670; --sau: #161b26; }
++.gd.h0 { --sang: #0f6f64; --sau: #06302d; } .gd.h1 { --sang: #4448b8; --sau: #17184a; } .gd.h2 { --sang: #2a6896; --sau: #0b2b44; } .gd.h3 { --sang: #7a3f9c; --sau: #2b1440; } .gd.h4 { --sang: #466c2f; --sau: #1a2e10; }
++.phone .gd { padding-top: 0; }
++.phone .gd .top { position: absolute; z-index: 2; left: 20px; right: 20px; top: calc(var(--t) + 8px); margin: 0; }
++.phone .gdl { margin: 0 -20px 14px; padding: calc(var(--t) + 44px) 0 14px; border-radius: 0 0 30px 30px; background: var(--sau) radial-gradient(90% 70% at 50% 34%, var(--sang), transparent 85%); }
++.phone .gdl .slot { margin: 0; } .phone .gdl > :not(.slot) { margin-inline: 20px; }
++.desk .gdl .slot { border-radius: 26px; background: var(--sau) radial-gradient(90% 90% at 50% 34%, var(--sang), transparent 85%); }
++.gdl .pill { background: rgba(0,0,0,.38); } .gdl .pill.on { background: var(--phan); }
++.desk .gdl .pill:not(.on) { background: var(--khung); }
++.gd .nm { font-size: 1.9rem; font-weight: 750; font-stretch: 84%; }
++.er { padding: 12px 0 12px 16px; border: 0; position: relative; }
++.er::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 2px; background: var(--vien); }
++
++/* kết quả qua các lần */
++.trend { margin: 20px 0 8px; padding: 16px; border-radius: 22px; background: #17191f; }
++.trend figcaption { color: var(--thep); font-size: .94rem; margin-bottom: 12px; }
++.trend > div { display: flex; gap: 8px; align-items: flex-end; height: 150px; }
++.trend span { flex: 1; max-width: 56px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
++.trend i { display: block; width: 100%; max-width: 30px; background: #6f7686; border-radius: 6px 6px 2px 2px; flex: 0 1 auto; }
++.trend .new i { background: var(--xong); } .trend b { font-size: 1.06rem; } .trend small { color: var(--thep); font-size: .82rem; white-space: nowrap; }
++.two { gap: 10px; } .two > div { flex: 1; background: #17191f; border-radius: 18px; padding: 14px 16px; } .two b { font-size: 1.3rem; }
++
++/* S05: thẻ ảnh hai cột */
++.tilesx { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; margin-top: 6px; }
++.exc { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #17191f; }
++.exc .th { width: 100%; height: auto; aspect-ratio: 1.12; border-radius: 0; object-fit: contain; background: #1b212d radial-gradient(75% 75% at 50% 40%, #4a5670, transparent); }
++.exc .tx { padding: 11px 14px 14px; } .exc b { line-height: 1.2; } .exc .q { font-size: .88rem; }
++.chip { background: #17191f; box-shadow: none; } select.chip { background: #17191f; }
++.inp[type=search] { background: #17191f; border-color: transparent; border-radius: 18px; min-height: 52px; padding-inline: 18px; }
++.inp[type=search]:focus { border-color: var(--phan); }
++
++/* S08, S09, S10 */
++.gain.up { justify-content: flex-start; } .gain.up > span { flex: 1; } .gain.up > .ic { color: var(--xong); } .gain.up b { color: var(--phan); }
++.history .fin { gap: 10px; flex-wrap: nowrap; } .history .fin > div { flex: 1; background: #17191f; border-radius: 22px; padding: 14px 16px; } .history .fin b { font-size: 3.4rem; }
++.calendar > button.wall { background: var(--sang); color: #fff; }
++.past { border: 0; background: #17191f; border-radius: 22px; margin-bottom: 10px; padding: 10px 16px 10px 10px; justify-content: flex-start; }
++.past .tx { gap: 0; } .past > b { margin-left: auto; }
++.mini-body { width: 72px; height: 76px; border-radius: 16px; overflow: hidden; position: relative; flex: none; display: block; }
++.mini-body canvas { position: absolute; width: 92px; left: -10px; top: 4px; }
++.record .tile { background: var(--xong-nen); } .record .entry { padding: 16px 0; }
++
++/* S12: nhóm vào khung */
++.set > h2, .set section > h2 { margin-top: 1.9rem; font-size: 1.06rem; }
++.seg .on { background: var(--phan); }
++.ctl { gap: 6px; } .gdl .pill { padding: 0 13px; gap: 5px; } .gdl .pill .ic { width: 19px; height: 19px; }
++.hero:has(.fin) .heroFig canvas { width: 250px; right: -62px; top: 44px; }
++.hero .fin { gap: 16px; } .hero .fin b { font-size: 3rem; }
++.past .q { font-size: .88rem; } .past .tx b { font-size: 1.06rem; }
++.history .fin span { font-size: .88rem; }
++/* S11 */
++.signin.wall { max-width: none; padding-inline: max(20px, calc(50vw - 200px)); position: relative; overflow: hidden; background: #000 radial-gradient(90% 50% at 70% 16%, var(--sang), var(--sau) 60%, #000 100%); }
++.signFig { position: absolute; width: 330px; right: -70px; top: 24px; opacity: .9; -webkit-mask: linear-gradient(#000 30%, transparent 56%); mask: linear-gradient(#000 30%, transparent 56%); }
++.signin > :not(.signFig) { position: relative; } .signin h1.num, .signin h1 { font-size: 4.4rem !important; }
++.signin .inp { background: rgba(0,0,0,.45); }
++/* S12 */
++.phone .set .fld { background: #17191f; margin: 0; padding: 10px 14px; border-bottom: 1px solid #2a2d36; }
++.phone .set h2 + .fld { border-radius: 20px 20px 0 0; } .phone .set .fld:not(:has(+ .fld)) { border-radius: 0 0 20px 20px; border: 0; }
++.phone .set section { background: #17191f; border-radius: 20px; padding: 14px; margin-top: 14px; } .phone .set section > h2 { margin-top: 0; }
++.phone .set section .chip { background: var(--khung); }
++
++/* ---------- vòng 2 của bản xem trước ---------- */
++/* S05: kệ theo nhóm cơ */
++.parts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 16px 0 6px; }
++.parts button { display: flex; flex-direction: column; align-items: center; gap: 7px; font-weight: 600; font-size: .94rem; color: var(--thep); padding: 0; }
++.parts span { width: 100%; max-width: 76px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative; background: #1a2036 radial-gradient(70% 70% at 50% 35%, #56638f, transparent); display: block; }
++.parts canvas { position: absolute; width: 104%; left: -2%; top: -4%; height: auto; }
++.parts .on { color: #fff; } .parts .on span { box-shadow: 0 0 0 2.5px #000, 0 0 0 5px var(--phan); }
++.shelf h2 { display: flex; align-items: baseline; justify-content: space-between; margin: 1.5rem 0 .7rem; font-size: 1.3rem; font-weight: 700; font-stretch: 90%; } .shelf h2 .q { font-size: .94rem; font-weight: 400; font-stretch: 100%; }
++.lib .row { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 0 20px; scroll-snap-type: x proximity; scroll-padding: 20px; scrollbar-width: none; }
++.lib .row .exc { flex: 0 0 172px; scroll-snap-align: start; }
++.exc { position: relative; background: #12162a radial-gradient(85% 60% at 50% 34%, #4f5d8c, transparent); min-height: 214px; justify-content: flex-end; border-radius: 24px; }
++.exc .th { position: absolute; inset: 0 0 auto; aspect-ratio: 1; background: none; object-fit: cover; }
++.exc .th.blank { box-shadow: none; }
++.exc .tx { position: relative; padding: 46px 14px 14px; background: linear-gradient(transparent, rgba(10,13,28,.92) 52%); gap: 2px; } .exc .q { color: rgba(255,255,255,.82); } .exc b { font-size: 1.06rem; }
++.d3 { position: absolute; top: 10px; right: 10px; font-style: normal; font-weight: 700; font-size: .82rem; background: rgba(0,0,0,.5); border-radius: 9px; padding: 3px 8px; }
++.desk .lib .row { flex-wrap: wrap; margin: 0; padding: 0; } .desk .parts { max-width: 520px; }
++/* S08: vòng tròn và giấy màu */
++.win { align-items: center; text-align: center; padding-bottom: 24px; } .win .top { align-self: stretch; }
++.party { position: relative; width: 264px; height: 264px; margin: 34px 0 26px; z-index: 0 !important; }
++.disc { position: absolute; inset: 14px; border-radius: 50%; overflow: hidden; background: var(--sau) radial-gradient(70% 70% at 50% 35%, var(--sang), transparent); }
++.disc canvas { position: absolute; width: 236px; left: 0; top: 8px; }
++.party svg { position: absolute; inset: 0; transform: rotate(-90deg); } .party circle { fill: none; stroke: rgba(255,255,255,.24); stroke-width: 11; } .party .ok { stroke: var(--xong); }
++.bit { position: absolute; left: 50%; top: 50%; width: 16px; height: 7px; margin: -4px -8px; border-radius: 3px; background: var(--xong); } .bit1 { background: #ffc94d; } .bit2 { background: #fff; width: 9px; height: 9px; border-radius: 50%; } .bit3 { background: #8fb4ff; }
++.cheer { font-size: 2.5rem; font-weight: 800; font-stretch: 76%; letter-spacing: -.01em; line-height: 1.05; margin: 0; }
++.win .huge { order: 1; font-size: 1.3rem; font-stretch: 100%; font-weight: 600; margin: 6px 0 18px; max-width: none; letter-spacing: 0; line-height: 1.3; } .win .fin { order: 2; gap: 0; align-self: stretch; margin: 0; } .win .fin > div { flex: 1; } .win .fin b { font-size: 3rem; } .win .nth { order: 3; margin: 14px 0 0; color: rgba(255,255,255,.9); }
++.win .fin > div + div { border-left: 1px solid rgba(255,255,255,.22); }
++.hero.win:has(.fin) { min-height: 0; }
++@media (prefers-reduced-motion: no-preference) { .bit { animation: fly .9s cubic-bezier(.15,.9,.3,1) backwards; } @keyframes fly { from { transform: none; opacity: 0; } } }
++/* S12 */
++.fld > span .ic { vertical-align: -6px; margin-right: 10px; color: var(--thep); }
++.phone .set .lang { border-radius: 20px; border: 0; margin-top: 10px; } .lang .seg { min-width: 216px; }
++.phone .set > h2 + .kv { background: #17191f; border-radius: 20px; padding: 14px; border: 0; }
++.phone .set .chip { background: #2a2d36; }
++/* S01 trống */
++.first { border-radius: 28px; padding: 20px; margin-top: 10px; text-align: center; } .first img { width: 100%; max-width: 360px; display: block; margin: 0 auto; } .first .empty { color: #fff; padding: 14px 0 20px; font-size: 1.2rem; line-height: 1.35; }
++/* S06, S07: khung theo nhóm, đầu trang mang màu của buổi */
++.edp .rows > div > .ei { border: 0; background: #17191f; border-radius: 20px; margin: 0 0 8px; padding: 2px 12px; }
++.edp .ei.op { background: #1f222b; } .edp .th { width: 56px; height: 56px; }
++.edp .grpin { border: 0; color: #fff; font-size: 1.15rem; font-weight: 700; margin-top: 18px; }
++.phone .edp > .lb { margin: 0 -20px; padding: 6px 20px 22px; border-radius: 0 0 28px 28px; background: linear-gradient(var(--sang), var(--sau)); } .phone .edp .top { background: var(--sang); }
++.edp .nmin { background: rgba(0,0,0,.3); border-color: transparent; font-size: 1.9rem; font-weight: 750; font-stretch: 84%; min-height: 64px; }
++.form .inp { background-color: #17191f; border-color: transparent; border-radius: 16px; min-height: 52px; } .form .inp:focus { border-color: var(--phan); }
++.sheet .er1 { justify-content: flex-start; } .er1 .wide1 { flex: 1; align-self: center; } .sheet .ei .th { width: 48px; height: 48px; border-radius: 12px; }
++.edp .wide, .form .wide, .sheet > .wide { border-radius: 20px; min-height: 56px; }
++/* S11 và các màn tài khoản */
++.signin.wall { background: #000 radial-gradient(110% 46% at 50% 14%, var(--sang), var(--sau) 62%, #000 100%); padding-top: calc(var(--t) + 232px); }
++.signFig { width: 350px; left: 50%; right: auto; margin-left: -175px; top: calc(var(--t) + 4px); opacity: 1; -webkit-mask: linear-gradient(#000 62%, transparent 88%); mask: linear-gradient(#000 62%, transparent 88%); }
++.signin h1.num, .signin h1 { font-size: 3.4rem !important; margin: 0; } .signin p { margin-block: 8px 14px; }
++.signin .inp { background: rgba(255,255,255,.09); border-color: transparent; border-radius: 16px; min-height: 54px; } .signin .inp:focus { border-color: var(--phan); }
++.signin .pick { position: absolute !important; right: 20px; top: calc(var(--t) + 12px); background: rgba(0,0,0,.35); border-radius: 22px; padding: 0 14px; min-height: 44px; }
++.signin.small { padding-top: calc(var(--t) + 172px); } .signin.small .signFig { width: 270px; margin-left: -135px; }
++.signin .alt { display: flex; justify-content: center; align-items: center; gap: 4px; margin: 10px 0 0; } .signin .alt .txt { text-decoration: underline; text-underline-offset: 4px; }
++.signin .need { display: flex; align-items: center; gap: 6px; font-size: .94rem; color: rgba(255,255,255,.9); margin: 8px 0 0; } .need .ic { color: var(--xong); width: 19px; height: 19px; stroke-width: 3; }
++.exc .tx { flex: none; } .exc { min-height: 226px; }
++.fld > span { display: flex; align-items: center; } .fld > span .ic { vertical-align: 0; } .phone .set .fld > span { font-size: 1rem; } .set .btn { white-space: nowrap; }
++.lang .seg { min-width: 0; } .lang .seg button { white-space: nowrap; } .lang > span { white-space: nowrap; }
++.parts { grid-template-columns: repeat(5, minmax(0, 1fr)); } .parts button { min-width: 0; font-size: .88rem; }
++.desk .lib .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); } .desk .week { max-width: 520px; }
++.gain.up { align-items: center; } .gain.up > span { padding: 0; margin: 0; }
++.phone .set .lang.fld.lang { border-radius: 20px; }
+diff -ruN a/app/src/ui/App.tsx b/app/src/ui/App.tsx
+--- a/app/src/ui/App.tsx	2027-01-02 04:07:52.705369251 +0000
++++ b/app/src/ui/App.tsx	2027-01-02 04:07:52.711797901 +0000
+@@ -17,6 +17,7 @@
+ import { ExForm } from './ExForm.tsx';
+ import { ListSheet, NumSheet, PickSheet, PickToday, SwapSheet } from './sheets.tsx';
+ import { Dialog, Full, Top } from './parts.tsx';
++import { Icon, type Glyph } from './Icon.tsx';
+ 
+ /** Máy tính từ 960 px. Điện thoại nằm ngang rộng tới 956 px nhưng thấp, nên xét thêm chiều cao (QC-15). */
+ const DESK = matchMedia('(min-width: 960px) and (min-height: 501px)');
+@@ -57,12 +58,12 @@
+   const num = record && input && record.s.items.some(i => i.id === input.item && i.done.some(x => x.id === input.set && x.x % 2 === 0)) ? input : null;
+   const live = s.live, ask = live && s.ask?.id === live.id && !s.clash ? s.ask : null, pick = s.sheet?.k === 'pick' && 'into' in s.sheet && r.s === 'edit' && !desk && s.edit, sheet = live && r.s === 'tap' ? s.sheet : null, dlg = s.dlg && !s.clash && !ask ? choicesOf(s, s.dlg) : null, covered = !!(num || sheet || pick || ask || dlg || s.clash),
+     main = r.s === 'home' || r.s === 'lib' || r.s === 'history', tabs: [string, string, () => void][] = [['home', 'Tập', A.goHome], ['lib', 'Thư viện', A.openLibrary], ['history', 'Lịch sử', A.openHistory], ...(desk ? [['set', 'Cài đặt', A.openSettings] as [string, string, () => void]] : [])];
+-  const nav = main || (desk && r.s === 'set') ? <nav className={desk ? 'rail' : 'tabs'} aria-label="Màn hình chính">{tabs.map(([k, t, f]) => <button key={k} className={r.s === k ? 'on' : ''} aria-current={r.s === k ? 'page' : undefined} onClick={f}>{t}</button>)}</nav> : null;
++  const nav = main || (desk && r.s === 'set') ? <nav className={desk ? 'rail' : 'tabs'} aria-label="Màn hình chính">{tabs.map(([k, t, f]) => <button key={k} className={r.s === k ? 'on' : ''} aria-current={r.s === k ? 'page' : undefined} onClick={f}><Icon k={k === 'home' ? 'tap' : k as Glyph} />{t}</button>)}</nav> : null;
+   return <div className={`${desk ? 'desk' : 'phone'} ${!desk && main ? 'tabbed' : ''} ${xl ? 'xl' : ''} ${s.unsaved ? 'short' : ''}`}>
+     <div inert={covered}>
+       {desk ? nav : null}
+       {r.s === 'history' ? <History s={s} month={r.month} />
+-        : r.s === 'record' ? (record ? <RecordView id={record.id} session={record.s} /> : null)
++        : r.s === 'record' ? (record ? <RecordView id={record.id} session={record.s} docs={s.docs} /> : null)
+         : r.s === 'home' ? <Home s={s} desk={desk} /> : r.s === 'plan' ? <PlanView s={s} id={r.id} desk={desk} /> : r.s === 'tap' ? (live ? <Workout s={s} a={live} /> : null) : r.s === 'done' ? (s.ended ? <Finished s={s} e={s.ended} /> : null) : r.s === 'lib' ? <Library s={s} /> : r.s === 'edit' ? (s.edit ? <Editor s={s} e={s.edit} desk={desk} /> : null) : r.s === 'form' ? (s.form ? <ExForm s={s} f={s.form} /> : null) : r.s === 'guide' ? <Guide key={r.ex} s={s} ex={r.ex} tap={!!r.tap} /> : <Settings s={s} desk={desk} account={account} />}
+       {desk ? null : nav}
+     </div>
+diff -ruN a/app/src/ui/Editor.tsx b/app/src/ui/Editor.tsx
+--- a/app/src/ui/Editor.tsx	2027-01-02 04:07:52.705569880 +0000
++++ b/app/src/ui/Editor.tsx	2027-01-02 04:07:52.711879395 +0000
+@@ -5,6 +5,7 @@
+ import { everyone } from '../library.ts';
+ import { GROUP, groupAt, NAME, type Box } from '../plan.ts';
+ import * as P from '../plans.ts';
++import { hueOf } from '../hue.ts';
+ import { finds } from '../rules.ts';
+ import type { PlanItem } from '../types.ts';
+ import { BoxStep, Grab, nextBox, NumBox, Thumb, Top, useDrag } from './parts.tsx';
+@@ -52,7 +53,7 @@
+     {e.p.items.length ? null : <p className="empty">Buổi này chưa có bài. Thêm bài đầu tiên từ thư viện.</p>}
+     {noItem ? <p className="bad" role="alert">{noItem}</p> : null}
+   </>;
+-  return <main className={`pg ed ${desk ? 'edk' : ''}`}>
++  return <main className={`pg ed edp h${e.base ? hueOf(s.docs, e.id) : 4} ${desk ? 'edk' : ''}`}>
+     <Top left={<button className="txt" onClick={P.cancel}>Hủy</button>} mid={A.dirty(s) ? 'Chưa lưu' : e.base ? 'Sửa buổi' : 'Buổi mới'} right={<button className="btn pri" onClick={P.saveEdit}>Lưu</button>} />
+     <h1 className="sr">Soạn buổi</h1>
+     {desk ? <div className="cols2"><aside><h2>Thư viện</h2><input className="inp" type="search" autoComplete="off" spellCheck={false} placeholder="Tìm bài tập" aria-label="Tìm bài tập" value={q} onChange={(x) => setQ(x.target.value)} />
+diff -ruN a/app/src/ui/Finished.tsx b/app/src/ui/Finished.tsx
+--- a/app/src/ui/Finished.tsx	2027-01-02 04:07:52.705765040 +0000
++++ b/app/src/ui/Finished.tsx	2027-01-02 04:07:52.711910157 +0000
+@@ -1,25 +1,35 @@
+ // S08 — Kết thúc buổi.
+ import { useEffect, useRef, useState } from 'react';
+ import * as A from '../app.ts';
+-import { allSets, doneSets, minutes, percent } from '../rules.ts';
++import { allSets, dayOf, doneOf, doneSets, minutes, percent } from '../rules.ts';
+ import { progress, visible } from '../history.ts';
+ import { changesOf, finishWith } from '../plans.ts';
+-import type { Live, Session } from '../types.ts';
++import type { Live, Plan, Session } from '../types.ts';
++import { hueOf } from '../hue.ts';
++import { Body, hasBody } from './Body.tsx';
++import { Icon } from './Icon.tsx';
++import { Party } from './Party.tsx';
+ import { Seg, Top } from './parts.tsx';
+ 
+ export function Finished({ s, e }: { s: A.State; e: { a: Live; s: Session } }) {
+   const x = visible(e.s), h = useRef<HTMLHeadingElement>(null), past = A.pastOf(s).filter((p) => p.id !== e.a.id);
+   const { first, rows } = progress(x, past);
+   const q = A.questions(s).find(([k]) => k === `ask:${e.a.id}`)?.[1], [save, setSave] = useState(false);
++  const body = { items: x.items.filter((i) => doneOf(i).length) } as unknown as Plan; // chỉ tô cơ của những bài đã tập hôm nay
++  const pc = percent(x), week = past.filter((p) => p.s.day > dayOf(Date.now() - ((new Date().getDay() + 6) % 7 + 1) * 864e5)).length + 1;
+   useEffect(() => { h.current?.focus({ preventScroll: true }); }, []);
+   return <main className="pg withgo">
+-    <Top right={<button className="txt" onClick={A.again}>Quay lại tập tiếp</button>} />
++    <div className={`hero wall win h${hueOf(s.docs, e.s.plan)}`}>
++    <Top right={<button className="txt ico" onClick={A.again}><Icon k="undo" />Quay lại tập tiếp</button>} />
++    <Party s={x} on={pc === 100}>{hasBody(body) ? <Body p={body} /> : null}</Party>
++    <p className="cheer">{pc === 100 ? 'Trọn vẹn cả buổi!' : 'Xong buổi tập!'}</p>
+     <h1 className="num huge" ref={h} tabIndex={-1} aria-label={`${x.name}, ${percent(x)} phần trăm, ${minutes(x)} phút`}>{x.name}</h1>
+-    <div className="fin"><div><b className="num">{percent(x)}%</b><span>{doneSets(x)}/{allSets(x)} hiệp</span></div><div><b className="num">{minutes(x)}</b><span>phút</span></div></div>
++    <div className="fin"><div><b className="num">{percent(x)}%</b><span>{doneSets(x)}/{allSets(x)} hiệp</span></div><div><b className="num">{minutes(x)}</b><span>phút</span></div><div><b className="num">{rows.length}</b><span>bài tiến bộ</span></div></div>
++    <p className="nth">Buổi thứ {week} trong tuần này</p></div>
+     {s.unsaved ? null : <p>{navigator.onLine ? 'Đã lưu vào lịch sử.' : 'Đã lưu trên máy, sẽ gửi khi có mạng.'}</p>}
+     {first ? <p className="q">Lần đầu tập các bài này, chưa có gì để so.</p> : rows.length ? <section>
+       <h2>Tiến bộ so với lần trước</h2>
+-      {rows.map(({ item, lines }) => <div key={item.ex} className="gain"><span>{A.title(item)}</span><b>{lines.map(t => <span key={t}>{t}</span>)}</b></div>)}
++      {rows.map(({ item, lines }) => <div key={item.ex} className="gain up"><Icon k="up" /><span>{A.title(item)}</span><b>{lines.map(t => <span key={t}>{t}</span>)}</b></div>)}
+     </section> : <p className="q">Lần này chưa có bài nào hơn lần trước.</p>}
+     {q ? <section aria-label="Hôm nay bạn đã đổi"><h2>Hôm nay bạn đã đổi</h2><ul className="chg">{changesOf(q).map((t) => <li key={t}>{t}</li>)}</ul><Seg label="Lưu thay đổi" list={[['Chỉ hôm nay', false], ['Lưu vào plan', true]]} on={save} set={setSave} /></section> : null}
+     <div className="dock"><button className="go" onClick={() => finishWith(e.a.id, save)}>{q ? (save ? 'Xong, lưu vào plan' : 'Xong, chỉ hôm nay') : 'Xong'}</button></div>
+diff -ruN a/app/src/ui/Guide.tsx b/app/src/ui/Guide.tsx
+--- a/app/src/ui/Guide.tsx	2027-01-02 04:07:52.705093019 +0000
++++ b/app/src/ui/Guide.tsx	2027-01-02 04:07:52.711918014 +0000
+@@ -7,7 +7,10 @@
+ import { openForm } from '../plans.ts';
+ import * as R from '../rules.ts';
+ import type { Exercise } from '../types.ts';
++import { hueOf } from '../hue.ts';
+ import { Figure } from './Figure.tsx';
++import { Icon } from './Icon.tsx';
++import { Trend } from './Trend.tsx';
+ import { RestClock, Seg, Top } from './parts.tsx';
+ 
+ /** Điều khiển và chú giải. Đang dùng ảnh thì chú giải chỉ để đọc, vì không tắt được màu trong ảnh. */
+@@ -16,9 +19,9 @@
+   const muscles = <><i className="k1" />Cơ chính<i className="k2" />Hỗ trợ</>, care = <><i className="k3" />Cẩn thận</>;
+   return <>
+     {status === 'fail' ? null : <><div className="ctl">
+-      <button className="pill" onClick={() => change({ playing: !look.playing })}>{look.playing ? 'Tạm dừng' : 'Phát'}</button>
+-      <button className={`pill ${look.slow ? 'on' : ''}`} aria-pressed={look.slow} onClick={() => change({ slow: !look.slow })}>Chậm</button>
+-      <button className="pill" onClick={home}>Góc đầu</button>
++      <button className="pill ico" onClick={() => change({ playing: !look.playing })}><Icon k={look.playing ? 'pause' : 'play'} />{look.playing ? 'Tạm dừng' : 'Phát'}</button>
++      <button className={`pill ico ${look.slow ? 'on' : ''}`} aria-pressed={look.slow} onClick={() => change({ slow: !look.slow })}><Icon k="slow" />Chậm</button>
++      <button className="pill ico" onClick={home}><Icon k="turn" />Góc đầu</button>
+     </div><p className="phase" aria-hidden="true">{on ? phase : ''}</p></>}
+     <div className="leg">{status === 'fail' ? <><span className="lg">{muscles}</span><span className="lg">{care}</span></> : <>
+       <button className={off(look.muscles)} aria-pressed={look.muscles} onClick={() => change({ muscles: !look.muscles })}>{muscles}</button>
+@@ -45,6 +48,7 @@
+   const c = times[0]!.calc;
+   return <>
+     <div className="two"><div><span className="q">{c[0] === 'giây' ? 'Giữ lâu nhất' : 'Nhiều rep nhất'}</span><b>{result(c, most)}</b></div>{heavy ? <div><span className="q">Nặng nhất</span><b>{result(c, heavy)}</b></div> : null}</div>
++    <Trend times={times} today={today} />
+     <h2>Các lần tập</h2>
+     {times.map(({ id, day, calc, sets }) => { const a = sets[0]!, even = sets.every((d) => d.kg === a.kg && d.band === a.band), lt = load(calc, a);
+       return <div key={id} className="kv"><span>{first(date(day, today))}{even && lt ? `, ${lt}` : ''}</span>
+@@ -58,8 +62,8 @@
+   const [tab, setTab] = useState<'how' | 'log'>(s.route.s === 'guide' && s.route.log ? 'log' : 'how'), a = tap ? s.live : null, e = A.look(ex);
+   const name = e?.name ?? [...(a ? [a.s] : []), ...A.pastOf(s).map((p) => p.s)].flatMap((x) => x.items).find((i) => i.ex === ex)?.name ?? 'Bài đã xóa'; // bài không còn trong thư viện thì dùng tên đã chép
+   const set = a ? Math.min(R.doneOf(R.current(a)).length + (a.phase === 'logged' ? 0 : 1), R.current(a).sets) : 0;
+-  return <main className="pg gd">
+-    <Top left={<button className="txt" onClick={A.back}>{a ? `Về hiệp ${set}` : 'Quay lại'}</button>} right={a?.rest ? <RestClock rest={a.rest} /> : e && !tap ? <button className="txt" onClick={() => openForm(ex)}>Sửa</button> : null} />
++  return <main className={`pg gd ${a ? `h${hueOf(s.docs, a.s.plan)}` : ''}`}>
++    <Top left={<button className="txt ico" onClick={A.back}><Icon k="back" />{a ? `Về hiệp ${set}` : 'Quay lại'}</button>} right={a?.rest ? <RestClock rest={a.rest} /> : e && !tap ? <button className="txt ico" onClick={() => openForm(ex)}><Icon k="edit" />Sửa</button> : null} />
+     <div className="gdl"><Figure ex={ex} name={name} guide />{e?.move ? <Controls /> : null}{e?.pics && e.pics.length > 1 ? <div className="more">{e.pics.slice(1).map((id, n) => <More key={id} id={id} n={n + 2} />)}</div> : null}</div>
+     <div className="gdr">
+       <h1 className="nm">{name}</h1>
+diff -ruN a/app/src/ui/History.tsx b/app/src/ui/History.tsx
+--- a/app/src/ui/History.tsx	2027-01-02 04:07:52.705965049 +0000
++++ b/app/src/ui/History.tsx	2027-01-02 04:07:52.711927835 +0000
+@@ -4,13 +4,16 @@
+ import { missed, visible } from '../history.ts';
+ import { askDelete } from '../records.ts';
+ import * as R from '../rules.ts';
+-import type { Past, Session } from '../types.ts';
+-import { Top } from './parts.tsx';
++import type { Doc, Past, Plan, Session } from '../types.ts';
++import { hueOf } from '../hue.ts';
++import { Body, hasBody } from './Body.tsx';
++import { Icon } from './Icon.tsx';
++import { Steps, Top } from './parts.tsx';
+ 
+ const summary = (s: Session) => `${R.doneSets(s)}/${R.allSets(s)} hiệp`;
+ const key = (d: Date) => R.dayOf(d.getTime()).slice(0, 7);
+ 
+-function Calendar({ month, today, list, prev }: { month: string; today: string; list: Past[]; prev: boolean }) {
++function Calendar({ month, today, list, prev, hue }: { hue: (p: Past) => number; month: string; today: string; list: Past[]; prev: boolean }) {
+   const first = new Date(month + '-01T12:00:00'), y = first.getFullYear(), m = first.getMonth();
+   const move = (n: number) => A.changeMonth(key(new Date(y, m + n, 1)));
+   const count = new Date(y, m + 1, 0).getDate(), offset = (first.getDay() + 6) % 7;
+@@ -28,7 +31,7 @@
+         const current = day === today ? 'date' : undefined;
+         if (!here.length) return <span key={day} aria-current={current}>{n + 1}</span>;
+         const label = here.map(({ s }) => `${s.name}, ${R.percent(s)} phần trăm`).join(', ');
+-        return <button key={day} aria-current={current} aria-label={`${n + 1} tháng ${m + 1}, ${label}`} onClick={() => {
++        return <button key={day} className={`wall h${hue(here[0]!)}`} aria-current={current} aria-label={`${n + 1} tháng ${m + 1}, ${label}`} onClick={() => {
+           if (here.length === 1) return A.openRecord(here[0]!.id);
+           const row = document.getElementById('day-' + day);
+           row?.focus({ preventScroll: true }); row?.scrollIntoView({ block: 'center' });
+@@ -48,13 +51,14 @@
+     {!past.length ? <p className="q">Chưa có buổi tập nào. Buổi đầu tiên sẽ hiện ở đây.</p> : <div className="historyGrid">
+       <div>
+         <div className="fin"><div><b className="num">{week}</b><span>buổi tuần này</span></div><div><b className="num">{list.length}</b><span>buổi trong tháng {Number(month.slice(5))}</span></div></div>
+-        <Calendar month={month} today={today} list={list} prev={past.some(p => p.s.day.slice(0, 7) < month)} />
++        <Calendar month={month} today={today} list={list} hue={(p) => hueOf(s.docs, p.s.plan)} prev={past.some(p => p.s.day.slice(0, 7) < month)} />
+         {skip.length ? <section><h2>Hay bỏ</h2>{skip.map(({ item, skipped, total }) => <div className="gain" key={item.ex}><span>{A.title(item)}, </span><b>bỏ {skipped} trong {total} buổi</b></div>)}</section> : null}
+       </div>
+       <section><h2>Đã tập</h2>
+         {!list.length ? <p className="q">Tháng này không có buổi nào.</p> : null}
+-        {list.map(({ id, s: x }, n) => <button className="past" key={id} id={list[n-1]?.s.day !== x.day ? 'day-' + x.day : undefined} onClick={() => A.openRecord(id)}>
+-          <span><b>{x.name}</b><span className="q">{date(x.day, today)}, {R.minutes(x)} phút, {summary(x)}</span>{waiting.has(id) ? <span className="q">Chờ gửi</span> : null}</span>
++        {list.map(({ id, s: x }, n) => <button className={`past h${hueOf(s.docs, x.plan)}`} key={id} id={list[n-1]?.s.day !== x.day ? 'day-' + x.day : undefined} onClick={() => A.openRecord(id)}>
++          <span className="mini-body wall">{hasBody(x as unknown as Plan) ? <Body p={x as unknown as Plan} /> : null}</span>
++          <span className="tx"><b>{x.name}</b><span className="q">{date(x.day, today)}, {R.minutes(x)} phút, {summary(x)}</span>{waiting.has(id) ? <span className="q">Chờ gửi</span> : null}</span>
+           <b>{R.percent(x)}%</b>
+         </button>)}
+       </section>
+@@ -62,13 +66,16 @@
+   </main>;
+ }
+ 
+-export function RecordView({ id, session }: { id: string; session: Session }) {
++export function RecordView({ id, session, docs }: { id: string; session: Session; docs: Doc[] }) {
+   const s = visible(session), items = R.inOrder(s);
+   return <main className="pg record">
+-    <Top left={<button className="txt" onClick={A.back}>Lịch sử</button>} right={<button className="txt" onClick={() => askDelete(id)}>Xóa buổi</button>} />
++    <div className={`hero wall h${hueOf(docs, s.plan)}`}>
++    <Top left={<button className="txt ico" onClick={A.back}><Icon k="back" />Lịch sử</button>} right={<button className="txt ico" onClick={() => askDelete(id)}><Icon k="trash" />Xóa buổi</button>} />
++    {hasBody(s as unknown as Plan) ? <div className="heroFig"><Body p={s as unknown as Plan} /></div> : null}
+     <h1 className="num huge">{s.name}</h1>
+     <p className="q">{date(s.day, R.dayOf(Date.now()))}</p>
+     <div className="fin" aria-live="polite"><div><b className="num">{R.percent(s)}%</b><span>{summary(s)}</span></div><div><b className="num">{R.minutes(s)}</b><span>phút</span></div></div>
++    <Steps s={s} /></div>
+     <p className="q">Chạm một hiệp để sửa số ghi nhầm.</p>
+     {items.map(i => {
+       const done = R.doneOf(i), c = i.calc, levels = done.map(d => load(c, d)), mixed = new Set(levels).size > 1;
+diff -ruN a/app/src/ui/Home.tsx b/app/src/ui/Home.tsx
+--- a/app/src/ui/Home.tsx	2027-01-02 04:07:52.706130014 +0000
++++ b/app/src/ui/Home.tsx	2027-01-02 04:07:52.711938378 +0000
+@@ -1,19 +1,23 @@
+ // S01 — Tập.
+ import * as A from '../app.ts';
+ import { date } from '../fmt.ts';
++import { picture } from '../library.ts';
+ import * as P from '../plans.ts';
+ import { allSets, dayOf, doneSets, percent } from '../rules.ts';
+ import { Body, hasBody } from './Body.tsx';
+-import { Bar, Thumb, Top } from './parts.tsx';
++import { hueOf } from '../hue.ts';
++import { Icon } from './Icon.tsx';
++import { Steps, Thumb, Top, Week } from './parts.tsx';
+ 
+ export function Home({ s, desk }: { s: A.State; desk: boolean }) {
+   const plans = A.plansOf(s), past = A.pastOf(s), a = s.live, today = dayOf(Date.now());
+   return <main className="pg">
+-    <Top left={<h1>Hôm nay tập gì?</h1>} right={desk ? <button className="btn pri" onClick={() => P.openEdit(null)}>Tạo buổi mới</button> : <button className="txt" onClick={A.openSettings}>Cài đặt</button>} />
++    <Top left={<h1>Hôm nay tập gì?</h1>} right={desk ? <button className="btn pri" onClick={() => P.openEdit(null)}>Tạo buổi mới</button> : <button className="txt ico" onClick={A.openSettings}><Icon k="set" />Cài đặt</button>} />
++    {past.length ? <Week s={s} past={past} /> : null}
+     {A.SAMPLE ? <p className="q note">Bản chạy thử. Upper 1 là dữ liệu mẫu, mọi thứ chỉ nằm trên máy này.</p> : null}
+     {s.newer ? <section className="card"><b className="nm">Cần cập nhật ứng dụng</b><span>Buổi đang tập dở được ghi bằng bản mới hơn. Dữ liệu vẫn còn nguyên.</span></section> : null}
+-    {a ? <section className="card">
+-      <div><b className="nm">Đang tập dở {a.s.name}</b><span>{doneSets(a.s)}/{allSets(a.s)} hiệp, {percent(a.s)}%</span><Bar v={percent(a.s)} /></div>
++    {a ? <section className={`card wall h${hueOf(s.docs, a.s.plan)}`}>
++      <div><b className="nm">Đang tập dở {a.s.name}</b><span>{doneSets(a.s)}/{allSets(a.s)} hiệp, {percent(a.s)}%</span><Steps s={a.s} /></div>
+       <button className="btn pri" onClick={A.resume}>Tập tiếp</button>
+     </section> : null}
+     {A.questions(s).map(([key, q]) => { const name = A.planOf(s, q.plan)!.name; return <section key={key} className="card" aria-label={`Thay đổi của ${name}`}>
+@@ -24,13 +28,13 @@
+     <div className="plans">{plans.map(({ id, data: p }) => {
+       const last = past.find((h) => h.s.plan === id), sets = p.items.reduce((n, i) => n + i.sets, 0);
+       const count = `${p.items.length} bài, ${sets} hiệp`, when = last ? `Lần gần nhất ${date(last.s.day, today)}` : 'Chưa tập lần nào', off = A.unready(s, p) ? 'Chưa tải xong để tập khi mất mạng' : '';
+-      const row = <button key={id} className="plan" onClick={() => A.openPlan(id)}>
++      const row = <button key={id} className={`plan wall h${hueOf(s.docs, id)}`} onClick={() => A.openPlan(id)}>
+         <span className="fig">{hasBody(p) ? <Body p={p} /> : p.items[0] ? <Thumb ex={p.items[0].ex} /> : null}</span>
+         <span className="tx"><span className="h num">{p.name}</span><span>{count}</span><span className="q">{when}</span>{off ? <span className="q">{off}</span> : null}</span>
+       </button>;
+       return desk ? <div key={id}>{row}<div className="acts">{([['Sửa', P.openEdit], ['Nhân bản', P.duplicate], ['Xóa', P.askDelete]] as const).map(([t, f]) => <button key={t} className="txt" aria-label={`${t} ${p.name}`} onClick={() => f(id)}>{t}</button>)}</div></div> : row;
+     })}</div>
+-    {plans.length ? null : <p className="empty">Chưa có buổi tập nào. Tạo buổi đầu tiên, đặt tên và chọn bài.</p>}
+-    {desk ? null : <button className="btn wide" onClick={() => P.openEdit(null)}>Tạo buổi mới</button>}
++    {plans.length ? null : <div className="first wall h0"><img alt="" src={picture('b-wpu')} /><p className="empty">Chưa có buổi tập nào. Tạo buổi đầu tiên, đặt tên và chọn bài.</p>{desk ? null : <button className="go" onClick={() => P.openEdit(null)}>Tạo buổi mới</button>}</div>}
++    {desk || !plans.length ? null : <button className="btn wide dash" onClick={() => P.openEdit(null)}><Icon k="add" />Tạo buổi mới</button>}
+   </main>;
+ }
+diff -ruN a/app/src/ui/Icon.tsx b/app/src/ui/Icon.tsx
+--- a/app/src/ui/Icon.tsx	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/ui/Icon.tsx	2027-01-02 04:07:52.711759045 +0000
+@@ -0,0 +1,26 @@
++// Ký hiệu nét 24 px. Luôn đi cùng chữ hoặc aria-label của nút chứa nó, nên tự nó không có tên.
++const D = {
++  tap: 'M7 6.5v11M3.5 9.5v5M17 6.5v11M20.5 9.5v5M7 12h10',
++  lib: 'M4.5 4.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6zM13.5 13.5h6v6h-6z',
++  history: 'M5 6h14v14H5zM5 10.5h14M9 3.5V7M15 3.5V7',
++  set: 'M4 7.5h9M17.5 7.5H20M4 16.5h2.5M11 16.5h9M15.2 5.3a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4M8.8 14.3a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4',
++  back: 'M14.5 5.5 8 12l6.5 6.5',
++  next: 'M9.5 5.5 16 12l-6.5 6.5',
++  list: 'M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01',
++  done: 'M5 12.8 9.6 17.4 19 7.6',
++  edit: 'M5 19l.9-3.8L15.7 5.4a1.9 1.9 0 0 1 2.8 2.8L8.8 18z',
++  undo: 'M8.5 5.5 4.5 9.5l4 4M5 9.5h9a5 5 0 0 1 0 10h-3',
++  add: 'M12 5v14M5 12h14',
++  play: 'M8 5.5v13l10.5-6.5z',
++  pause: 'M8.5 6v12M15.5 6v12',
++  slow: 'M12 7.5V12l3 2M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16',
++  turn: 'M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4v4h-4',
++  help: 'M12 11v5.5M12 7.6h.01M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16',
++  up: 'M4 16.5 9.5 11l3.5 3.5L20 7.5M15 7.5h5v5',
++  globe: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M4.3 12h15.4M12 4c2.6 2.4 3.6 5 3.6 8s-1 5.6-3.6 8c-2.6-2.4-3.6-5-3.6-8s1-5.6 3.6-8',
++  bell: 'M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5M4.8 16.5h14.4M10.3 19.5h3.4',
++  sun: 'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M18 6l-1.3 1.3M7.3 16.7 6 18',
++  trash: 'M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7M10.3 10.5v5.5M13.7 10.5v5.5',
++} as const;
++export type Glyph = keyof typeof D;
++export const Icon = ({ k }: { k: Glyph }) => <svg className="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={D[k]} /></svg>;
+diff -ruN a/app/src/ui/Library.tsx b/app/src/ui/Library.tsx
+--- a/app/src/ui/Library.tsx	2027-01-02 04:07:52.706184508 +0000
++++ b/app/src/ui/Library.tsx	2027-01-02 04:07:52.711948696 +0000
+@@ -3,21 +3,30 @@
+ import { GEAR, GROUPS, everyone, uses } from '../library.ts';
+ import { openForm } from '../plans.ts';
+ import { finds } from '../rules.ts';
++import type { Plan } from '../types.ts';
++import { Body } from './Body.tsx';
++import { Icon } from './Icon.tsx';
+ import { Thumb, Top } from './parts.tsx';
+ 
++/** Bài tiêu biểu của từng nhóm, để hình cơ thể tô đúng vùng. */
++const OF: Record<string, string> = { Lưng: 'pull-up', Vai: 'day-vai', Ngực: 'push-up', Tay: 'tricep-ring', Bụng: 'leg-raise' };
++const zone = (g: string) => ({ items: [{ ex: OF[g] }] }) as unknown as Plan;
++
+ export function Library({ s }: { s: A.State }) {
+   const f = s.lib, list = everyone(s.docs).filter((e) => (!f.group || e.group === f.group) && (!f.d3 || e.move) && (!f.gear || uses(e, f.gear)) && finds(e.name, f.q));
+   const chip = (t: string, on: boolean, tap: () => void) => <button key={t} className={`chip ${on ? 'on' : ''}`} aria-pressed={on} onClick={tap}>{t}</button>;
+-  return <main className="pg">
+-    <Top left={<h1>Thư viện</h1>} right={<button className="txt" onClick={() => openForm(null)}>Thêm bài</button>} />
++  const plain = !f.q && !f.group && !f.gear && !f.d3;
++  const card = (e: (typeof list)[number]) => <button key={e.id} className="exc" onClick={() => A.openGuide(e.id)}><Thumb ex={e.id} />{e.move ? <i className="d3">3D</i> : null}<span className="tx"><b>{e.name}</b><span className="q">{e.own ? 'Bài của tôi' : e.gear}</span></span></button>;
++  return <main className="pg lib">
++    <Top left={<h1>Thư viện</h1>} right={<button className="txt ico" onClick={() => openForm(null)}><Icon k="add" />Thêm bài</button>} />
+     <input className="inp" type="search" enterKeyHint="search" autoComplete="off" autoCorrect="off" spellCheck={false} placeholder="Tìm bài tập" aria-label="Tìm bài tập" value={f.q} onChange={(e) => A.setFilter({ q: e.target.value })} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
++    <div className="parts">{GROUPS.map((g) => <button key={g} className={f.group === g ? 'on' : ''} aria-pressed={f.group === g} onClick={() => A.setFilter({ group: f.group === g ? '' : g })}><span><Body p={zone(g)} /></span>{g}</button>)}</div>
+     <div className="chips">
+-      {GROUPS.map((g) => chip(g, f.group === g, () => A.setFilter({ group: f.group === g ? '' : g })))}
+       {chip('Có 3D', f.d3, () => A.setFilter({ d3: !f.d3 }))}
+       <select className={`chip ${f.gear ? 'on' : ''}`} aria-label="Lọc theo dụng cụ" value={f.gear} onChange={(e) => A.setFilter({ gear: e.target.value })}><option value="">Mọi dụng cụ</option>{GEAR.map((g) => <option key={g}>{g}</option>)}</select>
+     </div>
+     <div className="sr" role="status">{list.length} bài</div>
+-    <div className="cols">{list.map((e) => <button key={e.id} className="exr" onClick={() => A.openGuide(e.id)}><Thumb ex={e.id} /><span className="tx"><b>{e.name}</b><span className="q">{e.own ? 'Bài của tôi' : `${e.group}, ${e.gear.toLowerCase()}${e.move ? ', có 3D' : ''}`}</span></span></button>)}</div>
++    {plain ? [...GROUPS, ''].map((g) => { const l = list.filter((e) => (e.own ? '' : e.group) === g); return l.length ? <section key={g} className="shelf"><h2>{g || 'Bài của tôi'}<span className="q">{l.length} bài</span></h2><div className="row">{l.map(card)}</div></section> : null; }) : <div className="tilesx">{list.map(card)}</div>}
+     {list.length ? null : <div className="empty"><p>Không có bài nào khớp.</p><button className="btn wide" onClick={() => A.setFilter(A.NO_FILTER)}>Xóa bộ lọc</button></div>}
+   </main>;
+ }
+diff -ruN a/app/src/ui/Party.tsx b/app/src/ui/Party.tsx
+--- a/app/src/ui/Party.tsx	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/ui/Party.tsx	2027-01-02 04:07:52.711780734 +0000
+@@ -0,0 +1,16 @@
++// Chúc mừng ở S08: mỗi bài một đoạn của vòng tròn, đoạn xanh là phần đã xong. Giấy màu chỉ có khi trọn buổi.
++import type { ReactNode } from 'react';
++import { doneOf, inOrder } from '../rules.ts';
++import type { Session } from '../types.ts';
++
++const R = 132, LONG = 2 * Math.PI * R, GAP = 7;
++/** Vị trí cố định, rải quanh vòng tròn, để ảnh và máy tắt chuyển động vẫn đẹp. */
++const BITS = Array.from({ length: 34 }, (_, n) => { const a = n * 2.39996, r = 152 + (n * 37) % 64; return { x: Math.cos(a) * r * 1.02, y: Math.min(138, Math.sin(a) * r * .86), t: (n * 53) % 180, k: n % 4 }; });
++export function Party({ s, on, children }: { s: Session; on: boolean; children: ReactNode }) {
++  const l = inOrder(s).map((i) => { const n = doneOf(i).length; return { id: i.id, n, all: i.closed ? n : Math.max(i.sets, n) }; }).filter((i) => i.all), sum = l.reduce((n, i) => n + i.all, 0), one = (LONG - GAP * l.length) / sum; let at = 0;
++  return <div className="party" aria-hidden="true">
++    {on ? BITS.map((b, n) => <i key={n} className={`bit bit${b.k}`} style={{ transform: `translate(${b.x}px, ${b.y}px) rotate(${b.t}deg)`, animationDelay: `${n * 12}ms` }} />) : null}
++    <div className="disc">{children}</div>
++    <svg viewBox="-150 -150 300 300">{l.map((i) => { const w = i.all * one, x = at; at += w + GAP; return <g key={i.id}><circle r={R} strokeDasharray={`${w} ${LONG}`} strokeDashoffset={-x} /><circle className="ok" r={R} strokeDasharray={`${w * i.n / i.all} ${LONG}`} strokeDashoffset={-x} /></g>; })}</svg>
++  </div>;
++}
+diff -ruN a/app/src/ui/PlanView.tsx b/app/src/ui/PlanView.tsx
+--- a/app/src/ui/PlanView.tsx	2027-01-02 04:07:52.706246899 +0000
++++ b/app/src/ui/PlanView.tsx	2027-01-02 04:07:52.711969237 +0000
+@@ -2,14 +2,23 @@
+ import * as A from '../app.ts';
+ import { spec } from '../fmt.ts';
+ import { openEdit } from '../plans.ts';
++import { hueOf } from '../hue.ts';
++import { doneSets, minutes } from '../rules.ts';
++import { Body, hasBody } from './Body.tsx';
++import { Icon } from './Icon.tsx';
+ import { Thumb, Top } from './parts.tsx';
+ 
+ export function PlanView({ s, id, desk }: { s: A.State; id: string; desk: boolean }) {
+   const p = A.planOf(s, id); if (!p) return null;
++  const last = A.pastOf(s).find((h) => h.s.plan === id && doneSets(h.s) > 0);
+   return <main className="pg withgo">
+-    <Top left={<button className="txt" onClick={A.back}>Buổi khác</button>} right={<button className="txt" onClick={() => openEdit(id)}>Sửa</button>} />
+-    <h1 className="num huge">{p.name}</h1>
+-    {p.items.length ? <p className="q">{p.items.length} bài, {p.items.reduce((n, i) => n + i.sets, 0)} hiệp</p> : <><p>Buổi này chưa có bài.</p><button className="btn wide" onClick={() => openEdit(id)}>Sửa</button></>}
++    <div className={`hero wall h${hueOf(s.docs, id)}`}>
++      <Top left={<button className="txt ico" onClick={A.back}><Icon k="back" />Buổi khác</button>} right={<button className="txt ico" onClick={() => openEdit(id)}><Icon k="edit" />Sửa</button>} />
++      {hasBody(p) ? <div className="heroFig"><Body p={p} /></div> : null}
++      <h1 className="num huge">{p.name}</h1>
++    {p.items.length ? <p className="facts"><span>{p.items.length} bài, {p.items.reduce((n, i) => n + i.sets, 0)} hiệp</span>{last ? <span>Lần trước {minutes(last.s)} phút</span> : null}</p> : null}
++    </div>
++    {p.items.length ? null : <><p>Buổi này chưa có bài.</p><button className="btn wide" onClick={() => openEdit(id)}>Sửa</button></>}
+     {p.items.map((i, n) => { const e = A.look(i.ex); return <div key={i.id}>
+       {i.sec !== p.items[n - 1]?.sec ? <h2 className="grp">{i.sec}</h2> : null}
+       {e ? <button className="exr" onClick={() => A.openGuide(i.ex)}><Thumb ex={i.ex} /><span className="tx"><b>{e.name}</b><span className="q">{spec(e.calc, i)}</span></span></button> : <div className="exr"><Thumb ex={i.ex} /><b>Bài chưa tải về máy</b></div>}
+diff -ruN a/app/src/ui/Settings.tsx b/app/src/ui/Settings.tsx
+--- a/app/src/ui/Settings.tsx	2027-01-02 04:07:52.705866160 +0000
++++ b/app/src/ui/Settings.tsx	2027-01-02 04:07:52.711979635 +0000
+@@ -3,6 +3,7 @@
+ import * as A from '../app.ts';
+ import { num } from '../fmt.ts';
+ import { addLevel, dropLevel, levelError } from '../plans.ts';
++import { Icon } from './Icon.tsx';
+ import { Offline } from './Offline.tsx';
+ import { Seg, Stepper, Top } from './parts.tsx';
+ 
+@@ -20,12 +21,13 @@
+ export function Settings({ s, desk, account }: { s: A.State; desk: boolean; account?: ReactNode }) {
+   const d = s.device;
+   return <main className="pg set">
+-    {desk ? <Top left={<h1>Cài đặt</h1>} /> : <Top left={<button className="txt" onClick={A.back}>Quay lại</button>} mid="Cài đặt" />}
++    {desk ? <Top left={<h1>Cài đặt</h1>} /> : <Top left={<button className="txt ico" onClick={A.back}><Icon k="back" />Quay lại</button>} mid="Cài đặt" />}
++    <div className="fld lang"><span><Icon k="globe" />Ngôn ngữ</span><Seg label="Ngôn ngữ" list={[['Tiếng Việt', 'vi'], ['English', 'en']]} on="vi" set={() => {}} /></div>
+     <h2>Khi tập</h2>
+-    <div className="fld"><span>Đếm ngược chuẩn bị, giây</span><Stepper field="count" v={d.count} label="đếm ngược chuẩn bị, giây" onChange={(count) => A.setDevice({ count })} /></div>
+-    <div className="fld"><span>Âm báo</span><Toggle label="Âm báo" on={d.sound} set={(sound) => A.setDevice({ sound })} /></div>
++    <div className="fld"><span><Icon k="slow" />Đếm ngược, giây</span><Stepper field="count" v={d.count} label="đếm ngược chuẩn bị, giây" onChange={(count) => A.setDevice({ count })} /></div>
++    <div className="fld"><span><Icon k="bell" />Âm báo</span><Toggle label="Âm báo" on={d.sound} set={(sound) => A.setDevice({ sound })} /></div>
+     {d.sound ? <div className="fld"><span className="q">Phát chung với nhạc đang mở</span><button className="btn" onClick={A.tryBeep}>Nghe thử</button></div> : null}
+-    <div className="fld"><span>Giữ màn hình sáng khi tập</span><Toggle label="Giữ màn hình sáng khi tập" on={d.awake} set={(awake) => A.setDevice({ awake })} /></div>
++    <div className="fld"><span><Icon k="sun" />Giữ màn hình sáng</span><Toggle label="Giữ màn hình sáng khi tập" on={d.awake} set={(awake) => A.setDevice({ awake })} /></div>
+     <Levels s={s} k="kgs" title="Tạ đang có" />
+     <Levels s={s} k="bands" title="Dây đang có" />
+     {account ?? <Offline />}
+diff -ruN a/app/src/ui/SignIn.tsx b/app/src/ui/SignIn.tsx
+--- a/app/src/ui/SignIn.tsx	2027-01-02 04:07:52.707034927 +0000
++++ b/app/src/ui/SignIn.tsx	2027-01-02 04:07:52.712042831 +0000
+@@ -1,5 +1,6 @@
+ import { useEffect, useRef, useState, type FormEvent } from 'react';
+ import * as auth from '../auth.ts';
++import { picture } from '../library.ts';
+ 
+ export function SignIn({ email: initial, pending, close, done }: {
+   email: string; pending: number; close?: () => void; done: () => void;
+@@ -26,7 +27,8 @@
+     else done();
+   }
+ 
+-  return <main className="pg signin">
++  return <main className="pg signin wall h0">
++    <img className="signFig" alt="" src={picture('b-wpu')} />
+     {close ? <button className="txt" onClick={() => { request.current?.abort(); close(); }}>Hủy</button> : null}
+     <h1>Tập</h1>
+     <p>{close ? 'Đăng nhập lại để đồng bộ. Dữ liệu trên máy này vẫn còn nguyên.' : 'Đăng nhập một lần trên máy này để thấy plan và lịch sử của bạn.'}</p>
+diff -ruN a/app/src/ui/Trend.tsx b/app/src/ui/Trend.tsx
+--- a/app/src/ui/Trend.tsx	1970-01-01 00:00:00.000000000 +0000
++++ b/app/src/ui/Trend.tsx	2027-01-02 04:07:52.711771296 +0000
+@@ -0,0 +1,12 @@
++// Cột kết quả tốt nhất của từng lần tập, cũ bên trái, mới bên phải. Chỉ so rep hoặc giây, không nhân với tạ.
++import { date, load, num } from '../fmt.ts';
++import type { timesOf } from '../rules.ts';
++
++export function Trend({ times, today }: { times: ReturnType<typeof timesOf>; today: string }) {
++  const l = times.slice(0, 8).reverse().map((t) => { const top = t.sets.reduce((a, b) => (b.r > a.r ? b : a)); return { id: t.id, day: t.day, v: top.r, kg: load(t.calc, top).replace(' mỗi tay', '') }; });
++  if (l.length < 2) return null;
++  const max = Math.max(...l.map((x) => x.v)), c = times[0]!.calc;
++  return <figure className="trend"><figcaption>{c[0] === 'giây' ? 'Giây' : 'Rep'} cao nhất mỗi lần</figcaption>
++    <div>{l.map((x, n) => <span key={x.id} className={n === l.length - 1 ? 'new' : ''}><b>{num(x.v)}</b><i style={{ height: `${Math.max(6, 100 * x.v / max)}%` }} /><small>{date(x.day, today) === 'hôm nay' ? 'nay' : date(x.day, today)}</small></span>)}</div>
++  </figure>;
++}
+diff -ruN a/app/src/ui/Workout.tsx b/app/src/ui/Workout.tsx
+--- a/app/src/ui/Workout.tsx	2027-01-02 04:07:52.706331560 +0000
++++ b/app/src/ui/Workout.tsx	2027-01-02 04:07:52.712094989 +0000
+@@ -5,29 +5,31 @@
+ import * as R from '../rules.ts';
+ import type { Live, Run } from '../types.ts';
+ import { Figure } from './Figure.tsx';
+-import { Bar, RestClock } from './parts.tsx';
++import { hueOf } from '../hue.ts';
++import { Icon } from './Icon.tsx';
++import { RestClock, Steps } from './parts.tsx';
+ 
+ const nowrap = (t: string) => t.split(' ').map((w, n) => <span key={n}>{n ? ' ' : ''}{w.includes('-') ? <span className="nw">{w}</span> : w}</span>);
+ 
+ const Head = ({ a, bare }: { a: Live; bare?: boolean }) => <>
+   <header className="top">
+-    {bare ? <i /> : <button className="txt" onClick={A.goHome}>Ra ngoài</button>}
++    {bare ? <i /> : <button className="txt ico" onClick={A.goHome}><Icon k="back" />Ra ngoài</button>}
+     <div className="prog"><b>{R.percent(a.s)}%</b><span>{R.doneSets(a.s)}/{R.allSets(a.s)} hiệp, {R.doneItems(a.s)}/{R.open(a.s).length} bài</span></div>
+-    {bare ? <i /> : <button className="txt" onClick={() => A.openSheet({ k: 'list' })}>Danh sách</button>}
++    {bare ? <i /> : <button className="txt ico" onClick={() => A.openSheet({ k: 'list' })}><Icon k="list" />Danh sách</button>}
+   </header>
+-  <Bar v={R.percent(a.s)} />
++  <Steps s={a.s} now={R.current(a).id} />
+ </>;
+ 
+ /** Đếm ngược và đang giữ: chỉ còn vạch tiến độ, một số rất lớn và nút chính. */
+ function Holding({ s, a, run }: { s: A.State; a: Live; run: Run }) {
+-  const now = A.useNow(), i = R.current(a), n = R.doneOf(i).length, side = i.calc[1] ? `, bên ${a.half ? 'phải' : 'trái'}` : '', name = `${A.title(i)}, hiệp ${n + 1}/${i.sets}${side}`;
+-  if (run.step === 'count') return <main className="tap mid">
++  const hue = hueOf(s.docs, a.s.plan), now = A.useNow(), i = R.current(a), n = R.doneOf(i).length, side = i.calc[1] ? `, bên ${a.half ? 'phải' : 'trái'}` : '', name = `${A.title(i)}, hiệp ${n + 1}/${i.sets}${side}`;
++  if (run.step === 'count') return <main className={`tap mid wall h${hue}`}>
+     <Head a={a} bare />
+     <div className="ctr"><h1 className="nm">Vào tư thế</h1><div className="num giant" role="timer" aria-live="off">{Math.min(s.device.count, Math.max(1, Math.ceil(s.device.count - (now - run.at) / 1000)))}</div><p className="q">{name}</p></div>
+     <button key="cancel" className="go out" onClick={A.cancelCount}>Hủy</button>
+   </main>;
+   const t = Math.max(0, Math.floor((now - run.at) / 1000)), p = R.before(A.pastOf(s), a.s, i, n), goal = `mục tiêu ${range(i.lo, i.hi)} giây`, enough = t >= i.lo;
+-  return <main className={`tap mid ${enough ? 'hit' : ''}`}>
++  return <main className={`tap mid wall h${hue} ${enough ? 'hit' : ''}`}>
+     <Head a={a} bare />
+     <div className="ctr"><h1 className="nm">{name}</h1><div className="num giant" role="timer" aria-live="off">{t}</div><p className="sub">{enough ? `Đã đủ ${goal}` : `M${goal.slice(1)}${p ? `, lần trước ${i.calc[1] && !a.half ? p.l : p.r}` : ''}`}</p></div>
+     <button key="stop" className="go" onClick={A.stop}>Dừng</button>
+@@ -59,9 +61,10 @@
+     line = <button className="line" onClick={edit}><b>{result(i.calc, a.draft)}</b><span className="q">{target}{p ? <><br />Lần trước {brief(i.calc, p)}</> : null}</span><b>Sửa</b></button>;
+     main = <button className="go" onClick={A.done}>Xong hiệp {n + 1}</button>;
+   }
++  const was = (k: number) => { const d = R.before(past, a.s, i, k); return d ? brief(i.calc, d) : ''; }; // số lần trước nằm mờ trong ô chưa làm
+   const cue = A.look(i.ex)?.cue ?? [], last = l.at(-1);
+   const justRow = just ? <div className="just"><span>Vừa xong {R.doneOf(just).length}/{just.sets}<br /><b>{nowrap(A.title(just))}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: just.id, set: a.last!.set })}>Sửa</button><button className="txt" onClick={A.undo}>Hoàn tác</button></div> : null;
+-  return <main className="tap">
++  return <main className={`tap wall h${hueOf(s.docs, a.s.plan)}`}>
+     <Head a={a} />
+     <Figure ex={i.ex} name={A.title(i)} />
+     {/* Thứ tự đọc: tên bài, số hiệp, nút chính, rồi phần còn lại. Vị trí nhìn thấy do CSS đặt, nút chính luôn ở đáy. */}
+@@ -73,13 +76,13 @@
+       </div>
+       <div className="act">{main}</div>
+       {/* Nằm cùng hàng với tên bài, nhưng đọc sau nút chính */}
+-      <button className="pill how" onClick={() => A.openGuide(i.ex)}>Hướng dẫn</button>
++      <button className="pill how ico" onClick={() => A.openGuide(i.ex)}><Icon k="help" />Hướng dẫn</button>
+       {logged && last ? <div className="just rec"><span>Đã ghi<br /><b>{result(i.calc, last)}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: i.id, set: last.id })}>Sửa</button>{a.last ? <button className="txt" onClick={A.undo}>Hoàn tác</button> : null}</div>
+         : justRow && n ? justRow : cue.length ? <div className="cue">{cue.slice(0, 2).map((c) => <span key={c}>{c}</span>)}</div> : null}
+       {justRow && !n ? justRow
+         : <div className="tiles"><div className="row" ref={tiles}>{Array.from({ length: Math.max(i.sets, n) }, (_, k) => { const d = l[k]; return d
+-          ? <button key={k} className="tile" aria-label={`Sửa hiệp ${k + 1}, đang là ${result(i.calc, d)}`} onClick={() => A.openSheet({ k: 'num', item: i.id, set: d.id })}>{brief(i.calc, d)}</button>
+-          : <span key={k} className={`tile ${k === n && !logged ? 'now' : 'to'}`} role="img" aria-label={`Hiệp ${k + 1}, ${k === n && !logged ? 'đang tới' : 'chưa làm'}`} />; })}</div>
++          ? <button key={k} className="tile" aria-label={`Sửa hiệp ${k + 1}, đang là ${result(i.calc, d)}`} onClick={() => A.openSheet({ k: 'num', item: i.id, set: d.id })}><Icon k="done" />{brief(i.calc, d)}</button>
++          : <span key={k} className={`tile ${k === n && !logged ? 'now' : 'to'}`} role="img" aria-label={`Hiệp ${k + 1}, ${k === n && !logged ? 'đang tới' : 'chưa làm'}`}>{was(k)}</span>; })}</div>
+           {a.half ? <button className="txt" onClick={A.undo}>Bỏ bên trái</button> : !logged && a.last && !from ? <button className="txt" onClick={A.undo}>Hoàn tác</button> : null}</div>}
+       <div className="ln">{line}</div>
+     </section>
+diff -ruN a/app/src/ui/parts.tsx b/app/src/ui/parts.tsx
+--- a/app/src/ui/parts.tsx	2027-01-02 04:07:52.706423898 +0000
++++ b/app/src/ui/parts.tsx	2027-01-02 04:07:52.712109891 +0000
+@@ -5,15 +5,29 @@
+ import { usePhoto } from '../photo.ts';
+ import { setBox, type Box } from '../plan.ts';
+ import { clampTo, readNumber, restState, type Field } from '../rules.ts';
+-import type { PlanItem, Rest } from '../types.ts';
++import type { Past, PlanItem, Rest, Session } from '../types.ts';
++import * as R from '../rules.ts';
++import { hueOf } from '../hue.ts';
++import type { State } from '../app.ts';
++import { Icon } from './Icon.tsx';
+ 
+ export const Bar = ({ v }: { v: number }) => <div className="bar" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></div>;
++/** Tiến độ buổi: mỗi bài một đoạn, dài theo số hiệp. Nhìn ra ngay đang ở bài thứ mấy và còn bao nhiêu. */
++export const Steps = ({ s, now }: { s: Session; now?: string }) => { const v = R.percent(s); return <div className="steps" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}>
++  {R.inOrder(s).map((i) => { const n = R.doneOf(i).length, all = i.closed ? n : Math.max(i.sets, n); return all ? <i key={i.id} className={i.id === now ? 'at' : ''} style={{ flexGrow: all }}><b style={{ width: `${100 * n / all}%` }} /></i> : null; })}</div>; };
++/** Bảy ngày của tuần này, ngày đã tập mang màu của buổi. Chỉ nhìn lại, không nhắc ngày nào phải tập. */
++export function Week({ s, past }: { s: State; past: Past[] }) {
++  const now = new Date(), today = R.dayOf(now.getTime()), mon = now.getDate() - (now.getDay() + 6) % 7;
++  const days = Array.from({ length: 7 }, (_, n) => { const d = new Date(now.getFullYear(), now.getMonth(), mon + n, 12), day = R.dayOf(d.getTime()); return { day, n: d.getDate(), here: past.filter((p) => p.s.day === day) }; }), count = days.reduce((n, d) => n + d.here.length, 0);
++  return <div className="week" role="img" aria-label={`Tuần này đã tập ${count} buổi`}>{days.map((d, n) => <span key={d.day} className={d.day === today ? 'today' : ''}><small>{['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][n]}</small>
++    {d.here[0] ? <i className={`wall h${hueOf(s.docs, d.here[0].s.plan)}`}><Icon k="done" /></i> : <i>{d.n}</i>}</span>)}</div>;
++}
+ export const Thumb = ({ ex }: { ex: string }) => { const e = look(ex), own = usePhoto(e?.pics?.[0]), src = picture(e?.pic) ?? own; return src ? <img className="th" alt="" src={src} /> : <span className="th blank" />; };
+ export const Top = ({ left, mid, right }: { left?: ReactNode; mid?: ReactNode; right?: ReactNode }) => <header className="top">{left ?? <i />}{mid ? <b>{mid}</b> : null}{right ?? <i />}</header>;
+ 
+ export function RestClock({ rest }: { rest: Rest }) {
+   const { sec, mark } = restState(rest, useNow());
+-  return <div className={`rest ${mark ? 'due' : ''}`} role="timer" aria-live="off"><span>{mark ? `Đủ ${clock(mark)}` : 'Nghỉ'}</span><b className="num">{clock(sec)}</b></div>;
++  return <div className={`rest ${mark ? 'due' : ''}`} role="timer" aria-live="off"><span>{mark ? `Đủ ${clock(mark)}` : 'Nghỉ'}</span><b className="num">{clock(sec)}</b>{rest.hi ? <i className="till"><i style={{ width: `${Math.min(100, 100 * sec / rest.hi)}%` }} />{rest.lo < rest.hi ? <u style={{ left: `${100 * rest.lo / rest.hi}%` }} /> : null}</i> : null}</div>;
+ }
+ /** Hai hay nhiều lựa chọn cạnh nhau, luôn có đúng một cái đang chọn. */
+ export function Seg<T>({ label, list, on, set }: { label: string; list: [string, T][]; on: T; set: (v: T) => void }) {
+diff -ruN a/app/src/ui/sheets.tsx b/app/src/ui/sheets.tsx
+--- a/app/src/ui/sheets.tsx	2027-01-02 04:07:52.706526602 +0000
++++ b/app/src/ui/sheets.tsx	2027-01-02 04:07:52.712128004 +0000
+@@ -59,7 +59,7 @@
+     <div className="grip"><h2 className="nm">Đổi bài hôm nay</h2><button className="txt" onClick={A.closeSheet}>Xong</button></div>
+     <p className="q">Chạm một bài để thay, bỏ qua hoặc đổi số hiệp. Cuối buổi mới hỏi có lưu vào plan không.</p>
+     <div className="scr"><Full /><div ref={box}>{l.map((i, k) => { const n = R.doneOf(i).length, on = open === i.id, full = R.full(i); return <div key={i.id} data-row={i.id} className={`ei ${on ? 'op' : ''}`} style={style(k)}>
+-      <div className="eh"><Grab {...grab(k)} /><button className="er1" aria-expanded={on} onClick={() => P.openSwap(on ? null : i.id)}><b>{A.title(i)}</b><b>{i.skip ? 'Bỏ qua' : `${n}/${i.sets}`}</b></button></div>
++      <div className="eh"><Grab {...grab(k)} /><button className="er1" aria-expanded={on} onClick={() => P.openSwap(on ? null : i.id)}><Thumb ex={i.ex} /><b className="wide1">{A.title(i)}</b><b>{i.skip ? 'Bỏ qua' : `${n}/${i.sets}`}</b></button></div>
+       {on ? <div className="flds">
+         {full ? null : <div className="duo"><button className="btn" onClick={() => A.openSheet({ k: 'pick', item: i.id })}>Thay bài</button><button className="btn" onClick={() => P.skip(i.id, !i.skip)}>{i.skip ? 'Không bỏ qua' : 'Bỏ qua'}</button></div>}
+         <div className="fld"><span>Số hiệp hôm nay</span><Stepper field="sets" v={i.sets} label={`số hiệp hôm nay, ${A.title(i)}`} onChange={(v) => P.setsToday(i.id, v)} /></div>

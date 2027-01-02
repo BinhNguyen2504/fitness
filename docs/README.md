@@ -27,7 +27,7 @@ Báo cáo QA theo phần:
 Tệp điều phối:
 
 - [Tech stack và trạng thái duyệt](TECH-STACK.md)
-- [CR-02 v1.3, thử âm báo và giữ sáng trên iPhone trước khi tập thật, muộn nhất trong G7-7](changes/CR-02-thu-iphone-that.md)
+- [CR-02 v1.4, thử âm báo và giữ sáng trên iPhone trước buổi tập thật đầu tiên](changes/CR-02-thu-iphone-that.md)
 - [Bộ kỹ năng review Fitness](REVIEW-SKILLS.md)
 
 - [Cách tách agent review độc lập](REVIEW-AGENT.md), cho Claude và Codex
