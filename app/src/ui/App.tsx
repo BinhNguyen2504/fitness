@@ -17,6 +17,7 @@ import { Editor } from './Editor.tsx';
 import { ExForm } from './ExForm.tsx';
 import { ListSheet, NumSheet, PickSheet, PickToday, SwapSheet } from './sheets.tsx';
 import { Dialog, Full, Top } from './parts.tsx';
+import { Icon, type Glyph } from './Icon.tsx';
 
 /** Máy tính từ 960 px. Điện thoại nằm ngang rộng tới 956 px nhưng thấp, nên xét thêm chiều cao (QC-15). */
 const DESK = matchMedia('(min-width: 960px) and (min-height: 501px)');
@@ -57,12 +58,12 @@ export function App({ account }: { account?: ReactNode }) {
   const num = record && input && record.s.items.some(i => i.id === input.item && i.done.some(x => x.id === input.set && x.x % 2 === 0)) ? input : null;
   const live = s.live, ask = live && s.ask?.id === live.id && !s.clash ? s.ask : null, pick = s.sheet?.k === 'pick' && 'into' in s.sheet && r.s === 'edit' && !desk && s.edit, sheet = live && r.s === 'tap' ? s.sheet : null, dlg = s.dlg && !s.clash && !ask ? choicesOf(s, s.dlg) : null, covered = !!(num || sheet || pick || ask || dlg || s.clash),
     main = r.s === 'home' || r.s === 'lib' || r.s === 'history', tabs: [string, string, () => void][] = [['home', 'Tập', A.goHome], ['lib', 'Thư viện', A.openLibrary], ['history', 'Lịch sử', A.openHistory], ...(desk ? [['set', 'Cài đặt', A.openSettings] as [string, string, () => void]] : [])];
-  const nav = main || (desk && r.s === 'set') ? <nav className={desk ? 'rail' : 'tabs'} aria-label="Màn hình chính">{tabs.map(([k, t, f]) => <button key={k} className={r.s === k ? 'on' : ''} aria-current={r.s === k ? 'page' : undefined} onClick={f}>{t}</button>)}</nav> : null;
+  const nav = main || (desk && r.s === 'set') ? <nav className={desk ? 'rail' : 'tabs'} aria-label="Màn hình chính">{tabs.map(([k, t, f]) => <button key={k} className={r.s === k ? 'on' : ''} aria-current={r.s === k ? 'page' : undefined} onClick={f}><Icon k={k === 'home' ? 'tap' : k as Glyph} />{t}</button>)}</nav> : null;
   return <div className={`${desk ? 'desk' : 'phone'} ${!desk && main ? 'tabbed' : ''} ${xl ? 'xl' : ''} ${s.unsaved ? 'short' : ''}`}>
-    <div inert={covered}>
+    <div inert={covered} data-way={s.way || undefined}>
       {desk ? nav : null}
       {r.s === 'history' ? <History s={s} month={r.month} />
-        : r.s === 'record' ? (record ? <RecordView id={record.id} session={record.s} /> : null)
+        : r.s === 'record' ? (record ? <RecordView id={record.id} session={record.s} docs={s.docs} /> : null)
         : r.s === 'home' ? <Home s={s} desk={desk} /> : r.s === 'plan' ? <PlanView s={s} id={r.id} desk={desk} /> : r.s === 'tap' ? (live ? <Workout s={s} a={live} /> : null) : r.s === 'done' ? (s.ended ? <Finished s={s} e={s.ended} /> : null) : r.s === 'lib' ? <Library s={s} /> : r.s === 'edit' ? (s.edit ? <Editor s={s} e={s.edit} desk={desk} /> : null) : r.s === 'form' ? (s.form ? <ExForm s={s} f={s.form} /> : null) : r.s === 'guide' ? <Guide key={r.ex} s={s} ex={r.ex} tap={!!r.tap} /> : <Settings s={s} desk={desk} account={account} />}
       {desk ? null : nav}
     </div>

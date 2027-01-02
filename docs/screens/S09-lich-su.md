@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Thấy mình đã tập đều chưa, bài nào hay bỏ, và mở lại một buổi |
 | Yêu cầu | YC-19, LS-02, LS-03 |
 | Mockup | [iPhone](../../design/g3/v1.1/S09-lich-su.webp), [máy tính](../../design/g3/v1.1/D-S09.webp) |
@@ -13,6 +13,8 @@
 Vào từ thẻ Lịch sử. Chạm ngày có buổi hoặc một dòng → S10. Quay lại giữ đúng tháng và vị trí cuộn.
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** ngày đã tập trong lịch mang màu của buổi. Xem [ảnh](../../design/cr-04/5-soan-lich-su.webp).
+
 Từ trên xuống, theo mockup: hai số “buổi tuần này” và “buổi trong tháng 12”, tháng đang xem với nút tháng trước, tháng sau, lịch bắt đầu từ thứ Hai, Hay bỏ, rồi Đã tập là các buổi trong tháng, mới nhất trước. Máy tính: hai số, lịch và Hay bỏ bên trái, Đã tập bên phải.
 
 ## Thành phần

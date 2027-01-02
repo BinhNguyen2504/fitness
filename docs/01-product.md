@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Mã | D01 |
-| Phiên bản | v1.2 |
+| Phiên bản | v1.3 |
 | Trạng thái | **Đã duyệt** ngày 2026-12-28, xem [Nhật ký duyệt](APPROVALS.md) |
-| Cập nhật | 2026-12-28 |
+| Cập nhật | 2027-01-02, theo [CR-04](changes/CR-04-giao-dien-a.md) và [CR-05](changes/CR-05-hai-ngon-ngu.md) |
 | Liên quan | [Mục lục](README.md), [Nhật ký duyệt](APPROVALS.md), [Bàn giao](HANDOFF.md) |
 
 Nhãn nguồn dùng trong tài liệu:
@@ -67,6 +67,7 @@ Tình huống xuyên suốt là buổi **Upper 1** trong [phụ lục A](#phụ-
 | YC-24 | Soạn được trên máy tính và iPhone. Ưu tiên trải nghiệm soạn trên máy tính | [XN] |
 | YC-25 | Buổi soạn trên máy tính tự có trên iPhone và ngược lại | [XN], suy ra trực tiếp từ YC-24 |
 | YC-34 | Chỉ chủ dự án xem và sửa được plan và lịch sử của mình. Đăng nhập một lần trên mỗi thiết bị, không mở đăng ký cho người khác | [ĐX], cần vì trang web có địa chỉ công khai |
+| YC-35 | Dùng được bằng tiếng Việt hoặc tiếng Anh. Tên bài tập thống nhất theo ngôn ngữ đang chọn | [XN], [CR-05](changes/CR-05-hai-ngon-ngu.md) |
 | YC-04 | Thư viện bài tập để tra cứu đầy đủ, dùng được cả khi không tập | [XN] |
 | YC-32 | Tự thêm bài mới với tên, cách tính (rep hoặc giây), hướng dẫn chữ và ảnh. Bài tự thêm không có 3D | [XN] |
 | YC-33 | Sửa được hướng dẫn của bài có sẵn trong thư viện | [XN] |
@@ -119,7 +120,7 @@ Chủ dự án yêu cầu AI gợi ý phần này. Cách ghi đã chọn ở YC-
 | LS-03 | Phần trăm hoàn thành từng buổi, bài hay bị bỏ | Hiệp đã xong | Bản đầu |
 | LS-04 | Lần trước làm được bao nhiêu ở từng bài | Rep hoặc giây, mức tạ hoặc dây | Bản đầu |
 | LS-05 | Kết quả tốt nhất của từng bài: nhiều rep nhất, giữ lâu nhất, tạ nặng nhất | Như LS-04 | Bản đầu |
-| LS-06 | Biểu đồ từng bài theo thời gian | Như LS-04 | Để sau |
+| LS-06 | Biểu đồ từng bài theo thời gian | Như LS-04 | Bản đầu, từ [CR-04](changes/CR-04-giao-dien-a.md) |
 | LS-07 | Số hiệp theo nhóm cơ mỗi tuần, cho biết nhóm nào ít được tập | Hiệp đã xong, dữ liệu nhóm cơ | Để sau |
 | LS-08 | Bài đã nhiều buổi không tăng | Như LS-04 | Để sau |
 
@@ -151,7 +152,7 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 
 ## 7. Phạm vi
 
-**Bản đầu [ĐX]:** YC-01 đến YC-34, LS-01 đến LS-05, phục vụ một người. Máy tính dùng để soạn buổi, tra cứu bài và xem lịch sử. iPhone làm được mọi việc, gồm cả tập.
+**Bản đầu [ĐX]:** YC-01 đến YC-35, LS-01 đến LS-06, phục vụ một người. Máy tính dùng để soạn buổi, tra cứu bài và xem lịch sử. iPhone làm được mọi việc, gồm cả tập.
 
 **3D trong bản đầu [XN]:** đủ các bài của Upper 1, hiện là 10 bài vì mục “Dumbbell” gồm ba bài. Các bài khác thêm dần sau, trong lúc chờ có hình tĩnh và hướng dẫn chữ [ĐX].
 
@@ -167,7 +168,7 @@ Mọi con số trong ví dụ chỉ để minh họa, không phải thông số 
 | RB-06 | Chỉ đưa vào repository tài nguyên 3D và ảnh có giấy phép cho phép phân phối lại, vì repository công khai | [ĐX] |
 | RB-07 | Thử dựng một động tác 3D và cho chủ dự án xem trước khi làm đủ 10 bài | [ĐX] |
 
-**Để sau [ĐX]:** LS-06 đến LS-08, chế độ tập trên máy tính, nhiều người dùng, chia sẻ buổi tập.
+**Để sau [ĐX]:** LS-07 và LS-08, chế độ tập trên máy tính, nhiều người dùng, chia sẻ buổi tập.
 
 **Loại trừ:**
 
@@ -323,3 +324,4 @@ Chỉ số, nhóm cơ mục tiêu, chuẩn bị, chuyển động và nhịp th�
 | v1.0 | 2026-12-28 | Bản trình duyệt đầu tiên. Thêm ràng buộc RB-01 đến RB-07, YC-34, NT-19 đến NT-27, R11 và bảng đề xuất cần để ý. Sửa R6, R8. Đóng M-09 |
 | v1.1 | 2026-12-28 | Skin The Cat 3 hiệp. Thêm M-12 và đề xuất thứ tự bài skill. Không đổi yêu cầu, quy tắc hay phạm vi |
 | v1.2 | 2026-12-28 | Tricep extension trong Upper 1 tập với vòng treo, dùng chung bài với Upper 2. Đóng M-01. Không đổi yêu cầu, quy tắc hay phạm vi |
+| v1.3 | 2027-01-02 | Chủ dự án yêu cầu hai ngôn ngữ và biểu đồ từng bài. Thêm YC-35, đưa LS-06 vào bản đầu |

@@ -1,12 +1,12 @@
 // S10. Luôn ghi trên bản đầy đủ (kể cả dấu xóa), không ghi lên bản đã lọc để hiển thị.
-import { back, kit as K, pastOf, type Dlg } from './app.ts';
+import { back, goneWords, kit as K, pastOf, type Dlg } from './app.ts';
 import { stamp } from './data/merge.js';
 import { doneSets } from './rules.ts';
 import type { Draft, Session, SetLog } from './types.ts';
 
 const find = (id: string) => pastOf(K.s).find(p => p.id === id)?.s;
 const close = () => { K.set({ sheet: null, dlg: null }); K.lock(); };
-const gone = () => { close(); back(); K.toast('Buổi này đã được xóa trên thiết bị khác.'); };
+const gone = (id: string) => { close(); back(); K.toast(goneWords(id)); };
 export const askDelete = (id: string) => {
   const seen = find(id);
   if (seen) K.set({ sheet: null, dlg: { k: 'deleteSession', instance: crypto.randomUUID(), id, seen } });
@@ -27,7 +27,7 @@ const restore = K.queued((id: string, old: SetLog) => change(id, old.id, { resto
 async function change(id: string, set: string, action: { edit: Draft } | { restore: SetLog } | 'delete') {
   await K.fresh();
   const s = find(id);
-  if (!s) return gone();
+  if (!s) return gone(id);
   const old = s.items.flatMap(i => i.done).find(x => x.id === set);
   if (!old) return close();
   let next: SetLog;

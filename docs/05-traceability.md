@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Phiên bản | v1.4 |
-| Trạng thái | **Đã duyệt thay** bởi Codex, [vòng 2](reviews/G5-v1.4-r2-12849b99e304.md), cùng [đặc tả màn hình](screens/README.md) |
+| Phiên bản | v1.5 |
+| Trạng thái | **Đã duyệt thay** bởi Codex, [vòng 2](reviews/G5-v1.4-r2-12849b99e304.md), cùng [đặc tả màn hình](screens/README.md). v1.5 thêm YC-35 và LS-06 theo [CR-04](changes/CR-04-giao-dien-a.md), [CR-05](changes/CR-05-hai-ngon-ngu.md) |
 | Kiểm tra | `python3 docs/tools/check_trace.py`: mọi mã YC, QT, NT, LS có mặt, mọi mã nghiệm thu, luồng và bản thiết kế dẫn tới đều tồn tại, mọi liên kết mở được |
 
 ## 1. Yêu cầu
@@ -57,6 +57,7 @@ Bản thiết kế là tên tệp trong [design/g3/v1.1](../design/g3/v1.1/). Ri
 | YC-32 | L12 | S07, S05 | S07-them-bai | S07-1, S05-5, S07-3, S07-9, S07-10, S07-11 |
 | YC-33 | L2 | S07 | S07-sua-bai | S07-2, S07-7 |
 | YC-34 | L12 | S11, S12 | S11-dang-nhap | S11-1, S11-2, S11-5, S11-6, S11-7, S11-8, S12-9, S12-11 |
+| YC-35 | L12 | S04, S05, S11, S12 | S12-cai-dat, S11-dang-nhap | S04-12, S05-7, S11-10, S12-12, S12-13 |
 
 ## 2. Quy tắc
 
@@ -92,7 +93,7 @@ Bản thiết kế là tên tệp trong [design/g3/v1.1](../design/g3/v1.1/). Ri
 | NT-08 | S08-1 | NT-17 | S07-1, S05-5 | NT-26 | S08-2 |
 | NT-09 | S03-5 | NT-18 | S07-7 | NT-27 | S03-11 |
 
-Lịch sử suy ra: LS-01 ở S01 (S01-1). LS-02, LS-03 ở S09 (S09-1, S09-3, S09-6, S09-7). LS-04 ở S03, S04, S10 (S03-2, S04-4, S04-8, S10-5). LS-05 ở S04 (S04-9, S10-1). LS-06, LS-07, LS-08 để sau, theo D01.
+Lịch sử suy ra: LS-01 ở S01 (S01-1). LS-02, LS-03 ở S09 (S09-1, S09-3, S09-6, S09-7). LS-04 ở S03, S04, S10 (S03-2, S04-4, S04-8, S10-5). LS-05 ở S04 (S04-9, S10-1). LS-06 ở S04 (S04-11), theo [CR-04](changes/CR-04-giao-dien-a.md). LS-07, LS-08 để sau, theo D01.
 
 Các ca nghiệm thu không có trong ba bảng trên kiểm tra trạng thái và chi tiết của riêng màn hình. Lệnh kiểm tra liệt kê chúng.
 

@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Lập và sửa danh sách bài với thông số, nhanh nhất trên máy tính |
 | Yêu cầu | YC-01, YC-03, YC-21 đến YC-25 |
 | Mockup | [Máy tính](../../design/g3/v1.1/D-S06.webp), [cửa sổ hẹp](../../design/g3/v1.1/D-S06-hep.webp), [iPhone](../../design/g3/v1.1/S06-soan-iphone.webp), [buổi mới](../../design/g3/v1.1/S06-buoi-moi.webp), [H01](../../design/g3/v1.1/H01-hai-noi-sua.webp) |
@@ -15,6 +15,8 @@
 - **Lưu:** về màn hình trước, “Đã lưu Upper 1.”
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** đầu trang mang màu của buổi, mỗi bài là một khung. Xem [ảnh](../../design/cr-04/5-soan-lich-su.webp).
+
 **Máy tính:** cột trái là thư viện có ô tìm. Cột phải là tên buổi và bảng: Bài tập, Hiệp, Mục tiêu, Tạ hoặc dây, Nghỉ. Mỗi dòng gõ được ngay. Dưới 1240 px thì ẩn hình nhỏ và đơn vị rep, giây, vẫn giữ đơn vị tạ.
 
 **iPhone:** tên buổi, danh sách bài. Chạm một bài thì mở các ô của bài đó. Cuối trang có Thêm bài (B03), và khi sửa buổi cũ có Nhân bản, Xóa buổi.

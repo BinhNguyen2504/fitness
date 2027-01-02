@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import * as A from '../app.ts';
 import { num } from '../fmt.ts';
 import { addLevel, dropLevel, levelError } from '../plans.ts';
+import { Icon } from './Icon.tsx';
 import { Offline } from './Offline.tsx';
 import { Seg, Stepper, Top } from './parts.tsx';
 
@@ -20,12 +21,12 @@ function Levels({ s, k, title }: { s: A.State; k: 'kgs' | 'bands'; title: string
 export function Settings({ s, desk, account }: { s: A.State; desk: boolean; account?: ReactNode }) {
   const d = s.device;
   return <main className="pg set">
-    {desk ? <Top left={<h1>Cài đặt</h1>} /> : <Top left={<button className="txt" onClick={A.back}>Quay lại</button>} mid="Cài đặt" />}
+    {desk ? <Top left={<h1>Cài đặt</h1>} /> : <Top left={<button className="txt ico" onClick={A.back}><Icon k="back" />Quay lại</button>} mid="Cài đặt" />}
     <h2>Khi tập</h2>
-    <div className="fld"><span>Đếm ngược chuẩn bị, giây</span><Stepper field="count" v={d.count} label="đếm ngược chuẩn bị, giây" onChange={(count) => A.setDevice({ count })} /></div>
-    <div className="fld"><span>Âm báo</span><Toggle label="Âm báo" on={d.sound} set={(sound) => A.setDevice({ sound })} /></div>
+    <div className="fld"><span><Icon k="slow" />Đếm ngược, giây</span><Stepper field="count" v={d.count} label="đếm ngược chuẩn bị, giây" onChange={(count) => A.setDevice({ count })} /></div>
+    <div className="fld"><span><Icon k="bell" />Âm báo</span><Toggle label="Âm báo" on={d.sound} set={(sound) => A.setDevice({ sound })} /></div>
     {d.sound ? <div className="fld"><span className="q">Phát chung với nhạc đang mở</span><button className="btn" onClick={A.tryBeep}>Nghe thử</button></div> : null}
-    <div className="fld"><span>Giữ màn hình sáng khi tập</span><Toggle label="Giữ màn hình sáng khi tập" on={d.awake} set={(awake) => A.setDevice({ awake })} /></div>
+    <div className="fld"><span><Icon k="sun" />Giữ màn hình sáng</span><Toggle label="Giữ màn hình sáng khi tập" on={d.awake} set={(awake) => A.setDevice({ awake })} /></div>
     <Levels s={s} k="kgs" title="Tạ đang có" />
     <Levels s={s} k="bands" title="Dây đang có" />
     {account ?? <Offline />}

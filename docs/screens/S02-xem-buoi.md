@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Thấy cả buổi trước khi tập, xem trước từng bài, bắt đầu |
 | Yêu cầu | YC-02, YC-04, YC-23 |
 | Mockup | [iPhone](../../design/g3/v1.1/S02-xem-buoi.webp), [máy tính](../../design/g3/v1.1/D-S02.webp), [H04](../../design/g3/v1.1/H04-dang-do.webp) |
@@ -14,6 +14,8 @@
 - **Đi:** chạm bài → S04. Sửa → S06. Bắt đầu tập → S03, và nút lùi từ S03 về S01.
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** nền mang màu của buổi, có hình cơ thể tô mọi cơ chính của buổi. Xem [ảnh](../../design/cr-04/1-tap.webp).
+
 Đầu trang: Buổi khác, Sửa. Rồi tên buổi, “10 bài, 25 hiệp”, danh sách bài theo nhóm. Nút Bắt đầu tập cố định ở đáy, danh sách cuộn phía sau. Máy tính: thay nút bằng “Mở ứng dụng trên iPhone để tập buổi này.”
 
 ## Thành phần

@@ -7,7 +7,10 @@ import { usePhoto } from '../photo.ts';
 import { openForm } from '../plans.ts';
 import * as R from '../rules.ts';
 import type { Exercise } from '../types.ts';
+import { hueOf } from '../hue.ts';
 import { Figure } from './Figure.tsx';
+import { Icon } from './Icon.tsx';
+import { Trend } from './Trend.tsx';
 import { RestClock, Seg, Top } from './parts.tsx';
 
 /** Điều khiển và chú giải. Đang dùng ảnh thì chú giải chỉ để đọc, vì không tắt được màu trong ảnh. */
@@ -16,9 +19,9 @@ function Controls() {
   const muscles = <><i className="k1" />Cơ chính<i className="k2" />Hỗ trợ</>, care = <><i className="k3" />Cẩn thận</>;
   return <>
     {status === 'fail' ? null : <><div className="ctl">
-      <button className="pill" onClick={() => change({ playing: !look.playing })}>{look.playing ? 'Tạm dừng' : 'Phát'}</button>
-      <button className={`pill ${look.slow ? 'on' : ''}`} aria-pressed={look.slow} onClick={() => change({ slow: !look.slow })}>Chậm</button>
-      <button className="pill" onClick={home}>Góc đầu</button>
+      <button className="pill ico" onClick={() => change({ playing: !look.playing })}><Icon k={look.playing ? 'pause' : 'play'} />{look.playing ? 'Tạm dừng' : 'Phát'}</button>
+      <button className={`pill ico ${look.slow ? 'on' : ''}`} aria-pressed={look.slow} onClick={() => change({ slow: !look.slow })}><Icon k="slow" />Chậm</button>
+      <button className="pill ico" onClick={home}><Icon k="turn" />Góc đầu</button>
     </div><p className="phase" aria-hidden="true">{on ? phase : ''}</p></>}
     <div className="leg">{status === 'fail' ? <><span className="lg">{muscles}</span><span className="lg">{care}</span></> : <>
       <button className={off(look.muscles)} aria-pressed={look.muscles} onClick={() => change({ muscles: !look.muscles })}>{muscles}</button>
@@ -45,6 +48,7 @@ function Results({ s, ex }: { s: A.State; ex: string }) {
   const c = times[0]!.calc;
   return <>
     <div className="two"><div><span className="q">{c[0] === 'giây' ? 'Giữ lâu nhất' : 'Nhiều rep nhất'}</span><b>{result(c, most)}</b></div>{heavy ? <div><span className="q">Nặng nhất</span><b>{result(c, heavy)}</b></div> : null}</div>
+    <Trend times={times} today={today} />
     <h2>Các lần tập</h2>
     {times.map(({ id, day, calc, sets }) => { const a = sets[0]!, even = sets.every((d) => d.kg === a.kg && d.band === a.band), lt = load(calc, a);
       return <div key={id} className="kv"><span>{first(date(day, today))}{even && lt ? `, ${lt}` : ''}</span>
@@ -58,8 +62,8 @@ export function Guide({ s, ex, tap }: { s: A.State; ex: string; tap: boolean }) 
   const [tab, setTab] = useState<'how' | 'log'>(s.route.s === 'guide' && s.route.log ? 'log' : 'how'), a = tap ? s.live : null, e = A.look(ex);
   const name = e?.name ?? [...(a ? [a.s] : []), ...A.pastOf(s).map((p) => p.s)].flatMap((x) => x.items).find((i) => i.ex === ex)?.name ?? 'Bài đã xóa'; // bài không còn trong thư viện thì dùng tên đã chép
   const set = a ? Math.min(R.doneOf(R.current(a)).length + (a.phase === 'logged' ? 0 : 1), R.current(a).sets) : 0;
-  return <main className="pg gd">
-    <Top left={<button className="txt" onClick={A.back}>{a ? `Về hiệp ${set}` : 'Quay lại'}</button>} right={a?.rest ? <RestClock rest={a.rest} /> : e && !tap ? <button className="txt" onClick={() => openForm(ex)}>Sửa</button> : null} />
+  return <main className={`pg gd ${a ? `h${hueOf(s.docs, a.s.plan)}` : ''}`}>
+    <Top left={<button className="txt ico" onClick={A.back}><Icon k="back" />{a ? `Về hiệp ${set}` : 'Quay lại'}</button>} right={a?.rest ? <RestClock rest={a.rest} /> : e && !tap ? <button className="txt ico" onClick={() => openForm(ex)}><Icon k="edit" />Sửa</button> : null} />
     <div className="gdl"><Figure ex={ex} name={name} guide />{e?.move ? <Controls /> : null}{e?.pics && e.pics.length > 1 ? <div className="more">{e.pics.slice(1).map((id, n) => <More key={id} id={id} n={n + 2} />)}</div> : null}</div>
     <div className="gdr">
       <h1 className="nm">{name}</h1>

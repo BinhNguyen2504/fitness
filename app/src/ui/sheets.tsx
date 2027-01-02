@@ -59,7 +59,7 @@ export function SwapSheet({ a, open }: { a: Live; open: string | null }) {
     <div className="grip"><h2 className="nm">Đổi bài hôm nay</h2><button className="txt" onClick={A.closeSheet}>Xong</button></div>
     <p className="q">Chạm một bài để thay, bỏ qua hoặc đổi số hiệp. Cuối buổi mới hỏi có lưu vào plan không.</p>
     <div className="scr"><Full /><div ref={box}>{l.map((i, k) => { const n = R.doneOf(i).length, on = open === i.id, full = R.full(i); return <div key={i.id} data-row={i.id} className={`ei ${on ? 'op' : ''}`} style={style(k)}>
-      <div className="eh"><Grab {...grab(k)} /><button className="er1" aria-expanded={on} onClick={() => P.openSwap(on ? null : i.id)}><b>{A.title(i)}</b><b>{i.skip ? 'Bỏ qua' : `${n}/${i.sets}`}</b></button></div>
+      <div className="eh"><Grab {...grab(k)} /><button className="er1" aria-expanded={on} onClick={() => P.openSwap(on ? null : i.id)}><Thumb ex={i.ex} /><b className="wide1">{A.title(i)}</b><b>{i.skip ? 'Bỏ qua' : `${n}/${i.sets}`}</b></button></div>
       {on ? <div className="flds">
         {full ? null : <div className="duo"><button className="btn" onClick={() => A.openSheet({ k: 'pick', item: i.id })}>Thay bài</button><button className="btn" onClick={() => P.skip(i.id, !i.skip)}>{i.skip ? 'Không bỏ qua' : 'Bỏ qua'}</button></div>}
         <div className="fld"><span>Số hiệp hôm nay</span><Stepper field="sets" v={i.sets} label={`số hiệp hôm nay, ${A.title(i)}`} onChange={(v) => P.setsToday(i.id, v)} /></div>

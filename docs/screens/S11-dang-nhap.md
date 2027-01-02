@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Chỉ chủ dự án xem được dữ liệu của mình, đăng nhập một lần trên mỗi máy |
 | Yêu cầu | YC-31, YC-34 |
 | Mockup | [Đăng nhập](../../design/g5/v1.1/S11-dang-nhap.webp). Thay mockup G3, vì G3 vẽ trước khi chọn cách đăng nhập |
@@ -20,6 +20,8 @@ Không có đăng ký. Có hai cách vào:
 | **Đóng ứng dụng khi đang ở đây** | Mở lại vẫn là S11 | Mở lại vào S01 hoặc buổi dở như thường. S12 vẫn có Đăng nhập lại |
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** có hình phía trên chữ. **Từ [CR-05](../changes/CR-05-hai-ngon-ngu.md):** có chọn Tiếng Việt hoặc English. Xem [ảnh Đăng nhập hiện nay](../../design/cr-04/7-tai-khoan.webp). Ba màn tài khoản còn lại trong ảnh chưa thuộc bản này.
+
 Tên ứng dụng, “Đăng nhập một lần trên máy này để thấy plan và lịch sử của bạn.”, email, mật khẩu, nút Đăng nhập, một câu “Ứng dụng này chỉ có một tài khoản.” Một cột, tối đa 420 px trên máy tính.
 
 **Đăng nhập lại** dùng cùng bố cục, thêm Hủy ở góc trên. Câu mô tả thay bằng “Đăng nhập lại để đồng bộ. Dữ liệu trên máy này vẫn còn nguyên.” và số mục chờ, ví dụ “1 mục đang chờ gửi”. Email điền sẵn theo lần đăng nhập trước, sửa được.
@@ -66,4 +68,5 @@ QC-11. Lỗi được đọc lên và tiêu điểm về ô mật khẩu. Enter 
 | S11-7 | Phiên hết hạn, 1 mục chờ gửi, Upper 2 đang dở ở hiệp 3 | Đăng nhập lại, Hủy. Mở lại lần nữa rồi đóng hẳn ứng dụng, mở lại | Hủy về S12, vẫn 1 mục chờ và nút Đăng nhập lại. Mở lại vào đúng hiệp 3 của Upper 2, không thấy S11 |
 | S11-8 | Như S11-6. Nơi thử có thêm một tài khoản thứ hai | Đăng nhập lại bằng tài khoản thứ hai, rồi bằng đúng tài khoản | Lần đầu báo thuộc tài khoản khác, tài khoản thứ hai không nhận dòng nào, máy còn đủ. Lần sau gửi như S11-6 |
 | S11-9 | Phiên hết hạn, hai buổi chờ gửi | Đăng nhập lại đúng, mất mạng khi mới xong một buổi, đóng ứng dụng, có mạng, mở lại | Tự gửi buổi còn lại, không hỏi đăng nhập nữa. Máy tính thấy đúng hai buổi, không trùng |
+| S11-10 | Máy chưa đăng nhập | Chọn English | Màn đăng nhập đổi ngay. Đăng nhập xong ứng dụng vẫn là tiếng Anh |
 | S11-5 | Trang đăng nhập | Tìm cách tạo tài khoản mới | Không có, và nơi lưu dữ liệu cũng từ chối |

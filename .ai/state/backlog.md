@@ -20,8 +20,8 @@ Milestone: the number, `v1` for the owner's remarks in phase 7, or the change re
 | F-015 | 6 | Forearm keeps its thickness when it twists, and the pulling forearm of Archer stays out of the chest | CR-03 point 2 | M | F-005 | done |
 | F-016 | 6 | Skill `build-exercise-3d` and the tools in `app/tools/pose`, asked for by the owner on 2027-01-01 | reuse for new exercises | S | F-005 | done |
 | F-006 | 7 | G7-7 install from the real address; Vercel deploys only after green CI. Repo work ready. Await Supabase and Vercel configuration, first release approval, and iPhone results | YC-13 | M | F-005 | doing |
-| F-017 | CR-04 | Direction A on all screens, with the results chart per exercise. Screens wait for the owner's yes, draft in `.ai/state/drafts/ui-a-preview.patch` | YC-02, YC-04, YC-13, YC-19, YC-20, LS-06 | L | F-006 handover | doing |
-| F-018 | CR-04 | Library with shelves per muscle group, body pictures as filters | YC-04, YC-17 | M | F-017 | todo |
-| F-019 | CR-04 | S08 celebrates a finished workout, honest when stopped early. Includes review point G7-5-01 | YC-19, YC-20 | M | F-017 | todo |
-| F-020 | CR-04 | Motion for screen changes and button taps, off with reduced motion, no effect on the 1 s guard | QC-01, QC-11 | S | F-017 | todo |
+| F-017 | CR-04 | Direction A on all screens, with the results chart per exercise. Approved by the owner on 2027-01-02 | YC-02, YC-04, YC-13, YC-19, YC-20, LS-06 | L | F-006 handover| done |
+| F-018 | CR-04 | Library with shelves per muscle group, body pictures as filters | YC-04, YC-17 | M | F-017| done |
+| F-019 | CR-04 | S08 celebrates a finished workout, honest when stopped early. Includes review point G7-5-01 | YC-19, YC-20 | M | F-017| done |
+| F-020 | CR-04 | Motion for screen changes and button taps, off with reduced motion, no effect on the 1 s guard | QC-01, QC-11 | S | F-017| done |
 | F-021 | CR-05 | Vietnamese and English, chosen in S12 and S11, and one consistent exercise name per language | new requirement | L | F-017 | todo |

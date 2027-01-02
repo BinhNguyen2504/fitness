@@ -5,6 +5,7 @@ import { num, spec } from '../fmt.ts';
 import { everyone } from '../library.ts';
 import { GROUP, groupAt, NAME, type Box } from '../plan.ts';
 import * as P from '../plans.ts';
+import { hueOf } from '../hue.ts';
 import { finds } from '../rules.ts';
 import type { PlanItem } from '../types.ts';
 import { BoxStep, Grab, nextBox, NumBox, Thumb, Top, useDrag } from './parts.tsx';
@@ -52,7 +53,7 @@ export function Editor({ s, e, desk }: { s: A.State; e: A.Edit; desk: boolean })
     {e.p.items.length ? null : <p className="empty">Buổi này chưa có bài. Thêm bài đầu tiên từ thư viện.</p>}
     {noItem ? <p className="bad" role="alert">{noItem}</p> : null}
   </>;
-  return <main className={`pg ed ${desk ? 'edk' : ''}`}>
+  return <main className={`pg ed edp h${e.base ? hueOf(s.docs, e.id) : 4} ${desk ? 'edk' : ''}`}>
     <Top left={<button className="txt" onClick={P.cancel}>Hủy</button>} mid={A.dirty(s) ? 'Chưa lưu' : e.base ? 'Sửa buổi' : 'Buổi mới'} right={<button className="btn pri" onClick={P.saveEdit}>Lưu</button>} />
     <h1 className="sr">Soạn buổi</h1>
     {desk ? <div className="cols2"><aside><h2>Thư viện</h2><input className="inp" type="search" autoComplete="off" spellCheck={false} placeholder="Tìm bài tập" aria-label="Tìm bài tập" value={q} onChange={(x) => setQ(x.target.value)} />

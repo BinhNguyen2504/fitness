@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Biết đã làm được bao nhiêu, tiến bộ chỗ nào, và quyết định giữ thay đổi cho lần sau |
 | Yêu cầu | YC-05, YC-19, YC-20, YC-29, QT-13 đến QT-16 |
 | Mockup | [Không đổi bài](../../design/g3/v1.1/S08-ket-thuc.webp), [có thay đổi](../../design/g3/v1.1/S08-co-thay-doi.webp) |
@@ -15,6 +15,8 @@
 - Đóng ứng dụng ở đây: buổi đã lưu. Mở lại vào S01, có thẻ hỏi plan nếu chưa trả lời (A3).
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** trên cùng là vòng tròn chia đoạn theo bài, phần xanh là hiệp đã xong, ở giữa là phần trăm. Đủ 100% thì câu đầu là “Trọn vẹn cả buổi!” và có giấy màu. Dưới 100% thì là “Xong buổi tập!”, không có giấy màu. Tiếp theo là tên buổi, số hiệp, số phút, số bài tiến bộ nếu có, “Buổi thứ N trong tuần này”. Xem [ảnh](../../design/cr-04/3-chuc-mung.webp). Phần dưới đây giữ nguyên.
+
 Quay lại tập tiếp ở góc trên. Tên buổi. Phần trăm và số phút cỡ lớn. “Đã lưu vào lịch sử.” Tiến bộ so với lần trước. Hôm nay bạn đã đổi. Nút Xong cố định ở đáy, phần giữa cuộn.
 
 ## Thành phần
@@ -56,6 +58,7 @@ Quay lại tập tiếp ở góc trên. Tên buổi. Phần trăm và số phút
 | Mất mạng | “Đã lưu trên máy, sẽ gửi khi có mạng.” |
 | Phiên đăng nhập đã hết hạn | “Đã lưu trên máy. Đăng nhập lại ở Cài đặt để gửi.” Không chặn Xong |
 | Không ghi được | QC-10, có Thử lại, không ghi “Đã lưu” |
+| Máy khác xóa buổi trong lúc máy này tập tiếp | “Buổi này đã bị xóa trên thiết bị khác nên không còn trong lịch sử.” thay cho “Đã lưu”, và không còn Quay lại tập tiếp (QC-10: lệnh xóa thắng) |
 
 ## Khả năng sử dụng
 QC-11. Tiêu điểm vào tên buổi khi mở, đọc “Upper 1, 100 phần trăm, 47 phút”. Chữ lớn: dòng tiến bộ xuống hàng dưới tên bài.
@@ -74,6 +77,8 @@ QC-11. Tiêu điểm vào tên buổi khi mở, đọc “Upper 1, 100 phần tr
 | S08-17 | Đang tập Upper 1, không đổi bài. Plan được thêm Ring Ab Rollout, thử trên máy này rồi thử từ máy khác | Kết thúc, Xong | Không có lựa chọn lưu plan, không H01. Plan 11 bài, có L-Sit Dips và Ring Ab Rollout |
 | S08-18 | Như S08-9 | Kết thúc, để Chỉ hôm nay, Xong, đóng rồi mở lại ứng dụng | Không H01, S01 không có thẻ hỏi. Plan 11 bài, có L-Sit Dips và Ring Ab Rollout. Lịch sử có Ring Dips |
 | S08-19 | iPhone mất mạng, đã lưu ở S06 Upper 1 với WPU 5 hiệp. Máy tính đã lưu Upper 1 thêm Ring Ab Rollout. iPhone đang tập, đã thay L-Sit Dips | Kết thúc, Chỉ hôm nay, có mạng lại, về S01 | H01 hiện vì lần lưu ở S06, nêu WPU 5 hiệp và Ring Ab Rollout, **không** nêu Ring Dips. Giữ cả hai thì plan vẫn có L-Sit Dips |
+| S08-20 | Xong đủ mọi hiệp | Kết thúc | “Trọn vẹn cả buổi!”, 100%, có giấy màu. Bật Giảm chuyển động thì giấy màu đứng yên |
+| S08-21 | Xong một nửa | Kết thúc | “Xong buổi tập!”, 50%, không có giấy màu |
 | S08-11 | Thêm Ring Ab Rollout khi tập | Kết thúc, Lưu vào plan, có mạng | Lần sau Upper 1 có bài đó trên cả iPhone và máy tính |
 | S08-12 | Thay L-Sit Dips khi tập | Để nguyên Chỉ hôm nay, Xong | Lịch sử có Ring Dips, plan vẫn là L-Sit Dips, S01 không hỏi lại |
 | S08-13 | Đang tập Upper 1 đã đổi bài, plan bị xóa ở máy khác | Kết thúc | Không hỏi lưu plan, buổi vẫn vào lịch sử |

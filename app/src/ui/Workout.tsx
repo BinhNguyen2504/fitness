@@ -5,29 +5,31 @@ import { brief, load, range, result } from '../fmt.ts';
 import * as R from '../rules.ts';
 import type { Live, Run } from '../types.ts';
 import { Figure } from './Figure.tsx';
-import { Bar, RestClock } from './parts.tsx';
+import { hueOf } from '../hue.ts';
+import { Icon } from './Icon.tsx';
+import { RestClock, Steps } from './parts.tsx';
 
 const nowrap = (t: string) => t.split(' ').map((w, n) => <span key={n}>{n ? ' ' : ''}{w.includes('-') ? <span className="nw">{w}</span> : w}</span>);
 
 const Head = ({ a, bare }: { a: Live; bare?: boolean }) => <>
   <header className="top">
-    {bare ? <i /> : <button className="txt" onClick={A.goHome}>Ra ngoài</button>}
+    {bare ? <i /> : <button className="txt ico" onClick={A.goHome}><Icon k="back" />Ra ngoài</button>}
     <div className="prog"><b>{R.percent(a.s)}%</b><span>{R.doneSets(a.s)}/{R.allSets(a.s)} hiệp, {R.doneItems(a.s)}/{R.open(a.s).length} bài</span></div>
-    {bare ? <i /> : <button className="txt" onClick={() => A.openSheet({ k: 'list' })}>Danh sách</button>}
+    {bare ? <i /> : <button className="txt ico" onClick={() => A.openSheet({ k: 'list' })}><Icon k="list" />Danh sách</button>}
   </header>
-  <Bar v={R.percent(a.s)} />
+  <Steps s={a.s} now={R.current(a).id} />
 </>;
 
 /** Đếm ngược và đang giữ: chỉ còn vạch tiến độ, một số rất lớn và nút chính. */
 function Holding({ s, a, run }: { s: A.State; a: Live; run: Run }) {
-  const now = A.useNow(), i = R.current(a), n = R.doneOf(i).length, side = i.calc[1] ? `, bên ${a.half ? 'phải' : 'trái'}` : '', name = `${A.title(i)}, hiệp ${n + 1}/${i.sets}${side}`;
-  if (run.step === 'count') return <main className="tap mid">
+  const hue = hueOf(s.docs, a.s.plan), now = A.useNow(), i = R.current(a), n = R.doneOf(i).length, side = i.calc[1] ? `, bên ${a.half ? 'phải' : 'trái'}` : '', name = `${A.title(i)}, hiệp ${n + 1}/${i.sets}${side}`;
+  if (run.step === 'count') return <main className={`tap mid wall h${hue}`}>
     <Head a={a} bare />
     <div className="ctr"><h1 className="nm">Vào tư thế</h1><div className="num giant" role="timer" aria-live="off">{Math.min(s.device.count, Math.max(1, Math.ceil(s.device.count - (now - run.at) / 1000)))}</div><p className="q">{name}</p></div>
     <button key="cancel" className="go out" onClick={A.cancelCount}>Hủy</button>
   </main>;
   const t = Math.max(0, Math.floor((now - run.at) / 1000)), p = R.before(A.pastOf(s), a.s, i, n), goal = `mục tiêu ${range(i.lo, i.hi)} giây`, enough = t >= i.lo;
-  return <main className={`tap mid ${enough ? 'hit' : ''}`}>
+  return <main className={`tap mid wall h${hue} ${enough ? 'hit' : ''}`}>
     <Head a={a} bare />
     <div className="ctr"><h1 className="nm">{name}</h1><div className="num giant" role="timer" aria-live="off">{t}</div><p className="sub">{enough ? `Đã đủ ${goal}` : `M${goal.slice(1)}${p ? `, lần trước ${i.calc[1] && !a.half ? p.l : p.r}` : ''}`}</p></div>
     <button key="stop" className="go" onClick={A.stop}>Dừng</button>
@@ -59,9 +61,10 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
     line = <button className="line" onClick={edit}><b>{result(i.calc, a.draft)}</b><span className="q">{target}{p ? <><br />Lần trước {brief(i.calc, p)}</> : null}</span><b>Sửa</b></button>;
     main = <button className="go" onClick={A.done}>Xong hiệp {n + 1}</button>;
   }
+  const was = (k: number) => { const d = R.before(past, a.s, i, k); return d ? brief(i.calc, d) : ''; }; // số lần trước nằm mờ trong ô chưa làm
   const cue = A.look(i.ex)?.cue ?? [], last = l.at(-1);
   const justRow = just ? <div className="just"><span>Vừa xong {R.doneOf(just).length}/{just.sets}<br /><b>{nowrap(A.title(just))}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: just.id, set: a.last!.set })}>Sửa</button><button className="txt" onClick={A.undo}>Hoàn tác</button></div> : null;
-  return <main className="tap">
+  return <main className={`tap wall h${hueOf(s.docs, a.s.plan)}`}>
     <Head a={a} />
     <Figure ex={i.ex} name={A.title(i)} />
     {/* Thứ tự đọc: tên bài, số hiệp, nút chính, rồi phần còn lại. Vị trí nhìn thấy do CSS đặt, nút chính luôn ở đáy. */}
@@ -73,13 +76,13 @@ export function Workout({ s, a }: { s: A.State; a: Live }) {
       </div>
       <div className="act">{main}</div>
       {/* Nằm cùng hàng với tên bài, nhưng đọc sau nút chính */}
-      <button className="pill how" onClick={() => A.openGuide(i.ex)}>Hướng dẫn</button>
+      <button className="pill how ico" onClick={() => A.openGuide(i.ex)}><Icon k="help" />Hướng dẫn</button>
       {logged && last ? <div className="just rec"><span>Đã ghi<br /><b>{result(i.calc, last)}</b></span><button className="txt" onClick={() => A.openSheet({ k: 'num', item: i.id, set: last.id })}>Sửa</button>{a.last ? <button className="txt" onClick={A.undo}>Hoàn tác</button> : null}</div>
         : justRow && n ? justRow : cue.length ? <div className="cue">{cue.slice(0, 2).map((c) => <span key={c}>{c}</span>)}</div> : null}
       {justRow && !n ? justRow
         : <div className="tiles"><div className="row" ref={tiles}>{Array.from({ length: Math.max(i.sets, n) }, (_, k) => { const d = l[k]; return d
-          ? <button key={k} className="tile" aria-label={`Sửa hiệp ${k + 1}, đang là ${result(i.calc, d)}`} onClick={() => A.openSheet({ k: 'num', item: i.id, set: d.id })}>{brief(i.calc, d)}</button>
-          : <span key={k} className={`tile ${k === n && !logged ? 'now' : 'to'}`} role="img" aria-label={`Hiệp ${k + 1}, ${k === n && !logged ? 'đang tới' : 'chưa làm'}`} />; })}</div>
+          ? <button key={k} className="tile" aria-label={`Sửa hiệp ${k + 1}, đang là ${result(i.calc, d)}`} onClick={() => A.openSheet({ k: 'num', item: i.id, set: d.id })}><Icon k="done" />{brief(i.calc, d)}</button>
+          : <span key={k} className={`tile ${k === n && !logged ? 'now' : 'to'}`} role="img" aria-label={`Hiệp ${k + 1}, ${k === n && !logged ? 'đang tới' : 'chưa làm'}`}>{was(k)}</span>; })}</div>
           {a.half ? <button className="txt" onClick={A.undo}>Bỏ bên trái</button> : !logged && a.last && !from ? <button className="txt" onClick={A.undo}>Hoàn tác</button> : null}</div>}
       <div className="ln">{line}</div>
     </section>

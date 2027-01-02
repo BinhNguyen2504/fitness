@@ -10,7 +10,7 @@ import phan4 from './phan-4.mjs';
 
 const root = new URL('..', import.meta.url).pathname, only = process.argv[2] ?? '', cases = [], jobs = Number(process.env.JOBS ?? 1), [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
 const build = (out, env = {}, mode = 'production') => execFileSync('npx', ['vite', 'build', '--mode', mode, '--outDir', out, '--logLevel', 'error', '--emptyOutDir'], { cwd: root, env: { ...process.env, ...env }, stdio: 'inherit' });
-const t = (name, f) => cases.push([name, f]);
+const t = (name, f) => cases.push([name, f]), wanted = (n) => only.split('|').some((x) => n.includes(x)); // “A|B” chạy các ca có A hoặc B
 const ALL = [...UPPER, ...HISTORY, ...OWN], first = (d) => d.data.items[0].id;
 const s = await serve(`${root}dist-test`), b = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required'] });
 const b3 = await chromium.launch({ args: ['--autoplay-policy=user-gesture-required', ...GL] });
@@ -434,7 +434,9 @@ t('G7-1-05 thêm: buổi ở S08 đã có bản khác trong lịch sử thì Qua
 });
 // ---------- G7-1-06: hết chỗ mà có hộp thoại hoặc bảng trượt thì không lớp nào che chữ hay nút
 const SIZES = [[390, 844], [375, 667], [320, 568], [844, 390], [667, 375], [390, 844, 23], [320, 568, 23], [667, 375, 23]];
-const size = async (d, [w, h, f = 17]) => { await d.page.setViewportSize({ width: w, height: h }); await d.page.evaluate((z) => { document.documentElement.style.setProperty('font-size', `${z}px`, 'important'); dispatchEvent(new Event('resize')); }, f); await d.pass(300); };
+/** Chuyển động CSS chạy theo giờ thật, không theo đồng hồ giả: chờ xong rồi mới đo kích thước. */
+const still = (d) => d.page.evaluate(() => Promise.allSettled(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished)).then(() => {}));
+const size = async (d, [w, h, f = 17]) => { await d.page.setViewportSize({ width: w, height: h }); await d.page.evaluate((z) => { document.documentElement.style.setProperty('font-size', `${z}px`, 'important'); dispatchEvent(new Event('resize')); }, f); await d.pass(300); await still(d); };
 /** Cuộn tới từng dòng chữ và từng nút trong sel rồi xem điểm nhìn thấy có đúng là nó không. Trả về phần không đọc hoặc không chạm được. */
 const hidden = (d, sel) => d.page.evaluate((q) => {
   const box = document.querySelector(q), bad = [], over = (x, y, e) => { const t = document.elementFromPoint(x, y); return !t || !(e === t || e.contains(t) || t.contains(e)) || !box.contains(t); };
@@ -466,11 +468,11 @@ const clean = () => { for (const x of ['dist-test', 'dist-test2', 'dist-test-thu
 if (jobs > 1) {
   await b.close(); await b3.close(); s.stop(); let done = 0, want = 0;
   const codes = await Promise.all(Array.from({ length: jobs }, (_, k) => new Promise((end) => { const c = spawn(process.execPath, [import.meta.filename, only], { env: { ...process.env, JOBS: '1', PART: `${k + 1}/${jobs}` } }); let out = ''; c.stdout.on('data', (x) => { out += x; }); c.stderr.pipe(process.stderr); c.on('close', (code) => { const n = /^(\d+)\/(\d+) đạt/m.exec(out); if (n) { done += +n[1]; want += +n[2]; } process.stdout.write(out); end(n ? code : 1); }); })));
-  clean(); const all = cases.filter(([n]) => n.includes(only)).length; console.log(`Cộng: ${done}/${all} đạt`); process.exit(codes.every((c) => c === 0) && done === all && want === all ? 0 : 1);
+  clean(); const all = cases.filter(([n]) => wanted(n)).length; console.log(`Cộng: ${done}/${all} đạt`); process.exit(codes.every((c) => c === 0) && done === all && want === all ? 0 : 1);
 }
 let ok = 0, all = 0, seen = 0; const start = Date.now();
 for (const [name, f] of cases) {
-  if (!name.includes(only) || seen++ % parts !== part - 1) continue; all++;
+  if (!wanted(name) || seen++ % parts !== part - 1) continue; all++;
   try { const d = await f(); if (d?.errors.length) throw new Error('lỗi trong trang: ' + d.errors.join(' | ')); if (!d?.closed) await d?.ctx.close(); ok++; console.log('ĐẠT ', name); } catch (e) { console.log('HỎNG', name, '\n     ', String(e.stack ?? e).split("\n").slice(0, 30).join('\n      ')); for (const c of [...b.contexts(), ...b3.contexts()]) await c.close(); }
 }
 await b.close(); await b3.close(); s.stop(); if (parts === 1) clean();

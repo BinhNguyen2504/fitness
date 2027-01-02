@@ -35,6 +35,7 @@ export interface FormData { name: string; by: 'rep' | 'giây'; side: boolean; lo
 export type Dlg = { k: 'deleteSession'; instance: string; id: string; seen: Session; changed?: boolean } | { k: 'draft'; id: string | null } | { k: 'discard' } | { k: 'del'; instance: string; id: string; seen: Plan; base: number; changed?: boolean } | { k: 'h01'; instance: string; key: string; seen: Plan; changed?: boolean } | { k: 'gone'; key: string } | { k: 'queue'; instance: string; id: string; seen: Doc; changed?: boolean } | { k: 'restore'; ex: string } | { k: 'delex'; ex: string } | { k: 'used'; name: string };
 /** Câu hỏi về buổi đang dở. id là mã buổi được hỏi: buổi dở đã là buổi khác thì câu trả lời không còn giá trị. */
 export type Ask = { id: string } & ({ k: 'old' } | { k: 'busy'; plan: string } | { k: 'again' });
+export type Way = 'in' | 'out' | 'tab' | '';
 export interface State {
   boot: 'loading' | 'ok' | 'fail';
   docs: Doc[];
@@ -49,11 +50,14 @@ export interface State {
   run: Run | null;
   device: Device;
   route: Route;
+  /** Cách màn hình đang hiện vừa vào: mở tiếp, quay lại, đổi thẻ, hoặc '' khi trình duyệt đã tự vẽ chuyển cảnh. Chỉ dùng cho chuyển động. */
+  way: Way;
   lib: Filter;
   sheet: Sheet | null;
   ask: Ask | null;
   /** Buổi vừa kết thúc đang hiện ở S08. */
-  ended: { a: Live; s: Session } | null;
+  /** gone: buổi vừa kết thúc đã bị xóa ở nơi khác (G7-5-01). */
+  ended: { a: Live; s: Session; gone?: boolean } | null;
   toast: string;
   undoToast?: () => void;
   /** Câu cho trình đọc màn hình. */
@@ -71,7 +75,7 @@ export interface State {
 }
 export const SAMPLE = import.meta.env.MODE === 'thu';
 
-let S: State = { boot: 'loading', docs: [], live: null, locals: {}, me: '', edit: null, form: null, dlg: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, lib: NO_FILTER, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null, photos: [] };
+let S: State = { boot: 'loading', docs: [], live: null, locals: {}, me: '', edit: null, form: null, dlg: null, run: null, device: { count: 5, sound: true, awake: true }, route: { s: 'home' }, way: '', lib: NO_FILTER, sheet: null, ask: null, ended: null, toast: '', say: '', unsaved: false, clash: null, newer: false, ready: null, photos: [] };
 const subs = new Set<() => void>();
 const set = (p: Partial<State>) => { S = { ...S, ...p }; for (const f of subs) f(); };
 export const useApp = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => S);
@@ -199,17 +203,17 @@ interface Spot { r: Route; d: number }
 let here = (history.state as Spot | null)?.d ?? 0;
 const scrolls = new Map<number, number>();
 history.scrollRestoration = 'manual';
-function show(r: Route, y = 0) {
+function show(r: Route, y = 0, way: Way = 'tab') {
   if (S.undoToast) toast('');
   if (S.route.s === 'tap' && r.s !== 'tap') S = { ...S, run: null }; // hiệp giây đang chạy thì không ghi
-  lock(); set({ route: r, sheet: null, ask: null, dlg: null, ...(r.s === 'edit' ? {} : { edit: null }), ...(r.s === 'form' ? {} : { form: null }), ...(r.s === 'done' ? {} : { ended: null }) });
+  lock(); set({ route: r, way, sheet: null, ask: null, dlg: null, ...(r.s === 'edit' ? {} : { edit: null }), ...(r.s === 'form' ? {} : { form: null }), ...(r.s === 'done' ? {} : { ended: null }) });
   keepAwake((r.s === 'tap' || (r.s === 'guide' && !!r.tap)) && S.device.awake); requestAnimationFrame(() => scrollTo(0, y));
   if (r.s === 'tap') checkOld(); else idle();
   if (r.s === 'home') checkDraft();
   if (r.s === 'plan' || r.s === 'lib') warm(); // từ hai màn hình này thường sang bài có 3D
 }
 const stamp = (r: Route) => history.replaceState({ r, d: here } satisfies Spot, '');
-function push(r: Route) { scrolls.set(here, scrollY); here++; history.pushState({ r, d: here } satisfies Spot, ''); show(r); }
+function push(r: Route, way: Way = 'in') { scrolls.set(here, scrollY); here++; history.pushState({ r, d: here } satisfies Spot, ''); show(r, 0, way); }
 function swap(r: Route) { stamp(r); show(r); }
 /** Trình duyệt lùi chậm hơn một nhịp. Hai lần lùi gần như cùng lúc, ví dụ chạm Quay lại đúng khi buổi đang xem vừa bị cửa sổ kia mở lại, sẽ thoát khỏi ứng dụng. Chưa lùi xong thì lần sau bỏ qua. */
 let leaving = 0;
@@ -224,7 +228,9 @@ const valid = (r: Route | undefined): Route => {
   return !r || (r.s === 'tap' && !S.live) || (r.s === 'done' && !S.ended) || (r.s === 'plan' && !planOf(S, r.id)) || (r.s === 'edit' && !S.edit) || (r.s === 'form' && !S.form) ? { s: 'home' } : r;
 };
 /** Màn hình đang hiện không còn đúng với dữ liệu vừa đọc thì rời đi. Trả về true nếu có rời. */
-const leaveStale = () => { const r = valid(S.route); if (r === S.route) return false; if (S.route.s === 'record') { toast('Buổi này đã được xóa trên thiết bị khác.'); retreat(1); } else if (r.s === 'tap') retreat(1); else home(); return true; };
+/** Buổi không còn trong lịch sử: đang được tập tiếp ở cửa sổ khác, hoặc đã bị xóa. */
+export const goneWords = (id: string) => (S.live?.id === id ? 'Buổi này đang được tập tiếp ở cửa sổ khác.' : 'Buổi này đã được xóa trên thiết bị khác.');
+const leaveStale = () => { const r = valid(S.route); if (r === S.route) return false; if (S.route.s === 'record') { toast(goneWords(S.route.id)); retreat(1); } else if (r.s === 'tap') retreat(1); else home(); return true; };
 /**
  * Mục phía trước còn lại trong lịch sử có thể đã cũ. Nút Tiến chỉ tới được màn hình còn đúng. Ở S03 thì chỉ tới được hướng dẫn của bài đang tập, và không khi đang đếm hay đang giữ.
  * Không tới được thì đưa trình duyệt về mục cũ, màn hình và đồng hồ không đổi gì.
@@ -236,7 +242,9 @@ addEventListener('popstate', (e) => {
   if (d < here && dirty(S)) { history.go(here - d); return set({ dlg: { k: 'discard' }, sheet: null }); } // giống nút Hủy (QC-16)
   const r = valid(st?.r);
   if (d > here && (r !== st?.r || (S.route.s === 'tap' && (!!S.run || !fits(r))))) return history.go(here - d);
-  here = d; if (r !== st?.r) stamp(r); show(r, scrolls.get(d));
+  // Vuốt cạnh màn hình thì trình duyệt đã trượt trang cũ đi rồi, trượt thêm lần nữa sẽ giật.
+  const way: Way = (e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition ? '' : d < here ? 'out' : 'in';
+  here = d; if (r !== st?.r) stamp(r); show(r, scrolls.get(d), way);
 });
 
 /** S06 hoặc S07 có thay đổi chưa lưu. */
@@ -266,7 +274,7 @@ function checkDraft() { const d = Object.entries(S.locals).find(([k, v]) => k.st
 export const back = () => (here > 0 ? retreat(1) : show({ s: 'home' }));
 export const openPlan = (id: string) => push({ s: 'plan', id });
 /** Thẻ và thanh trái: đổi thẻ không làm dài thêm đường quay lại. */
-const tab = (r: Route) => { if (S.route.s === r.s) return; if (here > 0) swap(r); else push(r); };
+const tab = (r: Route) => { if (S.route.s === r.s) return; if (here > 0) swap(r); else push(r, 'tab'); };
 export const openSettings = () => tab({ s: 'set' });
 export const openHistory = () => tab({ s: 'history', month: R.dayOf(Date.now()).slice(0, 7) });
 export const changeMonth = (month: string) => { const route = { s: 'history', month } as const; stamp(route); set({ route }); };
@@ -419,8 +427,10 @@ export async function boot() {
 const occupied = () => !!(S.run || S.sheet || (S.ended && !S.ask));
 /** Có dữ liệu mới mà lúc đó đang dở tay. Nhịp đồng hồ đọc lại ngay khi rảnh. */
 let missed = false;
+/** S08 giữ nguyên bản đang hiện, nhưng phải biết buổi đó vừa bị xóa ở nơi khác để không còn ghi là đã lưu. */
+const erased = async () => { const e = S.ended; if (!e || e.gone) return; const { docs } = await read(); if (S.ended === e && (docs as Doc[]).some((d) => d.kind === 'session' && d.id === e.a.id && d.deleted)) set({ ended: { ...e, gone: true } }); };
 const reread = async () => {
-  if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (occupied()) { missed = true; return; }
+  if (S.boot !== 'ok') return; if (store.pending()) return commit([]); if (occupied()) { missed = true; return erased(); }
   const l = await read(); if (same(l.live, S.live) && same(l.docs, S.docs) && same(l.locals, S.locals) && same(l.device, S.device) && same(l.photos, S.photos)) return store.trust(l.rev);
   take(l, { sheet: null }); leaveStale(); if (S.route.s === 'home') tend();
 };

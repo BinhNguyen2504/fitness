@@ -42,8 +42,9 @@ Mỗi ca của D05 nằm ở phần đầu tiên có đủ mọi thứ ca đó c
 | 4 | 19 | S03: 17; S07: 9; S08: 2, 3, 4, 14, 15; S09: 1, 3, 4, 5, 6, 7; S10: 1, 2, 3, 4, 5, 6 | YC-05, YC-19, YC-20 |
 | 5 | 34 | S01: 6; S02: 2; S03: 24; S06: 2, 6; S07: 7, 8, 10, 11; S08: 11, 13, 17, 19; S09: 2; S10: 7, 8, 9; S11: 1, 2, 3, 4, 5, 6, 7, 8, 9; S12: 3, 4, 5, 6, 7, 8, 9, 11 | YC-01, YC-03, YC-11, YC-21, YC-22, YC-23, YC-24, YC-25, YC-29, YC-31, YC-32, YC-33, YC-34 |
 | 6 | 0 mới | Chạy lại S03-12, S03-23, S04-1 đến S04-7, S05-3 với bốn bài mới | YC-14 đến YC-16 cho đủ 10 bài |
-| 7 | 0 mới | Chạy lại S03-24, S11-1, S11-2, S11-5, S12-10 trên địa chỉ thật và iPhone | YC-13 với NT-23 |
+| 7 | 9 | S04: 11, 12; S05: 6, 7; S08: 20, 21; S11: 10; S12: 12, 13 | YC-35 |
 
+- Chín ca mới của phần 7 đến từ [CR-04](changes/CR-04-giao-dien-a.md) và [CR-05](changes/CR-05-hai-ngon-ngu.md). Phần 7 còn chạy lại S03-24, S11-1, S11-2, S11-5, S12-10 trên địa chỉ thật và iPhone, và YC-13 với NT-23.
 - Ca dùng hai máy nằm ở phần 5. Nửa chạy được trên một máy của S02-2, S06-6, S07-8, S08-17 thì thử trước ở phần 3.
 - **S07-9** cần S10 nên nghiệm thu trọn ở phần 4. Phần 3 thử trước đoạn đã có đủ màn hình: ba ô cách tính bị khóa, đổi tên rồi mở lại ứng dụng, S03 ghi “Đã ghi 8 rep”, S04 ghi “Nhiều rep nhất” 8 rep và không có “Giữ lâu nhất”. Ghi là thử trước, không tính là đạt S07-9.
 - Ở phần 1 đến 3, ca có chữ “lịch sử” nhưng không nêu S09 hay S10 thì kiểm tra trong kho trên máy: đúng số buổi, phần trăm, giờ, hiệp. Các ca đó là S01-3, S01-8, S02-3, S02-5, S03-15, S07-1, S08-1, S08-8, S08-10, S08-12, S08-18. Phần 4 chạy lại và nhìn trên S09, S10.

@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Xem lại từng hiệp, sửa số ghi nhầm, xóa buổi ghi nhầm |
 | Yêu cầu | YC-11, YC-19, LS-03, LS-04 |
 | Mockup | [Buổi đã tập](../../design/g3/v1.1/S10-buoi-da-tap.webp), [H05](../../design/g3/v1.1/H05-xoa-da-tap.webp) |
@@ -13,6 +13,8 @@
 Vào từ S09. Quay lại → S09 đúng tháng. Chạm tên bài → S04, thẻ Kết quả. Sau khi xóa → S09.
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** đầu trang mang màu của buổi. Xem [ảnh](../../design/cr-04/5-soan-lich-su.webp).
+
 Lịch sử và Xóa buổi ở đầu trang. Tên buổi, “23/12”. Hai số cỡ lớn như S08: “100%” với “25/25 hiệp”, “63” với “phút”. “Chạm một hiệp để sửa số ghi nhầm.” Bài theo thứ tự đã tập, mỗi bài có số hiệp, mức tạ hoặc dây, và các ô hiệp. Máy tính: cùng nội dung, một cột tối đa 720 px.
 
 ## Thành phần
@@ -35,7 +37,7 @@ Lịch sử và Xóa buổi ở đầu trang. Tên buổi, “23/12”. Hai số
 Sửa lịch sử làm đổi “lần trước”, kết quả tốt nhất và Hay bỏ ngay. Buổi đang tập giữ số điền sẵn đã hiện.
 
 ## Trạng thái
-Buổi vừa bị xóa ở máy khác: về S09, “Buổi này đã được xóa trên thiết bị khác.” Sửa cùng một buổi ở hai máy khi mất mạng: lần sửa sau cùng theo giờ sửa được giữ, theo từng hiệp. Hiệp đã xóa không sống lại vì bản cũ gửi trễ, chỉ có lại khi chạm Hoàn tác. Cả buổi đã bị xóa ở máy khác thì Hoàn tác một hiệp không làm buổi có lại.
+Buổi vừa bị xóa ở máy khác: về S09, “Buổi này đã được xóa trên thiết bị khác.” Cửa sổ khác tập tiếp buổi đó: về S09, “Buổi này đang được tập tiếp ở cửa sổ khác.” Sửa cùng một buổi ở hai máy khi mất mạng: lần sửa sau cùng theo giờ sửa được giữ, theo từng hiệp. Hiệp đã xóa không sống lại vì bản cũ gửi trễ, chỉ có lại khi chạm Hoàn tác. Cả buổi đã bị xóa ở máy khác thì Hoàn tác một hiệp không làm buổi có lại.
 
 ## Khả năng sử dụng
 QC-11. Mỗi ô đọc “Sửa hiệp 2, đang là 7 rep, 8 kg”.

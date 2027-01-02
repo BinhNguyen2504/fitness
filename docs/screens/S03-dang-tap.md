@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Nhìn hình là biết tập gì, ghi hiệp bằng một chạm, biết đang ở hiệp mấy và đã nghỉ bao lâu |
 | Yêu cầu | YC-05 đến YC-13, YC-26 đến YC-31, LS-04 |
 | Mockup | [S03a](../../design/g3/v1.1/S03a-dang-tap.webp), [S03b](../../design/g3/v1.1/S03b-vua-xong.webp), [S03c](../../design/g3/v1.1/S03c-dang-nghi.webp), [tới mốc](../../design/g3/v1.1/S03c-toi-moc.webp), [S03d](../../design/g3/v1.1/S03d-sang-bai-moi.webp), [trước bài giây](../../design/g3/v1.1/S03d-truoc-bai-giay.webp), [trước khi giữ](../../design/g3/v1.1/S03e1-truoc-khi-giu.webp), [đếm ngược](../../design/g3/v1.1/S03e2-dem-nguoc.webp), [đang giữ](../../design/g3/v1.1/S03e3-dang-giu.webp), [đủ mục tiêu](../../design/g3/v1.1/S03e3-du-muc-tieu.webp), [đổi bên](../../design/g3/v1.1/S03-doi-ben.webp), [lỗi 3D](../../design/g3/v1.1/S03-loi-3d.webp), [chữ lớn](../../design/g3/v1.1/S03d-chu-lon.webp), [nằm ngang](../../design/g5/v1.1/S03-nam-ngang.webp), [B01](../../design/g3/v1.1/B01-danh-sach.webp), [B01b](../../design/g3/v1.1/B01b-mo-bai.webp), [B02](../../design/g3/v1.1/B02-sua-so.webp), [B02 có dây](../../design/g3/v1.1/B02-day.webp), [B03](../../design/g3/v1.1/B03-thay-bai.webp) |
@@ -15,6 +15,8 @@
 - **Khôi phục khi mở lại:** bài, hiệp, trạng thái (kể cả Vừa xong và Hoàn tác), số đang chỉnh, đồng hồ nghỉ, số tạm của bên trái. Hiệp giây đang đếm ngược hoặc đang giữ thì không ghi, về trước khi giữ của đúng bên đó.
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** nền mang màu của buổi. Vạch tiến độ chia theo bài, đoạn dài theo số hiệp. Ô hiệp đã ghi có dấu tích, ô sắp tới hiện số của lần trước. Vị trí các nút không đổi. Xem [ảnh](../../design/cr-04/2-dang-tap.webp).
+
 Không cuộn. Từ trên xuống:
 1. Ra ngoài, “60%” và “15/25 hiệp, 6/10 bài”, Danh sách. Vạch tiến độ.
 2. Khung 3D, chiếm toàn bộ chỗ còn lại, ít nhất 120 px.

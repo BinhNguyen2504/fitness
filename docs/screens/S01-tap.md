@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Biết ngay hôm nay tập gì, chọn buổi trong một chạm |
 | Yêu cầu | YC-01, YC-02, YC-12, YC-25, YC-31, LS-01 |
 | Mockup | [Chọn buổi](../../design/g3/v1.1/S01-chon-buoi.webp), [buổi dở](../../design/g3/v1.1/S01-buoi-do.webp), [nhiều buổi](../../design/g3/v1.1/S01-nhieu-buoi.webp), [trống](../../design/g3/v1.1/S01-trong.webp), [máy tính](../../design/g3/v1.1/D-S01.webp), [H02](../../design/g3/v1.1/H02-xoa-buoi.webp), [H03](../../design/g3/v1.1/H03-buoi-cu.webp) |
@@ -15,6 +15,8 @@
 - **Giữ:** vị trí cuộn.
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** dưới tiêu đề là dải bảy ngày của tuần này, từ thứ Hai, ngày đã tập có màu của buổi và dấu tích. Mỗi buổi là một thẻ lớn có màu và hình của buổi. Chưa có buổi nào thì có hình, một câu và nút Tạo buổi mới. Xem [ảnh](../../design/cr-04/1-tap.webp). Phần dưới đây giữ nguyên.
+
 1. Tiêu đề “Hôm nay tập gì?” và Cài đặt (máy tính: Tạo buổi mới).
 2. Thẻ “Đang tập dở”, nếu có.
 3. Thẻ hỏi lưu plan còn chờ. Nhiều buổi cùng chờ thì mỗi buổi một thẻ, buổi cũ đứng trên.

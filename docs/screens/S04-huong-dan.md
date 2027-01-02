@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Biết tập bài này thế nào, lỗi nào cần tránh, vùng nào cần giữ, và đã làm được bao nhiêu |
 | Yêu cầu | YC-04, YC-10, YC-14 đến YC-18, LS-04, LS-05 |
 | Mockup | [Khi đang tập](../../design/g3/v1.1/S04-huong-dan.webp), [cả trang](../../design/g3/v1.1/S04-huong-dan-duoi.webp), [Kết quả](../../design/g3/v1.1/S04-ket-qua.webp), [máy tính](../../design/g3/v1.1/D-S04.webp) |
@@ -15,6 +15,8 @@
 - **Đi:** Sửa → S07. Nút Sửa ẩn khi mở từ S03.
 
 ## Bố cục
+**Từ [CR-04](../changes/CR-04-giao-dien-a.md):** đầu thẻ Kết quả có biểu đồ, xem bảng dưới. **Từ [CR-05](../changes/CR-05-hai-ngon-ngu.md):** dưới tên bài có tên của ngôn ngữ kia. Xem [ảnh](../../design/cr-04/3-chuc-mung.webp).
+
 1. Đầu trang. Mở từ S03 mà đang nghỉ thì góc phải có đồng hồ, đổi màu ở mốc như S03.
 2. Khung 3D cao 46% màn hình, tối đa 420 px.
 3. Tạm dừng hoặc Phát, Chậm, Góc đầu. Tên giai đoạn đang diễn ra, ví dụ “Kéo lên”.
@@ -36,6 +38,7 @@ Phần trống thì ẩn cả tiêu đề. Bản đã sửa ở S07 thay bản g
 
 | Thẻ Kết quả | Quy tắc |
 |---|---|
+| Biểu đồ, LS-06 | Hiện khi đã tập bài này từ hai lần. Tối đa tám lần gần nhất, cũ bên trái. Mỗi cột là hiệp có số rep hoặc giây lớn nhất của lần đó, ghi số trên cột và ngày dưới cột, cột mới nhất màu xanh. Chiều cao tính từ 0. Không nhân với tạ |
 | Nhiều rep nhất, hoặc Giữ lâu nhất | Hiệp có số lớn nhất. Bài đổi bên so bằng tổng hai bên, hiện “Trái 5, phải 4”. Bằng nhau thì lấy hiệp nặng hơn, rồi gần hơn |
 | Nặng nhất | Chỉ với bài có tạ. Hiệp nặng nhất, bằng nhau thì nhiều rep hơn |
 | Các lần tập | Mới nhất trước: “23/12, 8 kg” và số từng hiệp. Có mức khác nhau trong một lần thì mỗi hiệp một dòng kèm mức: “7 rep, 8 kg”, “9 rep, không tạ”, “4 rep, không dây”. Bài có nhiều mục trong buổi thì gộp vào một lần tập, theo QC-05 |
@@ -68,4 +71,6 @@ QC-11. Khung 3D đọc “Mô hình Weighted Pull-ups. Cơ chính: xô, cơ cán
 | S04-6 | Bật Giảm chuyển động | Mở bài có 3D | Đứng yên, có nút Phát |
 | S04-8 | Một lần tập WPU: 7 rep 8 kg, 11 rep 3 kg, 9 rep không tạ | Mở Kết quả | Ba dòng đúng mức, đúng thứ tự. Nhiều rep nhất là “11 rep, 3 kg” |
 | S04-10 | WPU có 3D, đang chạy | Chạm Tạm dừng, Phát, Chậm, xoay rồi Góc đầu, tắt rồi bật Cẩn thận | Lần lượt: đứng yên, chạy tiếp, còn 40% tốc độ, về góc đầu, vòng khoanh ẩn rồi hiện. Chú giải gạch ngang khi tắt |
+| S04-11 | Đã tập Chống đẩy ba lần, hiệp cao nhất 8, 10, 12 rep | Mở Kết quả | Biểu đồ ba cột 8, 10, 12, cũ bên trái, cột sau cao hơn cột trước. Bài mới tập một lần thì không có biểu đồ |
+| S04-12 | Tiếng Anh, rồi tiếng Việt | Mở hướng dẫn một bài có sẵn | Tên và mọi phần hướng dẫn theo ngôn ngữ đang chọn, tên kia hiện nhỏ bên dưới |
 | S04-9 | Trong một buổi, WPU có hai mục: 7 rep 8 kg, rồi 11 rep 3 kg và 5 rep 12 kg | Mở Kết quả | Một lần tập có đủ ba hiệp. Nhiều rep nhất “11 rep, 3 kg”, Nặng nhất “5 rep, 12 kg” |

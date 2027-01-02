@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as R from '../src/rules.ts';
 import * as F from '../src/fmt.ts';
+import { hueOf } from '../src/hue.ts';
 import { readBackup } from '../src/data/check.js';
 import type { Calc, Exercise, Live, Past, Plan, PlanItem, Session, SetLog } from '../src/types.ts';
 
@@ -450,4 +451,10 @@ test('G7-4-15: 4.000 buổi ngẫu nhiên một cửa sổ, kết thúc nhiều 
     if (missed > 1) { seen.late++; if (store.items.some((i) => i.done.some((x) => x.x % 2 === 0 && !sets(joint).some((y) => y.includes(x.id))))) seen.dead++; }
   }
   for (const [k, v] of Object.entries(seen)) assert.ok(v >= 300, `${k} ${v}`);
+});
+
+test('CR-04: màu của buổi theo thứ tự tạo. Xóa một buổi hay sửa buổi không đổi màu các buổi còn lại, buổi thứ sáu quay lại màu đầu', () => {
+  const P = (id: string, made: number, deleted = false) => ({ kind: 'plan', id, deleted, data: { v: 1, name: id, by: '', made, items: [] } });
+  const docs = [P('c', 3), P('a', 1), P('b', 2), P('d', 4), P('e', 5), P('f', 6)], hue = (l: typeof docs) => ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => hueOf(l, id));
+  assert.deepEqual(hue(docs), [0, 1, 2, 3, 4, 0]); assert.deepEqual(hue(docs.map((d) => (d.id === 'b' ? { ...d, deleted: true } : d))), [0, 1, 2, 3, 4, 0]); assert.equal(hueOf(docs, 'không có'), 0);
 });

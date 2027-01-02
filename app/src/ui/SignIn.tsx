@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import * as auth from '../auth.ts';
+import { picture } from '../library.ts';
 
 export function SignIn({ email: initial, pending, close, done }: {
   email: string; pending: number; close?: () => void; done: () => void;
@@ -26,7 +27,8 @@ export function SignIn({ email: initial, pending, close, done }: {
     else done();
   }
 
-  return <main className="pg signin">
+  return <main className="pg signin wall h0">
+    <img className="signFig" alt="" src={picture('b-wpu')} />
     {close ? <button className="txt" onClick={() => { request.current?.abort(); close(); }}>Hủy</button> : null}
     <h1>Tập</h1>
     <p>{close ? 'Đăng nhập lại để đồng bộ. Dữ liệu trên máy này vẫn còn nguyên.' : 'Đăng nhập một lần trên máy này để thấy plan và lịch sử của bạn.'}</p>

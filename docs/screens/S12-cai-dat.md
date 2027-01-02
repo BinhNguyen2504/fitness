@@ -3,7 +3,7 @@
 ## Nhận diện
 | | |
 |---|---|
-| Phiên bản, trạng thái | v1.4, Đã duyệt thay |
+| Phiên bản, trạng thái | v1.5, phần trên đã duyệt thay, phần theo CR-04, CR-05 chủ dự án duyệt ngày 02/01/2027 |
 | Mục đích | Đặt cách báo giờ, bộ tạ, xem đồng bộ và sao lưu |
 | Yêu cầu | YC-25, YC-27, YC-31, YC-34 |
 | Mockup | [Cài đặt](../../design/g3/v1.1/S12-cai-dat.webp) |
@@ -13,11 +13,14 @@
 Vào từ S01, hoặc thanh trái trên máy tính. Quay lại → màn hình trước. Không vào được từ S03. Đăng nhập lại → [S11](S11-dang-nhap.md), xong hoặc hủy đều về đây.
 
 ## Bố cục
+**Từ [CR-05](../changes/CR-05-hai-ngon-ngu.md):** Ngôn ngữ ở trên cùng, trước Khi tập. **Từ [CR-04](../changes/CR-04-giao-dien-a.md):** mỗi nhóm là một khung, các mục Khi tập có biểu tượng. Xem [ảnh](../../design/cr-04/6-cai-dat.webp).
+
 Một cột theo nhóm: Khi tập, Tạ và dây, Dữ liệu, Tài khoản, Giới thiệu. Tối đa 640 px trên máy tính.
 
 ## Thành phần
 | Mục | Mặc định | Quy tắc |
 |---|---|---|
+| Ngôn ngữ | Tiếng Việt | Tiếng Việt hoặc English. Có hiệu lực ngay, kể cả khi đang tập dở |
 | Đếm ngược chuẩn bị | 5 giây | QC-02. 0 là tính ngay |
 | Âm báo | Bật | QC-14, có Nghe thử |
 | Giữ màn hình sáng khi tập | Bật | QC-14 |
@@ -30,7 +33,7 @@ Một cột theo nhóm: Khi tập, Tạ và dây, Dữ liệu, Tài khoản, Gi�
 | Đăng xuất | | Xem dưới |
 | Giới thiệu | | Phiên bản ứng dụng, ghi công mô hình và giấy phép |
 
-Cài đặt theo từng máy: Đếm ngược, Âm báo, Giữ màn hình sáng. Đồng bộ giữa các máy: Tạ, Dây.
+Cài đặt theo từng máy: Ngôn ngữ (còn nguyên sau khi đăng xuất), Đếm ngược, Âm báo, Giữ màn hình sáng. Đồng bộ giữa các máy: Tạ, Dây.
 
 ## Tương tác
 Mọi thay đổi có hiệu lực ngay, không có nút Lưu.
@@ -69,4 +72,6 @@ QC-11. Công tắc đọc bật, tắt. Mức tạ có nút “Bỏ mức 8 kg�
 | S12-9 | Có bản nháp buổi mới và một thẻ hỏi plan, không còn mục chờ gửi | Đăng xuất. Rồi tải bản sao lưu, đăng xuất, đăng nhập, nạp | Lần đầu bị chặn, nêu đúng hai mục. Sau khi nạp có lại cả hai |
 | S12-10 | Đang tập, có bản ứng dụng mới | Tập hết buổi, về S01, đóng rồi mở lại | Suốt buổi không tự tải lại. Sau đó S12 ghi phiên bản mới, đủ hiệp |
 | S12-11 | Phiên hết hạn, có mạng, 2 buổi chờ gửi | Mở S12, rồi chạm Đăng xuất | Dòng Đồng bộ có “2 mục chờ gửi” và Đăng nhập lại, không có Gửi ngay. Hộp thoại đăng xuất có “Đăng nhập lại để gửi”, Tải bản sao lưu, Ở lại. Chưa đăng xuất, hai buổi còn nguyên |
+| S12-12 | Đang tập dở, đồng hồ nghỉ đang chạy | Đổi sang English ở S12, mở lại buổi | Chữ và tên bài bằng tiếng Anh, đúng hiệp, đồng hồ nghỉ chạy tiếp. Đóng rồi mở lại ứng dụng vẫn là tiếng Anh |
+| S12-13 | Dữ liệu đã ghi bằng tiếng Việt | Đổi sang English, đi qua mọi màn hình | Không còn chữ tiếng Việt, trừ chữ người dùng tự viết và tên bài bằng ngôn ngữ kia |
 | S12-5 | Nạp cùng một tệp hai lần | Xem lịch sử | Không có buổi trùng |

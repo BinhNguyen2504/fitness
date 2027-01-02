@@ -1,7 +1,7 @@
 // D06B phần 4. S07-9 dùng lại luồng tạo và đổi tên ở phan-3.mjs, kiểm tra tới S10.
 // Mười một ca chạy lại có bước mở lịch sử ngay trong luồng gốc ở e2e.mjs và phan-3.mjs.
 import assert from 'node:assert/strict';
-import { day, HISTORY, UPPER, session, plan } from './lib.mjs';
+import { day, HISTORY, PHONE, UPPER, session, plan } from './lib.mjs';
 
 const make = (n, items, name = 'Buổi thử') => session('s' + n, 'p', name, day(n), 42, items);
 const wpu = (...pairs) => ['wpu', pairs.map(([r, kg]) => ({ r, kg }))];
@@ -45,6 +45,11 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
     const d = await on({ docs: [one('wpu',4),make(24,[wpu([7,8],[7,8],[6,8],[6,8])])] }); await begin(d,'Buổi thử');
     await log(d,8); await d.tap(/^Không nghỉ/); await log(d,7,11); await d.tap(/^Không nghỉ/); await log(d,7,13); await stop(d);
     assert.deepEqual(await d.page.locator('.gain b span').allInnerTexts(), ['2 hiệp nặng hơn tới 5 kg','Hiệp 1 hơn 1 rep']); return d;
+  });
+
+  for (const [n, sets, cheer, pc, bits] of [[20, 2, 'Trọn vẹn cả buổi!', '100%', true], [21, 4, 'Xong buổi tập!', '50%', false]]) t(`S08-${n} Xong ${pc}: ${cheer}`, async () => {
+    for (const reducedMotion of ['reduce', 'no-preference']) { const d = await on({ docs: [one('pike', sets)], opt: { ...PHONE, reducedMotion } }); await begin(d, 'Buổi thử'); await reps(d, 2); if (bits) { await d.tap('Kết thúc buổi'); await d.page.waitForSelector('.fin'); } else await stop(d);
+      await d.has('main', cheer); await d.has('.fin', pc); assert.equal(await d.page.locator('.bit').count() > 0, bits); if (bits) assert.equal(await d.page.evaluate(() => getComputedStyle(document.querySelector('.bit')).animationName), reducedMotion === 'reduce' ? 'none' : 'fly'); if (reducedMotion !== 'reduce') return d; assert.deepEqual(d.errors, []); await d.ctx.close(); }
   });
 
   t('S09-1 Mười hai buổi, thứ Hai 28/12', async () => {
@@ -161,6 +166,15 @@ export default function ({ t, on, begin, reps, one, ALL, fill, two, wake }) {
       await check(); await d.reopen(); if (gone) await d.tap('Lịch sử'); else await openLatest(d); await check(); return d;
     });
   }
+  t('G7-5-01 đang ở S08 mà buổi bị xóa ở nơi khác: S08 nói rõ, không còn ghi “Đã lưu”', async () => {
+    const d = await on({ docs: [one('wpu', 2)] }); await begin(d, 'Buổi thử'); await reps(d, 1); await stop(d); await d.has('main', 'Đã lưu vào lịch sử.');
+    const w = await two(d); await openLatest(d); await d.tap('Xóa buổi'); await d.tap(d.page.locator('.dlg button').last()); await d.has('main', 'Chưa có buổi'); w.a(); await wake(d);
+    await d.has('main', 'Buổi này đã bị xóa trên thiết bị khác nên không còn trong lịch sử.'); await no(d, 'Đã lưu vào lịch sử'); await d.tap('Xong'); await d.has('main', 'Hôm nay tập gì?'); return d;
+  });
+  t('G7-5-02 đang xem S10 mà cửa sổ khác tập tiếp buổi đó: không báo nhầm là đã bị xóa', async () => {
+    const d = await on({ docs: [one('wpu', 2)] }); await begin(d, 'Buổi thử'); await reps(d, 1); await stop(d); const w = await two(d); await openLatest(d); w.a(); await d.tap('Quay lại tập tiếp'); await d.page.waitForSelector('.tap'); w.b(); await wake(d);
+    await d.has('.toast', 'Buổi này đang được tập tiếp ở cửa sổ khác.'); await no(d, 'đã được xóa'); return d;
+  });
   t('G7-4-01 hai lần Xong sát nhau, hai mã hiệp', async () => {
     const d = await history([make(23,[wpu([7,8],[11,3])])],23), w = await two(d);
     await openLatest(d);

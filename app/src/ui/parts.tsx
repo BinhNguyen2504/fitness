@@ -5,15 +5,29 @@ import { picture } from '../library.ts';
 import { usePhoto } from '../photo.ts';
 import { setBox, type Box } from '../plan.ts';
 import { clampTo, readNumber, restState, type Field } from '../rules.ts';
-import type { PlanItem, Rest } from '../types.ts';
+import type { Past, PlanItem, Rest, Session } from '../types.ts';
+import * as R from '../rules.ts';
+import { hueOf } from '../hue.ts';
+import type { State } from '../app.ts';
+import { Icon } from './Icon.tsx';
 
 export const Bar = ({ v }: { v: number }) => <div className="bar" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${v}%` }} /></div>;
+/** Tiến độ buổi: mỗi bài một đoạn, dài theo số hiệp. Nhìn ra ngay đang ở bài thứ mấy và còn bao nhiêu. */
+export const Steps = ({ s, now }: { s: Session; now?: string }) => { const v = R.percent(s); return <div className="steps" role="progressbar" aria-label="Tiến độ buổi tập" aria-valuenow={v} aria-valuemin={0} aria-valuemax={100}>
+  {R.inOrder(s).map((i) => { const n = R.doneOf(i).length, all = i.closed ? n : Math.max(i.sets, n); return all ? <i key={i.id} className={i.id === now ? 'at' : ''} style={{ flexGrow: all }}><b style={{ width: `${100 * n / all}%` }} /></i> : null; })}</div>; };
+/** Bảy ngày của tuần này, ngày đã tập mang màu của buổi. Chỉ nhìn lại, không nhắc ngày nào phải tập. */
+export function Week({ s, past }: { s: State; past: Past[] }) {
+  const now = new Date(), today = R.dayOf(now.getTime()), mon = now.getDate() - (now.getDay() + 6) % 7;
+  const days = Array.from({ length: 7 }, (_, n) => { const d = new Date(now.getFullYear(), now.getMonth(), mon + n, 12), day = R.dayOf(d.getTime()); return { day, n: d.getDate(), here: past.filter((p) => p.s.day === day) }; }), count = days.reduce((n, d) => n + d.here.length, 0);
+  return <div className="week" role="img" aria-label={`Tuần này đã tập ${count} buổi`}>{days.map((d, n) => <span key={d.day} className={d.day === today ? 'today' : ''}><small>{['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][n]}</small>
+    {d.here[0] ? <i className={`wall h${hueOf(s.docs, d.here[0].s.plan)}`}><Icon k="done" /></i> : <i>{d.n}</i>}</span>)}</div>;
+}
 export const Thumb = ({ ex }: { ex: string }) => { const e = look(ex), own = usePhoto(e?.pics?.[0]), src = picture(e?.pic) ?? own; return src ? <img className="th" alt="" src={src} /> : <span className="th blank" />; };
 export const Top = ({ left, mid, right }: { left?: ReactNode; mid?: ReactNode; right?: ReactNode }) => <header className="top">{left ?? <i />}{mid ? <b>{mid}</b> : null}{right ?? <i />}</header>;
 
 export function RestClock({ rest }: { rest: Rest }) {
   const { sec, mark } = restState(rest, useNow());
-  return <div className={`rest ${mark ? 'due' : ''}`} role="timer" aria-live="off"><span>{mark ? `Đủ ${clock(mark)}` : 'Nghỉ'}</span><b className="num">{clock(sec)}</b></div>;
+  return <div className={`rest ${mark ? 'due' : ''}`} role="timer" aria-live="off"><span>{mark ? `Đủ ${clock(mark)}` : 'Nghỉ'}</span><b className="num">{clock(sec)}</b>{rest.hi ? <i className="till"><i style={{ width: `${Math.min(100, 100 * sec / rest.hi)}%` }} />{rest.lo < rest.hi ? <u style={{ left: `${100 * rest.lo / rest.hi}%` }} /> : null}</i> : null}</div>;
 }
 /** Hai hay nhiều lựa chọn cạnh nhau, luôn có đúng một cái đang chọn. */
 export function Seg<T>({ label, list, on, set }: { label: string; list: [string, T][]; on: T; set: (v: T) => void }) {
