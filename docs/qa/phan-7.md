@@ -19,8 +19,8 @@ Chỉ đọc, trừ `photos.sql` chạy sau khi chủ dự án đồng ý trong 
 | Chưa đăng nhập mà đọc ba bảng | Bị từ chối cả ba |
 | Bản kết nối dựng với cấu hình thật, đăng nhập bằng tài khoản không có | Tới được Supabase, hiện “Email hoặc mật khẩu chưa đúng.” Chromium, chạy từ máy thử, không phải địa chỉ thật |
 | Kho ảnh `photos` | Đã tạo bằng `photos.sql`: riêng tư, tối đa 5 MB, chỉ JPEG, PNG, WebP. Thử quyền bằng hai tài khoản giả trong một giao dịch tự hủy: thêm và đọc được trong thư mục của mình, không thêm được cho người khác, không sửa được, người khác và người chưa đăng nhập không thấy gì. Chưa thử gửi ảnh từ ứng dụng |
-| Tài khoản đăng nhập | **Chưa có tài khoản nào** |
-| Đăng ký mới | **Đang mở**, trái với ghi chú ngày 2026-12-30 trong `docs/HANDOFF.md` |
+| Tài khoản đăng nhập | Ngày 2027-01-02: có một tài khoản, đã xác nhận email, chưa đăng nhập lần nào |
+| Đăng ký mới | Ngày 2027-01-02: đã tắt. Ngày 2027-01-01 còn mở |
 
 Vercel: ở `1ef51ec`, `b917830` và `ca233f7`, trạng thái Vercel trên GitHub báo dựng xong trước khi CI xanh. Trạng thái này không cho biết địa chỉ chính đổi lúc nào, nên chưa kết luận được về Deployment Checks.
 
@@ -35,4 +35,4 @@ Vercel: ở `1ef51ec`, `b917830` và `ca233f7`, trạng thái Vercel trên GitHu
 | R4, R5, NT-23 | Âm báo khi đang nghe nhạc, giữ sáng và đọc tên bài, hiệp, đồng hồ từ vị trí tập | Chờ chủ dự án thử trên iPhone đã cài PWA |
 | O-03 | Thẩm định kỹ thuật động tác và vùng cẩn thận | Chờ người có chuyên môn |
 
-Chưa chuyển `app/vercel.json` sang `build:connected`. Cần có tài khoản, tắt đăng ký mới, kiểm tra hai biến Vercel, tín hiệu `release-check` và quy tắc gán địa chỉ trước khi phát hành lần đầu. G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.
+Chưa chuyển `app/vercel.json` sang `build:connected`. Cần kiểm tra hai biến Vercel, tín hiệu `release-check` và quy tắc gán địa chỉ trước khi phát hành lần đầu. G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.
