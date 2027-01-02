@@ -44,4 +44,4 @@ Chỉ đọc, trừ `photos.sql` chạy sau khi chủ dự án đồng ý trong 
 | R4, R5, NT-23 | Âm báo khi đang nghe nhạc, giữ sáng và đọc tên bài, hiệp, đồng hồ từ vị trí tập | Chờ chủ dự án thử trên iPhone đã cài PWA |
 | O-03 | Thẩm định kỹ thuật động tác và vùng cẩn thận | Chờ người có chuyên môn |
 
-Ngày 2027-01-02 `app/vercel.json` chuyển sang `build:connected` theo lời cho phép của chủ dự án ([APPROVALS](../APPROVALS.md)). G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.
+Ngày 2027-01-02 `app/vercel.json` chuyển sang `build:connected` theo lời cho phép của chủ dự án ([HANDOFF](../HANDOFF.md#chủ-dự-án-cho-phép-phát-hành-bản-thật-lần-đầu)). G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.

@@ -89,16 +89,6 @@ Mỗi phần cần kết luận riêng theo [quy trình phối hợp](COLLABORAT
 - **Không gồm:** phát hành bản thật, duyệt cổng nào, phát sinh chi phí, nối Supabase hay cấp khóa.
 - R4, R5 vẫn phải có kết quả trên iPhone trước khi tập thật, muộn nhất trong G7-7, theo [CR-02 v1.3](changes/CR-02-thu-iphone-that.md).
 
-## Phát hành bản thật lần đầu
-
-**2027-01-02 · Chủ dự án cho phép phát hành bản kết nối Supabase lên địa chỉ chính của project `fitness` trên Vercel.** Câu được hỏi: “Bạn bật `release-check` xong thì cho tôi phát hành bản thật lần đầu lên địa chỉ chính của `fitness` chứ?” Lời nguyên văn:
-
-> “Đã bật, phát hành đi”
-
-- **Điều kiện đã nói trước với chủ dự án:** chỉ phát hành sau khi đo thấy địa chỉ chính giữ bản cũ cho tới khi CI xanh.
-- **Phạm vi:** bản `npm run build:connected`, Vercel Hobby và Supabase miễn phí, 0 đồng. Cùng đợt này chủ dự án tạo một tài khoản, tắt đăng ký mới và đồng ý chạy `photos.sql` (“Tạo kho ảnh luôn đi”, 2027-01-01).
-- **Không gồm:** duyệt G7-5 đến G7-7, kết quả R4, R5, NT-23 trên iPhone, O-03, mở cho người khác dùng, và cổng phát hành v1 ở G8.
-
 ## Agent review thay Codex
 
 **2026-12-29 · Chủ dự án giao việc review và duyệt thay cho agent độc lập do Claude tạo**, thay quyền đã giao Codex. Lời nguyên văn:

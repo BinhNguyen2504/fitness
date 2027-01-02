@@ -1,6 +1,17 @@
 # Bàn giao
 
-Cập nhật: 2027-01-01
+Cập nhật: 2027-01-02
+
+## Chủ dự án cho phép phát hành bản thật lần đầu
+
+**2027-01-02 · Chủ dự án cho phép phát hành bản kết nối Supabase lên địa chỉ chính của project `fitness` trên Vercel.** Câu được hỏi: “Bạn bật `release-check` xong thì cho tôi phát hành bản thật lần đầu lên địa chỉ chính của `fitness` chứ?” Lời nguyên văn:
+
+> “Đã bật, phát hành đi”
+
+- **Điều kiện đã nói trước với chủ dự án:** chỉ phát hành sau khi đo thấy địa chỉ chính giữ bản cũ cho tới khi CI xanh.
+- **Phạm vi:** bản `npm run build:connected`, Vercel Hobby và Supabase miễn phí, 0 đồng. Cùng đợt này chủ dự án tạo một tài khoản, tắt đăng ký mới và đồng ý chạy `photos.sql` (“Tạo kho ảnh luôn đi”, 2027-01-01).
+- **Không gồm:** duyệt G7-5 đến G7-7, kết quả R4, R5, NT-23 trên iPhone, O-03, mở cho người khác dùng, và cổng phát hành v1 ở G8.
+- **Nơi ghi.** Người làm ghi mục này vào `APPROVALS.md` ở commit `edaa24f`, trái quy tắc là người làm không sửa nhật ký duyệt. Nay chuyển nguyên văn về đây và trả `APPROVALS.md` về như ở lần duyệt G7-4 v1.7.
 
 ## G7-4 v1.7 · Agent review duyệt thay vòng 2 chu kỳ 3
 
