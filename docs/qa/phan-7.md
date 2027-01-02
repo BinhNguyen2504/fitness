@@ -29,12 +29,16 @@ Chỉ đọc, trừ `photos.sql` chạy sau khi chủ dự án đồng ý trong 
 | Hai biến của bản kết nối | Đã thêm, chỉ cho Production. Dựng bản thử có và không có hai biến ra cùng một mã bản, nên bản thử không đổi |
 | Chỉ phát hành khi CI xanh | **Đạt từ `c6728c6`**, nhờ bước `tools/wait-ci.mjs` ở cuối bản dựng: `release-check` đạt lúc 02:56:17 UTC, địa chỉ chính đổi lúc 02:56:46. Trước đó không đạt: ở `ba95359` (chưa bật Deployment Checks) và `edaa24f` (chủ dự án báo đã bật), địa chỉ đều đổi khi `check` còn chạy. Trường hợp CI đỏ mới thử bằng test, chưa đo trên Vercel |
 
+| Phát hành bản kết nối lần đầu | `df33d32`, bản `tap-0.4.0-f167ac60`, `release-check` đạt rồi địa chỉ chính mới đổi, khoảng 03:03:40 UTC. Trước đó, trên cùng mã ứng dụng: trình duyệt 310/310, đồng bộ 90/90, đăng nhập đạt |
+| Mở địa chỉ chính bằng Chromium | Thấy màn hình đăng nhập. Tài khoản không có thật: tới được Supabase, hiện “Email hoặc mật khẩu chưa đúng.” |
+| Tải trước để dùng khi mất mạng | Đăng ký bộ tải trước bằng tay ở màn hình đăng nhập: đủ 44 tệp, mất mạng rồi mở lại vẫn thấy trang. Ứng dụng tự đăng ký bộ này sau khi đăng nhập, phần đó chưa thử trên địa chỉ thật |
+
 ## Nghiệm thu trên địa chỉ thật
 
 | Ca | Cần kiểm tra | Kết quả |
 |---|---|---|
-| S03-24 | Cài ứng dụng, tập ngoại tuyến, sau đó mở lại mạng và thấy đúng một buổi đủ hiệp trên máy thứ hai | Chờ Supabase, Vercel và iPhone thật |
-| S11-1 | Máy mới vào màn hình đăng nhập và sau đăng nhập vào được màn hình chính | Chờ bản kết nối trên Vercel |
+| S03-24 | Cài ứng dụng, tập ngoại tuyến, sau đó mở lại mạng và thấy đúng một buổi đủ hiệp trên máy thứ hai | Chờ chủ dự án thử trên iPhone và máy thứ hai |
+| S11-1 | Máy mới vào màn hình đăng nhập và sau đăng nhập vào được màn hình chính | Màn hình đăng nhập đạt trên Chromium. Chờ chủ dự án đăng nhập |
 | S11-2, S11-5 | Tài khoản khác và máy chưa đăng nhập chỉ có quyền theo đặc tả | Chờ kiểm chứng trên Supabase thật với tài khoản thử |
 | S12-10 | Có bản mới giữa buổi, bản cũ vẫn dùng được đến cuối buổi, lần mở phù hợp sau đó có bản mới và giữ đủ hiệp | Chờ hai bản phát hành để so |
 | R4, R5, NT-23 | Âm báo khi đang nghe nhạc, giữ sáng và đọc tên bài, hiệp, đồng hồ từ vị trí tập | Chờ chủ dự án thử trên iPhone đã cài PWA |
