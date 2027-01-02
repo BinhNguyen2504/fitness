@@ -1,8 +1,8 @@
 # Đưa bản thật lên Vercel
 
-Repo GitHub đang nối với [dự án fitness trên Vercel](https://vercel.com/binh-nguyens-projects-c35563fc/fitness). Địa chỉ của bản thử là [fitness-nine-pink.vercel.app](https://fitness-nine-pink.vercel.app). Kiểm tra **Root Directory** đang là `app`. Kiến trúc cài đặt và quyền truy cập nằm ở mục 5 và 7 của [D06A](../06-architecture.md).
+Repo GitHub đang nối với [dự án fitness trên Vercel](https://vercel.com/binh-nguyens-projects-c35563fc/fitness). Địa chỉ chính là [fitness-nine-pink.vercel.app](https://fitness-nine-pink.vercel.app). Kiểm tra **Root Directory** đang là `app`. Kiến trúc cài đặt và quyền truy cập nằm ở mục 5 và 7 của [D06A](../06-architecture.md).
 
-Supabase thật đã có `schema.sql` và [photos.sql](../../app/supabase/photos.sql), kiểm tra ngày 2027-01-01 ở [QA phần 7](../qa/phan-7.md). Ngày 2027-01-02 đã có một tài khoản và đăng ký mới đã tắt. Phát hành bản kết nối lần đầu cần chủ dự án xác nhận.
+Supabase thật đã có `schema.sql` và [photos.sql](../../app/supabase/photos.sql), kiểm tra ngày 2027-01-01 ở [QA phần 7](../qa/phan-7.md). Ngày 2027-01-02 đã có một tài khoản và đăng ký mới đã tắt. Chủ dự án cho phép phát hành bản kết nối lần đầu ngày 2027-01-02, ghi ở [APPROVALS](../APPROVALS.md).
 
 Khi phải làm lại trên project mới, mở đúng project `fitness` trên Supabase rồi vào **Authentication**:
 
@@ -11,12 +11,11 @@ Khi phải làm lại trên project mới, mở đúng project `fitness` trên S
 
 ## 1. Chỉ phát hành khi CI xanh
 
-1. Mở project của ứng dụng trên Vercel, **Settings**, **Build and Deployment**, mục **Deployment Checks**.
-2. Chọn **Add Checks**, nguồn **GitHub**, chọn `release-check` của workflow `CI`. Kiểm tra này đòi `check` đạt và đợi E2E đạt mỗi khi CI chọn chạy E2E.
-3. Ở cài đặt môi trường Production, để bật việc tự gán tên miền production.
-4. Với một bản dựng thử, đối chiếu SHA trong Vercel với SHA của GitHub Actions. Xác nhận địa chỉ dùng để cài PWA vẫn phục vụ bản trước trong lúc `release-check` đang chờ và đổi sang bản mới sau khi kiểm tra đạt.
+Lệnh dựng trong `app/vercel.json` chạy `node tools/wait-ci.mjs` ở cuối. Ở bản production, bước này đợi job `release-check` của đúng commit đó. Job đạt thì bản dựng xong và Vercel đổi địa chỉ chính. Job hỏng, bị hủy hoặc quá 35 phút chưa có kết quả thì bản dựng hỏng và địa chỉ giữ bản cũ. Đo ngày 2027-01-02 ở [QA phần 7](../qa/phan-7.md).
 
-Giữ bản thử trên địa chỉ dùng để cài PWA nếu gói Hobby thiếu GitHub Deployment Checks hoặc địa chỉ đó đổi bản trước khi CI đạt. Chủ dự án quyết định cách phát hành tiếp theo trong phạm vi miễn phí. Vercel phân biệt địa chỉ sinh tự động với tên miền được gán cho bản đã phát hành. [Deployment Checks](https://vercel.com/docs/deployment-checks) · [Gán tên miền production](https://vercel.com/docs/deployments/promoting-a-deployment#staging-and-promoting-a-production-deployment)
+- **Deployment Checks của Vercel không thay được bước này.** Chủ dự án đã bật `release-check` ở đó, nhưng địa chỉ `*.vercel.app` của dự án vẫn đổi trước khi CI xong. [Tài liệu](https://vercel.com/docs/deployment-checks) chỉ hứa giữ tên miền riêng. Để bật cũng không sao.
+- **Bản dựng hỏng vì CI đỏ:** sửa lỗi rồi đẩy commit mới. Nếu CI chạy lại và đạt, vào **Deployments** chọn **Redeploy** cho commit đó.
+- Bước này đọc trạng thái công khai của GitHub, không dùng khóa. Đổi tên job `release-check` thì phải đổi trong `tools/wait-ci.mjs`.
 
 ## 2. Nối với Supabase
 
@@ -31,7 +30,7 @@ Hai giá trị này nằm trong ứng dụng nên ai mở trang cũng đọc đ�
 
 ## 3. Chuyển sang bản thật
 
-Sau khi chủ dự án xác nhận phát hành và kiểm tra được cả kho ảnh, hai biến và điều kiện CI, đổi `buildCommand` thành `npm run build:connected` và `outputDirectory` thành `dist` trong `app/vercel.json`. Đợi `release-check` xanh trên đúng SHA rồi kiểm tra bản được phục vụ ở địa chỉ thật.
+Đã chuyển ngày 2027-01-02: trong `app/vercel.json`, lệnh dựng là `npm run build:connected` và thư mục là `dist`. Muốn trở lại bản thử thì đổi thành `npm run build:thu` và `dist-thu`, giữ nguyên bước đợi CI. Sau mỗi lần đổi, đợi `release-check` xanh trên đúng SHA rồi kiểm tra bản được phục vụ ở địa chỉ thật.
 
 Bản thử và bản thật dùng hai kho riêng trên máy. **Buổi đã ghi ở bản thử không chuyển sang bản thật** và không bị xóa.
 

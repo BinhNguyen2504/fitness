@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "npm run build:thu && node tools/wait-ci.mjs",
-  "outputDirectory": "dist-thu"
+  "buildCommand": "npm run build:connected && node tools/wait-ci.mjs",
+  "outputDirectory": "dist"
 }

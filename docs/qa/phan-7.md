@@ -27,7 +27,7 @@ Chỉ đọc, trừ `photos.sql` chạy sau khi chủ dự án đồng ý trong 
 | Mục | Kết quả |
 |---|---|
 | Hai biến của bản kết nối | Đã thêm, chỉ cho Production. Dựng bản thử có và không có hai biến ra cùng một mã bản, nên bản thử không đổi |
-| Chỉ phát hành khi CI xanh | **Chưa đạt.** Ở `ba95359`, địa chỉ chính đổi sang bản mới lúc 02:42:51 UTC, khi `check` còn chạy. Chưa thấy Deployment Checks có tác dụng |
+| Chỉ phát hành khi CI xanh | **Đạt từ `c6728c6`**, nhờ bước `tools/wait-ci.mjs` ở cuối bản dựng: `release-check` đạt lúc 02:56:17 UTC, địa chỉ chính đổi lúc 02:56:46. Trước đó không đạt: ở `ba95359` (chưa bật Deployment Checks) và `edaa24f` (chủ dự án báo đã bật), địa chỉ đều đổi khi `check` còn chạy. Trường hợp CI đỏ mới thử bằng test, chưa đo trên Vercel |
 
 ## Nghiệm thu trên địa chỉ thật
 
@@ -40,4 +40,4 @@ Chỉ đọc, trừ `photos.sql` chạy sau khi chủ dự án đồng ý trong 
 | R4, R5, NT-23 | Âm báo khi đang nghe nhạc, giữ sáng và đọc tên bài, hiệp, đồng hồ từ vị trí tập | Chờ chủ dự án thử trên iPhone đã cài PWA |
 | O-03 | Thẩm định kỹ thuật động tác và vùng cẩn thận | Chờ người có chuyên môn |
 
-Chưa chuyển `app/vercel.json` sang `build:connected`. Cần bật Deployment Checks rồi kiểm tra tín hiệu `release-check` và quy tắc gán địa chỉ trước khi phát hành lần đầu. G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.
+Ngày 2027-01-02 `app/vercel.json` chuyển sang `build:connected` theo lời cho phép của chủ dự án ([APPROVALS](../APPROVALS.md)). G7-5 đến G7-7 bàn giao review chung sau khi G7-7 đã dựng xong.
